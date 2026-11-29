@@ -49,12 +49,9 @@ needs:
 code_paths:
 - docs/alignment-manual/Chirality_in_Practice_Edition_1.*
 # Also under DEL-02-01's agents/**, which covers how a role is changed. Here: the passages on intended
-# outcome, changed questions, commitments and continuity. The rest of what the role says is allocated
-# to no deliverable.
+# outcome, changed questions, commitments and continuity, testing a premise, diagnosing waiting and
+# when to finish. The rest of what the role says is allocated to no deliverable.
 - agents/AGENT_HELP_HUMAN.md
-# Shared with DEL-04-01. Here: the passages on testing a premise, diagnosing waiting and when to
-# finish. The step before integration at which the combined result is checked is DEL-04-01's.
-- workflows/coordinated-knowledge-work/WORKFLOW.md
 - workflows/reflect-on-work/**
 - execution/_Decomposition/**
 checks:

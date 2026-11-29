@@ -25,8 +25,8 @@ needs:
   when: Revising a usage contract that lives in a workflow package or in the preparation skill
 - from: DEL-05-01
   condition: For the interface to be changed, the named consumer's maintained contract or fixtures are bound
-    at an exact revision and a supported path or coordinated adapter exists. The one compatibility claim
-    selected covers the App's workflow-package reader; a binding for another interface is unresolved.
+    at an exact revision and a supported path or coordinated adapter exists. No compatibility claim is
+    selected now; a binding for any interface is unresolved.
   when: Changing incompatibly the declaration format, the query JSON or the resolver result
 - from: external:root-adherence-result-format
   condition: Root proposes its machine-readable adherence-result format and the projects agree the output
@@ -51,7 +51,6 @@ code_paths:
 - tools/scaffolding/test_scaffold.py
 - tools/scope_of_work/**
 - tools/deliverables/**
-# In tools/workflow_runtime/ the reader fixture fixtures/app_workflow_reader.rs is DEL-05-01's.
 - tools/workflow_runtime/README.md
 - tools/workflow_runtime/resolve_workflow.py
 - tools/workflow_runtime/normalize_brief.py

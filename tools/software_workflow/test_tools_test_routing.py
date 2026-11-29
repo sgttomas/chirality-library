@@ -310,14 +310,6 @@ def test_declarative_and_historical_inputs_keep_structure_without_behavior_suite
     assert selection['unmatched_paths'] == []
 
 
-def test_moved_external_reproduction_keeps_conservative_code_coverage():
-    path = 'tools/workflow_runtime/fixtures/app_workflow_reader.rs'
-    assert (REPO_ROOT / path).is_file()
-    selection = _dry_run('--paths', path)
-    assert set(selection['checks']) == set(load_profile()['checks'])
-    assert set(selection['repository_checks']) == {'instructions', 'deliverables'}
-
-
 def test_every_tracked_execution_input_is_classified_without_behavior_cohorts():
     paths = subprocess.check_output(
         ['git', 'ls-files', '-z', '--', 'execution/'], cwd=REPO_ROOT, text=True).split('\0')

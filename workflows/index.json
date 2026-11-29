@@ -706,39 +706,6 @@
     },
     {
       "kind": "workflow",
-      "name": "coordinated-knowledge-work",
-      "source": "bundled",
-      "sourceRootId": "chirality-root",
-      "description": "Use when related contributions must become one usable knowledge-work result and the team needs sustained ownership, independent assurance, shared changes, and completion.",
-      "central": false,
-      "compatibility": "canonical",
-      "executionRoleIds": [
-        "HELP_HUMAN",
-        "HELPS_HUMANS",
-        "WORKING_ITEMS",
-        "TASK"
-      ],
-      "resources": [
-        "REVIEW-NOTES.md",
-        "WORKFLOW.md"
-      ],
-      "navigation": {
-        "category": "specialist",
-        "tier": "primary",
-        "order": 5,
-        "group": {
-          "key": "plan-organize",
-          "label": "Plan & organize",
-          "order": 0
-        }
-      },
-      "metadata": {
-        "kind": "instruction",
-        "surface": "workflow"
-      }
-    },
-    {
-      "kind": "workflow",
       "name": "create-workflow",
       "source": "bundled",
       "sourceRootId": "chirality-root",
@@ -1327,7 +1294,7 @@
       "navigation": {
         "category": "specialist",
         "tier": "primary",
-        "order": 6,
+        "order": 5,
         "group": {
           "key": "plan-organize",
           "label": "Plan & organize",
@@ -1419,7 +1386,7 @@
       "navigation": {
         "category": "specialist",
         "tier": "primary",
-        "order": 7,
+        "order": 6,
         "group": {
           "key": "plan-organize",
           "label": "Plan & organize",
@@ -1468,7 +1435,7 @@
       "navigation": {
         "category": "specialist",
         "tier": "primary",
-        "order": 8,
+        "order": 7,
         "group": {
           "key": "plan-organize",
           "label": "Plan & organize",
@@ -2310,7 +2277,7 @@
       "navigation": {
         "category": "specialist",
         "tier": "supporting",
-        "order": 10,
+        "order": 9,
         "group": {
           "key": "plan-organize",
           "label": "Plan & organize",
@@ -2721,7 +2688,7 @@
       "navigation": {
         "category": "specialist",
         "tier": "supporting",
-        "order": 12,
+        "order": 11,
         "group": {
           "key": "plan-organize",
           "label": "Plan & organize",
@@ -3132,7 +3099,7 @@
       "navigation": {
         "category": "specialist",
         "tier": "primary",
-        "order": 11,
+        "order": 10,
         "group": {
           "key": "plan-organize",
           "label": "Plan & organize",
@@ -3175,7 +3142,7 @@
       "navigation": {
         "category": "specialist",
         "tier": "supporting",
-        "order": 9,
+        "order": 8,
         "group": {
           "key": "plan-organize",
           "label": "Plan & organize",

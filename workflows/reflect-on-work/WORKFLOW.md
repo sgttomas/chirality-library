@@ -53,8 +53,7 @@ commitments, use [bounded reconciliation](../bounded-reconciliation/WORKFLOW.md)
 where the repository maintains deliverable commitments, work and needs. That
 comparison and this examination have different questions; neither replaces the
 other. For reusable method design use [create-workflow](../create-workflow/WORKFLOW.md)
-under its preceding basis. Coordinated knowledge work can organize contributors
-but is not a substitute for the human's reflective judgment.
+under its preceding basis.
 
 Check that the reason still follows from the evidence, the affected uses were
 considered, and the authorized consequence reached its owning material (or that

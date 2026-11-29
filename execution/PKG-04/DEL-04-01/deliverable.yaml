@@ -78,9 +78,6 @@ code_paths:
 # and query commands are DEL-03-01's.
 - workflows/project-setup/resources/current-project.md
 - workflows/project-setup/resources/package-activation.md
-# Shared with DEL-04-02. Here: the step before integration at which the combined result is checked.
-# The passages on testing a premise, diagnosing waiting and when to finish are DEL-04-02's.
-- workflows/coordinated-knowledge-work/WORKFLOW.md
 checks:
 - tools/validation/check_min_viable_fileset.sh
 - tools/scope_of_work/validate_scope_of_work.py
