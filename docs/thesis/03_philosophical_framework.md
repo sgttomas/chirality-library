@@ -52,8 +52,9 @@ Domain representations should express the work faithfully [CITE:Bunge_ontology]
 their presence does not give them authority over domain meaning.
 
 The filesystem is a shared working medium, not the ontology itself. In current
-repository practice, a deliverable folder brings together commitments, design
-and declared needs, and tools derive relationships from those sources. The
+repository practice, a deliverable locality brings together commitments and
+declared needs, with pointers to the code that bears on them, and tools derive
+relationships from those sources. The
 folder can misrepresent the work, and the graph can omit a dependency. A query
 must report its basis and unresolved inputs rather than treat successful
 parsing as proof of suitability. Product engines may own domain state under
@@ -147,9 +148,11 @@ at every boundary.
 The current roles describe contributions. Agent 0 holds purpose and continuity
 with the owner. HELPS_HUMANS contributes design. WORKING_ITEMS owns
 implementation work and integration. TASK executes a bounded assignment and
-does not delegate. Except for Agent 0's continuing responsibilities, the work
-determines which roles are useful. One session may carry the work without
-delegation.
+does not delegate. INTERLOCUTOR, used only where the owner opts in, gives
+Agent 0 a seldom-used second opinion. These roles serve three relationships,
+Agent 0, Type 1 and Type 2, which Chapter 4 describes (§4.5.1). Except for
+Agent 0's continuing responsibilities, the work determines which roles are
+useful. One session may carry the work without delegation.
 
 Responsibility, staffing and permissions are different. A role identifies a
 contribution; an assignment identifies the present objective and limits; a host
@@ -223,7 +226,7 @@ scales. A numerical result, a deliverable, an application and the framework itse
 can each be examined for their entities, grounds, course of action and values.
 The term describes this recurrence rather than a mathematical fractal.
 
-A ScopeOfWork or Design document can answer several of these questions, while
+A ScopeOfWork or a design document can answer several of these questions, while
 tools derive other useful views. The choice of representation follows the
 consumer's need. [Appendix E](appendix_e_development_history.md) records the
 particular document arrangements explored in developing this approach.

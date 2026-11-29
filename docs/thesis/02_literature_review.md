@@ -96,7 +96,8 @@ Park et al.'s generative-agent experiment combined stored observations, retrieva
 
 The relevant question is how an agent recovers useful context. Current artifacts,
 selective tool queries, conversation and existing change history support continuity;
-a replaceable recovery note is justified when those are insufficient. The literature
+the current instructions add no recovery notes, and interrupted work resumes from
+its actual state and current authority. The literature
 motivates retrieval and continuity. The representation must help a participant
 understand and continue the work, with its synchronization and attention costs
 included in the assessment.

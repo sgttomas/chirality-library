@@ -34,8 +34,9 @@ From the surviving basis, July separated roles, methods, tools and deliverable
 content. August reconsidered delegation and the separation of private knowledge
 from public mechanics. September reduced specialist roles and supplier wrappers.
 October removed administrative duties and their enforcement together. These
-changes are relevant because Root's artifacts shape the means through which
-participants produce and revise later artifacts.
+changes are relevant because the artifacts of Root, as the Library's
+undertaking was then called, shaped the means through which participants
+produced and revised later artifacts.
 
 The October work included revising instructions, migrating dependencies,
 selecting verifications and preserving live conditions before records were
@@ -96,8 +97,8 @@ convert uncertainty into fact.
 
 Earlier document kits assigned Datasheet, Specification, Guidance and Procedure
 to the four pillars. These were implementations of the questions rather than
-necessary forms. A current ScopeOfWork or Design document can address several
-questions and use derived views for others.
+necessary forms. A current ScopeOfWork, or a design document where one is
+useful, can address several questions and use derived views for others.
 
 Dependencies.csv required `EvidenceFile`, `SourceRef` and related provenance
 fields. FACT, ASSUMPTION, PROPOSAL and TBD conventions helped identify assertion

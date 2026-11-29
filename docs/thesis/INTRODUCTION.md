@@ -33,6 +33,10 @@ the development of two applications. The App supports workflow authoring;
 SWBPIPE supports piping design. Their cases test whether the methods preserve
 meaning, evidence and responsibility when used in software. Experience can
 change an operation, a method, or the understanding of what the work is for.
+The shared methods are held in the Chirality Library. Records written before
+November 5, 2026 use "Root" for what is now the Library, while Chirality Root
+today is the separate private project that measures and improves agent
+delivery across projects.
 
 ## One undertaking, three perspectives
 
@@ -84,8 +88,8 @@ operation while losing part of what it means in practice. Findings like these
 help assess both the domain application and the shared arrangements that were
 meant to support it.
 
-The three emphases are not separate territories. Root needs evidence about its
-own methods. The App makes normative choices in its defaults and permissions.
+The three emphases are not separate territories. The Library needs evidence about
+its own methods. The App makes normative choices in its defaults and permissions.
 Piping depends on workable operations, and on values that cannot be read from a
 results table. The cases examine the same relationships in different settings.
 
@@ -178,7 +182,7 @@ attention away from the work and toward the structure's own categories.
 Prescribing every route can frustrate initiative; leaving every relationship
 implicit can lose purpose, evidence and responsibility as work expands.
 
-Chirality Root responds by opening the means of production to the same inquiry
+The Chirality Library responds by opening the means of production to the same inquiry
 as their outputs: a role, method or tool can be examined and changed when it no
 longer serves its purpose. Learning can improve the working environment as well
 as the product. The repository gives this idea concrete form. Commitments,
@@ -216,7 +220,7 @@ The App and SWBPIPE cases in Chapter 8 examine particular applications. In the
 App, authoring workflows makes method itself a subject of work; in SWBPIPE,
 piping design tests whether shared means preserve engineering meaning, numerical
 grounds and the conditions of use. Experience in either application can show a
-limitation in Root's methods or framing. So application development is part of
+limitation in the Library's methods or framing. So application development is part of
 the inquiry into the shared means, not a demonstration whose success can be
 assumed from the framework.
 

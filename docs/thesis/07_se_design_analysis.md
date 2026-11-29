@@ -43,16 +43,23 @@ assignment a person gives and adopted policy establish authorization.
 
 Where the line falls between instructions and product content also depends on
 context. Repository instructions can be changed through authorized work in
-Root; they are not universally immutable. An application's bundled instructions
+the Library; they are not universally immutable. An application's bundled instructions
 have an adopted product basis and must not be silently changed merely because a
 repository role file changed.
 
 ### 7.2.2 Modularity and Encapsulation
 
-A deliverable folder is a useful unit for maintaining commitments, design and
-needs, but it need not contain all implementation files or represent an isolated
-module. Shared code can serve multiple deliverables, and one contributor can own
-a coherent undertaking across several folders.
+A deliverable locality is a useful unit for maintaining commitments and needs,
+in its `ScopeOfWork.md` and `deliverable.yaml`. It holds no implementation
+files: code, tests and other artifacts live in the project's code locations,
+and the locality's code paths show their relevance without claiming exclusive
+ownership. Nor does a locality represent an isolated module. Shared code can
+serve multiple deliverables, and one contributor can own a coherent undertaking
+across several localities. Where a software decomposition states a product
+structure, its Modules, each hiding a decision that can change without the rest
+changing and each with one steward package, are the units of encapsulation.
+Where there is an Allocation, it exposes where deliverables are planned to land
+in the same Module (§4.3.6).
 
 So modularity is assessed by the burden of change and integration,
 not by folder count alone. A clear local condition may reduce the investigation
@@ -64,7 +71,11 @@ retains responsibility for the shared result.
 ### 7.2.3 Interface Contracts
 
 The current development interfaces include the assignment, ScopeOfWork, technical
-design, consumer-owned dependency conditions and executable tool contracts.
+design, consumer-owned dependency conditions and executable tool contracts,
+and, where a software decomposition states a product structure, the Interface
+Register, in which each registered interface has exactly one definer; a freely
+changing in-process surface is registered only when it is contended or carries
+an invariant another package relies on.
 Machines can check them to different degrees: YAML syntax and path containment
 are checkable, but whether an input meets a condition can require
 interpretation.
@@ -146,16 +157,27 @@ relationship iterative rather than a one-way derivation.
 
 ### 7.4.2 Checkpoints by Consequence
 
-The current verification rule is proportionate to consequences: reversible
-work can be inspected; ordinary implementation receives a focused check; and
-numerical meaning, persistence, permissions and destructive operations require
-targeted regression checks and independent scrutiny. Releases remain acts of the
-owner and need checks of the actual product.
+The current verification rule is proportionate to consequences, judged by a
+change's effect rather than its file location: routine reversible work can be
+inspected or exercised; ordinary implementation receives a focused check; and
+high-consequence changes, among them those affecting numerical meaning,
+persistence and destructive file operations, permissions and standing
+authority, credential and leak scanners, consumer-read interfaces and schemas,
+and publication tooling, require targeted regression checks and an independent
+reviewer who runs the decisive comparison at the reviewed commit. Every pull
+request is independently reviewed before it merges, as deeply as its change
+calls for, and the author records the evidence of use at the head commit; the
+pull request is the record of the change rather than its quality gate
+(§4.7.2). Releases remain acts of the owner and need qualification of the
+actual release candidate.
 
 This is a principle for selecting checks, not an exemption from evidence. The
 repository's required `harness` result fails when any check in the short
 hosted route fails or does not report as required, while the full tool test
-suite runs on `main` nightly and on dispatch. Passing either still does not
+suite is scheduled nightly on `main` and runs on dispatch. A scheduled run can
+skip the suite only when the most recently finished full run passed at `main`'s
+current head; a run that does not pass opens or updates an issue labelled
+`nightly`. Passing either still does not
 establish that every important behaviour was selected or adequately tested.
 Which checks run and how they behave are themselves implementation concerns.
 
@@ -244,7 +266,12 @@ the source was exhaustive or that every resulting partition is natural.
 Stable identifiers and a predictable folder layout help agents locate the work.
 Acceptance criteria belong to the current commitment; code paths identify
 relevant implementation. Neither a flat layout nor a one-to-one allocation rule
-is a universal requirement for every domain.
+is a universal requirement for every domain. A software decomposition that
+states a product structure also records, unless the product is a single Module,
+an Allocation of each deliverable to the Modules its work is planned to land in
+(§4.3.6). That Allocation exposes planned overlap between deliverables; it
+states nothing about what a deliverable must achieve, and it does not replace
+examining their actual needs and writes.
 
 ### 7.6.2 Traceability Views
 
