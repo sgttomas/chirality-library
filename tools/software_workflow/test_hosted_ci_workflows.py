@@ -147,7 +147,7 @@ def test_nightly_full_suite_jobs_and_contracts():
     full_suite = jobs["full-suite"]
     assert full_suite["name"] == "full-suite"
     assert full_suite["needs"] == ["check-needed"]
-    assert full_suite["if"] == "needs.check-needed.outputs.run != 'false'"
+    assert full_suite["if"] == "${{ !cancelled() && !(needs.check-needed.result == 'success' && needs.check-needed.outputs.run == 'false') }}"
     full_runs = "\n".join(s.get("run", "") for s in full_suite["steps"])
     for expected in (
         '".[all]"',
@@ -177,13 +177,17 @@ def test_report_main_ci_failure_workflow_contract():
     assert wr["types"] == ["completed"]
 
     assert root["permissions"] == {"contents": "read"}
-    assert root["concurrency"]["group"] == "report-main-ci-failure-${{ github.event.workflow_run.head_sha }}"
-    assert root["concurrency"]["cancel-in-progress"] == "false"
+    assert "concurrency" not in root
 
     jobs = root["jobs"]
     assert set(jobs) == {"report-failure"}
     report = jobs["report-failure"]
     assert report["permissions"] == {"contents": "read", "actions": "read", "issues": "write"}
+    assert report["concurrency"] == {
+        "group": "report-main-ci-failure-${{ github.event.workflow_run.head_sha }}",
+        "cancel-in-progress": "false",
+        "queue": "max",
+    }
 
     cond = report["if"]
     for required_guard in (
@@ -201,5 +205,6 @@ def test_report_main_ci_failure_workflow_contract():
     step = step_by_name(report["steps"], "Open or update nightly failure issue")
     assert "nightly_ci.py report-failure" in step["run"]
     assert "--run-id" in step["run"]
+    assert "--run-attempt" in step["run"]
     assert "--run-conclusion" in step["run"]
     assert "--label nightly" in step["run"]

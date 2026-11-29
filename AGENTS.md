@@ -344,12 +344,6 @@ affects the material a named consumer interface consumes is examined with the
 consumer's maintained reader or fixtures at that change, and an incompatible
 change stays held until a supported path or coordinated adapter exists.
 
-Until the companion workflow pull request lands and deploys the narrowed
-`harness` check and the `main` push and nightly workflows, the currently
-deployed `harness` workflow still runs selected tool suites on pull requests
-and must pass on the exact head, and a `main` push or nightly run that does
-not yet exist is evidence of nothing.
-
 Never change an expected result merely to silence a failure. Reuse applicable
 passing evidence; repeat checks when a change or unresolved concern warrants
 it, not because work moved between agents or into a PR. Report missing

@@ -539,6 +539,118 @@ def test_should_run_cancelled_run_with_skipped_full_suite_does_not_skip():
     assert decision["matched_run_id"] == 25
 
 
+def test_should_run_missing_updated_at_on_later_failed_run_does_not_skip():
+    """R2 regression: a run missing updated_at must not be pruned before its later job completed_at is read."""
+    sha = "a" * 40
+    failed_without_updated = {
+        "id": 10,
+        "head_sha": sha,
+        "conclusion": "failure",
+        "event": "schedule",
+        "run_attempt": 1,
+    }
+    client, _ = make_runs_and_jobs_client(
+        {
+            RUNS_PAGE_1: (
+                [
+                    make_run(20, sha, "success", updated_at="2026-11-28T10:00:00Z"),
+                    failed_without_updated,
+                ],
+                None,
+            )
+        },
+        {
+            20: [
+                {"name": "check-needed", "conclusion": "success", "completed_at": "2026-11-28T09:50:00Z"},
+                {"name": "full-suite", "conclusion": "success", "completed_at": "2026-11-28T10:00:00Z"},
+            ],
+            10: [
+                {"name": "check-needed", "conclusion": "success", "completed_at": "2026-11-28T11:50:00Z"},
+                {"name": "full-suite", "conclusion": "failure", "completed_at": "2026-11-28T12:00:00Z"},
+            ],
+        },
+    )
+    decision = nightly_ci.should_run_nightly(
+        client,
+        repo="org/repo",
+        workflow="nightly-full-suite.yml",
+        branch="main",
+        head_sha=sha,
+        event="schedule",
+    )
+    assert decision["run"] is True
+    assert decision["matched_run_id"] == 10
+
+
+def test_should_run_missing_all_completion_timestamps_fails_open():
+    """R2 regression: a non-skipped run lacking both updated_at and job completed_at makes ordering ambiguous."""
+    sha = "a" * 40
+    ambiguous_run = {"id": 10, "head_sha": sha, "conclusion": "failure", "event": "schedule"}
+    client, _ = make_runs_and_jobs_client(
+        {
+            RUNS_PAGE_1: (
+                [
+                    make_run(20, sha, "success", updated_at="2026-11-28T10:00:00Z"),
+                    ambiguous_run,
+                ],
+                None,
+            )
+        },
+        {
+            20: [{"name": "check-needed", "conclusion": "success"}, {"name": "full-suite", "conclusion": "success"}],
+            10: [{"name": "check-needed", "conclusion": "success"}, {"name": "full-suite", "conclusion": "failure"}],
+        },
+    )
+    decision = nightly_ci.should_run_nightly(
+        client,
+        repo="org/repo",
+        workflow="nightly-full-suite.yml",
+        branch="main",
+        head_sha=sha,
+        event="schedule",
+    )
+    assert decision["run"] is True
+    assert "ambiguous completion timestamp" in decision["reason"]
+
+
+def test_should_run_equal_completion_timestamps_between_pass_and_failure_fails_open():
+    """R2 regression: equal completion timestamps must not let a higher run ID select a pass over a failure."""
+    sha = "a" * 40
+    tied_ts = "2026-11-28T12:00:00Z"
+    client, _ = make_runs_and_jobs_client(
+        {
+            RUNS_PAGE_1: (
+                [
+                    make_run(200, sha, "success", updated_at=tied_ts),
+                    make_run(100, sha, "failure", updated_at=tied_ts),
+                ],
+                None,
+            )
+        },
+        {
+            200: [
+                {"name": "check-needed", "conclusion": "success", "completed_at": tied_ts},
+                {"name": "full-suite", "conclusion": "success", "completed_at": tied_ts},
+            ],
+            100: [
+                {"name": "check-needed", "conclusion": "success", "completed_at": tied_ts},
+                {"name": "full-suite", "conclusion": "failure", "completed_at": tied_ts},
+            ],
+        },
+    )
+    decision = nightly_ci.should_run_nightly(
+        client,
+        repo="org/repo",
+        workflow="nightly-full-suite.yml",
+        branch="main",
+        head_sha=sha,
+        event="schedule",
+    )
+    assert decision["run"] is True
+    assert decision["matched_run_id"] == 100
+    assert "tied latest completion timestamp" in decision["reason"]
+
+
 @pytest.mark.parametrize("bad_conclusion", ["failure", "cancelled", "timed_out"])
 def test_should_run_pass_then_non_passing_on_same_head_reruns(bad_conclusion: str):
     sha = "a" * 40
@@ -813,23 +925,38 @@ def test_parse_failed_jobs_supports_needs_json_and_csv():
     }
 
 
-def test_fetch_non_passing_jobs_reports_jobs_or_whole_run_cancellation():
-    client, _ = make_runs_and_jobs_client(
-        {},
-        {
-            101: [
-                {"name": "check-needed", "conclusion": "success"},
-                {"name": "full-suite", "conclusion": "timed_out"},
-            ],
-            102: [],
-        },
-    )
-    assert nightly_ci.fetch_non_passing_jobs(client, repo="org/repo", run_id=101, run_conclusion="failure") == {
-        "full-suite": "timed_out"
-    }
-    assert nightly_ci.fetch_non_passing_jobs(client, repo="org/repo", run_id=102, run_conclusion="cancelled") == {
-        "workflow_run": "cancelled"
-    }
+def test_fetch_non_passing_jobs_uses_attempt_endpoint_and_falls_back_on_api_error():
+    """R2 regression: query the exact run_attempt endpoint and fall back to run_conclusion on HTTP 503."""
+    def handler(method: str, url: str, headers: dict[str, str], body: Any) -> nightly_ci.HTTPResponse:
+        if url.endswith("/actions/runs/101/attempts/2/jobs?per_page=100"):
+            return json_response(
+                200,
+                {
+                    "jobs": [
+                        {"name": "check-needed", "conclusion": "success"},
+                        {"name": "full-suite", "conclusion": "timed_out"},
+                    ]
+                },
+            )
+        if url.endswith("/actions/runs/102/attempts/1/jobs?per_page=100"):
+            return json_response(200, {"jobs": []})
+        if url.endswith("/actions/runs/103/attempts/1/jobs?per_page=100"):
+            return json_response(503, {"message": "Service Unavailable"})
+        raise AssertionError(f"Unexpected URL: {url}")
+
+    transport = FakeTransport(handler)
+    client = nightly_ci.GitHubClient(token="tok", transport=transport)
+
+    assert nightly_ci.fetch_non_passing_jobs(
+        client, repo="org/repo", run_id=101, run_attempt=2, run_conclusion="failure"
+    ) == {"full-suite": "timed_out"}
+    assert nightly_ci.fetch_non_passing_jobs(
+        client, repo="org/repo", run_id=102, run_attempt=1, run_conclusion="cancelled"
+    ) == {"workflow_run": "cancelled"}
+    # HTTP 503 on jobs lookup must fall back cleanly instead of blocking issue reporting.
+    assert nightly_ci.fetch_non_passing_jobs(
+        client, repo="org/repo", run_id=103, run_attempt=1, run_conclusion="cancelled"
+    ) == {"workflow_run": "cancelled"}
 
 
 def test_issue_matching_requires_dedicated_commit_field_not_incidental_mention():

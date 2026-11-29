@@ -14,13 +14,6 @@ on:
 permissions:
   contents: read
 
-# Serialize failure reporting per commit SHA across both watched workflows so
-# simultaneous failures on the same commit update one issue rather than opening
-# duplicates.
-concurrency:
-  group: report-main-ci-failure-${{ github.event.workflow_run.head_sha }}
-  cancel-in-progress: false
-
 jobs:
   report-failure:
     name: Report main failure
@@ -30,6 +23,13 @@ jobs:
       github.event.workflow_run.head_branch == 'main' &&
       (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch') &&
       github.event.workflow_run.conclusion != 'success'
+    # Serialize eligible failure reports per commit SHA at the guarded job level
+    # with FIFO queueing (`queue: max`) so successful completions never enter
+    # the group and bursts of failures for one SHA are never evicted.
+    concurrency:
+      group: report-main-ci-failure-${{ github.event.workflow_run.head_sha }}
+      cancel-in-progress: false
+      queue: max
     permissions:
       contents: read
       actions: read
@@ -50,6 +50,7 @@ jobs:
           COMMIT_SHA: ${{ github.event.workflow_run.head_sha }}
           WORKFLOW_NAME: ${{ github.event.workflow_run.name }}
           FAILED_RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
           RUN_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           RUN_URL: ${{ github.event.workflow_run.html_url }}
         run: |
@@ -58,6 +59,7 @@ jobs:
             --sha "$COMMIT_SHA" \
             --workflow "$WORKFLOW_NAME" \
             --run-id "$FAILED_RUN_ID" \
+            --run-attempt "$RUN_ATTEMPT" \
             --run-conclusion "$RUN_CONCLUSION" \
             --run-url "$RUN_URL" \
             --label nightly

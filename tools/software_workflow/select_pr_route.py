@@ -7,11 +7,12 @@ Python lint/compile checks, while any code, script, build/dependency, workflow,
 or unrecognized path fails open to the code route.
 
 Scan base resolution (`resolve_scan_base`):
-- Initial push (all-zero base SHA): uses Git's empty tree so every commit in the
-  push is scanned.
+- Initial push (all-zero base SHA): uses Git's empty tree so the full resulting
+  tree at `HEAD` is scanned against the empty tree.
 - Non-zero PR/push base: verifies locally, attempting a single-commit fetch from
   `origin` if absent, and fails closed (`ScanBaseError`) if recovery fails so
-  safety scans never silently skip commits in a multi-commit push.
+  safety scans never silently fall back to `HEAD^` and miss earlier changes in a
+  multi-commit push.
 - `workflow_dispatch`: uses `HEAD^` when present, otherwise the empty tree.
 """
 from __future__ import annotations
@@ -173,7 +174,7 @@ def resolve_scan_base(
 
     - `workflow_dispatch`: returns `<head>^` if present, else `EMPTY_TREE_SHA`.
     - `push` with an all-zero base SHA (initial push): returns `EMPTY_TREE_SHA`
-      so every commit in the push is scanned.
+      so the full resulting tree at `HEAD` is scanned against the empty tree.
     - `pull_request` or non-zero `push`: requires a valid commit SHA/ref; tries
       a targeted fetch from `origin` when missing locally, and raises
       `ScanBaseError` if still unavailable (never silently falls back to `HEAD^`).
