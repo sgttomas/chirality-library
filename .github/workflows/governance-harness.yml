@@ -1,5 +1,6 @@
 # Short required PR and main-push hygiene/static checks.
 # Full tool test suites run in nightly-full-suite.yml on main.
+# Main-branch non-passing runs are reported by report-main-ci-failure.yml.
 name: governance-harness
 
 on:
@@ -11,10 +12,10 @@ on:
 permissions:
   contents: read
 
-# Superseded runs on the same PR carry no information; cancel them.
-# Pushes to main and manual dispatches are never cancelled.
+# Cancel superseded runs for the same PR only. Non-PR events (main pushes and
+# manual dispatches) use per-run groups so GitHub never drops pending runs.
 concurrency:
-  group: governance-harness-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.event_name == 'pull_request' && format('governance-harness-pr-{0}', github.event.pull_request.number) || format('governance-harness-{0}-{1}', github.event_name, github.run_id) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -43,37 +44,15 @@ jobs:
           PUSH_BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
-          EMPTY_TREE=4b825dc642cb6eb9a060e54bf8d69288fbee4904
-
-          resolve_scan_base() {
-            local candidate="$1"
-            if [ -n "$candidate" ] && [[ ! "$candidate" =~ ^0+$ ]] \
-              && git rev-parse --verify --quiet "${candidate}^{commit}" >/dev/null; then
-              printf '%s\n' "$candidate"
-              return 0
-            fi
-            if git rev-parse --verify --quiet "HEAD^{commit}" >/dev/null \
-              && git rev-parse --verify --quiet "HEAD^^{commit}" >/dev/null; then
-              printf '%s\n' "HEAD^"
-              return 0
-            fi
-            printf '%s\n' "$EMPTY_TREE"
-          }
-
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
-            SCAN_BASE="$(resolve_scan_base "")"
-            echo "base_ref=${SCAN_BASE}" >> "${GITHUB_OUTPUT}"
-            python3 tools/software_workflow/select_pr_route.py --all
+            python3 tools/software_workflow/select_pr_route.py \
+              --event workflow_dispatch --head HEAD --resolve-base --all
           elif [ "$GITHUB_EVENT_NAME" = push ]; then
-            SCAN_BASE="$(resolve_scan_base "$PUSH_BEFORE")"
-            echo "base_ref=${SCAN_BASE}" >> "${GITHUB_OUTPUT}"
             python3 tools/software_workflow/select_pr_route.py \
-              --event push --base "$PUSH_BEFORE" --head HEAD
+              --event push --base "$PUSH_BEFORE" --head HEAD --resolve-base
           else
-            SCAN_BASE="$(resolve_scan_base "$PR_BASE")"
-            echo "base_ref=${SCAN_BASE}" >> "${GITHUB_OUTPUT}"
             python3 tools/software_workflow/select_pr_route.py \
-              --event pull_request --base "$PR_BASE" --head HEAD
+              --event pull_request --base "$PR_BASE" --head HEAD --resolve-base
           fi
       - name: Declarative execution boundary
         run: python3 tools/validation/check_execution_boundary.py
@@ -122,36 +101,3 @@ jobs:
               raise SystemExit(f"Verification did not succeed: {failed}")
           print('Shared-library repository checks passed.')
           PYTHON
-
-  report-main-failure:
-    name: Report main failure
-    needs: [repository-checks, harness]
-    if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main' && (needs.repository-checks.result != 'success' || needs.harness.result != 'success')
-    permissions:
-      contents: read
-      issues: write
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-      - name: Open or update nightly failure issue
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          COMMIT_SHA: ${{ github.sha }}
-          WORKFLOW_NAME: governance-harness
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          NEEDS_JSON: ${{ toJSON(needs) }}
-        run: |
-          python3 tools/software_workflow/nightly_ci.py report-failure \
-            --repo "$GITHUB_REPOSITORY" \
-            --sha "$COMMIT_SHA" \
-            --workflow "$WORKFLOW_NAME" \
-            --run-url "$RUN_URL" \
-            --failed-jobs "$NEEDS_JSON" \
-            --label nightly

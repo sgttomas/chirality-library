@@ -156,12 +156,15 @@ alone does not establish that work resumed without loss or duplicated action.
 
 ### 8.4.2 Selected Checks and Reuse
 
-The CI selection reference (`sgttomas/chirality:docs/CI_SELECTION.md`, private archive; the current
-workflow is [governance-harness.yml](../../.github/workflows/governance-harness.yml)) defines `harness` as the required
-aggregate result for repository checks and selected active-product workflows.
-Unrelated jobs can be skipped explicitly. A selected job that fails, is cancelled
-or is missing must prevent the aggregate from passing. Selection and failure
-propagation are distinct properties requiring examination.
+The CI selection reference (`sgttomas/chirality:docs/CI_SELECTION.md`, private archive;
+in that October 2026 architecture, `.github/workflows/governance-harness.yml` defined
+`harness` as the required aggregate result for repository checks and selected
+active-product workflows; the Library's current [governance-harness.yml](../../.github/workflows/governance-harness.yml)
+keeps `harness` as the required aggregate for short hygiene and static checks while
+[nightly-full-suite.yml](../../.github/workflows/nightly-full-suite.yml) runs the full
+tool suite on `main`). Unrelated jobs can be skipped explicitly. A selected job that
+fails, is cancelled or is missing must prevent the aggregate from passing. Selection
+and failure propagation are distinct properties requiring examination.
 
 PR #1214 supplies recorded
 checks of that selection. Applicable prior passes can be reused, with the explicit

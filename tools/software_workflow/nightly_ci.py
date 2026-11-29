@@ -19,6 +19,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterator
 
@@ -26,12 +27,13 @@ DEFAULT_API_BASE = "https://api.github.com"
 DEFAULT_LABEL = "nightly"
 DEFAULT_LABEL_COLOR = "b60205"
 DEFAULT_LABEL_DESCRIPTION = "Non-passing check or nightly full suite run on main"
+DEFAULT_CHECK_JOB = "check-needed"
 DEFAULT_FULL_SUITE_JOB = "full-suite"
 NEXT_LINK_RE = re.compile(r'<([^>]+)>;\s*rel="next"')
 
 
 class GitHubAPIError(RuntimeError):
-    """Raised on HTTP or transport failure from the GitHub REST API."""
+    """Raised on HTTP, transport, or malformed payload failure from the GitHub REST API."""
 
     def __init__(self, message: str, *, status: int | None = None, body: str = "") -> None:
         super().__init__(message)
@@ -48,7 +50,10 @@ class HTTPResponse:
     def json(self) -> Any:
         if not self.body:
             return None
-        return json.loads(self.body.decode("utf-8"))
+        try:
+            return json.loads(self.body.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise GitHubAPIError(f"Invalid JSON payload: {exc}") from exc
 
 
 def _default_transport(
@@ -77,6 +82,28 @@ def parse_next_link(link_header: str | None) -> str | None:
         return None
     match = NEXT_LINK_RE.search(link_header)
     return match.group(1) if match else None
+
+
+def _parse_iso_timestamp(raw: Any) -> datetime:
+    if not isinstance(raw, str) or not raw.strip():
+        return datetime.min.replace(tzinfo=timezone.utc)
+    text = raw.strip()
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    try:
+        parsed = datetime.fromisoformat(text)
+    except ValueError:
+        return datetime.min.replace(tzinfo=timezone.utc)
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
+
+
+def _as_int(raw: Any, default: int = 0) -> int:
+    try:
+        return int(raw)
+    except (TypeError, ValueError):
+        return default
 
 
 class GitHubClient:
@@ -135,19 +162,80 @@ class GitHubClient:
         return resp
 
     def iter_paginated(self, path_or_url: str, *, items_key: str | None = None) -> Iterator[dict[str, Any]]:
-        """Lazily yield items across RFC 5988 `Link: rel=\"next\"` pages."""
+        """Lazily yield validated dict items across RFC 5988 `Link: rel=\"next\"` pages."""
         next_url: str | None = self._resolve_url(path_or_url)
         visited: set[str] = set()
         while next_url and next_url not in visited:
             visited.add(next_url)
             resp = self.request("GET", next_url, allowed_statuses=(200,))
             data = resp.json()
-            items = data.get(items_key, []) if items_key else data
+            if items_key is not None:
+                if not isinstance(data, dict):
+                    raise GitHubAPIError(
+                        f"Expected JSON object with {items_key!r} from {next_url}, got {type(data).__name__}"
+                    )
+                if items_key not in data:
+                    raise GitHubAPIError(f"Missing expected key {items_key!r} in payload from {next_url}")
+                items = data[items_key]
+            else:
+                items = data
             if not isinstance(items, list):
                 raise GitHubAPIError(f"Expected list payload from {next_url}, got {type(items).__name__}")
-            for item in items:
+            for index, item in enumerate(items):
+                if not isinstance(item, dict):
+                    raise GitHubAPIError(
+                        f"Expected object entry at index {index} from {next_url}, got {type(item).__name__}"
+                    )
                 yield item
             next_url = parse_next_link(resp.headers.get("link"))
+
+
+def _fetch_run_jobs(client: GitHubClient, *, repo: str, run_id: Any) -> list[dict[str, Any]]:
+    jobs_path = f"/repos/{repo}/actions/runs/{run_id}/jobs?per_page=100"
+    return list(client.iter_paginated(jobs_path, items_key="jobs"))
+
+
+def _is_intentional_schedule_skip(
+    run: dict[str, Any],
+    jobs: list[dict[str, Any]],
+    *,
+    check_job_name: str = DEFAULT_CHECK_JOB,
+    full_job_name: str = DEFAULT_FULL_SUITE_JOB,
+) -> bool:
+    """True ONLY when a successful scheduled run explicitly skipped `full-suite`."""
+    if run.get("event") != "schedule" or run.get("conclusion") != "success":
+        return False
+
+    by_name = {job.get("name"): job for job in jobs if isinstance(job.get("name"), str)}
+    check_job = by_name.get(check_job_name)
+    full_job = by_name.get(full_job_name)
+    if check_job is None or full_job is None:
+        return False
+    if check_job.get("conclusion") != "success":
+        return False
+    if full_job.get("conclusion") != "skipped":
+        return False
+    for job in jobs:
+        if job.get("conclusion") not in ("success", "skipped"):
+            return False
+    return True
+
+
+def _run_completion_key(run: dict[str, Any], jobs: list[dict[str, Any]] | None = None) -> tuple[datetime, int, int]:
+    """Sort key representing when the latest attempt of `run` completed."""
+    timestamps: list[datetime] = []
+    if jobs:
+        for job in jobs:
+            ts = _parse_iso_timestamp(job.get("completed_at"))
+            if ts > datetime.min.replace(tzinfo=timezone.utc):
+                timestamps.append(ts)
+    for field in ("updated_at", "run_started_at", "created_at"):
+        ts = _parse_iso_timestamp(run.get(field))
+        if ts > datetime.min.replace(tzinfo=timezone.utc):
+            timestamps.append(ts)
+            break
+    completed_at = max(timestamps) if timestamps else datetime.min.replace(tzinfo=timezone.utc)
+    return (completed_at, _as_int(run.get("run_attempt"), 1), _as_int(run.get("id"), 0))
 
 
 def should_run_nightly(
@@ -160,19 +248,19 @@ def should_run_nightly(
     event: str,
     current_run_id: str | int | None = None,
     job_name: str = DEFAULT_FULL_SUITE_JOB,
+    check_job_name: str = DEFAULT_CHECK_JOB,
 ) -> dict[str, Any]:
     """Return decision dict with `run` (bool) and diagnostic fields.
 
     Skips (`run=False`) ONLY when:
     - `event == 'schedule'`, AND
-    - the most recently finished full run on `branch` (the newest completed run
-      excluding `current_run_id` whose `full-suite` job actually executed and
-      finished with a conclusion other than `skipped` or `None`) ran at
-      `head_sha` and succeeded (`run.conclusion == 'success'` and
-      `job.conclusion == 'success'`).
+    - the most recently finished non-skipped run on `branch` (ordered by attempt
+      completion time, ignoring only successful scheduled runs whose `check-needed`
+      succeeded and explicitly skipped `full-suite`) ran at `head_sha` and passed
+      (`run.conclusion == 'success'` and `full-suite.conclusion == 'success'`).
 
-    Any dispatch event, missing/mismatched head, non-passing latest full run,
-    or API error fails open to `run=True`.
+    Any dispatch event, missing/mismatched head, cancelled/failed/timed-out
+    latest run, or API/payload error fails open to `run=True`.
     """
     if event != "schedule":
         return {
@@ -202,28 +290,47 @@ def should_run_nightly(
     runs_path = f"/repos/{repo}/actions/workflows/{quoted_workflow}/runs?{query}"
 
     try:
-        for run in client.iter_paginated(runs_path, items_key="workflow_runs"):
+        completed_runs = [
+            run
+            for run in client.iter_paginated(runs_path, items_key="workflow_runs")
+            if current_id_str is None or str(run.get("id")) != current_id_str
+        ]
+        # Order by attempt completion time descending so an older-created run that
+        # was re-run later is evaluated ahead of an earlier-finished run.
+        completed_runs.sort(key=lambda r: _run_completion_key(r), reverse=True)
+
+        best_candidate: tuple[tuple[datetime, int, int], dict[str, Any], list[dict[str, Any]]] | None = None
+        for run in completed_runs:
+            prelim_key = _run_completion_key(run)
+            # Once we have a non-skipped candidate whose refined completion time is
+            # strictly newer than this run's updated_at (and all subsequent runs),
+            # earlier runs cannot overtake it.
+            if best_candidate is not None and prelim_key[0] < best_candidate[0][0]:
+                break
+
             run_id = run.get("id")
-            if current_id_str is not None and str(run_id) == current_id_str:
+            if run_id is None:
+                raise GitHubAPIError("Workflow run entry missing 'id'")
+            jobs = _fetch_run_jobs(client, repo=repo, run_id=run_id)
+            if _is_intentional_schedule_skip(
+                run,
+                jobs,
+                check_job_name=check_job_name,
+                full_job_name=job_name,
+            ):
                 continue
 
-            jobs_path = f"/repos/{repo}/actions/runs/{run_id}/jobs?per_page=100"
-            full_job = None
-            for job in client.iter_paginated(jobs_path, items_key="jobs"):
-                if job.get("name") == job_name:
-                    full_job = job
-                    break
+            refined_key = _run_completion_key(run, jobs)
+            if best_candidate is None or refined_key > best_candidate[0]:
+                best_candidate = (refined_key, run, jobs)
 
-            if full_job is None:
-                continue
-            job_conclusion = full_job.get("conclusion")
-            if job_conclusion in (None, "skipped"):
-                # Prior scheduled run skipped the full suite; keep scanning for
-                # the most recently finished full run.
-                continue
-
+        if best_candidate is not None:
+            _, run, jobs = best_candidate
+            run_id = run.get("id")
             run_head = run.get("head_sha")
             run_conclusion = run.get("conclusion")
+            full_job = next((j for j in jobs if j.get("name") == job_name), None)
+            job_conclusion = full_job.get("conclusion") if full_job is not None else None
             passed_at_head = (
                 run_head == head_sha
                 and run_conclusion == "success"
@@ -241,7 +348,6 @@ def should_run_nightly(
                     f"latest finished full run {run_id} at {head_sha} did not pass "
                     f"(run={run_conclusion}, {job_name}={job_conclusion})"
                 )
-
             return {
                 "run": not passed_at_head,
                 "reason": reason,
@@ -251,7 +357,7 @@ def should_run_nightly(
                 "matched_conclusion": run_conclusion,
                 "matched_job_conclusion": job_conclusion,
             }
-    except (GitHubAPIError, OSError, ValueError, KeyError) as exc:
+    except (GitHubAPIError, OSError, ValueError, KeyError, TypeError) as exc:
         print(f"[nightly-ci] API error checking prior runs; failing open: {exc}", file=sys.stderr)
         return {
             "run": True,
@@ -308,6 +414,26 @@ def parse_failed_jobs(raw: str) -> dict[str, str]:
     return jobs
 
 
+def fetch_non_passing_jobs(
+    client: GitHubClient,
+    *,
+    repo: str,
+    run_id: str | int,
+    run_conclusion: str | None = None,
+) -> dict[str, str]:
+    """Query `/actions/runs/{run_id}/jobs` and return non-passing jobs (or workflow conclusion)."""
+    jobs = _fetch_run_jobs(client, repo=repo, run_id=run_id)
+    non_passing: dict[str, str] = {}
+    for job in jobs:
+        name = str(job.get("name") or f"job-{job.get('id', 'unknown')}")
+        conclusion = job.get("conclusion") or job.get("status") or "unknown"
+        if conclusion not in ("success", "skipped"):
+            non_passing[name] = str(conclusion)
+    if non_passing:
+        return non_passing
+    return {"workflow_run": str(run_conclusion or "non-success")}
+
+
 def ensure_label(client: GitHubClient, *, repo: str, label: str) -> bool:
     """Ensure `label` exists in `repo`. Returns True if created, False if already present."""
     quoted_label = urllib.parse.quote(label, safe="")
@@ -333,9 +459,12 @@ def ensure_label(client: GitHubClient, *, repo: str, label: str) -> bool:
 
 
 def _issue_matches_sha(issue: dict[str, Any], sha: str) -> bool:
-    haystack = f"{issue.get('title') or ''}\n{issue.get('body') or ''}"
-    pattern = re.compile(rf"(?<![0-9a-fA-F]){re.escape(sha)}(?![0-9a-fA-F])", re.IGNORECASE)
-    return bool(pattern.search(haystack))
+    """Match ONLY a dedicated `Commit:` line in the issue body, not incidental prose mentions."""
+    body = issue.get("body") or ""
+    if not isinstance(body, str) or not sha:
+        return False
+    pattern = re.compile(rf"(?mi)^\s*(?:-\s*)?Commit:\s*`?{re.escape(sha)}`?\s*$")
+    return bool(pattern.search(body))
 
 
 def find_open_issue_for_sha(
@@ -345,7 +474,7 @@ def find_open_issue_for_sha(
     sha: str,
     label: str,
 ) -> dict[str, Any] | None:
-    """Return an open non-PR issue with `label` matching exact commit `sha`, if any."""
+    """Return an open non-PR issue with `label` whose Commit field matches `sha`, if any."""
     query = urllib.parse.urlencode({"state": "open", "labels": label, "per_page": 100})
     issues_path = f"/repos/{repo}/issues?{query}"
     for item in client.iter_paginated(issues_path):
@@ -394,6 +523,8 @@ def report_main_failure(
             allowed_statuses=(201,),
         )
         comment = resp.json() or {}
+        if not isinstance(comment, dict):
+            raise GitHubAPIError(f"Expected object from comment create, got {type(comment).__name__}")
         return {
             "action": "commented",
             "label": label,
@@ -420,6 +551,8 @@ def report_main_failure(
         allowed_statuses=(201,),
     )
     created_issue = resp.json() or {}
+    if not isinstance(created_issue, dict):
+        raise GitHubAPIError(f"Expected object from issue create, got {type(created_issue).__name__}")
     return {
         "action": "created",
         "label": label,
@@ -449,6 +582,7 @@ def main(argv: list[str] | None = None) -> int:
     sr.add_argument("--event", required=True, help="GitHub event name (schedule or workflow_dispatch)")
     sr.add_argument("--current-run-id", default=None, help="current workflow run id to exclude")
     sr.add_argument("--job-name", default=DEFAULT_FULL_SUITE_JOB, help="full-suite job name")
+    sr.add_argument("--check-job-name", default=DEFAULT_CHECK_JOB, help="decision job name")
     sr.add_argument("--api-base", default=os.environ.get("GITHUB_API_URL", DEFAULT_API_BASE))
     sr.add_argument("--token", default=None, help="GitHub token (defaults to GITHUB_TOKEN)")
     sr.add_argument("--github-output", default=None, help="output file (defaults to GITHUB_OUTPUT)")
@@ -458,7 +592,9 @@ def main(argv: list[str] | None = None) -> int:
     rf.add_argument("--sha", required=True, help="full commit SHA")
     rf.add_argument("--workflow", required=True, help="workflow name")
     rf.add_argument("--run-url", required=True, help="workflow run URL")
-    rf.add_argument("--failed-jobs", required=True, help="JSON needs object or job=state,...")
+    rf.add_argument("--failed-jobs", default=None, help="JSON needs object or job=state,...")
+    rf.add_argument("--run-id", default=None, help="workflow run id to inspect for non-passing jobs")
+    rf.add_argument("--run-conclusion", default=None, help="workflow run conclusion fallback")
     rf.add_argument("--label", default=DEFAULT_LABEL, help="issue label (default: nightly)")
     rf.add_argument("--api-base", default=os.environ.get("GITHUB_API_URL", DEFAULT_API_BASE))
     rf.add_argument("--token", default=None, help="GitHub token (defaults to GITHUB_TOKEN)")
@@ -477,6 +613,7 @@ def main(argv: list[str] | None = None) -> int:
             event=args.event,
             current_run_id=args.current_run_id,
             job_name=args.job_name,
+            check_job_name=args.check_job_name,
         )
         output_path = args.github_output if args.github_output is not None else os.environ.get("GITHUB_OUTPUT")
         write_github_output(output_path, "run", "true" if decision["run"] else "false")
@@ -484,7 +621,18 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "report-failure":
-        failed_jobs = parse_failed_jobs(args.failed_jobs)
+        if args.failed_jobs is not None:
+            failed_jobs = parse_failed_jobs(args.failed_jobs)
+        elif args.run_id is not None:
+            failed_jobs = fetch_non_passing_jobs(
+                client,
+                repo=args.repo,
+                run_id=args.run_id,
+                run_conclusion=args.run_conclusion,
+            )
+        else:
+            failed_jobs = {"workflow_run": str(args.run_conclusion or "non-success")}
+
         result = report_main_failure(
             client,
             repo=args.repo,

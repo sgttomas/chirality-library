@@ -54,8 +54,11 @@ Boundary:
 
 - **CLM-004** — Navigation and the workflow catalog and index belong to `DEL-01-01`. The maintenance route and how a role, a method or a tool is revised belong to `DEL-02-01`. The shared-reference repair belongs to `DEL-02-02`. What remains of the former repository-change evaluator belongs to `DEL-03-02`; this deliverable holds no part of it. The reconciliation method and the formation of the Library's localities and their needs belong to `DEL-04-01`. The accepted decomposition and the reflective method belong to `DEL-04-02`. Obtaining, compatibility with a named consumer and publication belong to `DEL-05-01`. In shared files this deliverable's part is: in `workflows/project-setup/resources/current-project.md`, the statements of the preparation, checking and query commands and of what they create and require; in `workflows/scope-of-work/`, the tool policy and the statements of what each tool does; the method of authoring a scope is `DEL-02-01`'s; in `tools/workflow_runtime/`, the behaviour of the resolver and the brief normaliser and the command contract in the guide, not the roles and methods they resolve, and not the reader fixture kept for a named consumer.
 
-The hosted check harness and the profile that selects test suites for a change
-(`.github/workflows/governance-harness.yml`, `tools/run_affected_tests.py`,
+The hosted check harness, nightly full-suite and failure-reporting workflows,
+and the profile that selects test suites for a change
+(`.github/workflows/governance-harness.yml`,
+`.github/workflows/nightly-full-suite.yml`,
+`.github/workflows/report-main-ci-failure.yml`, `tools/run_affected_tests.py`,
 `tools/tools-test-routing.json`, `tools/software_workflow/`), and the
 validators of document metadata and agent instructions
 (`tools/validation/validate_agent_instructions.py`,

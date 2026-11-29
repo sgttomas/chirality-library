@@ -153,10 +153,11 @@ targeted regression checks and independent scrutiny. Releases remain acts of the
 owner and need checks of the actual product.
 
 This is a principle for selecting checks, not an exemption from evidence. The
-repository's required `harness` result fails when a selected product path fails
-or does not report as required. Passing it still does not establish that every
-important behaviour was selected or adequately tested. Which checks are selected
-and how they behave are themselves implementation concerns.
+repository's required `harness` result fails when any check in the short
+hosted route fails or does not report as required, while the full tool test
+suite runs on `main` nightly and on dispatch. Passing either still does not
+establish that every important behaviour was selected or adequately tested.
+Which checks run and how they behave are themselves implementation concerns.
 
 ### 7.4.3 Coverage and What It Measures
 

@@ -1,0 +1,63 @@
+# Open or update a `nightly` issue when a main-branch run of governance-harness
+# or nightly-full-suite finishes without succeeding (including whole-run
+# cancellations and timeouts).
+name: report-main-ci-failure
+
+on:
+  workflow_run:
+    workflows:
+      - governance-harness
+      - nightly-full-suite
+    types:
+      - completed
+
+permissions:
+  contents: read
+
+# Serialize failure reporting per commit SHA across both watched workflows so
+# simultaneous failures on the same commit update one issue rather than opening
+# duplicates.
+concurrency:
+  group: report-main-ci-failure-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+jobs:
+  report-failure:
+    name: Report main failure
+    if: >-
+      github.repository == 'sgttomas/chirality-library' &&
+      github.event.workflow_run.head_repository.full_name == 'sgttomas/chirality-library' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch') &&
+      github.event.workflow_run.conclusion != 'success'
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Open or update nightly failure issue
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          COMMIT_SHA: ${{ github.event.workflow_run.head_sha }}
+          WORKFLOW_NAME: ${{ github.event.workflow_run.name }}
+          FAILED_RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          python3 tools/software_workflow/nightly_ci.py report-failure \
+            --repo "$GITHUB_REPOSITORY" \
+            --sha "$COMMIT_SHA" \
+            --workflow "$WORKFLOW_NAME" \
+            --run-id "$FAILED_RUN_ID" \
+            --run-conclusion "$RUN_CONCLUSION" \
+            --run-url "$RUN_URL" \
+            --label nightly

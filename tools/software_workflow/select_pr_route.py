@@ -1,10 +1,18 @@
 #!/usr/bin/env python3
-"""Classify a change as code/CI (`has_code=true`) or document-only (`has_code=false`).
+"""Resolve scan base ref and classify a change as code/CI (`has_code=true`) or document-only (`has_code=false`).
 
 Used by `.github/workflows/governance-harness.yml` so document-only changes run
 safety scans and structural validators without installing lint tools or running
 Python lint/compile checks, while any code, script, build/dependency, workflow,
 or unrecognized path fails open to the code route.
+
+Scan base resolution (`resolve_scan_base`):
+- Initial push (all-zero base SHA): uses Git's empty tree so every commit in the
+  push is scanned.
+- Non-zero PR/push base: verifies locally, attempting a single-commit fetch from
+  `origin` if absent, and fails closed (`ScanBaseError`) if recovery fails so
+  safety scans never silently skip commits in a multi-commit push.
+- `workflow_dispatch`: uses `HEAD^` when present, otherwise the empty tree.
 """
 from __future__ import annotations
 
@@ -12,10 +20,17 @@ import argparse
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path, PurePosixPath
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+EMPTY_TREE_SHA = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
+
+
+class ScanBaseError(RuntimeError):
+    """Raised when a required PR or push scan base cannot be resolved."""
+
 
 CODE_EXACT_PATHS: frozenset[str] = frozenset({
     "pyproject.toml",
@@ -128,6 +143,68 @@ def _is_zero_sha(ref: str) -> bool:
     return len(stripped) >= 7 and set(stripped) == {"0"}
 
 
+def _git_verify_commit(ref: str, *, repo_root: Path) -> bool:
+    result = subprocess.run(
+        ["git", "-C", str(repo_root), "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"],
+        capture_output=True,
+        text=True,
+    )
+    return result.returncode == 0
+
+
+def _git_fetch_commit(ref: str, *, repo_root: Path, remote: str = "origin") -> bool:
+    result = subprocess.run(
+        ["git", "-C", str(repo_root), "fetch", "--no-tags", "--depth=1", remote, ref],
+        capture_output=True,
+        text=True,
+    )
+    return result.returncode == 0 and _git_verify_commit(ref, repo_root=repo_root)
+
+
+def resolve_scan_base(
+    *,
+    event: str | None,
+    base: str | None,
+    head: str = "HEAD",
+    repo_root: Path = REPO_ROOT,
+    allow_fetch: bool = True,
+) -> str:
+    """Resolve the exact base tree/commit for safety scans.
+
+    - `workflow_dispatch`: returns `<head>^` if present, else `EMPTY_TREE_SHA`.
+    - `push` with an all-zero base SHA (initial push): returns `EMPTY_TREE_SHA`
+      so every commit in the push is scanned.
+    - `pull_request` or non-zero `push`: requires a valid commit SHA/ref; tries
+      a targeted fetch from `origin` when missing locally, and raises
+      `ScanBaseError` if still unavailable (never silently falls back to `HEAD^`).
+    """
+    if event == "workflow_dispatch":
+        parent = f"{head}^"
+        if _git_verify_commit(parent, repo_root=repo_root):
+            return parent
+        return EMPTY_TREE_SHA
+
+    candidate = (base or "").strip()
+    if event == "push" and _is_zero_sha(candidate):
+        return EMPTY_TREE_SHA
+
+    if not candidate or _is_zero_sha(candidate):
+        raise ScanBaseError(
+            f"cannot resolve safety-scan base for event={event!r}: missing or zero base {base!r}"
+        )
+
+    if _git_verify_commit(candidate, repo_root=repo_root):
+        return candidate
+
+    if allow_fetch and _git_fetch_commit(candidate, repo_root=repo_root):
+        return candidate
+
+    raise ScanBaseError(
+        f"cannot resolve safety-scan base {candidate!r} for event={event!r} "
+        "(missing locally and unavailable from origin)"
+    )
+
+
 def classify_path(raw_path: str) -> tuple[bool, str]:
     """Return `(is_code, category_reason)` for a single repository-relative path."""
     path = _normalize_path(raw_path)
@@ -206,7 +283,7 @@ def git_changed_paths(
     if range_mode not in ("three-dot", "two-dot"):
         raise ValueError(f"unsupported range_mode: {range_mode!r}")
 
-    sep = "..." if range_mode == "three-dot" else ".."
+    diff_spec = [base, head] if base == EMPTY_TREE_SHA else [f"{base}{'...' if range_mode == 'three-dot' else '..'}{head}"]
     try:
         output = subprocess.run(
             [
@@ -217,7 +294,7 @@ def git_changed_paths(
                 "--name-only",
                 "--no-renames",
                 "-z",
-                f"{base}{sep}{head}",
+                *diff_spec,
                 "--",
             ],
             capture_output=True,
@@ -282,11 +359,12 @@ def decide_route(
     return classify_paths(diff_paths)
 
 
-def write_github_output(output_path: str | Path | None, has_code: bool) -> None:
+def write_github_output(output_path: str | Path | None, values: dict[str, str]) -> None:
     if not output_path:
         return
     with Path(output_path).open("a", encoding="utf-8") as handle:
-        handle.write(f"has_code={'true' if has_code else 'false'}\n")
+        for key, value in values.items():
+            handle.write(f"{key}={value}\n")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -307,6 +385,16 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--all", action="store_true", help="force has_code=true")
     parser.add_argument(
+        "--resolve-base",
+        action="store_true",
+        help="resolve and emit `base_ref` for safety scans, failing closed if a PR/push base cannot be resolved",
+    )
+    parser.add_argument(
+        "--no-fetch",
+        action="store_true",
+        help="do not attempt `git fetch origin <base>` when resolving scan base",
+    )
+    parser.add_argument(
         "--paths",
         nargs="*",
         default=None,
@@ -325,8 +413,25 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
+    outputs: dict[str, str] = {}
+    resolved_base: str | None = None
+    if args.resolve_base:
+        try:
+            resolved_base = resolve_scan_base(
+                event=args.event,
+                base=args.base,
+                head=args.head,
+                repo_root=args.repo_root,
+                allow_fetch=not args.no_fetch,
+            )
+        except ScanBaseError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 1
+        outputs["base_ref"] = resolved_base
+
+    route_base = resolved_base if (resolved_base and resolved_base != EMPTY_TREE_SHA) else args.base
     decision = decide_route(
-        base=args.base,
+        base=route_base,
         head=args.head,
         event=args.event,
         range_mode=args.range_mode,
@@ -334,8 +439,12 @@ def main(argv: list[str] | None = None) -> int:
         paths=args.paths,
         repo_root=args.repo_root,
     )
+    if resolved_base is not None:
+        decision = {**decision, "base_ref": resolved_base}
+
+    outputs["has_code"] = "true" if decision["has_code"] else "false"
     output_path = args.github_output if args.github_output is not None else os.environ.get("GITHUB_OUTPUT")
-    write_github_output(output_path, bool(decision["has_code"]))
+    write_github_output(output_path, outputs)
     print(json.dumps(decision, indent=2, sort_keys=True))
     return 0
 

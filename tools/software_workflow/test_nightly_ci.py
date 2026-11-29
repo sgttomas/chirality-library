@@ -1,4 +1,4 @@
-"""Unit tests for PR route classification and nightly CI skip/issue reporting helpers."""
+"""Unit tests for PR route classification, scan-base resolution, and nightly CI helpers."""
 from __future__ import annotations
 
 import json
@@ -71,6 +71,7 @@ def test_select_pr_route_document_only_paths(path: str):
         "tools/scaffolding/write_status.sh",
         ".github/workflows/governance-harness.yml",
         ".github/workflows/nightly-full-suite.yml",
+        ".github/workflows/report-main-ci-failure.yml",
         ".github/actions/restore-build-cache/action.yml",
         "pyproject.toml",
         "docs/alignment-manual/requirements.txt",
@@ -134,7 +135,81 @@ def test_select_pr_route_missing_zero_or_invalid_base_fails_open(base: str | Non
     assert decision["has_code"] is True
 
 
-def test_select_pr_route_cli_writes_github_output_and_json(tmp_path: Path):
+def test_resolve_scan_base_initial_push_uses_empty_tree_and_missing_base_fails_closed(tmp_path: Path):
+    def git(*args: str) -> str:
+        return subprocess.check_output(["git", "-C", str(tmp_path), *args], text=True).strip()
+
+    git("init", "-b", "main")
+    git("config", "user.name", "Test")
+    git("config", "user.email", "test@example.com")
+
+    (tmp_path / "a.md").write_text("<<<<<<< HEAD\nbad\n=======\n>>>>>>> x\n", encoding="utf-8")
+    git("add", "a.md")
+    git("commit", "-m", "commit 1 with conflict marker")
+    c1 = git("rev-parse", "HEAD")
+
+    (tmp_path / "b.md").write_text("clean\n", encoding="utf-8")
+    git("add", "b.md")
+    git("commit", "-m", "commit 2 clean")
+    c2 = git("rev-parse", "HEAD")
+
+    # Initial push (all-zero before) must resolve to the empty tree so commit 1 is scanned.
+    resolved_initial = select_pr_route.resolve_scan_base(
+        event="push",
+        base="0" * 40,
+        head="HEAD",
+        repo_root=tmp_path,
+        allow_fetch=False,
+    )
+    assert resolved_initial == select_pr_route.EMPTY_TREE_SHA
+
+    # Valid commit base returns that exact base.
+    assert (
+        select_pr_route.resolve_scan_base(
+            event="push",
+            base=c1,
+            head=c2,
+            repo_root=tmp_path,
+            allow_fetch=False,
+        )
+        == c1
+    )
+
+    # Unavailable non-zero base on push or pull_request fails closed (never falls back to HEAD^).
+    for event in ("push", "pull_request"):
+        with pytest.raises(select_pr_route.ScanBaseError):
+            select_pr_route.resolve_scan_base(
+                event=event,
+                base="deadbeef" * 5,
+                head="HEAD",
+                repo_root=tmp_path,
+                allow_fetch=False,
+            )
+
+    # Zero base on pull_request also fails closed.
+    with pytest.raises(select_pr_route.ScanBaseError):
+        select_pr_route.resolve_scan_base(
+            event="pull_request",
+            base="0" * 40,
+            head="HEAD",
+            repo_root=tmp_path,
+            allow_fetch=False,
+        )
+
+    # workflow_dispatch resolves to HEAD^ when a parent exists.
+    assert (
+        select_pr_route.resolve_scan_base(
+            event="workflow_dispatch",
+            base="",
+            head="HEAD",
+            repo_root=tmp_path,
+            allow_fetch=False,
+        )
+        == "HEAD^"
+    )
+
+
+def test_select_pr_route_cli_writes_github_output_and_fails_on_unresolvable_base(tmp_path: Path):
     out_file = tmp_path / "github_output.txt"
     proc = subprocess.run(
         [
@@ -160,8 +235,14 @@ def test_select_pr_route_cli_writes_github_output_and_json(tmp_path: Path):
         [
             sys.executable,
             str(SELECT_SCRIPT),
-            "--paths",
-            ".github/workflows/governance-harness.yml",
+            "--event",
+            "push",
+            "--base",
+            "0" * 40,
+            "--head",
+            "HEAD",
+            "--resolve-base",
+            "--no-fetch",
             "--github-output",
             str(out_file),
         ],
@@ -172,7 +253,29 @@ def test_select_pr_route_cli_writes_github_output_and_json(tmp_path: Path):
     )
     payload2 = json.loads(proc2.stdout)
     assert payload2["has_code"] is True
-    assert out_file.read_text(encoding="utf-8").strip() == "has_code=true"
+    assert payload2["base_ref"] == select_pr_route.EMPTY_TREE_SHA
+    lines = dict(line.split("=", 1) for line in out_file.read_text(encoding="utf-8").splitlines())
+    assert lines == {"base_ref": select_pr_route.EMPTY_TREE_SHA, "has_code": "true"}
+
+    proc3 = subprocess.run(
+        [
+            sys.executable,
+            str(SELECT_SCRIPT),
+            "--event",
+            "push",
+            "--base",
+            "deadbeef" * 5,
+            "--head",
+            "HEAD",
+            "--resolve-base",
+            "--no-fetch",
+        ],
+        capture_output=True,
+        text=True,
+        cwd=REPO_ROOT,
+    )
+    assert proc3.returncode == 1
+    assert "cannot resolve safety-scan base" in proc3.stderr
 
 
 def test_select_pr_route_real_git_diffs_three_dot_and_two_dot(tmp_path: Path):
@@ -247,6 +350,25 @@ def json_response(status: int, payload: Any, headers: dict[str, str] | None = No
     )
 
 
+def make_run(
+    run_id: int,
+    sha: str,
+    conclusion: str,
+    *,
+    event: str = "schedule",
+    updated_at: str = "2026-11-28T09:30:00Z",
+    run_attempt: int = 1,
+) -> dict[str, Any]:
+    return {
+        "id": run_id,
+        "head_sha": sha,
+        "conclusion": conclusion,
+        "event": event,
+        "updated_at": updated_at,
+        "run_attempt": run_attempt,
+    }
+
+
 def make_runs_and_jobs_client(
     pages: dict[str, tuple[list[dict[str, Any]], str | None]],
     jobs_by_run: dict[int, list[dict[str, Any]]],
@@ -297,7 +419,7 @@ def test_should_run_workflow_dispatch_never_skips_and_makes_no_api_calls():
 def test_should_run_skips_when_latest_full_run_passed_at_same_head():
     sha = "a" * 40
     client, _ = make_runs_and_jobs_client(
-        {RUNS_PAGE_1: ([{"id": 10, "head_sha": sha, "conclusion": "success"}], None)},
+        {RUNS_PAGE_1: ([make_run(10, sha, "success", updated_at="2026-11-28T09:30:00Z")], None)},
         {10: [{"name": "check-needed", "conclusion": "success"}, {"name": "full-suite", "conclusion": "success"}]},
     )
     decision = nightly_ci.should_run_nightly(
@@ -312,15 +434,15 @@ def test_should_run_skips_when_latest_full_run_passed_at_same_head():
     assert decision["matched_run_id"] == 10
 
 
-def test_should_run_pass_then_skip_still_skips_on_same_head():
+def test_should_run_pass_then_intentional_schedule_skip_still_skips_on_same_head():
     sha = "a" * 40
     client, _ = make_runs_and_jobs_client(
         {
             RUNS_PAGE_1: (
                 [
-                    {"id": 12, "head_sha": sha, "conclusion": "success"},
-                    {"id": 11, "head_sha": sha, "conclusion": "success"},
-                    {"id": 10, "head_sha": sha, "conclusion": "success"},
+                    make_run(12, sha, "success", event="schedule", updated_at="2026-11-30T09:16:00Z"),
+                    make_run(11, sha, "success", event="schedule", updated_at="2026-11-29T09:16:00Z"),
+                    make_run(10, sha, "success", event="schedule", updated_at="2026-11-28T09:30:00Z"),
                 ],
                 None,
             )
@@ -343,6 +465,80 @@ def test_should_run_pass_then_skip_still_skips_on_same_head():
     assert decision["matched_run_id"] == 10
 
 
+def test_should_run_older_created_run_rerun_and_failed_after_newer_pass_does_not_skip():
+    """R1 regression: API lists newer-created pass (id=20) before older-created rerun failure (id=10)."""
+    sha = "a" * 40
+    client, _ = make_runs_and_jobs_client(
+        {
+            RUNS_PAGE_1: (
+                [
+                    # Newer created_at (first in API order), completed earlier.
+                    make_run(20, sha, "success", updated_at="2026-11-28T10:00:00Z", run_attempt=1),
+                    # Older created_at (second in API order), re-run and failed later.
+                    make_run(10, sha, "failure", updated_at="2026-11-28T12:00:00Z", run_attempt=2),
+                ],
+                None,
+            )
+        },
+        {
+            20: [
+                {"name": "check-needed", "conclusion": "success", "completed_at": "2026-11-28T09:50:00Z"},
+                {"name": "full-suite", "conclusion": "success", "completed_at": "2026-11-28T10:00:00Z"},
+            ],
+            10: [
+                {"name": "check-needed", "conclusion": "success", "completed_at": "2026-11-28T11:50:00Z"},
+                {"name": "full-suite", "conclusion": "failure", "completed_at": "2026-11-28T12:00:00Z"},
+            ],
+        },
+    )
+    decision = nightly_ci.should_run_nightly(
+        client,
+        repo="org/repo",
+        workflow="nightly-full-suite.yml",
+        branch="main",
+        head_sha=sha,
+        event="schedule",
+    )
+    assert decision["run"] is True
+    assert decision["matched_run_id"] == 10
+
+
+def test_should_run_cancelled_run_with_skipped_full_suite_does_not_skip():
+    """R1 regression: a cancelled run whose full-suite job was skipped must NOT be treated as an intentional skip."""
+    sha = "a" * 40
+    client, _ = make_runs_and_jobs_client(
+        {
+            RUNS_PAGE_1: (
+                [
+                    make_run(25, sha, "cancelled", event="schedule", updated_at="2026-11-29T09:16:00Z"),
+                    make_run(10, sha, "success", event="schedule", updated_at="2026-11-28T09:30:00Z"),
+                ],
+                None,
+            )
+        },
+        {
+            25: [
+                {"name": "check-needed", "conclusion": "cancelled", "completed_at": "2026-11-29T09:16:00Z"},
+                {"name": "full-suite", "conclusion": "skipped", "completed_at": "2026-11-29T09:16:00Z"},
+            ],
+            10: [
+                {"name": "check-needed", "conclusion": "success", "completed_at": "2026-11-28T09:16:00Z"},
+                {"name": "full-suite", "conclusion": "success", "completed_at": "2026-11-28T09:30:00Z"},
+            ],
+        },
+    )
+    decision = nightly_ci.should_run_nightly(
+        client,
+        repo="org/repo",
+        workflow="nightly-full-suite.yml",
+        branch="main",
+        head_sha=sha,
+        event="schedule",
+    )
+    assert decision["run"] is True
+    assert decision["matched_run_id"] == 25
+
+
 @pytest.mark.parametrize("bad_conclusion", ["failure", "cancelled", "timed_out"])
 def test_should_run_pass_then_non_passing_on_same_head_reruns(bad_conclusion: str):
     sha = "a" * 40
@@ -350,15 +546,21 @@ def test_should_run_pass_then_non_passing_on_same_head_reruns(bad_conclusion: st
         {
             RUNS_PAGE_1: (
                 [
-                    {"id": 20, "head_sha": sha, "conclusion": bad_conclusion},
-                    {"id": 10, "head_sha": sha, "conclusion": "success"},
+                    make_run(20, sha, bad_conclusion, updated_at="2026-11-29T09:30:00Z"),
+                    make_run(10, sha, "success", updated_at="2026-11-28T09:30:00Z"),
                 ],
                 None,
             )
         },
         {
-            20: [{"name": "check-needed", "conclusion": "success"}, {"name": "full-suite", "conclusion": bad_conclusion}],
-            10: [{"name": "check-needed", "conclusion": "success"}, {"name": "full-suite", "conclusion": "success"}],
+            20: [
+                {"name": "check-needed", "conclusion": "success", "completed_at": "2026-11-29T09:20:00Z"},
+                {"name": "full-suite", "conclusion": bad_conclusion, "completed_at": "2026-11-29T09:30:00Z"},
+            ],
+            10: [
+                {"name": "check-needed", "conclusion": "success", "completed_at": "2026-11-28T09:20:00Z"},
+                {"name": "full-suite", "conclusion": "success", "completed_at": "2026-11-28T09:30:00Z"},
+            ],
         },
     )
     decision = nightly_ci.should_run_nightly(
@@ -371,7 +573,6 @@ def test_should_run_pass_then_non_passing_on_same_head_reruns(bad_conclusion: st
     )
     assert decision["run"] is True
     assert decision["matched_run_id"] == 20
-    # Stopped immediately on first finished full run; never inspected run 10.
     assert not any("/runs/10/jobs" in c["url"] for c in transport.calls)
 
 
@@ -381,15 +582,21 @@ def test_should_run_failure_then_pass_skips_on_same_head():
         {
             RUNS_PAGE_1: (
                 [
-                    {"id": 21, "head_sha": sha, "conclusion": "success"},
-                    {"id": 20, "head_sha": sha, "conclusion": "failure"},
+                    make_run(21, sha, "success", updated_at="2026-11-29T09:30:00Z"),
+                    make_run(20, sha, "failure", updated_at="2026-11-28T09:30:00Z"),
                 ],
                 None,
             )
         },
         {
-            21: [{"name": "check-needed", "conclusion": "success"}, {"name": "full-suite", "conclusion": "success"}],
-            20: [{"name": "check-needed", "conclusion": "success"}, {"name": "full-suite", "conclusion": "failure"}],
+            21: [
+                {"name": "check-needed", "conclusion": "success", "completed_at": "2026-11-29T09:20:00Z"},
+                {"name": "full-suite", "conclusion": "success", "completed_at": "2026-11-29T09:30:00Z"},
+            ],
+            20: [
+                {"name": "check-needed", "conclusion": "success", "completed_at": "2026-11-28T09:20:00Z"},
+                {"name": "full-suite", "conclusion": "failure", "completed_at": "2026-11-28T09:30:00Z"},
+            ],
         },
     )
     decision = nightly_ci.should_run_nightly(
@@ -409,8 +616,8 @@ def test_should_run_new_head_runs_full_suite():
     old_sha = "a" * 40
     new_sha = "b" * 40
     client, _ = make_runs_and_jobs_client(
-        {RUNS_PAGE_1: ([{"id": 30, "head_sha": old_sha, "conclusion": "success"}], None)},
-        {30: [{"name": "full-suite", "conclusion": "success"}]},
+        {RUNS_PAGE_1: ([make_run(30, old_sha, "success")], None)},
+        {30: [{"name": "check-needed", "conclusion": "success"}, {"name": "full-suite", "conclusion": "success"}]},
     )
     decision = nightly_ci.should_run_nightly(
         client,
@@ -427,7 +634,7 @@ def test_should_run_new_head_runs_full_suite():
 def test_should_run_no_prior_full_run_runs():
     sha = "a" * 40
     client, _ = make_runs_and_jobs_client(
-        {RUNS_PAGE_1: ([{"id": 40, "head_sha": sha, "conclusion": "success"}], None)},
+        {RUNS_PAGE_1: ([make_run(40, sha, "success", event="schedule")], None)},
         {40: [{"name": "check-needed", "conclusion": "success"}, {"name": "full-suite", "conclusion": "skipped"}]},
     )
     decision = nightly_ci.should_run_nightly(
@@ -448,15 +655,15 @@ def test_should_run_excludes_current_run_id():
         {
             RUNS_PAGE_1: (
                 [
-                    {"id": 999, "head_sha": sha, "conclusion": "success"},
-                    {"id": 998, "head_sha": sha, "conclusion": "failure"},
+                    make_run(999, sha, "success", updated_at="2026-11-29T09:30:00Z"),
+                    make_run(998, sha, "failure", updated_at="2026-11-28T09:30:00Z"),
                 ],
                 None,
             )
         },
         {
-            999: [{"name": "full-suite", "conclusion": "success"}],
-            998: [{"name": "full-suite", "conclusion": "failure"}],
+            999: [{"name": "check-needed", "conclusion": "success"}, {"name": "full-suite", "conclusion": "success"}],
+            998: [{"name": "check-needed", "conclusion": "success"}, {"name": "full-suite", "conclusion": "failure"}],
         },
     )
     decision = nightly_ci.should_run_nightly(
@@ -477,12 +684,12 @@ def test_should_run_paginates_across_skipped_runs_via_link_header():
     sha = "c" * 40
     client, transport = make_runs_and_jobs_client(
         {
-            RUNS_PAGE_1: ([{"id": 51, "head_sha": sha, "conclusion": "success"}], RUNS_PAGE_2),
-            RUNS_PAGE_2: ([{"id": 50, "head_sha": sha, "conclusion": "success"}], None),
+            RUNS_PAGE_1: ([make_run(51, sha, "success", event="schedule", updated_at="2026-11-29T09:16:00Z")], RUNS_PAGE_2),
+            RUNS_PAGE_2: ([make_run(50, sha, "success", event="schedule", updated_at="2026-11-28T09:30:00Z")], None),
         },
         {
-            51: [{"name": "full-suite", "conclusion": "skipped"}],
-            50: [{"name": "full-suite", "conclusion": "success"}],
+            51: [{"name": "check-needed", "conclusion": "success"}, {"name": "full-suite", "conclusion": "skipped"}],
+            50: [{"name": "check-needed", "conclusion": "success"}, {"name": "full-suite", "conclusion": "success"}],
         },
     )
     decision = nightly_ci.should_run_nightly(
@@ -501,8 +708,8 @@ def test_should_run_paginates_across_skipped_runs_via_link_header():
 def test_should_run_requires_both_workflow_and_job_success():
     sha = "d" * 40
     client, _ = make_runs_and_jobs_client(
-        {RUNS_PAGE_1: ([{"id": 60, "head_sha": sha, "conclusion": "failure"}], None)},
-        {60: [{"name": "full-suite", "conclusion": "success"}]},
+        {RUNS_PAGE_1: ([make_run(60, sha, "failure")], None)},
+        {60: [{"name": "check-needed", "conclusion": "success"}, {"name": "full-suite", "conclusion": "success"}]},
     )
     decision = nightly_ci.should_run_nightly(
         client,
@@ -513,6 +720,34 @@ def test_should_run_requires_both_workflow_and_job_success():
         event="schedule",
     )
     assert decision["run"] is True
+
+
+@pytest.mark.parametrize(
+    "bad_payload",
+    [
+        [],
+        "not-an-object",
+        {"workflow_runs": "not-a-list"},
+        {"workflow_runs": ["not-a-dict"]},
+        {"wrong_key": []},
+    ],
+)
+def test_should_run_malformed_api_payload_fails_open(bad_payload: Any):
+    """R1 regression: unexpected JSON shapes (e.g. a top-level array) must fail open to run=True."""
+    def bad_handler(method: str, url: str, headers: dict[str, str], body: Any) -> nightly_ci.HTTPResponse:
+        return json_response(200, bad_payload)
+
+    client = nightly_ci.GitHubClient(token="tok", transport=FakeTransport(bad_handler))
+    decision = nightly_ci.should_run_nightly(
+        client,
+        repo="org/repo",
+        workflow="nightly-full-suite.yml",
+        branch="main",
+        head_sha="e" * 40,
+        event="schedule",
+    )
+    assert decision["run"] is True
+    assert decision["reason"].startswith("api-error-fail-open:")
 
 
 def test_should_run_api_error_fails_open():
@@ -578,6 +813,42 @@ def test_parse_failed_jobs_supports_needs_json_and_csv():
     }
 
 
+def test_fetch_non_passing_jobs_reports_jobs_or_whole_run_cancellation():
+    client, _ = make_runs_and_jobs_client(
+        {},
+        {
+            101: [
+                {"name": "check-needed", "conclusion": "success"},
+                {"name": "full-suite", "conclusion": "timed_out"},
+            ],
+            102: [],
+        },
+    )
+    assert nightly_ci.fetch_non_passing_jobs(client, repo="org/repo", run_id=101, run_conclusion="failure") == {
+        "full-suite": "timed_out"
+    }
+    assert nightly_ci.fetch_non_passing_jobs(client, repo="org/repo", run_id=102, run_conclusion="cancelled") == {
+        "workflow_run": "cancelled"
+    }
+
+
+def test_issue_matching_requires_dedicated_commit_field_not_incidental_mention():
+    """R1 regression: incidental SHA mention in prose must not claim the report for that SHA."""
+    sha = "1234567890abcdef1234567890abcdef12345678"
+    incidental = {
+        "number": 5,
+        "title": f"Follow-up on {sha}",
+        "body": f"This relates to earlier commit {sha}, not a failure of it.\n- Commit: {'9' * 40}\n",
+    }
+    matched = {
+        "number": 6,
+        "title": "main failure (governance-harness): 1234567",
+        "body": f"A `main` check run did not pass.\n\n- Commit: {sha}\n",
+    }
+    assert nightly_ci._issue_matches_sha(incidental, sha) is False
+    assert nightly_ci._issue_matches_sha(matched, sha) is True
+
+
 def test_report_failure_creates_label_and_opens_new_issue():
     sha = "1234567890abcdef1234567890abcdef12345678"
 
@@ -588,18 +859,18 @@ def test_report_failure_creates_label_and_opens_new_issue():
             assert body["name"] == "nightly"
             return json_response(201, {"name": "nightly"})
         if method == "GET" and "/repos/org/repo/issues?" in url:
-            # Include a PR with matching SHA (must be ignored) and an issue for another SHA.
+            # Include a PR with matching Commit line (must be ignored) and an issue with only incidental mention.
             return json_response(
                 200,
                 [
-                    {"number": 1, "title": f"PR {sha}", "body": sha, "pull_request": {}},
-                    {"number": 2, "title": "other", "body": f"Commit: {'0' * 40}"},
+                    {"number": 1, "title": f"PR {sha}", "body": f"- Commit: {sha}\n", "pull_request": {}},
+                    {"number": 2, "title": f"Note about {sha}", "body": f"Mentions {sha} in prose.\n- Commit: {'0' * 40}\n"},
                 ],
             )
         if method == "POST" and url.endswith("/repos/org/repo/issues"):
             assert body["labels"] == ["nightly"]
             assert sha[:7] in body["title"]
-            assert sha in body["body"]
+            assert f"- Commit: {sha}" in body["body"]
             assert "governance-harness" in body["body"]
             assert "https://github.com/org/repo/actions/runs/42" in body["body"]
             assert "`repository-checks`: failure" in body["body"]
@@ -635,7 +906,7 @@ def test_report_failure_tolerates_422_label_race_and_comments_on_paginated_exist
         if method == "GET" and url == issues_p1:
             return json_response(
                 200,
-                [{"number": 10, "title": "other", "body": f"Commit: {'9' * 40}"}],
+                [{"number": 10, "title": "other", "body": f"- Commit: {'9' * 40}\n"}],
                 {"Link": f'<{issues_p2}>; rel="next"'},
             )
         if method == "GET" and url == issues_p2:
@@ -675,5 +946,4 @@ def test_report_failure_tolerates_422_label_race_and_comments_on_paginated_exist
     assert result["label_created"] is False
     assert result["issue_number"] == 88
     assert result["comment_url"] == "https://github.com/org/repo/issues/88#issuecomment-1"
-    # Must NOT have created a duplicate issue.
     assert not any(c["method"] == "POST" and c["url"].endswith("/repos/org/repo/issues") for c in transport.calls)

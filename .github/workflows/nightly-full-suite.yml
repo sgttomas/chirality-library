@@ -1,4 +1,5 @@
 # Nightly and manual-dispatch full verification suite on main.
+# Main-branch non-passing runs are reported by report-main-ci-failure.yml.
 name: nightly-full-suite
 
 on:
@@ -8,9 +9,11 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
+# Per-run group so GitHub never cancels a queued schedule or dispatch run.
 concurrency:
-  group: nightly-full-suite-${{ github.ref }}
+  group: nightly-full-suite-${{ github.run_id }}
   cancel-in-progress: false
 
 jobs:
@@ -29,6 +32,7 @@ jobs:
           python-version: "3.13"
       - name: Decide whether full suite is needed
         id: decide
+        shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -36,6 +40,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           CURRENT_RUN_ID: ${{ github.run_id }}
         run: |
+          set -euo pipefail
           python3 tools/software_workflow/nightly_ci.py should-run \
             --repo "$GITHUB_REPOSITORY" \
             --workflow nightly-full-suite.yml \
@@ -43,11 +48,13 @@ jobs:
             --head-sha "$HEAD_SHA" \
             --event "$EVENT_NAME" \
             --current-run-id "$CURRENT_RUN_ID"
+          grep -Eq '^run=(true|false)$' "${GITHUB_OUTPUT}"
 
   full-suite:
     name: full-suite
     needs: [check-needed]
-    if: needs.check-needed.outputs.run == 'true'
+    # Fail open: run unless check-needed explicitly selected 'false'.
+    if: needs.check-needed.outputs.run != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -122,36 +129,3 @@ jobs:
         env:
           CHIRALITY_REQUIRE_LIVE_TESTS: "1"
         run: python3 tools/run_affected_tests.py --all
-
-  report-nightly-failure:
-    name: Report nightly failure
-    needs: [check-needed, full-suite]
-    if: always() && github.ref == 'refs/heads/main' && (needs.check-needed.result != 'success' || (needs.full-suite.result != 'success' && needs.full-suite.result != 'skipped'))
-    permissions:
-      contents: read
-      issues: write
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-      - name: Open or update nightly failure issue
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          COMMIT_SHA: ${{ github.sha }}
-          WORKFLOW_NAME: nightly-full-suite
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          NEEDS_JSON: ${{ toJSON(needs) }}
-        run: |
-          python3 tools/software_workflow/nightly_ci.py report-failure \
-            --repo "$GITHUB_REPOSITORY" \
-            --sha "$COMMIT_SHA" \
-            --workflow "$WORKFLOW_NAME" \
-            --run-url "$RUN_URL" \
-            --failed-jobs "$NEEDS_JSON" \
-            --label nightly
