@@ -1,5 +1,5 @@
 ---
-name: alignment-manual-chirality-in-practice-edition-1
+name: alignment-manual-chirality-in-practice-edition-2
 description: Chirality in Practice.
 metadata:
   kind: explanation
@@ -9,7 +9,7 @@ metadata:
 
 **Extending Human Capability with Agents**
 
-First edition
+Second edition
 
 Ryan Tufts
 
@@ -26,6 +26,14 @@ The cases rest on different grounds. Chapter 4 examines one App episode in which
 This book selects a small part of those records, mostly about library maintenance. That selection is a boundary of the inquiry. It does not mean that product experience is absent. The book reports no new product trials.
 
 The distinctions in this book are selective. A chapter can make one relationship easier to see and leave out something that matters in another situation. So agreement with a description is different from an adequate understanding of the work. The contents invite inquiry. They are not a checklist of every question that can arise.
+
+## This edition
+
+This second edition corrects the first where the Library's governing text has since changed, and adds a short passage on each of three subjects that the text now treats and the first edition did not. The corrections concern the number of projects in chapter 1, recovery notes in chapter 7, and learning across the projects and a citation of a retired workflow in chapter 12. The added passages describe the product structure that stands beside the breakdown of the work in chapter 4, and the relationships among agents and the review of pull requests in chapter 5. The argument, the dated cases and the constructed examples are otherwise unchanged. Chapter 8 describes this kind of correction: an identified successor with an account of the change, which leaves in place the bytes that earlier evidence and decisions named.
+
+The name "Root" has two meanings in this edition. Records written before 5 November 2026 use it for the undertaking that is now the Library, and the book keeps that period name where it identifies the historical undertaking and its cases: the concentrated Root library undertaking that chapter 9 examines, the cases drawn from it in other chapters, and names such as Root governance and the Root change skill. Root now also names a separate private project, which measures and improves agent delivery across projects, and chapters 1 and 12 use the name in that present sense. Where a sentence speaks of the Library as it is now, this edition says "the Library".
+
+The first edition remains in this repository's history, for example at the published Library edition tagged `library-v3.5.2`, at `docs/alignment-manual/Chirality_in_Practice_Edition_1.md`. The [manual index](README.md#chirality-in-practice) says where the published first edition is retained.
 
 ## Contents
 
@@ -47,11 +55,11 @@ The distinctions in this book are selective. A chapter can make one relationship
 
 ## 1. A wider undertaking
 
-Chirality is the wider undertaking expressed through its three projects: the library, App and SWBPIPE. The library repository is one particular place where that undertaking develops its shared understanding and means of working. App develops an environment for work with agents. SWBPIPE develops a product for piping design and stress analysis. Each project has its own commitments, technical circumstances and responsibilities. Their differences give the shared practice different occasions to learn.
+Chirality is the wider undertaking expressed through its four projects: the Library, Root, App and SWBPIPE. The Library is one particular place where that undertaking develops its shared understanding and means of working. Root measures and improves agent delivery across the projects. App develops an environment for work with agents. SWBPIPE develops a product for piping design and stress analysis. Each project has its own commitments, technical circumstances and responsibilities. Their differences give the shared practice different occasions to learn.
 
 One view treats a library as a supplier of files. That view describes an important operational relationship. A consumer needs identifiable material, its resources and a way to assess changes. But the view is an incomplete account of how these projects relate. People can question and change shared methods through the work of producing actual results. A project can reveal a defect in a method, a misleading explanation, or a useful possibility that the library's authors did not expect.
 
-The [thesis introduction](../thesis/INTRODUCTION.md#one-undertaking-three-perspectives) describes a mainly normative emphasis in Root, an operative emphasis in App and an evaluative emphasis in the engineering product. These are emphases, not exclusive allocations. All three projects involve purposes, action and examination. So a difficulty in a project that receives a shared claim can qualify that claim. The difficulty is not merely a failure to follow it.
+The [thesis introduction](../thesis/INTRODUCTION.md#one-undertaking-three-perspectives) describes a mainly normative emphasis in the shared methods that the Library holds, an operative emphasis in App and an evaluative emphasis in the engineering product. These are emphases, not exclusive allocations. All three of those projects involve purposes, action and examination. So a difficulty in a project that receives a shared claim can qualify that claim. The difficulty is not merely a failure to follow it.
 
 The library gives form to part of that understanding. A role expresses a contribution. A workflow offers a way to carry work through. A tool performs an operation, and people can examine the meaning and limits of that operation. Publications develop arguments and cases that do not reduce comfortably to short operational instructions. These forms have different uses, and how they relate matters more than whether they follow one document pattern.
 
@@ -145,6 +153,8 @@ A deliverable is an intended contribution within an undertaking, with conditions
 
 This distinction matters when a useful undertaking crosses several source files, or when one deliverable needs several contributions. Smaller records can improve ownership. But they can also split up the context that a participant needs to carry a result through repair and integration. A decomposition succeeds through the responsibilities it makes clear, not through the number of entries it creates.
 
+The decomposition method that the Library offers for software now sets a second structure beside this breakdown of the work. Packages and deliverables divide the work; Modules divide the product. A Module hides something that can change without the rest changing, publishes its Interfaces and has one steward package. Where the product has more than one Module, an Allocation states which Modules each deliverable's work lands in and how; a deliverable whose work is not product code lands in none. Where deliverables are worked at once, a Module is contended when more than one of them changes it or removes from it, when several add to it and it has no extension point for what they add, or when a deliverable from outside its steward package does more to it than add through an extension point. The decomposition then proposes a treatment, such as an order of changes, an extension point, a provisional Interface or an examination of a single outside change against what the Module's Interfaces say must hold. The project keeps this structure; no deliverable produces it, and a Module is never a unit of work. Its value lies in relationships that the breakdown of the work alone does not show: where separately owned work will meet at a Module's boundary, and who answers for what that boundary must hold.
+
 Exclusion also has meaning. Work outside the present commitment can still affect the intended result and need an explicit disposition. “Out of scope” sets a boundary. It does not erase the consequence of that boundary.
 
 ### A production contract
@@ -185,6 +195,8 @@ Tools can derive neighborhoods and potential impact from declarations. Their use
 
 Chirality names several contributions: continuity with the person, conception and design, implementation and integration, and bounded execution. Roles make these contributions available for discussion. They need not require a different agent for each kind of thinking.
 
+The Library's instructions also name the relationships in which these contributions are held. Agent 0 holds the perspective of the whole project: its purpose, the choices the owner has reserved and how the undertakings in progress fit together. A Type 1 agent holds the perspective of the locality of its assignment, the deliverables it concerns, what they need and who relies on them, and works in a new thread of its own, at the same level as Agent 0's, so that the owner can start it or work with it directly. Type 1 agents are peers, and Agent 0 keeps them aligned. A Type 2 agent is delegated as a child, with one bounded assignment and deliberately limited means; it reports to the agent that delegated it and starts no other agent. A relationship says from whose perspective a contribution is held. The assignment names who integrates the result and how to reach the assigner, and returns usually follow the line of assignment. The relationship does not fix which model serves in it, and how much of the work to give to other agents remains the judgment of the agent holding it.
+
 One person-facing agent can investigate, propose, implement and examine one coherent undertaking. Another owner becomes useful when a contribution benefits from sustained separate attention or independent preparation. Model capability is a further question. A difficult bounded review can need more reasoning than routine coordination. For a deterministic operation, a tool can be the better choice.
 
 Contribution ownership means responsibility for carrying assigned work through examination, repair and transfer. Integration ownership concerns how contributions become a usable result. Neither one transfers the person's accountability for reliance. This distinction helps participants delegate work while keeping responsibility for integration explicit.
@@ -204,6 +216,8 @@ An owner who knows the input basis, the attempted approaches and the governing c
 The boundary of the assignment matters. A contributor that was asked only for a first fragment can reasonably stop there, even when the intended result needs connected repair and reconciliation. A broader boundary can remove interruptions without a reduction in scrutiny. Chapter 9 examines such a change in Root's practice.
 
 Independence remains necessary where the claim needs it. A review adds little when another agent only confirms the author's summary. Its value depends on access to the actual candidate and the relevant sources. It also depends on the possibility of finding a premise that the author did not test.
+
+The Library's merge arrangement now answers part of this question for every change to its source. Before a pull request merges, an agent that did not write it reviews it, as deeply as the change calls for, and examines the artifacts and what governs them rather than the author's account. For a high-consequence change, the reviewer runs the decisive comparison itself. The pull request is the record of the change, not its quality gate: before merge, the author exercises what the change bears on at the commit under review and records what that showed, and a short hosted check runs safety scans. The full suite is scheduled separately on the integration branch: nightly, unless the last full run already passed at the same head, and on Agent 0's dispatch after a batch of merges. Agent 0 merges, and a failing integration branch is repaired, or its cause reverted, before anything else merges. The arrangement places independence where a change enters shared source and lets the consequence of the change set the depth of examination. Neither the merge nor a count of tests stands for completion.
 
 ### Concurrent work and shared conditions
 
@@ -277,7 +291,7 @@ Version history keeps earlier meaning, so each current document need not narrate
 
 Records can support a decision, an examination, an operation or recovery. They can also be part of the product: an accepted model history or a required professional record can be an output that someone relies on. Their value depends on that use, not on a general preference for more documents or for fewer.
 
-A growing history of routine activity can make the current question harder to find. A replaceable recovery note can help when the existing artifacts and review records leave a real gap in continuity. The note becomes another burden if it only restates state that people can recover more reliably from the source.
+A growing history of routine activity can make the current question harder to find. The Library's instructions now leave out recovery notes altogether, together with receipts, run records and accounts of the work. A record needs a concrete consumer, an acceptance requirement or a recovery need, and recovery begins with the actual state of the work and the current authority over it. A note that only restates what people can recover more reliably from the source becomes a second account to maintain, and it can come to disagree with the source it describes.
 
 Interrupted operations show why actual state matters. If a write or a release occurred but its confirmation was lost, a repeat can cause a second, unintended action. A successful preparation step is different from execution. An absent narrative is different from absent work. Recovery concerns the usable basis, the actual operation, the remaining conditions and the present authority.
 
@@ -511,7 +525,7 @@ The thesis brings App and SWBPIPE into its argument through identified documenta
 
 The differences between the projects give material for this inquiry. A workflow-authoring environment raises questions about proposal, review and use. An engineering analysis product raises questions about assumptions, numerical meaning and reliance. The library's own development raises questions about instructions, explanation and the maintenance of the means used to maintain them. These are areas of inquiry. The book does not claim that they are resolved, or that the named products exhaust them.
 
-The author describes the connections made so far as occasional interventions, made when they seemed particularly necessary. The October 4 episode is one documented instance. A systematic practice of learning across the projects has not been established. Developing that relationship is a direction for the wider undertaking. An established learning practice cannot be inferred from shared vocabulary or from the availability of a communication route.
+The author describes the connections made so far as occasional interventions, made when they seemed particularly necessary. The October 4 episode is one documented instance. The Library's instructions describe Root as a separate project that measures and improves agent delivery across projects. Root may also open an issue in the Library for an owner-approved finding, and the Library decides how to act on it. Developing a practice of learning across the projects remains a direction, and an established practice cannot be inferred from a project's stated purpose, from shared vocabulary or from the availability of a communication route.
 
 Project owners and their Agent 0s can bring consequential experience into shared reflection. That experience can warrant a changed explanation, method or tool. It can also give a reason to keep the existing practice. Further selection and use can then challenge the result. A development instruction and a method embedded in a product are different consumers. When the library makes a revision available, that does not show that either consumer has adopted it.
 
@@ -535,7 +549,7 @@ The length of an instruction is a poor measure of its burden. One sentence can r
 
 The thesis's [reading of Polanyi](../thesis/03_philosophical_framework.md#365-what-the-chirality-metaphor-contributes) gives this concern a positive account. Attention can proceed from subsidiary particulars toward a meaningful whole. Records and instructions help when they support attention to the work. They cause trouble when their maintenance becomes the focal activity and displaces what they were meant to make understandable. This is the thesis's interpretive grounding, not a new empirical finding about every record system.
 
-The thesis's [development history](../thesis/appendix_e_development_history.md#e32-the-warrant-sequence) describes an earlier sequence that treated citation, review and authentication as stages of improving warrant. Later reconsideration separated unlike relationships instead of adding another stage. The [coordinated-knowledge-work experience notes](../../workflows/coordinated-knowledge-work/REVIEW-NOTES.md) similarly connect guidance to reported incidents and keep their evidential limits. These accounts make changes to an abstraction open to examination. They do not prove that every later simplification improves practice.
+The thesis's [development history](../thesis/appendix_e_development_history.md#e32-the-warrant-sequence) describes an earlier sequence that treated citation, review and authentication as stages of improving warrant. Later reconsideration separated unlike relationships instead of adding another stage. The [experience notes](https://github.com/sgttomas/chirality-library/blob/5ae5a126872ed72af8a63d20b6369b98788e3ff8/workflows/coordinated-knowledge-work/REVIEW-NOTES.md) of the coordinated-knowledge-work workflow, since retired and cited here at its last source, similarly connected guidance to reported incidents and kept their evidential limits. These accounts make changes to an abstraction open to examination. They do not prove that every later simplification improves practice.
 
 The effects of an instruction change also depend on its actual consumers and on the tools that enforce it. If a validator still rejects a newly authorized operation, the revised prose has not made that route usable. If CI still requires a retired artifact, the retired duty still consumes work. The F-02 counterexample exposed the complementary mistake in a draft: the draft treated behavior as legacy while a current caller still used it. Reflection on practice must reach these relationships if its conclusions are to take effect.
 
@@ -574,10 +588,13 @@ These terms express distinctions that the argument uses. The [thesis glossary](.
 | Authorization | Authority to undertake an action within the assignment and the governing commitments. |
 | Host permission | A technical allowance or restriction that a controlled execution path enforces. |
 | Agent 0 | Responsibility for purpose, alignment and continuity with the person, including keeping reserved choices visible. |
+| Type 1 agent | The perspective of the locality of its assignment, held in a thread of its own beside Agent 0's. Type 1 agents are peers. |
+| Type 2 agent | A child delegated for one bounded assignment with deliberately limited means. It reports to the agent that delegated it and starts no other agent. |
 | Role | A description of a contribution and its responsibility. Its name alone grants neither authority nor host permission. |
 | Contribution owner | The participant responsible for assigned work through examination, repair and transfer. |
 | Integration owner | The participant responsible for how contributions become a usable combined result. |
 | Deliverable | An intended contribution with conditions and assigned responsibility. It is distinct from the files or identifiers that represent it. |
+| Module | A part of the product that hides something able to change without the rest changing. It has one steward package and is never a unit of work. |
 | Production contract | The connection among a contribution, its outputs, the governing criteria, the interfaces and the basis for examination. |
 | Dependency condition | What a consumer needs from a supplier, and at what point. |
 | Integration | Bringing related contributions into a usable result and examining their relationships and remaining conditions. |

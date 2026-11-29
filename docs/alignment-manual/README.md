@@ -20,15 +20,19 @@ silently changing the instructions governing an undertaking.
 
 ## Chirality in Practice
 
-**Maintained book.**
-[Read HTML](Chirality_in_Practice_Edition_1.html) · [Markdown source and contents](Chirality_in_Practice_Edition_1.md)
+**Maintained book, second edition.**
+[Read HTML](Chirality_in_Practice_Edition_2.html) · [Markdown source and contents](Chirality_in_Practice_Edition_2.md)
 
 *Chirality in Practice: Extending Human Capability with Agents*
 examines the relationship among the thesis, experience across projects and the shared
 library's means of working. It is also material that reflection can question
 and revise. Reading it is neither an execution prerequisite nor adoption of
-new project obligations. The reading files above include the later editorial
-revision that removes predecessor framing. Library 1.0.1,
+new project obligations. The second edition corrects the first where the
+Library's governing text has changed and adds short passages on agent
+relationships, pull requests and product structure; its front section gives the
+account. The first edition, with the later editorial revision that removed
+predecessor framing, remains in this repository at the tag `library-v3.5.2`, at
+`docs/alignment-manual/Chirality_in_Practice_Edition_1.md`. Library 1.0.1,
 in the private `sgttomas/chirality` repository, retains the published first edition at its identified source, with its download
 and change account.
 
@@ -41,7 +45,7 @@ its relationship to practice. Their contents allow a reader to explore relations
 
 An external project's agent can use a selected role and workflow under the
 project's actual instructions. The books offer explanations and examples for
-examination. The courses retain their own identified sources. In Root, current
+examination. The courses retain their own identified sources. In the Library, current
 execution practice remains in AGENTS.md, the selected method and project instructions.
 
 ## Discovery and reliance
@@ -79,7 +83,7 @@ python3 docs/alignment-manual/render_manual.py \
 ```
 
 For Chirality in Practice, select its own Markdown and HTML paths with the same renderer
-and use `--edition-label 'Chirality in Practice · First edition'`. Commit the
+and use `--edition-label 'Chirality in Practice · Second edition'`. Commit the
 reviewed Markdown before rendering and identify that source commit with
 `--basis-revision`; its hash records actual source bytes. The source basis and
 rendered form do not establish author acceptance or publication.
