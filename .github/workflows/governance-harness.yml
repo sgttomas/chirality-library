@@ -1,15 +1,18 @@
-# Required tools and repository hygiene checks. Development record gates are retired.
+# Short required PR and main-push hygiene/static checks.
+# Full tool test suites run in nightly-full-suite.yml on main.
 name: governance-harness
 
 on:
   pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 # Superseded runs on the same PR carry no information; cancel them.
-# Manual dispatches are never cancelled.
+# Pushes to main and manual dispatches are never cancelled.
 concurrency:
   group: governance-harness-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -18,13 +21,13 @@ jobs:
   repository-checks:
     name: Repository checks
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
-          # Full history: change selection, conflict-marker and run-record
-          # leak checks diff against the PR base. blob:none keeps every commit and
-          # tree while skipping historical blob download.
+          # Full history: route classification, conflict-marker and leak scans
+          # diff against the PR/push base. blob:none keeps every commit and tree
+          # while skipping historical blob downloads.
           fetch-depth: 0
           filter: blob:none
       - uses: actions/setup-python@v5
@@ -32,125 +35,74 @@ jobs:
           python-version: "3.13"
           cache: pip
           cache-dependency-path: pyproject.toml
-      - name: Select tool checks
-        id: selection
+      - name: Resolve base ref and select route
+        id: route
+        shell: bash
         env:
-          CHECKS_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
         run: |
+          set -euo pipefail
+          EMPTY_TREE=4b825dc642cb6eb9a060e54bf8d69288fbee4904
+
+          resolve_scan_base() {
+            local candidate="$1"
+            if [ -n "$candidate" ] && [[ ! "$candidate" =~ ^0+$ ]] \
+              && git rev-parse --verify --quiet "${candidate}^{commit}" >/dev/null; then
+              printf '%s\n' "$candidate"
+              return 0
+            fi
+            if git rev-parse --verify --quiet "HEAD^{commit}" >/dev/null \
+              && git rev-parse --verify --quiet "HEAD^^{commit}" >/dev/null; then
+              printf '%s\n' "HEAD^"
+              return 0
+            fi
+            printf '%s\n' "$EMPTY_TREE"
+          }
+
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
-            python3 tools/run_affected_tests.py --all --dry-run
+            SCAN_BASE="$(resolve_scan_base "")"
+            echo "base_ref=${SCAN_BASE}" >> "${GITHUB_OUTPUT}"
+            python3 tools/software_workflow/select_pr_route.py --all
+          elif [ "$GITHUB_EVENT_NAME" = push ]; then
+            SCAN_BASE="$(resolve_scan_base "$PUSH_BEFORE")"
+            echo "base_ref=${SCAN_BASE}" >> "${GITHUB_OUTPUT}"
+            python3 tools/software_workflow/select_pr_route.py \
+              --event push --base "$PUSH_BEFORE" --head HEAD
           else
-            python3 tools/run_affected_tests.py --base "$CHECKS_BASE" --dry-run
+            SCAN_BASE="$(resolve_scan_base "$PR_BASE")"
+            echo "base_ref=${SCAN_BASE}" >> "${GITHUB_OUTPUT}"
+            python3 tools/software_workflow/select_pr_route.py \
+              --event pull_request --base "$PR_BASE" --head HEAD
           fi
       - name: Declarative execution boundary
         run: python3 tools/validation/check_execution_boundary.py
-      - name: Install harness dependencies
-        # pyproject.toml declares the tool dependencies: pyyaml for the
-        # validators and deliverables check; the ci extra adds pytest,
-        # pytest-xdist, ruff and numpy (tools/retrieval imports it, so those
-        # tests stay gated here rather than skipping).
-        run: python3 -m pip install --quiet ".[ci]"
-      - name: Install selected manual renderer dependencies
-        if: steps.selection.outputs.manual == 'true'
-        run: python3 -m pip install --quiet -r docs/alignment-manual/requirements.txt
-      - name: Install selected PDF dependencies
-        if: steps.selection.outputs.pdf == 'true'
-        run: python3 -m pip install --quiet ".[pdf]"
-      - name: Routing completeness and workflow contracts
-        run: python3 -m pytest -q tools/software_workflow/test_tools_test_routing.py tools/software_workflow/test_hosted_ci_workflows.py
-      - name: Python lint (pyflakes rules)
-        run: ruff check .
-      - name: Deliverable dependency structure
-        if: steps.selection.outputs.deliverables == 'true'
-        run: python3 -m tools.deliverables --project . check
-      - name: Configure canonical Ubuntu package sources
-        if: steps.selection.outputs.needs_zsh == 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
-          source /etc/os-release
-          test -n "${VERSION_CODENAME}"
-          test -f /usr/share/keyrings/ubuntu-archive-keyring.gpg
-          sudo tee /etc/apt/sources.list.d/ubuntu.sources >/dev/null <<EOF
-          Types: deb
-          URIs: https://archive.ubuntu.com/ubuntu/
-          Suites: ${VERSION_CODENAME} ${VERSION_CODENAME}-updates ${VERSION_CODENAME}-backports
-          Components: main restricted universe multiverse
-          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
-
-          Types: deb
-          URIs: https://security.ubuntu.com/ubuntu/
-          Suites: ${VERSION_CODENAME}-security
-          Components: main restricted universe multiverse
-          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
-          EOF
-
-      # apt-get update dominated this step (~20s). The zsh packages are cached
-      # per Ubuntu release and installed with dpkg; a miss or a dpkg failure
-      # falls back to the canonical-source apt install. actions/cache never
-      # re-saves an exact key hit, so bump -v1 if a cached pair goes bad.
-      # Filling the cache is best-effort and can never fail the job.
-      - name: Resolve Ubuntu release
-        if: steps.selection.outputs.needs_zsh == 'true'
-        id: ubuntu
-        run: echo "codename=$(. /etc/os-release && echo "${VERSION_CODENAME}")" >> "${GITHUB_OUTPUT}"
-      - name: Restore cached zsh packages
-        if: steps.selection.outputs.needs_zsh == 'true'
-        uses: actions/cache@v4
-        with:
-          path: ~/zsh-debs
-          key: zsh-debs-${{ runner.arch }}-${{ steps.ubuntu.outputs.codename }}-v1
-      - name: Install zsh (write_status.sh guard is a zsh script)
-        if: steps.selection.outputs.needs_zsh == 'true'
-        timeout-minutes: 3
-        shell: bash
-        run: |
-          set -euo pipefail
-          command -v zsh >/dev/null && exit 0
-          if compgen -G "${HOME}/zsh-debs/*.deb" >/dev/null \
-            && sudo dpkg -i "${HOME}"/zsh-debs/*.deb >/dev/null; then
-            zsh --version
-            exit 0
-          fi
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq zsh
-          rm -rf "${HOME}/zsh-debs" && mkdir -p "${HOME}/zsh-debs"
-          (cd "${HOME}/zsh-debs" && apt-get download zsh zsh-common) || rm -rf "${HOME}/zsh-debs"
+      - name: Unresolved conflict markers
+        env:
+          BASE_REF: ${{ steps.route.outputs.base_ref }}
+        run: python3 tools/validation/validate_conflict_markers.py --base "${BASE_REF}" --head HEAD
+      - name: Credential and escaping-link scan
+        env:
+          BASE_REF: ${{ steps.route.outputs.base_ref }}
+        run: python3 tools/validation/validate_run_record_leaks.py --base "${BASE_REF}" --head HEAD
+      - name: Install code-route dependencies
+        if: steps.route.outputs.has_code == 'true'
+        run: python3 -m pip install --quiet ".[lint]"
+      - name: Install document-route dependencies
+        if: steps.route.outputs.has_code != 'true'
+        run: python3 -m pip install --quiet .
       - name: Consumed role and workflow package contracts
-        if: steps.selection.outputs.instructions == 'true'
         run: |
           python3 tools/validation/validate_agent_instructions.py --json
           python3 tools/validation/validate_workflow_metadata.py --json
-      - name: Unresolved conflict markers
-        env:
-          CONFLICT_BASE_REF: ${{ github.event.pull_request.base.sha }}
-        run: |
-          if ! git rev-parse --verify --quiet "${CONFLICT_BASE_REF}^{commit}" >/dev/null; then
-            CONFLICT_BASE_REF=HEAD^
-          fi
-          python3 tools/validation/validate_conflict_markers.py --base "${CONFLICT_BASE_REF}" --head HEAD
-      # D-GOV-45: run records are history and are not otherwise tested; only
-      # the run records this change adds or modifies are scanned, for
-      # credentials (BLOCK) and oversized evidence (WARN). The repo is public.
-      - name: Run-record leak check (D-GOV-45; BLOCK fails the run)
-        env:
-          LEAK_BASE_REF: ${{ github.event.pull_request.base.sha }}
-        run: |
-          if ! git rev-parse --verify --quiet "${LEAK_BASE_REF}^{commit}" >/dev/null; then
-            LEAK_BASE_REF=HEAD^
-          fi
-          python3 tools/validation/validate_run_record_leaks.py --base "${LEAK_BASE_REF}" --head HEAD
-      - name: Selected tool behavior tests
-        if: steps.selection.outputs.has_tests == 'true'
-        env:
-          CHECKS_BASE: ${{ github.event.pull_request.base.sha }}
-          CHIRALITY_REQUIRE_LIVE_TESTS: "1"
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
-            python3 tools/run_affected_tests.py --all
-          else
-            python3 tools/run_affected_tests.py --base "$CHECKS_BASE"
-          fi
+      - name: Deliverable dependency structure
+        run: python3 -m tools.deliverables --project . check
+      - name: Python lint (pyflakes rules)
+        if: steps.route.outputs.has_code == 'true'
+        run: ruff check .
+      - name: Python syntax compile check
+        if: steps.route.outputs.has_code == 'true'
+        run: python3 -m compileall -q tools docs/alignment-manual/render_manual.py
 
   harness:
     name: harness
@@ -170,3 +122,36 @@ jobs:
               raise SystemExit(f"Verification did not succeed: {failed}")
           print('Shared-library repository checks passed.')
           PYTHON
+
+  report-main-failure:
+    name: Report main failure
+    needs: [repository-checks, harness]
+    if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main' && (needs.repository-checks.result != 'success' || needs.harness.result != 'success')
+    permissions:
+      contents: read
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Open or update nightly failure issue
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          COMMIT_SHA: ${{ github.sha }}
+          WORKFLOW_NAME: governance-harness
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: |
+          python3 tools/software_workflow/nightly_ci.py report-failure \
+            --repo "$GITHUB_REPOSITORY" \
+            --sha "$COMMIT_SHA" \
+            --workflow "$WORKFLOW_NAME" \
+            --run-url "$RUN_URL" \
+            --failed-jobs "$NEEDS_JSON" \
+            --label nightly
