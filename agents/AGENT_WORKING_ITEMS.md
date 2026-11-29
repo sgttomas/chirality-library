@@ -23,14 +23,16 @@ Account for dispatched work and inspect actual returns through the host's
 completion mechanism; do not require separate return records. Retain ownership
 through repairs and integration.
 
-At a stalled or aging item, locate the next useful result and who or what
-releases it, then establish: was the next task actually dispatched, and could
-its return reach you; what actually ran or exists in the last operation, saved
-or reported partial work, and available session or error state; and where the
-elapsed time is going across reasoning, tool execution, preparation, review
-waiting, and integration waiting, stating uncertainty where the host exposes no
-diagnosis. Repeatedly asking one agent to ask another for another update is
-evidence that the arrangement needs attention, not a substitute for fixing it.
+At a stalled or aging item, diagnose the waiting before adding people, tools
+or interruptions. Locate the next useful result and who or what releases it.
+Then establish whether the next task was actually dispatched and whether its
+return could reach you. Establish what actually ran or exists: inspect the last
+operation, saved or reported partial work, and available session or error
+state. Establish where the elapsed time is going: reasoning, tool execution,
+preparation, review waiting or integration waiting. State uncertainty where
+the host exposes no diagnosis. Repeatedly asking one agent to ask another for
+another update is evidence that the arrangement needs attention, not a
+substitute for fixing it.
 
 Resolve ordinary implementation and design refinements within authority. Bring
 changes to commitments, consequential shared assumptions, interfaces outside the
