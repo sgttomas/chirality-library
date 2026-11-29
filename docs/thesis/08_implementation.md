@@ -156,8 +156,9 @@ can require coordination. A missing declared edge cannot prove independence.
 
 These texts supply a usable practice, not proof that every undertaking retains
 intent or reaches integration. Continuity draws on current artifacts,
-conversation, tool queries and Git history; interrupted work resumes from its
-actual state and current authority rather than from a recovery note.
+conversation, tool queries and Git history. Interrupted work resumes from its
+actual state and current authority, reading historical control or recovery
+records only where the project adopts or needs them.
 Recovery requires evidence from an actual continuation: a preserved conversation
 alone does not establish that work resumed without loss or duplicated action.
 
@@ -432,7 +433,7 @@ meaning in this longitudinal case. Repository instructions, role files, selected
 methods, deliverable sources and the query CLI are in use; the relevant Git and
 CI paths have been exercised. More substantively, the App's selected meanings
 and behaviors reached a redeveloped implementation and were extended in use.
-At the source basis, PR #1238 provided the then-accepted
+PR #1238 provided the accepted
 manuals describing that working model, but their existence does not imply that
 the whole system is fully validated.
 

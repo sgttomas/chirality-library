@@ -58,8 +58,8 @@ serve multiple deliverables, and one contributor can own a coherent undertaking
 across several localities. Where a software decomposition states a product
 structure, its Modules, each hiding a decision that can change without the rest
 changing and each with one steward package, are the units of encapsulation,
-and its Allocation shows which deliverables will write the same Module
-(§4.3.6).
+and its Allocation exposes where deliverables are planned to land in the
+same Module (§4.3.6).
 
 So modularity is assessed by the burden of change and integration,
 not by folder count alone. A clear local condition may reduce the investigation
@@ -73,7 +73,9 @@ retains responsibility for the shared result.
 The current development interfaces include the assignment, ScopeOfWork, technical
 design, consumer-owned dependency conditions and executable tool contracts,
 and, where a software decomposition states a product structure, the Interface
-Register, in which each interface a Module publishes has exactly one definer.
+Register, in which each registered interface has exactly one definer; a freely
+changing in-process surface is registered only when it is contended or carries
+an invariant another package relies on.
 Machines can check them to different degrees: YAML syntax and path containment
 are checkable, but whether an input meets a condition can require
 interpretation.
@@ -156,7 +158,7 @@ relationship iterative rather than a one-way derivation.
 ### 7.4.2 Checkpoints by Consequence
 
 The current verification rule is proportionate to consequences, judged by a
-change's effect rather than its file location: reversible work can be
+change's effect rather than its file location: routine reversible work can be
 inspected or exercised; ordinary implementation receives a focused check; and
 high-consequence changes, among them those affecting numerical meaning,
 persistence and destructive file operations, permissions and standing
@@ -172,7 +174,9 @@ actual release candidate.
 This is a principle for selecting checks, not an exemption from evidence. The
 repository's required `harness` result fails when any check in the short
 hosted route fails or does not report as required, while the full tool test
-suite runs on `main` nightly and on dispatch. Passing either still does not
+suite runs on `main` nightly, unless the most recently finished full run already
+passed at `main`'s current head, and on dispatch; a run that does not pass
+opens or updates an issue labelled `nightly`. Passing either still does not
 establish that every important behaviour was selected or adequately tested.
 Which checks run and how they behave are themselves implementation concerns.
 
@@ -261,10 +265,12 @@ the source was exhaustive or that every resulting partition is natural.
 Stable identifiers and a predictable folder layout help agents locate the work.
 Acceptance criteria belong to the current commitment; code paths identify
 relevant implementation. Neither a flat layout nor a one-to-one allocation rule
-is a universal requirement for every domain. A software decomposition also
-allocates each deliverable to the product's Modules (§4.3.6). That Allocation
-shows where the work will land and which deliverables contend for a Module; it
-states nothing about what a deliverable must achieve.
+is a universal requirement for every domain. A software decomposition that
+states a product structure also records, unless the product is a single Module,
+an Allocation of each deliverable to the Modules its work is planned to land in
+(§4.3.6). That Allocation exposes planned overlap between deliverables; it
+states nothing about what a deliverable must achieve, and it does not replace
+examining their actual needs and writes.
 
 ### 7.6.2 Traceability Views
 

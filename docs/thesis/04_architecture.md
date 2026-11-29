@@ -143,8 +143,9 @@ The shared convention is:
 
 Packages group deliverables. The flat layout makes navigation predictable, but
 it is not a claim that every domain has a naturally flat ontology. An intended
-work product is distinct from the folder used to manage it: source code can live
-elsewhere, and several deliverables can be relevant to the same code.
+work product is distinct from the folder used to manage it: its code lives in
+the project's code locations, and several deliverables can be relevant to the
+same code.
 
 Development, examination and acceptance remain distinct activities even when
 their artifacts occupy the same deliverable folder. Their meaning comes from the
@@ -233,18 +234,34 @@ Its **Modules** name the parts of the product. A Module hides something that
 can change without the rest changing, such as how results are stored or how
 calls cross a process, runtime or trust boundary, and has one steward package
 that answers for what its interfaces say must hold. The **Interface Register**
-lists what each Module publishes, each interface with exactly one definer.
-**Allocation** names, for each deliverable, the Modules its work lands in and
-whether it defines, adds, changes or removes there. A Module is **contended**
-when more than one deliverable changes it, when several add to it without an
-extension point, or when a deliverable from outside its steward package does
-anything to it other than add through one. Each contended Module receives a
-treatment: an order in which the deliverables change it, an extension point
-defined before others add through it, a provisional interface that a named
-deliverable later reconciles, examination of a single outside change in the
-review the project already requires, or a cost stated for the human to accept.
-A Module or interface remains a design proposal until the human accepts it, and
-it justifies no scope item.
+lists, under each Module, the interfaces that need a row: public contracts and
+stored formats, boundaries between processes, runtimes or repositories,
+extension points, and contracts that are versioned, kept in step with something
+outside or frozen. A freely changing in-process surface needs a row only when it
+is contended or carries an invariant another package relies on. Each registered
+interface has exactly one definer. **Allocation** records, for each deliverable,
+the Modules its work is planned to land in, by writing product code there or by
+defining one of their interfaces, and whether it defines, adds, changes or
+removes; a deliverable whose work is not product code lands in none. A Module is
+**contended** when more than one deliverable changes it or removes from it, when
+several add to it without an extension point, or when a deliverable from
+outside its steward package does anything to it other than add through one. A
+contended Module, and a shared non-product file that many deliverables will
+edit, such as a manifest or a common fixture, receives a treatment: an order in
+which the deliverables change it, an extension point defined before others add
+through it, a provisional interface that a named deliverable later reconciles,
+examination of a single outside change in the review the project already
+requires, or a cost stated for the human to accept, subject to the proportion
+described next. A Module or interface
+remains a design proposal until the human accepts it, and it justifies no scope
+item.
+
+The form follows the undertaking. A product of one Module has no Allocation; its
+Product Structure section names the deliverable that builds the Module, where
+it is not yet built, and each treatment with the deliverables concerned. Where the human states that the work
+will proceed one deliverable at a time, treatments are omitted until a second
+lane is about to start, and Allocation is still written unless the product is
+one Module.
 
 The structure is kept rather than delivered: no deliverable has it as an
 output. Where the decomposition states one, setup places it in one file the
@@ -261,9 +278,13 @@ such file; the structure serves projects that produce software.
 
 The structure answers a question the dependency graph cannot. Section 4.3.4
 noted that two deliverables with no recorded dependency may still share a file
-or an unresolved interface. Allocation makes that sharing visible before
-integration discovers it, while each deliverable remains a whole capability;
-a Module is never a unit of work.
+or an unresolved interface. Allocation exposes the overlap the decomposition
+plans, where deliverables are expected to land in the same Module or to edit
+a shared file listed beside the contended Modules, before integration
+discovers it. It records planned landing, not actual writes:
+package activation still examines the deliverables' actual need conditions and
+write ownership before they are worked together. Each deliverable remains a
+whole capability; a Module is never a unit of work.
 
 ## 4.4 Work, Evidence and Acceptance
 
@@ -284,13 +305,16 @@ owner's authorization and the host's permissions. Changes to commitments or
 acceptance criteria, releases, risk acceptance, explicit holds, and changes to
 repository settings, branch protections or required checks remain owner
 matters, except where an applicable owner delegation is recorded in the
-instructions. The repository's standing Git grant lets agents commit, open and
-merge pull requests within authorized work once the verification it requires
-and the required checks pass on the exact head; the Agent 0 of the session that
-opened a pull request merges it after the review its change requires. The grant excludes protection bypasses, history
-rewrites, force pushes, permission changes and releases
-([AGENTS.md](../../AGENTS.md#standing-git-grant)). A merge is not acceptance
-for professional reliance.
+instructions. The repository's standing Git grant lets agents commit, push,
+open, update and merge pull requests within authorized work, after the
+verification it requires and with required checks green on the exact head. It
+also says who merges. In outline, the Agent 0 of the session that opened a pull
+request merges it after the review its change requires; a Type 1 that the
+owner started directly reports its pull request ready to the Library's Agent 0,
+or merges it itself where it alone holds Agent 0's perspective. The grant
+excludes protection bypasses, history rewrites, force pushes, permission
+changes and releases ([AGENTS.md](../../AGENTS.md#standing-git-grant)). A merge
+is not acceptance for professional reliance.
 
 Human judgment is situated, committed engagement throughout the work. It shapes
 purpose, distinctions, evidence and what the person will stand behind. An
@@ -369,7 +393,10 @@ and deliberately limited means. It is a child of the agent that delegated it,
 reports back to that agent and starts no other agent. The vocabulary keeps the
 difference visible: a Type 1 is *started in a new thread*, a Type 2 is
 *delegated* as a child, and if the host cannot start a new thread, Agent 0
-tells the owner rather than running a Type 1 as a child.
+tells the owner rather than running a Type 1 as a child. Agent 0 may start a
+Type 1 or delegate to Type 2 agents; a Type 1 may delegate to Type 2 agents or
+start another Type 1 in a new thread; and the owner may start a Type 1
+directly.
 
 How much of the work to give to other agents, and to how many, is the judgment
 of the agent holding it. A session can do substantial work without delegation;
@@ -531,7 +558,7 @@ apply before one merges. One short hosted check, `harness`, must pass on the
 exact head: it runs safety scans on every change (credentials, escaping links,
 conflict markers, the declarative execution boundary, and structural, metadata
 and instruction validators), adds lint and a syntax compile-check when code or
-workflows change, and runs no product or tool test suite
+CI workflows change, and runs no product or tool test suite
 ([governance-harness.yml](../../.github/workflows/governance-harness.yml)). The
 author exercises what the change bears on at the head commit and records that
 commit, the commands and what they showed in a form safe to publish, keeping
@@ -543,13 +570,22 @@ three, when the initiator decides how to proceed; ending the rounds waives no
 required check or reserved choice.
 
 After a merge, `harness` runs again on `main`. The full suite, with the
-repository validators, runs on `main` every night and on Agent 0's dispatch
-after a batch of merges, and a run of either that does not pass opens or
-updates an issue
+repository validators, is scheduled on `main` every night, skipped only when
+the most recently finished full run passed at `main`'s current head, and runs
+on Agent 0's dispatch after a batch of merges; a run of either that does not
+pass opens or updates an issue labelled `nightly`
 ([nightly-full-suite.yml](../../.github/workflows/nightly-full-suite.yml);
-[report-main-ci-failure.yml](../../.github/workflows/report-main-ci-failure.yml)). A
-failing `main` comes first: before merging or arming anything else, Agent 0
-has the failure repaired or its cause reverted. The arrangement moves the
+[report-main-ci-failure.yml](../../.github/workflows/report-main-ci-failure.yml)).
+Landing then follows the state of `main`, as the
+[standing Git grant](../../AGENTS.md#standing-git-grant) sets out. Before
+merging or arming auto-merge, Agent 0 reads the open `nightly` issues and the
+latest runs of `main`; if `main` is failing, it disarms pull requests already
+armed and has the failure repaired or its cause reverted before merging or
+arming anything else, though the repairing pull request may merge. Overlap
+alone does not send a cleanly merging pull request back to be updated and
+re-run; a merge since its base that touched the same high-consequence area
+does, and its independent reviewer then repeats the decisive comparison. The
+arrangement moves the
 broad regression evidence from each candidate to the integration branch and
 places the decisive comparison for consequential changes with an independent
 reviewer. Passing `harness` or the nightly suite remains bounded evidence for
@@ -582,8 +618,8 @@ coordinator without making that shift visible. Continuing ownership preserves
 context while another perspective examines the result. The relevant division is
 between contribution and scrutiny, not necessarily between every production step.
 
-Coordination across contributions is carried by the repository's instructions
-and role texts rather than by a separate method. An assignment travels whole,
+General coordination across contributions is carried by the repository's
+instructions and role texts rather than by a workflow of its own. An assignment travels whole,
 so that its recipient has the purpose, basis, write boundary, integrator, review
 and reserved choices it needs; a return leads with the result and its evidence,
 so that the assigner can check it against the artifacts

@@ -34,8 +34,9 @@ From the surviving basis, July separated roles, methods, tools and deliverable
 content. August reconsidered delegation and the separation of private knowledge
 from public mechanics. September reduced specialist roles and supplier wrappers.
 October removed administrative duties and their enforcement together. These
-changes are relevant because Root's artifacts shape the means through which
-participants produce and revise later artifacts.
+changes are relevant because the artifacts of Root, as the Library's
+undertaking was then called, shaped the means through which participants
+produced and revised later artifacts.
 
 The October work included revising instructions, migrating dependencies,
 selecting verifications and preserving live conditions before records were
