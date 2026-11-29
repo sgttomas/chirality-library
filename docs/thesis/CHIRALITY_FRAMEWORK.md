@@ -139,10 +139,9 @@ contributions; responsibilities do not prescribe a staffing chart.
 In the current repository, Agent 0 holds the perspective of the whole
 project; where the owner works with one agent and no other holds that
 perspective, that agent does. Managers, as Type 1 agents, each work in a thread
-of their own and are engaged when useful. Type 2 agents are delegated as
-children and start no other agent: TASK, a bounded executor engaged when
-useful, and INTERLOCUTOR, a second opinion for Agent 0 in a session the owner
-opts in. TASK does not delegate. An owner of work continues through ordinary repairs, within
+of their own. Type 2 agents are delegated as children and start no other agent:
+TASK, a bounded executor, and INTERLOCUTOR, a second opinion for Agent 0 in a
+session the owner opts in. Managers and executors are engaged when useful. An owner of work continues through ordinary repairs, within
 the assignment and the host's actual permissions.
 
 Current commitments and dependency conditions live with the deliverables; code
