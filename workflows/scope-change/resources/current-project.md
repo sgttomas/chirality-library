@@ -124,9 +124,10 @@ returns to the affected decision; unaffected decisions remain valid.
 
 ## Product structure
 
-Where the decomposition states a Product Structure, an Interface Register and
-an Allocation, bind them by heading text and treat `MOD-NN` and `IF-NN` as
-stable identifiers like the others. Moving a Module to another steward Package
+Where the decomposition states a product structure, bind its Product
+Structure and Interface Register sections by heading text, and its Allocation
+section where it has one (a product of one Module has none), and treat
+`MOD-NN` and `IF-NN` as stable identifiers like the others. Moving a Module to another steward Package
 is an amendment under this route. Adding or splitting a Module, correcting its
 code locations, and adding these sections to a decomposition accepted without
 them are the project's ordinary corrections and need no amendment. Where an

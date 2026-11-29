@@ -454,8 +454,11 @@ when it is later amended, and its project may add this section and the next
 two by its own decision without a scope change. Minimum content: one row per
 Module with the Module fields above, listed in dependency order, and one line
 for each recorded departure from that order. A product of one Module states
-that in one line and lists here, with its treatment, any shared thing that
-many Deliverables edit. A structure carried by reference names the accepted
+that in one line and holds here what Allocation would have: the Deliverable
+that builds the Module, where it is not yet built, and each treatment with
+the Deliverables concerned, for contention in the Module itself and for any
+shared thing outside it that many Deliverables edit. An undertaking declared
+worked one Deliverable at a time states that here and omits treatments. A structure carried by reference names the accepted
 structure it refers to, held in this repository, and lists only the Modules
 this undertaking defines, changes or removes. The section says which
 proportionate form was used and why.

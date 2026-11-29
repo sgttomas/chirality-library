@@ -107,14 +107,19 @@ Keep the structure in proportion to the undertaking, and say in the Product
 Structure section which form was used and why.
 
 - A product of one Module says so in one line, lists its public contracts and
-  stored formats, and omits Allocation. A shared thing that many Deliverables
-  will edit, such as a manifest or a fixture, is then listed with its
-  treatment in the Product Structure section.
+  stored formats, and omits Allocation. Its Product Structure section then
+  also holds what Allocation would have: the Deliverable that builds the
+  Module, where it is not yet built, and each treatment with the Deliverables
+  concerned, both for contention in the Module itself and for a shared thing
+  outside it that many Deliverables will edit, such as a manifest or a
+  fixture.
 - Contention arises only where Deliverables are worked at once. Where the
   human states that the undertaking will be worked one Deliverable at a time,
   treatments are omitted and the decomposition says so; they are proposed
   before a second lane starts. Allocation is still written, so that what the
-  decomposition expected can later be set beside what happened.
+  decomposition expected can later be set beside what happened. Where the
+  product is also one Module, both forms apply: Allocation is omitted and so,
+  while the work stays one Deliverable at a time, are treatments.
 - Where the product exists and its structure is already accepted, carry
   that structure by reference and list only the Modules and Interfaces this
   undertaking defines, changes or removes. In a repository begun as a copy of
