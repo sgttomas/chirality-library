@@ -1,0 +1,134 @@
+# Nightly and manual-dispatch full verification suite on main.
+# Main-branch non-passing runs are reported by report-main-ci-failure.yml.
+name: nightly-full-suite
+
+on:
+  schedule:
+    - cron: '15 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+# Per-run group so GitHub never cancels a queued schedule or dispatch run.
+concurrency:
+  group: nightly-full-suite-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  check-needed:
+    name: check-needed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Decide whether full suite is needed
+        id: decide
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          HEAD_SHA: ${{ github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          CURRENT_RUN_ID: ${{ github.run_id }}
+          CURRENT_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          python3 tools/software_workflow/nightly_ci.py should-run \
+            --repo "$GITHUB_REPOSITORY" \
+            --workflow nightly-full-suite.yml \
+            --branch main \
+            --head-sha "$HEAD_SHA" \
+            --event "$EVENT_NAME" \
+            --current-run-id "$CURRENT_RUN_ID" \
+            --run-attempt "$CURRENT_RUN_ATTEMPT"
+          grep -Eq '^run=(true|false)$' "${GITHUB_OUTPUT}"
+
+  full-suite:
+    name: full-suite
+    needs: [check-needed]
+    # Override GitHub's implicit success() check while honoring cancellation:
+    # skip ONLY when check-needed succeeded and explicitly emitted 'false'.
+    if: ${{ !cancelled() && !(needs.check-needed.result == 'success' && needs.check-needed.outputs.run == 'false') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install full suite dependencies
+        run: |
+          python3 -m pip install --quiet ".[all]"
+          python3 -m pip install --quiet -r docs/alignment-manual/requirements.txt
+      - name: Configure canonical Ubuntu package sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          source /etc/os-release
+          test -n "${VERSION_CODENAME}"
+          test -f /usr/share/keyrings/ubuntu-archive-keyring.gpg
+          sudo tee /etc/apt/sources.list.d/ubuntu.sources >/dev/null <<EOF
+          Types: deb
+          URIs: https://archive.ubuntu.com/ubuntu/
+          Suites: ${VERSION_CODENAME} ${VERSION_CODENAME}-updates ${VERSION_CODENAME}-backports
+          Components: main restricted universe multiverse
+          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+
+          Types: deb
+          URIs: https://security.ubuntu.com/ubuntu/
+          Suites: ${VERSION_CODENAME}-security
+          Components: main restricted universe multiverse
+          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+          EOF
+      - name: Resolve Ubuntu release
+        id: ubuntu
+        run: echo "codename=$(. /etc/os-release && echo "${VERSION_CODENAME}")" >> "${GITHUB_OUTPUT}"
+      - name: Restore cached zsh packages
+        uses: actions/cache@v4
+        with:
+          path: ~/zsh-debs
+          key: zsh-debs-${{ runner.arch }}-${{ steps.ubuntu.outputs.codename }}-v1
+      - name: Install zsh (write_status.sh guard is a zsh script)
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v zsh >/dev/null && exit 0
+          if compgen -G "${HOME}/zsh-debs/*.deb" >/dev/null \
+            && sudo dpkg -i "${HOME}"/zsh-debs/*.deb >/dev/null; then
+            zsh --version
+            exit 0
+          fi
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zsh
+          rm -rf "${HOME}/zsh-debs" && mkdir -p "${HOME}/zsh-debs"
+          (cd "${HOME}/zsh-debs" && apt-get download zsh zsh-common) || rm -rf "${HOME}/zsh-debs"
+      - name: Declarative execution boundary
+        run: python3 tools/validation/check_execution_boundary.py
+      - name: Consumed role and workflow package contracts
+        run: |
+          python3 tools/validation/validate_agent_instructions.py --json
+          python3 tools/validation/validate_workflow_metadata.py --json
+      - name: Deliverable dependency structure
+        run: python3 -m tools.deliverables --project . check
+      - name: Python lint (pyflakes rules)
+        run: ruff check .
+      - name: Python syntax compile check
+        run: python3 -m compileall -q tools docs/alignment-manual/render_manual.py
+      - name: Full tool test suite
+        env:
+          CHIRALITY_REQUIRE_LIVE_TESTS: "1"
+        run: python3 tools/run_affected_tests.py --all
