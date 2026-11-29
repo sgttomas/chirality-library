@@ -37,7 +37,8 @@ contracts, templates, examples, or helpers. Package resources must remain
 inside the package after real-path resolution.
 
 `workflows/catalog.yaml` contains the bundled library identity and the ordered
-set of central workflows shown by selectors. `workflows/index.json` is
+set of central workflows offered to selectors; a consumer chooses whether its
+selector shows that set or its own. `workflows/index.json` is
 generated from package metadata with
 `python3 tools/validation/build_workflow_index.py`. Consumers use the index or
 parse the canonical frontmatter and execution metadata themselves; the Library's Python command is an
@@ -65,13 +66,20 @@ The retained DOMAIN and legacy phase/control-file setup method is the separate
 and `resources/contract.md` as short pointers to it, so an existing reference
 to those paths resolves and says where the method went.
 
-Method libraries may exist at project, user, and bundled scope. Resolution uses
-that precedence order. Identity is the complete tuple `source`, `sourceRootId`,
-`kind`, and `name`; `sourceRootId` identifies the actual library root. Catalogs
-expose every qualified collision and the selected candidate. A malformed
-higher-precedence package blocks that unqualified identity instead of falling
-through. Project files such as a flat `WORKFLOW.md` outside a package with
-canonical metadata are documents only and never become discoverable methods.
+The discovery contract in `workflows/index.json` allows method libraries at
+project, user, and bundled scope and gives that order as the precedence for
+resolving an unqualified name. Identity is the complete tuple `source`,
+`sourceRootId`, `kind`, and `name`; `sourceRootId` identifies the actual
+library root. A catalog that follows the contract exposes every qualified
+collision and the selected candidate, and a malformed higher-precedence package
+blocks that unqualified identity instead of falling through. Project files such
+as a flat `WORKFLOW.md` outside a package with canonical metadata are documents
+only and never become discoverable methods.
+
+The contract is what the Library offers, not a description of any host. A
+consumer may read fewer scopes, or list every candidate with its source and
+leave the choice to the person without resolving a name. Establish what the
+host in use reads and resolves before relying on a scope or a precedence.
 
 Existing package names and legacy status survive this migration;
 `scope-of-work` carries the current SOW_V1 method. The legacy
