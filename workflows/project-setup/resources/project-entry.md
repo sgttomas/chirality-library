@@ -408,7 +408,9 @@ The text below covers the rest and repeats none of it.
   passed at `main`'s current head) and on Agent 0's dispatch after a batch of
   merges; a non-passing run of either (failed, cancelled or timed out) opens or
   updates an issue labelled `nightly`. Heavy qualification runs once for the
-  release candidate, not for each pull request. Owner reservations
+  release candidate, not for each pull request; change-specific evidence a
+  deliverable scope requires still applies to an affected pull request. Owner
+  reservations
   (commitments, acceptance criteria, risk acceptance, holds, releases) apply
   subject to applicable, unrevoked owner delegations recorded in the project,
   within their scope and conditions. Present remaining reserved decisions and
@@ -434,19 +436,21 @@ The text below covers the rest and repeats none of it.
   longer in use: a returned agent has no one else to do it.
 - **Standing Git grant.** Record the owner's actual repository-scoped grant with
   their words; never write one by copying. Include the standing merge
-  discipline under it: **a failing `main` comes first** (binding both merging
-  and arming auto-merge: before either, Agent 0 reads open `nightly` failure
-  issues and the latest runs of `main`, because the absence of an issue does
-  not show that `main` passed; if `main` is failing, Agent 0 disarms pull
+  discipline under it: Agent 0 merges, arms auto-merge, decides landing order
+  and assigns conflict repair; **a failing `main` comes first** (binding both
+  merging and arming auto-merge: before either, Agent 0 reads open `nightly`
+  failure issues and the latest runs of `main`, because the absence of an issue
+  does not show that `main` passed; if `main` is failing, Agent 0 disarms pull
   requests already armed and has the failure repaired or the cause reverted
   before merging or arming anything else, while the repairing pull request may
-  merge) and **conflicts and overlap** (Agent 0 decides landing order and
-  assigns conflict repair; a pull request that Git merges cleanly is not
-  updated and re-run merely because another pull request touched the same file,
-  except that where a merge to `main` since the pull request's base touched the
-  same high-consequence area, the pull request takes `main`, its independent
-  reviewer repeats the decisive comparison, and the later of two such pull
-  requests stays unarmed until the earlier has landed).
+  merge); and **conflicts and overlap** (a pull request that Git merges cleanly
+  is not updated and re-run merely because another pull request touched the same
+  file, except that where a merge to `main` since the pull request's base
+  touched the same high-consequence area, the pull request takes `main` and its
+  independent reviewer repeats the decisive comparison before Agent 0 merges it
+  or arms auto-merge, and the later of two such pull requests stays unarmed
+  until the earlier has landed and that update and repeated comparison are
+  complete).
 
 ### Packaged product instructions
 

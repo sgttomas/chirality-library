@@ -335,8 +335,14 @@ out) opens or updates an issue labelled `nightly`.
 
 Heavy qualification runs once for the release candidate, not for each pull
 request: the release-candidate archive build, extraction and test run, the
-alignment-manual HTML render check, and named-consumer compatibility probes
-under [DEL-05-01](execution/PKG-05/DEL-05-01/ScopeOfWork.md).
+alignment-manual HTML render check, and release-candidate named-consumer
+compatibility probes under [DEL-05-01](execution/PKG-05/DEL-05-01/ScopeOfWork.md).
+Change-specific evidence a deliverable scope requires still applies to the
+pull request that changes that material: in particular, under
+[DEL-05-01](execution/PKG-05/DEL-05-01/ScopeOfWork.md) REQ-002, a change that
+affects the material a named consumer interface consumes is examined with the
+consumer's maintained reader or fixtures at that change, and an incompatible
+change stays held until a supported path or coordinated adapter exists.
 
 Until the companion workflow pull request lands and deploys the narrowed
 `harness` check and the `main` push and nightly workflows, the currently
@@ -391,13 +397,15 @@ passed. If `main` is failing, Agent 0 disarms pull requests already armed and
 has the failure repaired or the cause reverted before merging or arming
 anything else; the repairing pull request may merge.
 
-**Conflicts and overlap.** Agent 0 decides landing order and assigns conflict
-repair. A pull request that Git merges cleanly is not updated and re-run
-merely because another pull request touched the same file. Exception: where a
-merge to `main` since the pull request's base touched the same
-high-consequence area, the pull request takes `main` and its independent
-reviewer repeats the decisive comparison, and the later of two such pull
-requests stays unarmed until the earlier has landed.
+**Conflicts and overlap.** Agent 0 merges, arms auto-merge, decides landing
+order and assigns conflict repair. A pull request that Git merges cleanly is
+not updated and re-run merely because another pull request touched the same
+file. Exception: where a merge to `main` since the pull request's base touched
+the same high-consequence area, the pull request takes `main` and its
+independent reviewer repeats the decisive comparison before Agent 0 merges it
+or arms auto-merge, and the later of two such pull requests stays unarmed
+until the earlier has landed and that update and repeated comparison are
+complete.
 
 ## Maintain holdings and receive contributions
 
