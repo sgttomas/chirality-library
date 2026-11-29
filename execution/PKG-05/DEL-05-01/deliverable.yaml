@@ -51,14 +51,6 @@ needs:
   condition: '`workflows/project-setup/resources/project-entry.md` is the single Library source from which
     a project''s entry documents are adapted.'
   when: The comparison method maps an adapted entry document to its Library source
-- from: external:chirality-app
-  condition: At revision 366e7a6656d807142e7bdeda0ccf99c37d7227b1 the workflow-package reader
-    (`workflow_workspace.rs::Snapshot` and `workflow_declaration.rs`) captures a package directory read-only,
-    keeps each file's bytes, yields a content identity under `chirality.app.workflow-package.sha256/v1`
-    that depends on content and not location, and reads declaration standing, as that project's
-    workflow-declaration and workspace-and-registration contracts define; a complete source export at
-    that revision builds its library test target with the dependencies it locks.
-  when: Examining or repeating the named compatibility claim
 - from: external:sgttomas/chirality
   condition: The private repository keeps the tag `archive/pre-library-execution-2026-10-31` at commit
     f80f1510fb50799764720303b86c36da64b75d19, its recovery note `projects/FROZEN.md`, the holdings removed
@@ -79,8 +71,6 @@ code_paths:
 - docs/alignment-manual/render_manual.py
 - docs/alignment-manual/requirements.txt
 - workflows/compare-library-derivations/**
-# The rest of tools/workflow_runtime/ is DEL-03-01's.
-- tools/workflow_runtime/fixtures/app_workflow_reader.rs
 checks:
 - tools/validation/validate_run_record_leaks.py
 - tools/publication/test_render_manual_metadata.py

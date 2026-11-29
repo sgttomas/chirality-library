@@ -359,9 +359,8 @@ The text below covers the rest and repeats none of it.
   Choose pinning or tracking under the project's authority; a checkout path alone
   identifies neither. Resolve shared `agents/` and `workflows/` paths against
   the selected source; load other roles and methods on demand. Use
-  `coordinated-knowledge-work` for related contributions,
-  `workflows/index.json` to select others, `create-workflow` before authoring a
-  reusable method. Retain source identity and expose collisions. Roles grant no
+  `workflows/index.json` to select methods and `create-workflow` before
+  authoring a reusable method. Retain source identity and expose collisions. Roles grant no
   host permissions. An assignment refers only to repository files and host
   facts. Use plain prose with spaced identifiers in assignments and messages
   to other agents. Lead owner updates with the result or decision needed.

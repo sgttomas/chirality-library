@@ -438,7 +438,7 @@
       ]
     },
     {
-      "description": "Repository configuration, legacy tools and the external Rust reproduction have no narrower demonstrated coverage.",
+      "description": "Repository configuration and legacy tools have no narrower demonstrated coverage.",
       "paths": [
         ".editorconfig",
         ".gitattributes",
@@ -447,8 +447,7 @@
         "tools/diagnostics/ka_coverage_audit.py",
         "tools/domain_extract/assemble_equipment_master_csv.py",
         "tools/query/*.sh",
-        "tools/review/*.py",
-        "tools/workflow_runtime/fixtures/app_workflow_reader.rs"
+        "tools/review/*.py"
       ],
       "checks": [
         "coordination",

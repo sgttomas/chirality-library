@@ -121,6 +121,22 @@ requirements. It is no longer bundled or aliased, so a bundled selection of the
 name fails. Its last revision is `d1166698d433da2fefbb6e3caee68b7d7910f27d` in
 the private `sgttomas/chirality` repository.
 
+`coordinated-knowledge-work` was retired on 2026-11-29 without a successor
+workflow; it was general advice rather than a stage with an accepted input and
+output. Its rules on shared limits and on re-deriving shared generated
+artifacts are in steps 3 and 4 of
+[package activation](project-setup/resources/package-activation.md). Its
+diagnosis of waiting is the paragraph beginning "At a stalled or aging item" in
+[HELP_HUMAN](../agents/AGENT_HELP_HUMAN.md) and
+[WORKING_ITEMS](../agents/AGENT_WORKING_ITEMS.md). Its passages on testing a
+premise and on when to finish are in HELP_HUMAN's SPEC. The rest retired with
+it, and a selection of the name fails. Its last source is this repository at
+`5ae5a126872ed72af8a63d20b6369b98788e3ff8` and the published edition
+`library-v3.5.2`; use
+`git show 5ae5a126872ed72af8a63d20b6369b98788e3ff8:workflows/coordinated-knowledge-work/WORKFLOW.md`
+(or `REVIEW-NOTES.md`) to read it. Existing consumer copies keep their own
+source identity; a consumer owns its own pointer repair.
+
 HELPS_HUMANS helps develop or revise workflows; WORKING_ITEMS coordinates their
 implementation. Validate a package with the Library workflow validator and review
 whether its particular method, outputs, and recovery fit its intended use.

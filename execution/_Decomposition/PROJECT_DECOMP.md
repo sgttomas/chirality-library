@@ -126,7 +126,7 @@ populate the structure. Conditional tooling remains subject to SOW-0033.
 | Deliverable | Bounded production commitment with maintained outputs and evaluative evidence; subsequent maintenance uses that basis without making one task or meeting an everlasting Deliverable. |
 | Undertaking | A purposeful authorized episode that realizes or revises contributions; decomposition and setup are formation undertakings. |
 | Task | A bounded Type 2 assignment within an undertaking; it does not delegate or replace a local goal. |
-| Workflow | A reusable method used by an undertaking. Coordinated knowledge work supplies realization/integration practice across contributions; it is not itself an execution undertaking. |
+| Workflow | A reusable method used by an undertaking. Project-setup's package activation supplies realization/integration practice across contributions; it is not itself an execution undertaking. |
 | Self-monitoring and reflection | Bounded comparison of work with purpose, evidence and commitments, and human–Agent 0 examination of whether that comparison, its goals and framing remain useful. Human judgment bounds this examination; no further monitoring hierarchy is required. |
 | Repository-maintained execution | Descriptions and commitments of Root's actual work, maintained using library methods and inspectable as self-monitoring sources. They are not automatically reusable content that consumers inherit; no export of all local records or transfer of Root authority follows. |
 
@@ -260,7 +260,7 @@ consumer repository, historical execution backlog or frozen product was opened.
 | Observed source at current basis | What exists / what needs connecting or repairing | Proposed contribution |
 |---|---|---|
 | [README](../../README.md), Root entry, [workflow guide](../../workflows/README.md) | Entry links already distinguish the library, independent projects and frozen recovery. Workflow source identity, selected-resource loading and generated indexes are documented. Connect these routes to the accepted local execution and a bounded worked discovery route; no new universal catalog. | DEL-01-01_library-discovery-guide |
-| [create-workflow](../../workflows/create-workflow/WORKFLOW.md), [change](../../workflows/change/WORKFLOW.md), [Root change skill](../../.agents/skills/chirality-change/SKILL.md), [bounded-reconciliation](../../workflows/bounded-reconciliation/WORKFLOW.md), [coordinated-knowledge-work](../../workflows/coordinated-knowledge-work/WORKFLOW.md) | Reusable authoring, review/integration and recovery practices exist. PR #1779 aligns AGENTS, bounded-reconciliation and package activation: the implementation owner reconciles concrete results/evidence with affected ScopeOfWork, Work and needs in the same PR; Agent 0 checks agreement. Revise changed meaning and connect genuinely new work; preserve unchanged declarations/history. DEL-04-01_library-reconciliation owns that practice; DEL-02-01_maintenance-procedures invokes it while establishing the remaining maintenance-operation coverage and R14 custody case. The inspected route does not yet demonstrate a complete custody or library update-inspection procedure. | DEL-02-01_maintenance-procedures; consumer update inspection belongs to DEL-05-01_consumer-use-guide |
+| [create-workflow](../../workflows/create-workflow/WORKFLOW.md), [change](../../workflows/change/WORKFLOW.md), [Root change skill](../../.agents/skills/chirality-change/SKILL.md), [bounded-reconciliation](../../workflows/bounded-reconciliation/WORKFLOW.md) | Reusable authoring, review/integration and recovery practices exist. PR #1779 aligns AGENTS, bounded-reconciliation and package activation: the implementation owner reconciles concrete results/evidence with affected ScopeOfWork, Work and needs in the same PR; Agent 0 checks agreement. Revise changed meaning and connect genuinely new work; preserve unchanged declarations/history. DEL-04-01_library-reconciliation owns that practice; DEL-02-01_maintenance-procedures invokes it while establishing the remaining maintenance-operation coverage and R14 custody case. The inspected route does not yet demonstrate a complete custody or library update-inspection procedure. | DEL-02-01_maintenance-procedures; consumer update inspection belongs to DEL-05-01_consumer-use-guide |
 | [runtime reference](../../docs/AGENT_WORKFLOW_RUNTIME.md), [boundaries](../../docs/PRODUCT_BOUNDARIES.md), [compatibility reference](../../docs/COMPATIBILITY_FORMATS.md) | Existing scoped/historical contracts coexist with statements such as “The Runtime project owns production discovery” and project methods “cannot weaken Root governance.” Their intended applicability needs explicit comparison with independent adoption and frozen Runtime standing; do not erase adopted contracts. | DEL-02-02_shared-meaning-reference; scoped applicability reconciliation, not a runtime redesign |
 | [thesis architecture §4.2](../../docs/thesis/04_architecture.md), [manual entry](../../docs/alignment-manual/README.md) and its current v9 source's vocabulary/recovery/edition passages | Explanations already describe local conditions, derived views, current source homes, recoverability and edition identity. Reuse these as explanatory basis; reconcile only claims affected by the selected boundary/setup changes. A whole thesis/manual/course rewrite is not evidenced. | DEL-02-02_shared-meaning-reference; DEL-01-01_library-discovery-guide links the current editions |
 | [setup](../../workflows/project-setup/WORKFLOW.md) and [current route](../../workflows/project-setup/resources/current-project.md), [preparation](../../.agents/skills/preparation/SKILL.md) and [scaffold contract](../../.agents/skills/preparation/references/scaffold-contract.md), [current helper](../../tools/scaffolding/current_locality.py) and shell entrypoints | F-01's current-route mismatch is repaired. Explicit `--current` calls create numeric PKG/DEL paths and YAML with accepted id/name and empty needs; no blank ScopeOfWork or legacy control files. [Fileset check](../../tools/validation/check_min_viable_fileset.sh) with `--current --prepared` checks pre-authoring structure; without `--prepared`, it also requires matching ScopeOfWork frontmatter. Full contract validity uses the existing ScopeOfWork validator. Unflagged historical calls and explicitly selected legacy/domain contracts remain separate. No routine current setup log/receipt/handoff is required. | DEL-03-01_maintenance-toolkit and DEL-02-01_maintenance-procedures reuse the implemented means and §6.1 evidence; initial formation (§8.1) still requires accepted scope, authorized live setup and authored content; this does not hold unaffected reconciliation work |
@@ -270,10 +270,9 @@ consumer repository, historical execution backlog or frozen product was opened.
 
 [HELP_HUMAN](../../agents/AGENT_HELP_HUMAN.md) already requires attention to
 purpose, changed questions, current commitments and continuity through the
-conversation and authoritative artifacts. [Coordinated knowledge work](../../workflows/coordinated-knowledge-work/WORKFLOW.md)
-examines premises and combined results, diagnoses waiting before adding mechanisms,
-and returns consequential framing choices to the human. These are the existing
-homes to reuse for DEL-04-02_reflective-review; the direction does not evidence a
+conversation and authoritative artifacts, and holds the passages on testing a
+premise, diagnosing waiting before adding mechanisms and when to finish. This is
+the existing home to reuse for DEL-04-02_reflective-review; the direction does not evidence a
 need for another manual, monitoring service or routine review ceremony.
 
 ### 6.1 Repair evidence available for reuse
@@ -364,7 +363,7 @@ checks; structural passes do not determine suitability. PR #1779 is reusable
 supporting evidence, not proof that these localities exist or meet their goals.
 
 The contributor responsible for each local goal owns its contract, Work and needs
-through implementation and repairs. Coordinated-knowledge-work supplies the
+through implementation and repairs. Project-setup's package activation supplies the
 realization/integration method where contributions combine; implementation owners
 reconcile their actual results and verification in the same PR. PKG-04 accounts
 for the practice and formation coverage, not a second copy of everyone's records.
@@ -422,7 +421,7 @@ nor a synthetic fixture establishes that evidence.
   item, reserved operation, release/recovery conditions and enforcement limits.
   Invoke the reconciliation practice owned by DEL-04-01_library-reconciliation
   within carrying changes through; do not clone or separately own that procedure.
-  Reuse coordinated-knowledge-work for realization across contributions and
+  Reuse package activation for realization across contributions and
   DEL-05-01_consumer-use-guide for version/publication/update guidance. PR #1779's
   repaired setup/ScopeOfWork instructions are available inputs, not new required
   builds. Further instruction changes need a demonstrated gap; no workflow per
@@ -589,7 +588,7 @@ nor a synthetic fixture establishes that evidence.
   **SupportsObjectives:** OBJ-001, OBJ-002, OBJ-003, OBJ-004.
 - **Anticipated artifacts:** An applicable maintained reconciliation procedure
   at workflows/bounded-reconciliation/WORKFLOW.md and its existing invocation
-  points in AGENTS, project-setup/package activation and coordinated-knowledge-work;
+  points in AGENTS and project-setup/package activation;
   reuse PR #1779's implemented guidance and change only demonstrated gaps. A
   bounded application produces warranted edits to the affected ScopeOfWork,
   Work and needs/pointers alongside the actual change, with consequential reasoning
@@ -634,8 +633,8 @@ nor a synthetic fixture establishes that evidence.
 - **CoversScopeItems:** SOW-0011, SOW-0014, SOW-0034.
   **SupportsObjectives:** OBJ-001, OBJ-002, OBJ-003, OBJ-004.
 - **Anticipated artifacts:** Reuse and, where warranted, clarify guidance/criteria
-  in agents/AGENT_HELP_HUMAN.md and the relevant existing
-  workflows/coordinated-knowledge-work/WORKFLOW.md passages. Make it usable to
+  in agents/AGENT_HELP_HUMAN.md, including its passages on testing a premise,
+  diagnosing waiting and when to finish. Make it usable to
   notice a changed question, compare local completion with intended use, examine
   the cost and warrant of monitoring, and decide whether to retain the route,
   revise a method or return a commitment/framing choice to the owner. Keep needed
@@ -654,7 +653,7 @@ nor a synthetic fixture establishes that evidence.
   under its preceding basis (R06); proposed guidance cannot authorize itself.
 - **Needed inputs / use conditions:** Use the person's current purpose/steering,
   accepted objectives and affected local goals, concrete experience from the
-  bounded work/reconciliation, and the actual HELP_HUMAN/coordinated-knowledge-work
+  bounded work/reconciliation, and the actual HELP_HUMAN
   basis before proposing changes. A burden, repeated mismatch or changed purpose
   can occasion reflection; no calendar/check-in or exhaustive audit is required.
   During formation, consume the verified Group 1 basis and actual later decisions
@@ -735,7 +734,7 @@ relevance does not grant exclusive ownership or create a finish-to-start gate.
 | Interface | Ownership / use condition |
 |---|---|
 | PKG-02 maintenance route and PKG-04 reconciliation | DEL-02-01_maintenance-procedures invokes the same-PR practice; DEL-04-01_library-reconciliation owns that practice; DEL-04-02_reflective-review supports its examination. SOW-0006/0007 move to PKG-04 to avoid duplicate procedure ownership. Actual content/code corrections remain with the implementation owner, using one shared-file editor. |
-| PKG-04 and coordinated knowledge work | The workflow supplies realization and pre-integration coordination. Its reusable method is not an execution undertaking. PKG-04's practice contribution is carried out through concrete undertakings, bounded briefs and local owners, not a parallel coordinator or assessment stage. |
+| PKG-04 and package activation | Project-setup's package activation supplies realization and pre-integration coordination. That reusable method is not an execution undertaking. PKG-04's practice contribution is carried out through concrete undertakings, bounded briefs and local owners, not a parallel coordinator or assessment stage. |
 | Formation and ongoing self-monitoring | SOW-0011–0014 remain mandatory, accountable to PKG-04, with concrete formation outputs/authority in §8.1. The accepted decomposition and local contracts are inputs to work and reflection; PKG-04 does not centralize or automatically export them. No recursive setup or extra decomposition product. |
 | PKG-04 and PKG-03 | Actual tools and direct usage contracts belong to PKG-03; monitoring uses their truthful, bounded results and human judgment. Reuse the PR #1779 current path/evidence. No self-monitoring application, universal graph or extra helper is implied. |
 | Specific content and general reconciliation | DEL-02-02_shared-meaning-reference owns its bounded reference/publication clarification and F-02; DEL-04-01_library-reconciliation supplies the practice. The same PR carries necessary source edits and evidence; it does not create duplicate reference ownership. |

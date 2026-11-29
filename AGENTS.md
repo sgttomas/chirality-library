@@ -183,10 +183,8 @@ role, workflow and skill bodies are on demand. An assignment refers only to
 repository files and host facts. Scratch space holds evidence, outputs and
 logs, never instructions.
 
-Use `workflows/coordinated-knowledge-work/WORKFLOW.md` when coordinating related
-contributions into a usable result. Other methods are indexed in
-`workflows/index.json`; load only a selected method and the resources needed for
-the stage in hand. Select with `Workflow: <name>` or a source-qualified identity;
+Methods are indexed in `workflows/index.json`; load only a selected method and
+the resources needed for the stage in hand. Select with `Workflow: <name>` or a source-qualified identity;
 retain the selected origin and expose collisions rather than silently switching.
 Before creating or revising a reusable workflow, follow `create-workflow`.
 

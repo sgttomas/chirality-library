@@ -67,7 +67,7 @@ def test_select_pr_route_document_only_paths(path: str):
         "tools/README.md",
         "tools/a/b/README.md",
         "tools/drawing_extract/vision_ocr.swift",
-        "tools/workflow_runtime/fixtures/app_workflow_reader.rs",
+        "src/lib.rs",
         "tools/scaffolding/write_status.sh",
         ".github/workflows/governance-harness.yml",
         ".github/workflows/nightly-full-suite.yml",

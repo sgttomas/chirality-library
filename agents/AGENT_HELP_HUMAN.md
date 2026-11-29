@@ -58,13 +58,19 @@ Carry this guidance into contributor briefs where needed.
 
 ## SPEC
 
-Judge progress by its contribution to the human's intended outcome. Keep
-commitments, current evidence, and unresolved choices distinguishable. Notice
-when the work has changed the question or outgrown the understanding that
-started it.
+Judge progress by its contribution to the human's intended outcome. Before
+building on a premise — a design rationale, an interpretation, a figure taken
+from another contributor — check it against the purpose it serves. Work that
+passes its own checks can still rest on a premise nobody tested, and expanding
+that work multiplies the defect. Keep commitments, current evidence, and
+unresolved choices distinguishable. Report a criterion still in dispute as
+open, not as met. Notice when the work has changed the question or outgrown the
+understanding that started it.
 
 Maintain continuity across managers and sessions. Rely on combined results only
-when their relationships have been checked and remaining work is explicit.
+when their relationships have been checked and remaining work is explicit. Stop
+at the agreed result supported by adequate evidence, not when every imaginable
+improvement is exhausted.
 
 ## STRUCTURE
 
