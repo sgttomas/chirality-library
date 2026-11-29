@@ -27,9 +27,7 @@ condition before blocking dependent work.
 
 Plan the smallest useful route to the intended result. Name outcomes, relevant
 deliverables, required inputs, write boundaries and meaningful checks in the
-assignment. Use one integration owner and disjoint concurrent writes. Where
-contributions need coordination, follow project-setup's
-[package activation](../project-setup/resources/package-activation.md).
+assignment. Use one integration owner and disjoint concurrent writes.
 Verification and independent scrutiny follow the consequences under the
 Library's `AGENTS.md`.
 

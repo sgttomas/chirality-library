@@ -126,7 +126,7 @@ populate the structure. Conditional tooling remains subject to SOW-0033.
 | Deliverable | Bounded production commitment with maintained outputs and evaluative evidence; subsequent maintenance uses that basis without making one task or meeting an everlasting Deliverable. |
 | Undertaking | A purposeful authorized episode that realizes or revises contributions; decomposition and setup are formation undertakings. |
 | Task | A bounded Type 2 assignment within an undertaking; it does not delegate or replace a local goal. |
-| Workflow | A reusable method used by an undertaking. Project-setup's package activation supplies realization/integration practice across contributions; it is not itself an execution undertaking. |
+| Workflow | A reusable method used by an undertaking. For a package-based undertaking, project-setup's package activation supplies realization/integration practice across contributions; it is not itself an execution undertaking. |
 | Self-monitoring and reflection | Bounded comparison of work with purpose, evidence and commitments, and human–Agent 0 examination of whether that comparison, its goals and framing remain useful. Human judgment bounds this examination; no further monitoring hierarchy is required. |
 | Repository-maintained execution | Descriptions and commitments of Root's actual work, maintained using library methods and inspectable as self-monitoring sources. They are not automatically reusable content that consumers inherit; no export of all local records or transfer of Root authority follows. |
 
@@ -363,8 +363,9 @@ checks; structural passes do not determine suitability. PR #1779 is reusable
 supporting evidence, not proof that these localities exist or meet their goals.
 
 The contributor responsible for each local goal owns its contract, Work and needs
-through implementation and repairs. Project-setup's package activation supplies the
-realization/integration method where contributions combine; implementation owners
+through implementation and repairs. For a package-based undertaking, project-setup's
+package activation supplies the realization/integration method where contributions
+combine; implementation owners
 reconcile their actual results and verification in the same PR. PKG-04 accounts
 for the practice and formation coverage, not a second copy of everyone's records.
 Unchanged declarations remain unchanged. For A3, use accepted/set-up scope and an
@@ -421,7 +422,8 @@ nor a synthetic fixture establishes that evidence.
   item, reserved operation, release/recovery conditions and enforcement limits.
   Invoke the reconciliation practice owned by DEL-04-01_library-reconciliation
   within carrying changes through; do not clone or separately own that procedure.
-  Reuse package activation for realization across contributions and
+  Reuse package activation for realization across contributions in a
+  package-based undertaking, and
   DEL-05-01_consumer-use-guide for version/publication/update guidance. PR #1779's
   repaired setup/ScopeOfWork instructions are available inputs, not new required
   builds. Further instruction changes need a demonstrated gap; no workflow per
@@ -734,7 +736,7 @@ relevance does not grant exclusive ownership or create a finish-to-start gate.
 | Interface | Ownership / use condition |
 |---|---|
 | PKG-02 maintenance route and PKG-04 reconciliation | DEL-02-01_maintenance-procedures invokes the same-PR practice; DEL-04-01_library-reconciliation owns that practice; DEL-04-02_reflective-review supports its examination. SOW-0006/0007 move to PKG-04 to avoid duplicate procedure ownership. Actual content/code corrections remain with the implementation owner, using one shared-file editor. |
-| PKG-04 and package activation | Project-setup's package activation supplies realization and pre-integration coordination. That reusable method is not an execution undertaking. PKG-04's practice contribution is carried out through concrete undertakings, bounded briefs and local owners, not a parallel coordinator or assessment stage. |
+| PKG-04 and package activation | For a package-based undertaking, project-setup's package activation supplies realization and pre-integration coordination. That reusable method is not an execution undertaking. PKG-04's practice contribution is carried out through concrete undertakings, bounded briefs and local owners, not a parallel coordinator or assessment stage. |
 | Formation and ongoing self-monitoring | SOW-0011–0014 remain mandatory, accountable to PKG-04, with concrete formation outputs/authority in §8.1. The accepted decomposition and local contracts are inputs to work and reflection; PKG-04 does not centralize or automatically export them. No recursive setup or extra decomposition product. |
 | PKG-04 and PKG-03 | Actual tools and direct usage contracts belong to PKG-03; monitoring uses their truthful, bounded results and human judgment. Reuse the PR #1779 current path/evidence. No self-monitoring application, universal graph or extra helper is implied. |
 | Specific content and general reconciliation | DEL-02-02_shared-meaning-reference owns its bounded reference/publication clarification and F-02; DEL-04-01_library-reconciliation supplies the practice. The same PR carries necessary source edits and evidence; it does not create duplicate reference ownership. |
