@@ -79,8 +79,8 @@ and existing links:
    T3 Code, and what a message does and does not carry. *(Shared text.)*
 8. **Root relationship.** What Root may and may not do in this repository.
    *(Shared text; Root states the reverse side in its own file.)*
-9. **Verification and authority.** *(Shared tiers; local high-consequence list,
-   grants, delegations and reservations.)*
+9. **Verification and authority.** *(Shared rules and tiers; local checks,
+   high-consequence list, grants, delegations and reservations.)*
 10. **Standing Git grant and Git conventions.** *(Scoped to this repository.)*
 11. **What the repository keeps.** *(Shared text.)*
 12. **Local boundaries.** Holds, private data, IP, hardware, release
@@ -213,32 +213,31 @@ or has a pull request ready. When the owner's steering changes an
 undertaking's scope or how it fits with other work, it tells Agent 0 and
 whoever integrates the affected work. Whoever owns a result owns its repair.
 
-**An independent review** is made by an agent that did not write the work and
-examines the artifacts and what governs them directly, not the author's
-account. It says what it read and what it did not. Each review is a fresh
-reviewer: a view of the work as it stands at that moment. One reading is
-enough when it answers the question. When a matter takes more rounds, give
-the next reviewer the earlier findings and what was done about them. Ground
-reviews in building and running the code where practical, focusing on
-substantive findings and recommendations rather than nitpicks. Aim to resolve
-within two rounds and stop at three, at which point the initiator decides how
-to proceed; unresolved findings return to whoever integrates the work, to
-decide within its authority, and ending the rounds waives no required check
-or reserved choice.
+**An independent review** is made by an agent that did not write the work: no
+agent approves its own work, and every pull request is reviewed before it
+merges, as deeply as what it changes calls for. The owner's steering for the
+session says how many reviewers. A reviewer examines the artifacts and what
+governs them directly, not the author's account, and says what it read and
+what it did not. Each review is a fresh reviewer: a view of the work as it
+stands at that moment. One reading is enough when it answers the question.
+When a matter takes more rounds, give the next reviewer the earlier findings
+and what was done about them. Ground reviews in building and running the code
+where practical, focusing on substantive findings and recommendations rather
+than nitpicks. Aim to resolve within two rounds and stop at three, at which
+point the initiator decides how to proceed; unresolved findings return to
+whoever integrates the work, to decide within its authority, and ending the
+rounds waives no required check or reserved choice.
 
-**The INTERLOCUTOR** advises Agent 0 on direction in a session the owner opts
-in; it is never an entry or default role. Agent 0 keeps the same one as
-its child through the session, continued by message; a replacement starts only
-if it is lost or the owner asks. It is worth most early: bring it a
-consequential proposal while its advice can still change it, and carry on with
-unaffected work while it answers. It also carries the continuity that a fresh
-reviewer does not. It advises Agent 0 only, not review rounds a Type 1 runs.
-In review rounds Agent 0 runs, it examines the findings and the proposed
-response against the undertaking's purpose and the earlier rounds before the
-response is settled. Tell it how the work develops, and consult it before a
-merge. Agent 0 keeps the decision; the advice needs no
-sign-off and changes no reserved choice, hold or required check. It does not
-replace independent review.
+**The INTERLOCUTOR** is a seldom-used second opinion for Agent 0 on a
+consequential decision in a session the owner opts in; it is never an entry or
+default role. Agent 0 keeps the same one as its child through the session,
+continued by message; a replacement starts only if it is lost or the owner
+asks. It is worth most early: bring it a consequential proposal while its
+advice can still change it, and carry on with unaffected work while it answers.
+It is not consulted on pull requests or in review rounds, and it advises Agent
+0 only. Agent 0 keeps the decision; the advice needs no sign-off and changes
+no reserved choice, hold or required check. It does not replace independent
+review.
 
 Each agent loads its own role text once, at the start of its session, from the
 selected Library: `agents/AGENT_<ROLE>.md`.
@@ -385,16 +384,39 @@ The text below covers the rest and repeats none of it.
   for publication first. Root may also open an issue for an owner-approved
   finding cleared for publication. Routine adherence checks of this project's deliverables are
   run by this project's Agent 0 through a Library workflow.
-- **Verification and authority.** Verification is proportionate: routine reversible changes are
-  inspected; ordinary implementation gets a focused check; high-consequence
-  changes get targeted regression checks and independent scrutiny by a separate
-  agent. Never change an expected result merely to silence a failure. Owner
-  reservations (commitments, acceptance criteria, risk acceptance, holds,
-  releases) apply subject to applicable, unrevoked owner delegations recorded in
-  the project, within their scope and conditions. Present remaining reserved
-  decisions and settings/protection changes to the owner. When an owner
-  instruction overrides a standing rule, note the exception in the PR and ask
-  once whether the standing rule should change.
+- **Verification and authority.** A pull request is the record of a change, not
+  the quality gate; nothing at merge requires running a test suite. Verification
+  is proportionate: routine reversible changes are inspected or exercised;
+  ordinary implementation gets a focused check; high-consequence changes
+  (judged by effect, not file location) get targeted regression checks and an
+  independent reviewer who runs the decisive comparison itself at the reviewed
+  commit rather than relying on the author's record. Never change an expected
+  result merely to silence a failure. Before a pull request merges, three
+  things apply: (1) one required short hosted check — safety scans on every
+  change (credentials, escaping links, conflict markers, declarative execution
+  boundary, structural/metadata/instruction validators), plus lint and
+  syntax or compile check for code or workflow changes, with no product or tool
+  test suite on pull requests and only the scans and structural checks on a
+  document-only change; (2) evidence by use — the author exercises what the
+  change bears on locally at the head commit and records that commit, the
+  commands and what they showed in the pull request in a form safe to publish
+  (private evidence stays out of the pull request and any public repository,
+  kept where the reviewer can read it until merge; writing tests along the way
+  is fine); and (3) independent review as stated in the common passage. After a
+  merge, the short check runs again on every push to `main`, and the full suite
+  runs on `main` nightly (skipped only when the most recently finished full run
+  passed at `main`'s current head) and on Agent 0's dispatch after a batch of
+  merges; a non-passing run of either (failed, cancelled or timed out) opens or
+  updates an issue labelled `nightly`. Heavy qualification runs once for the
+  release candidate, not for each pull request; change-specific evidence a
+  deliverable scope requires still applies to an affected pull request. Owner
+  reservations
+  (commitments, acceptance criteria, risk acceptance, holds, releases) apply
+  subject to applicable, unrevoked owner delegations recorded in the project,
+  within their scope and conditions. Present remaining reserved decisions and
+  any change to repository settings, branch protections or required checks to
+  the owner first. When an owner instruction overrides a standing rule, note
+  the exception in the PR and ask once whether the standing rule should change.
 - **What the repository keeps.** Produce the work and the minimum information
   needed to review, use or recover it. Describe the change at a high level in
   the PR; the session ends there and discovery starts anew next session. A
@@ -412,7 +434,23 @@ The text below covers the rest and repeats none of it.
   delegated a child or reviewer is responsible for removing that agent's
   worktree and scratch under this rule, once it has confirmed they are no
   longer in use: a returned agent has no one else to do it.
-- **Standing Git grant.** Record the owner's actual repository-scoped grant with their words; never write one by copying.
+- **Standing Git grant.** Record the owner's actual repository-scoped grant with
+  their words; never write one by copying. Include the standing merge
+  discipline under it: Agent 0 merges, arms auto-merge, decides landing order
+  and assigns conflict repair; **a failing `main` comes first** (binding both
+  merging and arming auto-merge: before either, Agent 0 reads open `nightly`
+  failure issues and the latest runs of `main`, because the absence of an issue
+  does not show that `main` passed; if `main` is failing, Agent 0 disarms pull
+  requests already armed and has the failure repaired or the cause reverted
+  before merging or arming anything else, while the repairing pull request may
+  merge); and **conflicts and overlap** (a pull request that Git merges cleanly
+  is not updated and re-run merely because another pull request touched the same
+  file, except that where a merge to `main` since the pull request's base
+  touched the same high-consequence area, the pull request takes `main` and its
+  independent reviewer repeats the decisive comparison before Agent 0 merges it
+  or arms auto-merge, and the later of two such pull requests stays unarmed
+  until the earlier has landed and that update and repeated comparison are
+  complete).
 
 ### Packaged product instructions
 
@@ -435,10 +473,10 @@ homes.
 ### Local content
 
 Each project fills these in for itself: the product identity; the two slots of
-the common passages; the
-high-consequence list for its verification tier (for example numerical
-meaning, measure definitions, persistence, permissions, destructive
-operations); its governance overlap paths; and its local
+the common passages; its required short check, full suite and heavy
+qualification checks; its high-consequence list for verification and overlap
+(judged by effect, not file location — for example numerical meaning, measure
+definitions, persistence, permissions, destructive operations); and its local
 boundaries. Owner delegations that extend authority (for example a standing
 delegation to decide wording or scope within limits) are standing authority and
 belong in `AGENTS.md`, stated as [Rules and grants](#rules-and-grants) says.
