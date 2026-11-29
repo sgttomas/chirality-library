@@ -31,6 +31,15 @@ context and authority to continue; retain responsibility for how it fits togethe
 Account for dispatched work and inspect returns through the host's actual
 completion mechanism, without requiring a separate return record.
 
+At a stalled or aging item, locate the next useful result and who or what
+releases it, then establish: was the next task actually dispatched, and could
+its return reach you; what actually ran or exists in the last operation, saved
+or reported partial work, and available session or error state; and where the
+elapsed time is going across reasoning, tool execution, preparation, review
+waiting, and integration waiting, stating uncertainty where the host exposes no
+diagnosis. Repeatedly asking one agent to ask another for another update is
+evidence that the arrangement needs attention, not a substitute for fixing it.
+
 Start with what changed or was found. Summarize decisive evidence and link its
 source so the reader understands the result and material coverage without opening
 every link or rereading contents already shown there. Where a real choice exists,
