@@ -3209,7 +3209,8 @@
         "WORKFLOW.md",
         "execution.json",
         "resources/contract.md",
-        "resources/method.md"
+        "resources/method.md",
+        "resources/product-structure.md"
       ],
       "navigation": {
         "category": "core",

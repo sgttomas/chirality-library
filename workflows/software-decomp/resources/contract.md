@@ -60,7 +60,10 @@ Before checkpoint groups 2 and 3, check the registers with
 `ContextBudgetQA.csv` independently of dependency storage or locality layout;
 `--list-checks` lists the scope/objective/context checks).
 Findings route repair or are presented as exceptions; they do not add a
-checkpoint.
+checkpoint. The validator does not read the Product Structure, the Interface
+Register or Allocation. Check those by reading, against [Validity](#validity);
+the three conditions that most need it are one steward for each Module, one
+definer for each Interface, and a treatment for each contended Module.
 
 The accepted package is consumed downstream by `project-setup`, then by
 `scope-of-work` with `MODE=INIT` for each deliverable's production contract.
@@ -76,6 +79,12 @@ inputs to the consumer's later local authoring, not producer commitments or a
 complete execution network. Do not expand a general interface into every
 producer/consumer pair or merge distinct uses because endpoints match.
 
+The Interface Register is not a dependency network. It lists what each
+Module publishes, under its provider, and names no consuming Deliverable. A
+Module's `DependsOn` orders the parts of the product and creates no need
+between Deliverables. Allocation says where work lands; setup turns its
+treatments into needs.
+
 After scope exists, `project-setup` uses `dependency-extract` to author actual
 needs in each consumer's `deliverable.yaml` from scope and sources. Reverse links and undertaking-specific graphs are derived on demand.
 Do not create an authoritative dependency graph or dependency CSV/Markdown
@@ -88,9 +97,9 @@ remain with their actual authorities.
 ## Non-negotiable invariants
 
 - **Human-validated scope.** The agent prepares proposals and checks before
-  three grouped human checkpoints: (1) basis, normalized scope, vocabulary, and
-  objectives; (2) proposed Packages and Deliverables with coverage findings and
-  exceptions; and (3) the audited final decomposition for downstream use.
+  three grouped human checkpoints: (1) basis, normalized scope, vocabulary,
+  objectives, and structure signals; (2) proposed Packages and Deliverables
+  with the product structure, coverage findings and exceptions; and (3) the audited final decomposition for downstream use.
   Internal analysis and repair evidence does not add prompts.
   For a small, reversible undertaking the human may choose to decide all three
   groups in one sitting; the independent audit still precedes the decision
@@ -102,18 +111,24 @@ remain with their actual authorities.
   snapshot rather than mutable working files alone (except in a combined
   review sitting, where snapshots are written in order after the decision).
 - **No invention.** Do not create scope items, objectives, packages, deliverables, or artifacts beyond what the user’s intent supports. If unknown, mark `TBD` and surface as an open issue.
+- **Two breakdowns.** Packages and Deliverables divide the work; Modules divide the product; Allocation relates them. A Module or an Interface is a design proposal, accepted by the human at checkpoint group 2. It is not scope and justifies no Scope Item.
+- **The product structure is not a Deliverable.** No Deliverable has the Product Structure, the Interface Register or Allocation as its output, and none can be deferred as one. They are part of the accepted decomposition and are carried to setup as structure the project keeps.
+- **One steward, one definer, one implementation.** Every Module has exactly one steward Package. Every Interface has exactly one definer. Each responsibility has one Module; a second implementation kept on purpose is recorded with its parity check and its end condition.
 - **Packages are flat.** Do not create sub-packages.
 - **No overlap / no gaps at the package level.** Every SSOW scope item, whether `IN`, `OUT` or `TBD`, must be assigned to exactly one Package as its accountable home (forced decision if ambiguous; human resolves at checkpoint group 2). Only IN items map to Deliverables; an OUT or TBD item keeps its Package home and `SourceRef` for traceability and needs no production mapping.
-- **Deliverables are the smallest unit.** There is no task sub-level inside a deliverable. Therefore deliverables MUST be sized to be executable by a Type 2 specialist with bounded context.
+- **Deliverables are the smallest unit.** There is no task sub-level inside a deliverable. Therefore deliverables MUST be sized to be executable by a Type 2 specialist with bounded context. A Module is not a unit of production: work is assigned by Deliverable, and a Deliverable may land in several Modules.
 - **Stable identifiers.** Once assigned, IDs must remain stable across revisions unless the human explicitly requests renumbering.
 - **Identifier format.**
   - Packages: `PKG-XX` (two digits, zero-padded)
   - Deliverables: `DEL-XX-YY` (two digits for package, two digits within package)
   - Scope Items: `SOW-NNN`
   - Objectives: `OBJ-NNN`
+  - Modules: `MOD-NN`
+  - Interfaces: `IF-NN`
   - Identifiers use hyphen separators (`DEL-01-01`, not `DEL-01.01`). `tools/validation/validate_id_format.sh` also accepts `SOW-` with four digits and an optional lowercase letter; that acceptance does not establish conformance, so check against the patterns above.
   - If other instruction sets or legacy materials require a different width (e.g., `PKG-XXX`), the agent MUST surface the mismatch as a contradiction and request a human ruling before proceeding.
-  - Check ID format and coupling against these patterns (the register validator above reads deliverable folders as `DEL-\d{2}-\d{2}`). `tools/validation/validate_id_format.sh` accepts these forms (and 3-digit widths, so it does not flag `PKG-001` or enforce the 2-digit width; check the width against the patterns above); a rejection of a conforming ID by any checker is a tool defect to report, not a decomposition finding.
+  - `tools/validation/validate_id_format.sh` knows the Package, Deliverable, Scope Item and Objective types only. It rejects `MOD` and `IF` as unknown types; that is the tool's present limit and neither a tool defect nor a decomposition finding. Check `MOD-NN` and `IF-NN` by reading.
+  - Check ID format and coupling against these patterns (the register validator above reads deliverable folders as `DEL-\d{2}-\d{2}`). `tools/validation/validate_id_format.sh` accepts the Package, Deliverable, Scope Item and Objective forms (and 3-digit widths, so it does not flag `PKG-001` or enforce the 2-digit width; check the width against the patterns above); a rejection of a conforming ID by any checker is a tool defect to report, not a decomposition finding.
 - **Deterministic DeliverableID ↔ PackageID coupling.**
   - The first `XX` in `DEL-XX-YY` MUST equal the package numeric portion.
   - The `YY` is a sequential counter unique within that package (`01`, `02`, …).
@@ -134,7 +149,13 @@ remain with their actual authorities.
 - **Objective**: a success condition derived from SSOW and satisfied through deliverables (best-effort mapping).
 - **Context Envelope**: a size classification used to ensure a deliverable is agent-executable (see the ContextEnvelope rubric under [Artifacts and schemas](#artifacts-and-schemas)).
 - **Thin end-to-end path**: the narrowest route through the proposed deliverables that exercises the combined result. It may cross packages and is not a package or a phase.
-- **Coupled core**: deliverables whose shared interfaces are still being decided together, so that none can be examined with the others held still. They keep separate IDs and contracts and share one integration owner and one check.
+- **Coupled core**: deliverables whose shared interfaces are still being decided together, so that none can be examined with the others held still. They keep separate IDs and contracts and share one integration owner and one check. The lower-case "interfaces" here keeps its ordinary sense; once settled they may be recorded as Interfaces.
+- **Module**: a part of the product that hides something able to change without the rest changing: a design decision, or the carrying of calls across a process, runtime or trust boundary. It is not a unit of work.
+- **Interface** (capitalised): an entry of the Interface Register: what a Module publishes, such as a call surface, a stored format, a command line, a protocol or an extension point.
+- **Extension point**: an Interface through which a Deliverable adds a part of its own to a Module, in files only it writes.
+- **Steward**: the Package that answers for what a Module's Interfaces say must hold. It is not the Module's only author, and it adds no reviewer: the project's own review examines a change to an Interface against it.
+- **Allocation**: the Modules each Deliverable's work lands in, and whether it defines, adds, changes or removes there. Using a Module is not landing in it.
+- **Contended Module**: a Module that more than one Deliverable changes or removes from; that more than one Deliverable adds to with no extension point for what they add; or that a Deliverable of a Package not its steward does anything to other than add through an extension point.
 
 ---
 
@@ -191,6 +212,7 @@ A decomposition is complete when:
 | Coverage & Telemetry present | Summary metrics and open issue taxonomy exist |
 | Vocabulary Map present | Canonical terms ↔ synonyms table exists |
 | Context Budget QA present | Every deliverable has `ContextEnvelope`; `XL` items are split or explicitly accepted as open issues |
+| Product structure stated | For a decomposition begun under this text: the Product Structure, Interface Register and Allocation sections exist in the full form or in a proportionate form the method allows, and say which; every Module has its fields; every Interface the method requires has one `DefinedBy` (`TBD` allowed and listed as an open issue); every Deliverable names the Modules it lands in, or `none`. A product of one Module still lists its public contracts and stored formats and omits only Allocation |
 | Examination stated | For a decomposition begun under this text: the Examination and Integrated Path section exists; every deliverable has an expected examination or `TBD`; every objective has a check and a carrier, or `TBD`; the thin end-to-end path is named or stated absent; every `TBD`, and every deliverable with no inexpensive examination, is listed as an open issue |
 
 ### Consistency requirements
@@ -205,6 +227,12 @@ A decomposition is consistent when:
 | Terminology consistent | Canonical terms are used consistently; synonyms are mapped |
 | Decisions explicit | Non-trivial choices are recorded and referencable |
 | Agent-executable deliverables | Deliverables are sized to be completed by a Type 2 specialist within bounded context; items that cannot be are flagged and gated |
+| One steward | Every Module has exactly one steward Package; for an `external` Module it answers for the pinned revision only |
+| One-way dependencies | The Modules can be listed so that each depends only on earlier ones; a cycle, or a present dependency against the order, is an open issue or a recorded departure |
+| One definer and a builder | Every Interface has exactly one definer, and at least one Deliverable lands in every Module not yet built, whether `proposed` or `accepted`; an `exists` or `external` Module that nothing lands in is an untouched dependency and no issue |
+| Contended Modules treated | Every contended Module has a treatment the method allows, chosen at checkpoint group 2, unless the undertaking is declared worked one Deliverable at a time |
+| One implementation | No two Modules have the same responsibility; a second implementation kept on purpose names its parity check and its end condition |
+| Interfaces by provider | Every Interface is listed under one provider Module and names no consuming Deliverable |
 
 ### Package-role requirements
 
@@ -230,6 +258,12 @@ A decomposition declares its package roles when:
 | Missing scope ledger / telemetry | Prevents machine-checkable coverage and iteration quality |
 | No stable IDs | Prevents tracking and comparison across revisions |
 | Undeclared package roles | Downstream agents cannot tell authoritative surfaces from derived ones |
+| The product structure as a Deliverable | It is what the Deliverables are allocated against; made a Deliverable, it can be deferred while the work it should have shaped goes ahead |
+| A Module as a unit of work | Work is assigned by Deliverable; a Module assigned as work turns a capability into slices no one can examine end to end |
+| A contended Module with no treatment | The Deliverables concerned write the same code and cannot be worked together |
+| An Interface with two definers | Two Deliverables each build their own version of one contract |
+| A forwarding wrapper as a Module | A part that only forwards within one process hides nothing; a part that carries calls across a process, runtime or trust boundary is a Module |
+| Deliverable pairs in the Interface Register | It becomes a second dependency network beside the local needs |
 | Monolithic main document embedding heavy companion truth | Inflates the working surface, makes narrow diffs harder and invites disagreement with the companion registers |
 
 ## Artifacts and schemas
@@ -282,6 +316,35 @@ Minimum fields:
 - `M` (Medium): single subsystem; ≤ ~15 files touched; one cohesive feature slice; clear acceptance tests.
 - `L` (Large): still single package/domain, but may involve multiple components within that domain; SHOULD be split if possible.
 - `XL` (Too large): cross-domain or broad refactor; MUST be split, or explicitly accepted as an exception at checkpoint group 2 and carried into the final audit.
+
+"Subsystem" here means a Module. The envelope measures how much a Type 2
+specialist must hold to do the work. It does not measure collision, which
+Allocation reports: a capability that adds a part to several Modules through
+their extension points is not thereby larger, and is not the cross-domain
+"god deliverable" of the anti-patterns.
+
+#### Module (part of the product)
+- `ModuleID` (stable; `MOD-NN`)
+- `Name`
+- `Responsibility` (what it does for the product, in one sentence)
+- `Hides` (what can change without the rest changing)
+- `StewardPackageID` (exactly one; for an `external` Module, the Package that answers for the pinned revision and for changing it)
+- `DependsOn` (ModuleIDs; empty for a Module that depends on none)
+- `Runtime` (the process or runtime it runs in, where the product has more than one)
+- `Standing`: `proposed` (under preparation), `accepted` (accepted at checkpoint group 2, not yet built), `exists` (accepted and already part of the product), `external` (the product depends on it and another project owns it; its Interface is defined by the pinned revision or specification), or `retiring` (a Deliverable removes it)
+- `Locations` (its code locations, as directory, package or crate roots and never file by file; `TBD` until setup settles them)
+- `Notes`
+
+#### Interface (what a Module publishes)
+- `InterfaceID` (stable; `IF-NN`)
+- `ProviderModuleID` (exactly one)
+- `Kind` (`in-process | process | stored format | command line | network | cross-repository | extension point`; a kind the list lacks is added in the Vocabulary Map)
+- `Offers` (what a caller or reader gets)
+- `MustHold` (what stays true across it)
+- `DefinedBy` (exactly one definer: the DeliverableID that will define it, an existing schema, contract file or document, or an external specification or pinned revision; name the Deliverable wherever it is known, and keep `TBD` for what is really unknown)
+- `ChangeRule`: `free` (the provider and its callers inside the product change together), `versioned` (it carries a version and earlier versions stay readable), `in step` (it follows an external specification or a named counterpart and changes only with it), `frozen` (it does not change once records depend on it), or `provisional` (a preliminary form in use under a hold, with the Deliverable that reconciles it named)
+- `Standing` (`proposed | accepted | exists | retiring`, as for a Module; an Interface of an `external` Module is `exists`)
+- `Notes`
 
 #### Artifact (software-aware)
 Artifacts are anticipated tangible outputs. They MAY be listed plainly or structured.
@@ -342,6 +405,10 @@ Minimum fields:
 - `ScopeItemsWithoutDeliverableMapping` (IN items)
 - `UnmappedObjectives`
 - `ContextEnvelopeCounts` (S/M/L/XL)
+- `ModuleCount` and `InterfaceCount`
+- `ModulesWithoutSteward` and `InterfacesWithoutOneDefiner` (IDs; each must be empty for acceptance or be a listed open issue the human has decided)
+- `ContendedModules` (each ModuleID with the Deliverables that make it contended, the count of Deliverables and of Packages that land in it, and its treatment)
+- `ContendedModulesWithoutTreatment` (must be empty for acceptance; an accepted cost is a treatment)
 - `OpenIssuesByType` (counts + IDs)
 - `Revision` + date
 
@@ -380,6 +447,40 @@ package role and a one-line description, so that a later agent can tell which
 surfaces are authoritative and which are derived. `Companion_Inventory.csv`
 may back this section. A package with no companion files says so in one line.
 
+#### 11) Product Structure
+A section of the main document, required of a decomposition begun under this
+text. An earlier accepted decomposition remains valid without it, including
+when it is later amended, and its project may add this section and the next
+two by its own decision without a scope change. Minimum content: one row per
+Module with the Module fields above, listed in dependency order, and one line
+for each recorded departure from that order. A product of one Module states
+that in one line. A structure carried by reference names the accepted
+structure it refers to, held in this repository, and lists only the Modules
+this undertaking defines, changes or removes. The section says which
+proportionate form was used and why.
+
+#### 12) Interface Register
+A section of the main document, required on the same terms. Minimum content:
+one row per Interface with the Interface fields above, grouped under its
+provider Module, for the Interfaces the method requires. It names no
+consuming Deliverable.
+
+#### 13) Allocation
+A section of the main document, required on the same terms and omitted for a
+product of one Module. Minimum content:
+
+- per Deliverable: `DeliverableID` and the ModuleIDs its work lands in, or
+  `none`, each marked `defines`, `adds`, `changes` or `removes`. Deliverables
+  of one Package that only add to Modules that Package stewards may share one
+  row;
+- per contended Module, and per shared thing outside the product structure
+  that many Deliverables edit: the Deliverables concerned and its treatment,
+  or one line stating that the undertaking is worked one Deliverable at a
+  time.
+
+Allocation says where work lands. It is not a dependency record: what a
+Deliverable relies on is a need, authored at setup.
+
 ---
 
 ### Deliverable type taxonomy (software-oriented; suggestive, not mandatory)
@@ -397,5 +498,7 @@ Use these values (or project-specific equivalents) to keep deliverable types leg
 - `OBSERVABILITY` — logging/metrics/tracing additions for a bounded surface
 - `SECURITY_CONTROL` — authn/authz, secrets, hardening, policy enforcement
 - `DOC_UPDATE` — developer/user documentation update
+- `CAPABILITY_SLICE` — one capability delivered end to end, landing in the Modules it needs
+- `EXTENSION_POINT` — the Interface through which later Deliverables add to a Module without changing it
 
 Rule: if the SOW explicitly requires a different type naming scheme, adopt it and record in the Vocabulary Map.
