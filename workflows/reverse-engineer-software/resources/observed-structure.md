@@ -6,17 +6,18 @@ for `software-decomp` group 1.
 
 **When to skip or bound.** Where the reference project already carries an
 accepted `PRODUCT_STRUCTURE.md` that the successor expects to carry by
-reference (such as a copied repository), skip the deep reads and run only two
-cheap mechanical checks at the accepted Module boundaries (noting that one
-Module may span several build roots or occupy a directory within one root):
-the file's `Locations` against the build-declared roots and directory layout,
-and its `DependsOn` against the build dependency graph (and intra-root imports
-where Modules share a root). Audit the file in full only when either check
-disagrees, when the human asks, or when the successor does not expect to carry
-it by reference. For a successor basis, run the map across the product; for a
-bounded reference account, limit the map and reconciliation to the parts inside
-the brief's bound and their edges to the rest, stating what was left outside
-scope.
+reference (such as a copied repository), skip the full map and deep reads and
+run only two cheap mechanical checks at the accepted Module boundaries (noting
+that one Module may span several build roots or occupy a directory within one
+root): the file's `Locations` against the build-declared roots and directory
+layout, and its `DependsOn` against the build dependency graph (and intra-root
+imports where Modules share a root). Otherwise—when either check disagrees,
+when the human asks, or when the successor does not expect to carry an
+accepted `PRODUCT_STRUCTURE.md` by reference—run the map across the product
+for a successor basis (and audit any existing `PRODUCT_STRUCTURE.md` in full);
+for a bounded reference account, limit the map and reconciliation to the parts
+inside the brief's bound and their edges to the rest, stating what was left
+outside scope.
 
 This account records what exists at one named revision. It is **not accepted
 scope**, carries no `Standing` (which belongs to `software-decomp`), assigns
