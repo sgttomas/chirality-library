@@ -685,12 +685,11 @@ def test_should_run_pass_then_non_passing_on_same_head_reruns(bad_conclusion: st
     )
     assert decision["run"] is True
     assert decision["matched_run_id"] == 20
-    assert not any("/runs/10/jobs" in c["url"] for c in transport.calls)
 
 
 def test_should_run_failure_then_pass_skips_on_same_head():
     sha = "a" * 40
-    client, transport = make_runs_and_jobs_client(
+    client, _ = make_runs_and_jobs_client(
         {
             RUNS_PAGE_1: (
                 [
@@ -721,7 +720,62 @@ def test_should_run_failure_then_pass_skips_on_same_head():
     )
     assert decision["run"] is False
     assert decision["matched_run_id"] == 21
-    assert not any("/runs/20/jobs" in c["url"] for c in transport.calls)
+
+
+def test_should_run_rerun_attempt_gt_1_never_skips():
+    """R3 regression: rerunning a scheduled run (run_attempt > 1) must always execute the suite."""
+    def fail_if_called(*args: Any):
+        raise AssertionError("rerun attempt > 1 should run without querying prior runs")
+
+    client = nightly_ci.GitHubClient(token="tok", transport=FakeTransport(fail_if_called))
+    decision = nightly_ci.should_run_nightly(
+        client,
+        repo="org/repo",
+        workflow="nightly-full-suite.yml",
+        branch="main",
+        head_sha="a" * 40,
+        event="schedule",
+        current_run_id="500",
+        current_run_attempt="2",
+    )
+    assert decision["run"] is True
+    assert "rerun attempt" in decision["reason"]
+
+
+def test_should_run_lagging_updated_at_does_not_prune_tied_failed_job_at_same_head():
+    """R3 regression: a same-head run with earlier updated_at but tied job completed_at must not be pruned."""
+    sha = "a" * 40
+    client, _ = make_runs_and_jobs_client(
+        {
+            RUNS_PAGE_1: (
+                [
+                    make_run(200, sha, "success", updated_at="2026-11-28T12:00:00Z"),
+                    make_run(100, sha, "failure", updated_at="2026-11-28T11:55:00Z"),
+                ],
+                None,
+            )
+        },
+        {
+            200: [
+                {"name": "check-needed", "conclusion": "success", "completed_at": "2026-11-28T11:50:00Z"},
+                {"name": "full-suite", "conclusion": "success", "completed_at": "2026-11-28T12:00:00Z"},
+            ],
+            100: [
+                {"name": "check-needed", "conclusion": "success", "completed_at": "2026-11-28T11:50:00Z"},
+                {"name": "full-suite", "conclusion": "failure", "completed_at": "2026-11-28T12:00:00Z"},
+            ],
+        },
+    )
+    decision = nightly_ci.should_run_nightly(
+        client,
+        repo="org/repo",
+        workflow="nightly-full-suite.yml",
+        branch="main",
+        head_sha=sha,
+        event="schedule",
+    )
+    assert decision["run"] is True
+    assert decision["matched_run_id"] == 100
 
 
 def test_should_run_new_head_runs_full_suite():
@@ -956,6 +1010,30 @@ def test_fetch_non_passing_jobs_uses_attempt_endpoint_and_falls_back_on_api_erro
     # HTTP 503 on jobs lookup must fall back cleanly instead of blocking issue reporting.
     assert nightly_ci.fetch_non_passing_jobs(
         client, repo="org/repo", run_id=103, run_attempt=1, run_conclusion="cancelled"
+    ) == {"workflow_run": "cancelled"}
+
+
+def test_default_transport_normalizes_incomplete_read_and_reporter_falls_back(monkeypatch):
+    """R3 regression: truncated HTTP response (IncompleteRead) becomes GitHubAPIError and falls back."""
+    import http.client
+
+    class TruncatedResponse:
+        status = 200
+        headers: dict[str, str] = {}
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, exc_type, exc, tb):
+            return False
+
+        def read(self):
+            raise http.client.IncompleteRead(b'{"jobs": [')
+
+    monkeypatch.setattr(nightly_ci.urllib.request, "urlopen", lambda req, timeout: TruncatedResponse())
+    client = nightly_ci.GitHubClient(token="tok")
+    assert nightly_ci.fetch_non_passing_jobs(
+        client, repo="org/repo", run_id=104, run_attempt=1, run_conclusion="cancelled"
     ) == {"workflow_run": "cancelled"}
 
 

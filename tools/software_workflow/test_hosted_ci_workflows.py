@@ -142,6 +142,7 @@ def test_nightly_full_suite_jobs_and_contracts():
     assert "nightly_ci.py should-run" in decide_step["run"]
     assert "--workflow nightly-full-suite.yml" in decide_step["run"]
     assert "--branch main" in decide_step["run"]
+    assert "--run-attempt" in decide_step["run"]
     assert "grep -Eq '^run=(true|false)$'" in decide_step["run"]
 
     full_suite = jobs["full-suite"]

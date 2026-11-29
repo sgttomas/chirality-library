@@ -11,6 +11,7 @@ injection for offline unit testing.
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import os
 import re
@@ -69,10 +70,13 @@ def _default_transport(
             resp_headers = {k.lower(): v for k, v in resp.headers.items()}
             return HTTPResponse(status=resp.status, headers=resp_headers, body=resp.read())
     except urllib.error.HTTPError as exc:
-        err_body = exc.read() if exc.fp is not None else b""
+        try:
+            err_body = exc.read() if exc.fp is not None else b""
+        except (http.client.HTTPException, OSError) as read_exc:
+            raise GitHubAPIError(f"error reading error body for {method} {url}: {read_exc}") from read_exc
         resp_headers = {k.lower(): v for k, v in exc.headers.items()} if exc.headers else {}
         return HTTPResponse(status=exc.code, headers=resp_headers, body=err_body)
-    except urllib.error.URLError as exc:
+    except (urllib.error.URLError, http.client.HTTPException, OSError) as exc:
         raise GitHubAPIError(f"transport error for {method} {url}: {exc}") from exc
 
 
@@ -261,13 +265,15 @@ def should_run_nightly(
     head_sha: str,
     event: str,
     current_run_id: str | int | None = None,
+    current_run_attempt: str | int | None = None,
     job_name: str = DEFAULT_FULL_SUITE_JOB,
     check_job_name: str = DEFAULT_CHECK_JOB,
 ) -> dict[str, Any]:
     """Return decision dict with `run` (bool) and diagnostic fields.
 
     Skips (`run=False`) ONLY when:
-    - `event == 'schedule'`, AND
+    - `event == 'schedule'` and `current_run_attempt <= 1` (a rerun of an
+      earlier scheduled run never skips), AND
     - completion ordering across completed non-skipped runs is unambiguous (no
       competing non-skipped run lacks a completion timestamp), AND
     - every non-skipped run at the latest completion timestamp (ordered by
@@ -276,9 +282,9 @@ def should_run_nightly(
       `head_sha` and passed (`run.conclusion == 'success'` and
       `full-suite.conclusion == 'success'`).
 
-    Any dispatch event, missing/mismatched head, cancelled/failed/timed-out
-    latest run, ambiguous/tied completion evidence, or API/payload error fails
-    open to `run=True`.
+    Any dispatch event, rerun (`run_attempt > 1`), missing/mismatched head,
+    cancelled/failed/timed-out latest run, ambiguous/tied completion evidence,
+    or API/payload error fails open to `run=True`.
     """
     if event != "schedule":
         return {
@@ -290,6 +296,19 @@ def should_run_nightly(
             "matched_conclusion": None,
             "matched_job_conclusion": None,
         }
+
+    if current_run_attempt is not None and str(current_run_attempt).strip() != "":
+        attempt_num = _as_int(current_run_attempt, 0)
+        if attempt_num != 1:
+            return {
+                "run": True,
+                "reason": f"rerun attempt ({current_run_attempt}) always runs full suite",
+                "head_sha": head_sha,
+                "matched_run_id": None,
+                "matched_head_sha": None,
+                "matched_conclusion": None,
+                "matched_job_conclusion": None,
+            }
 
     if not head_sha:
         return {
@@ -357,9 +376,11 @@ def should_run_nightly(
 
         for run in known_updated:
             prelim_ts = _prelim_completion_time(run)
-            # Only prune runs whose `updated_at` is strictly earlier than the
-            # confirmed latest completion timestamp; ties are always inspected.
-            if latest_ts is not None and prelim_ts < latest_ts:
+            # Never prune runs at `head_sha` (a run whose job completed_at equals
+            # or exceeds latest_ts even if updated_at lagged must still be inspected).
+            # Prune earlier-head runs only once their updated_at is strictly earlier
+            # than the confirmed latest completion timestamp.
+            if latest_ts is not None and run.get("head_sha") != head_sha and prelim_ts < latest_ts:
                 break
             inspect_run(run)
 
@@ -663,6 +684,7 @@ def main(argv: list[str] | None = None) -> int:
     sr.add_argument("--head-sha", required=True, help="current HEAD SHA")
     sr.add_argument("--event", required=True, help="GitHub event name (schedule or workflow_dispatch)")
     sr.add_argument("--current-run-id", default=None, help="current workflow run id to exclude")
+    sr.add_argument("--run-attempt", default=None, help="current workflow run attempt (>1 always runs)")
     sr.add_argument("--job-name", default=DEFAULT_FULL_SUITE_JOB, help="full-suite job name")
     sr.add_argument("--check-job-name", default=DEFAULT_CHECK_JOB, help="decision job name")
     sr.add_argument("--api-base", default=os.environ.get("GITHUB_API_URL", DEFAULT_API_BASE))
@@ -695,6 +717,7 @@ def main(argv: list[str] | None = None) -> int:
             head_sha=args.head_sha,
             event=args.event,
             current_run_id=args.current_run_id,
+            current_run_attempt=args.run_attempt,
             job_name=args.job_name,
             check_job_name=args.check_job_name,
         )

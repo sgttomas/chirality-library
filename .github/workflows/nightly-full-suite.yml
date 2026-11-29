@@ -39,6 +39,7 @@ jobs:
           HEAD_SHA: ${{ github.sha }}
           EVENT_NAME: ${{ github.event_name }}
           CURRENT_RUN_ID: ${{ github.run_id }}
+          CURRENT_RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
           set -euo pipefail
           python3 tools/software_workflow/nightly_ci.py should-run \
@@ -47,7 +48,8 @@ jobs:
             --branch main \
             --head-sha "$HEAD_SHA" \
             --event "$EVENT_NAME" \
-            --current-run-id "$CURRENT_RUN_ID"
+            --current-run-id "$CURRENT_RUN_ID" \
+            --run-attempt "$CURRENT_RUN_ATTEMPT"
           grep -Eq '^run=(true|false)$' "${GITHUB_OUTPUT}"
 
   full-suite:
