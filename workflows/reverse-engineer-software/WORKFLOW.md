@@ -93,6 +93,14 @@ rationale and supersession; and comparison to develop a coherent account.
 Use these views as needed. Existing deliverable boundaries and IDs help locate
 evidence; they need not become the successor's decomposition.
 
+When inspecting a codebase or running product, recover its observed structure
+using [the observed-structure guide](resources/observed-structure.md) (applying
+its skip and bounding rules for a bounded reference account or a carried
+`PRODUCT_STRUCTURE.md`). Keep the account tied to one named revision and
+distinct from successor design: it assigns no successor identifiers and no
+`Standing`, and where the map runs, reconciles external entry points against
+connected activities so capabilities are not silently omitted.
+
 Compare both directions: what became of an intended capability, and what
 intention or circumstance explains a consequential implemented behaviour?
 Distinguish accepted requirements, described designs, observed execution, test
@@ -261,7 +269,18 @@ or qualified acceptance, identify the accepted portions and shared constraints;
 do not pass an unaccepted remainder to decomposition as accepted scope. The
 handoff to decomposition names the PRD identity (path, content hash, revision
 where versioned, and included set), the separate decision record, and the accepted-portions
-list with shared constraints and open work. Preserve the prior basis; changed
+list with shared constraints and open work. Where an observed-structure account
+was produced and a cleared standalone copy sits in the successor's
+repository, name it in the handoff as supporting material (bound by
+successor-local path, content hash and reference revision); where no cleared
+copy can travel into the successor's repository, record the resulting evidence
+gap in the successor handoff and keep the source locator where the reviewer
+can read it. Include any cleared reference-twin basis and recommendations in
+the handoff whether or not the full account travels. Only constraints written
+into the accepted PRD bind the
+successor; the account itself is never an accepted structure to carry by
+reference, and `Standing`, `MOD-NN` / `IF-NN` identities, stewardship and
+`Allocation` remain `software-decomp`'s at checkpoint group 2. Preserve the prior basis; changed
 content needs affected examination and applicable acceptance. Source preservation, acceptance
 of a reference account, and acceptance of successor requirements are distinct.
 
