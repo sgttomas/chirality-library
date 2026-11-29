@@ -133,32 +133,31 @@ or has a pull request ready. When the owner's steering changes an
 undertaking's scope or how it fits with other work, it tells Agent 0 and
 whoever integrates the affected work. Whoever owns a result owns its repair.
 
-**An independent review** is made by an agent that did not write the work and
-examines the artifacts and what governs them directly, not the author's
-account. It says what it read and what it did not. Each review is a fresh
-reviewer: a view of the work as it stands at that moment. One reading is
-enough when it answers the question. When a matter takes more rounds, give
-the next reviewer the earlier findings and what was done about them. Ground
-reviews in building and running the code where practical, focusing on
-substantive findings and recommendations rather than nitpicks. Aim to resolve
-within two rounds and stop at three, at which point the initiator decides how
-to proceed; unresolved findings return to whoever integrates the work, to
-decide within its authority, and ending the rounds waives no required check
-or reserved choice.
+**An independent review** is made by an agent that did not write the work: no
+agent approves its own work, and every pull request is reviewed before it
+merges, as deeply as what it changes calls for. The owner's steering for the
+session says how many reviewers. A reviewer examines the artifacts and what
+governs them directly, not the author's account, and says what it read and
+what it did not. Each review is a fresh reviewer: a view of the work as it
+stands at that moment. One reading is enough when it answers the question.
+When a matter takes more rounds, give the next reviewer the earlier findings
+and what was done about them. Ground reviews in building and running the code
+where practical, focusing on substantive findings and recommendations rather
+than nitpicks. Aim to resolve within two rounds and stop at three, at which
+point the initiator decides how to proceed; unresolved findings return to
+whoever integrates the work, to decide within its authority, and ending the
+rounds waives no required check or reserved choice.
 
-**The INTERLOCUTOR** advises Agent 0 on direction in a session the owner opts
-in; it is never an entry or default role. Agent 0 keeps the same one as
-its child through the session, continued by message; a replacement starts only
-if it is lost or the owner asks. It is worth most early: bring it a
-consequential proposal while its advice can still change it, and carry on with
-unaffected work while it answers. It also carries the continuity that a fresh
-reviewer does not. It advises Agent 0 only, not review rounds a Type 1 runs.
-In review rounds Agent 0 runs, it examines the findings and the proposed
-response against the undertaking's purpose and the earlier rounds before the
-response is settled. Tell it how the work develops, and consult it before a
-merge. Agent 0 keeps the decision; the advice needs no
-sign-off and changes no reserved choice, hold or required check. It does not
-replace independent review.
+**The INTERLOCUTOR** is a seldom-used second opinion for Agent 0 on a
+consequential decision in a session the owner opts in; it is never an entry or
+default role. Agent 0 keeps the same one as its child through the session,
+continued by message; a replacement starts only if it is lost or the owner
+asks. It is worth most early: bring it a consequential proposal while its
+advice can still change it, and carry on with unaffected work while it answers.
+It is not consulted on pull requests or in review rounds, and it advises Agent
+0 only. Agent 0 keeps the decision; the advice needs no sign-off and changes
+no reserved choice, hold or required check. It does not replace independent
+review.
 
 Each agent loads its own role text once, at the start of its session, from the
 selected Library: `agents/AGENT_<ROLE>.md`.
@@ -287,25 +286,80 @@ the work, recovery notes or handoff chains.
 
 ## Verification and authority
 
+A pull request is the record of a change, not the quality gate; nothing at
+merge requires running a test suite. Verification stays proportionate to
+consequence, and content, executable behaviour and consumer-interface claims
+stay apart:
+
 - Routine, reversible changes: inspect or exercise the result.
 - Ordinary implementation: run a focused check.
-- Numerical meaning, persistence, permissions or destructive operations: use
-  targeted regression checks and independent scrutiny by a separate agent.
-- Releases: check the actual product; release remains an owner act.
+- High-consequence changes: run targeted regression checks, and have an
+  independent reviewer run the decisive comparison itself at the reviewed
+  commit rather than relying on the author's record.
+- Releases: check the actual product through heavy qualification on the
+  release candidate; release remains an owner act.
 
-Never change an expected result merely to silence a failure.
-Reuse applicable passing evidence; repeat checks when a change or unresolved
-concern warrants it, not because work moved between agents or into a PR.
+High-consequence changes here are judged by effect, not file location, and
+include changes affecting: numerical meaning; persistence or destructive file
+operations (such as scaffolding preservation or archive extraction);
+permissions, standing authority or shared role meaning; credential, boundary
+or leak scanners; consumer-consumed interfaces or schemas (`deliverable.yaml`,
+query JSON, resolver output, `catalog.yaml`, `index.json`); and publication
+or release tooling.
 
-Changes to commitments or acceptance criteria, releases, risk acceptance and
-explicit holds are reserved for the owner, subject to applicable, unrevoked
+Before a pull request merges, three things apply:
+
+1. **One required short hosted check (`harness`).** Safety scans run on every
+   change (credentials, escaping links, conflict markers, declarative
+   execution boundary, and structural, metadata and instruction validators),
+   plus lint and syntax compile-check for a change to code or workflows. No
+   product or tool test suite runs on pull requests; a document-only change
+   runs the scans and structural checks alone.
+2. **Evidence by use.** The author exercises what the change bears on locally
+   at the head commit and records in the pull request that commit, the
+   commands and what they showed, in a form safe to publish. Private evidence
+   stays out of the pull request and out of this public repository, and is
+   kept where the reviewer can read it until merge. Writing tests along the
+   way is fine.
+3. **Independent review.** Every pull request is reviewed before merge as
+   [How agents are organised](#how-agents-are-organised) sets out, with the
+   reviewer running the decisive comparison itself at the reviewed commit for
+   any high-consequence change.
+
+After a merge, `harness` runs again on every push to `main`. The full suite
+(`python3 tools/run_affected_tests.py --all` with the repository validators)
+runs on `main` every night (skipped only when the most recently finished full
+run passed at `main`'s current head) and on Agent 0's dispatch after a batch
+of merges. A run of either that does not pass (fails, is cancelled or times
+out) opens or updates an issue labelled `nightly`.
+
+Heavy qualification runs once for the release candidate, not for each pull
+request: the release-candidate archive build, extraction and test run, the
+alignment-manual HTML render check, and named-consumer compatibility probes
+under [DEL-05-01](execution/PKG-05/DEL-05-01/ScopeOfWork.md).
+
+Until the companion workflow pull request lands and deploys the narrowed
+`harness` check and the `main` push and nightly workflows, the currently
+deployed `harness` workflow still runs selected tool suites on pull requests
+and must pass on the exact head, and a `main` push or nightly run that does
+not yet exist is evidence of nothing.
+
+Never change an expected result merely to silence a failure. Reuse applicable
+passing evidence; repeat checks when a change or unresolved concern warrants
+it, not because work moved between agents or into a PR. Report missing
+evidence as unverified; neither a test count nor a merge stands for
+completion.
+
+Changes to commitments or acceptance criteria, releases, risk acceptance,
+explicit holds, and changes to repository settings, branch protections or
+required checks are reserved for the owner, subject to applicable, unrevoked
 owner delegations recorded in these instructions, within their scope and
 conditions; none is recorded here now. Present an unresolved reserved choice
-with its consequence. Otherwise continue authorized work; uncertainty alone does
-not require another approval. Keep credentials and private data out of this
-public repository. Required credential checks still apply.
-When an owner instruction overrides a standing rule, note the exception in the
-PR and ask once whether the standing rule should change.
+with its consequence. Otherwise continue authorized work; uncertainty alone
+does not require another approval. Keep credentials and private data out of
+this public repository. Required credential checks still apply. When an owner
+instruction overrides a standing rule, note the exception in the PR and ask
+once whether the standing rule should change.
 
 ### Standing Git grant
 
@@ -330,6 +384,21 @@ warrants it. Inspect the actual diff and affected checks before publishing and
 verify the source head before integration. Host permissions still bound every
 operation; repository authority cannot expand them.
 
+**A failing `main` comes first.** This rule binds both merging and arming
+auto-merge. Before either, Agent 0 reads open `nightly` failure issues and
+the latest runs of `main`; the absence of an issue does not show that `main`
+passed. If `main` is failing, Agent 0 disarms pull requests already armed and
+has the failure repaired or the cause reverted before merging or arming
+anything else; the repairing pull request may merge.
+
+**Conflicts and overlap.** Agent 0 decides landing order and assigns conflict
+repair. A pull request that Git merges cleanly is not updated and re-run
+merely because another pull request touched the same file. Exception: where a
+merge to `main` since the pull request's base touched the same
+high-consequence area, the pull request takes `main` and its independent
+reviewer repeats the decisive comparison, and the later of two such pull
+requests stays unarmed until the earlier has landed.
+
 ## Maintain holdings and receive contributions
 
 A consumer request or contributed candidate enters through Library Agent 0.
@@ -351,9 +420,11 @@ question, use reflection with the human and Agent 0.
 
 ## Examine, publish and coordinate adoption
 
-`tools/run_affected_tests.py` selects tool checks; CI supplies the required
-hosted result. The [workflow guide](workflows/README.md) covers metadata and
-index checks.
+`harness` supplies the required short hosted check on pull requests and on
+pushes to `main`; `tools/run_affected_tests.py` selects tool suites for local
+focused runs and runs `--all` in the nightly and dispatched full suite on
+`main`. The [workflow guide](workflows/README.md) covers metadata and index
+checks.
 
 Integration on `main`, publication of an edition and a consumer's adoption are
 separate decisions. The [consumer route](README.md#obtain-and-use-the-library)
