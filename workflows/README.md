@@ -40,8 +40,9 @@ inside the package after real-path resolution.
 set of central workflows offered to selectors; a consumer chooses whether its
 selector shows that set or its own. `workflows/index.json` is
 generated from package metadata with
-`python3 tools/validation/build_workflow_index.py`. Consumers use the index or
-parse the canonical frontmatter and execution metadata themselves; the Library's Python command is an
+`python3 tools/validation/build_workflow_index.py`. A consumer that follows the
+Library's discovery contract uses the index or parses the canonical frontmatter
+and execution metadata itself; the Library's Python command is an
 authoring and validation tool, not a production parser.
 
 Optional `execution.json` provides compatible roles and capability/command
@@ -77,8 +78,8 @@ as a flat `WORKFLOW.md` outside a package with canonical metadata are documents
 only and never become discoverable methods.
 
 The contract is what the Library offers, not a description of any host. A
-consumer may read fewer scopes, or list every candidate with its source and
-leave the choice to the person without resolving a name. Establish what the
+consumer may read fewer scopes, resolve names its own way, or list candidates
+with their sources and leave the choice to the person. Establish what the
 host in use reads and resolves before relying on a scope or a precedence.
 
 Existing package names and legacy status survive this migration;
