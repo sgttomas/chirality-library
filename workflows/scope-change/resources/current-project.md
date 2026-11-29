@@ -122,6 +122,20 @@ check that the actual result matches the accepted candidate. Preserve the
 reviewed evidence and identify the applied revision. A new substantive change
 returns to the affected decision; unaffected decisions remain valid.
 
+## Product structure
+
+Where the decomposition states a product structure, bind its Product
+Structure and Interface Register sections by heading text, and its Allocation
+section where it has one (a product of one Module has none), and treat
+`MOD-NN` and `IF-NN` as stable identifiers like the others. Moving a Module to another steward Package
+is an amendment under this route. Adding or splitting a Module, correcting its
+code locations, and adding these sections to a decomposition accepted without
+them are the project's ordinary corrections and need no amendment. Where an
+accepted amendment changes the structure, name the project's maintained
+structure file, `{EXECUTION_ROOT}/PRODUCT_STRUCTURE.md` unless the project
+keeps it elsewhere, in the propagation plan and its allowed writes, so that
+the decomposition and the maintained file do not diverge.
+
 ## Propagate and return
 
 The accepted amendment is the hand-back to `project-setup`'s

@@ -12,10 +12,32 @@ Read the accepted decomposition and selected activation scope. Preserve identifi
 names, objective/scope references, anticipated outputs, constraints and unresolved
 conditions. Where the decomposition states them, also preserve each deliverable's
 expected examination, objective checks with their carriers, the thin end-to-end
-path and any coupled core. Apply already-authorized decisions without asking again. A changed
+path and any coupled core, and the Product Structure, the Interface Register
+and Allocation with each contended Module's treatment. Apply already-authorized decisions without asking again. A changed
 commitment needs its actual owner decision before dependent setup; a formal
 scope-change project uses its accepted amendment as that source. Do not manufacture
 an amendment or lifecycle gate for ordinary factual reconciliation.
+
+Where the decomposition states a product structure, keep it as structure and
+never as a deliverable's output. Place its sections, in the form the
+decomposition states (a product of one Module has no Allocation), in one file,
+`{EXECUTION_ROOT}/PRODUCT_STRUCTURE.md`, unless the project already keeps an
+accepted structure file elsewhere. Have the project's entry instructions name
+it beside the decomposition, and record each Module's code locations in it as
+they are settled, as directory, package or crate roots and never file by
+file. Turn each treatment into needs when authoring the
+deliverables concerned: a deliverable that adds through an extension point
+declares its need of that extension point; one that changes a Module after
+another declares its need of the earlier result; one that proceeds against a
+provisional Interface records the hold, and the deliverable that reconciles it
+declares its need of the settled form. State in the entry
+instructions that the independent review the project already requires
+examines a change to a Module's Interface against what that Interface says
+must hold; this adds no reviewer and no gate. Where the project's tooling
+allows, establish a check that every location of product code belongs to one
+Module and that dependencies run in the accepted order, with the recorded
+departures excepted. A decomposition
+accepted without these sections needs none of this.
 
 Inspect the relevant existing localities before writing. Classify each as absent,
 structurally prepared, authored, or inconsistent from its actual files; these are

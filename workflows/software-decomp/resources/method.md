@@ -66,18 +66,25 @@ planning implementation. Build the Vocabulary Map. Derive a small, testable
 objective set from stated intent and success conditions and map it to Scope
 Items on a best-effort basis.
 
+Record what the accepted intent says about the product's structure, as signals
+with a `SourceRef` and without designing: its runtimes and processes, its trust
+boundaries, its public contracts and stored formats, any stated architecture
+or constraint on which part may depend on which, the parts another project
+owns, and, where the product exists, its present parts. Where the intent is
+silent on one of these, say so; group 2 proposes what is missing.
+
 Before the checkpoint, prepare the complete draft basis and run available
 identity, provenance, classification, and internal-consistency checks. Record
 gaps, conflicts, and proposals rather than creating a prompt for each one.
 
-**Checkpoint group 1:** Present the basis, normalized scope, vocabulary, and
-objectives together. The human confirms or corrects this group as the basis for
+**Checkpoint group 1:** Present the basis, normalized scope, vocabulary,
+objectives, and structure signals together. The human confirms or corrects this group as the basis for
 structural proposals.
 
 After acceptance, finalize the group-1 snapshot and pointer before preparing
 group 2.
 
-#### Group 2 preparation — Packages, Deliverables, coverage, exceptions
+#### Group 2 preparation — Packages, Deliverables, product structure, coverage, exceptions
 
 Resolve and consume the accepted group-1 snapshot before developing this
 proposal.
@@ -98,6 +105,13 @@ Deliverable within one Package and one cohesive verification context. A member
 of a coupled core (below) stays within its Package and is examined through the
 core's shared check. Split `XL`
 items where possible; otherwise identify the precise exception and risk.
+
+Propose the product's structure with the Packages and Deliverables: the
+Modules that divide the product, the Interfaces they publish, the Allocation
+of each Deliverable to the Modules its work lands in, and a treatment for each
+contended Module. Follow [the product structure](product-structure.md), in
+the proportionate form it allows. Packages and Deliverables divide the work;
+Modules divide the product; neither is derived from the other.
 
 State how the proposed work will be known to be done, in the main document's
 [Examination and Integrated Path](contract.md#9-examination-and-integrated-path)
@@ -126,14 +140,15 @@ section:
   does not make a coupled core.
 
 Run coverage, ID-coupling, Context Budget, interface, artifact, responsibility,
-and objective-mapping checks, including the register validator in the
+objective-mapping, stewardship, dependency-order, definer and contended-Module
+checks, including the register validator in the
 contract's [Inputs and outputs](contract.md#inputs-and-outputs) and its
 identifier-format invariants. Prepare Coverage & Telemetry and the specific
 exception/open-issue list before asking for a decision.
 
 **Checkpoint group 2:** Present the proposed Packages and Deliverables together
-with coverage findings, the Examination and Integrated Path section, and
-exceptions. A coupled core is a treatment the human may choose beside a split
+with the product structure and its contended Modules, coverage findings, the
+Examination and Integrated Path section, and exceptions. A coupled core is a treatment the human may choose beside a split
 or an accepted exception. The human confirms or revises the structure and the
 recorded treatment of exceptions.
 
@@ -148,8 +163,15 @@ auditing the final package.
 Incorporate the first two decisions into the canonical working package. Ensure
 it contains the SSOW, Scope Ledger, Coverage & Telemetry, Vocabulary Map,
 Packages, Deliverables, Artifacts, Objectives, Context Budget QA, Examination
-and Integrated Path, companion inventory, and decision/change log. Dispatch a separate review instance that
+and Integrated Path, the product structure in the form group 2 accepted
+(Product Structure, Interface Register and, unless the product is one Module,
+Allocation), companion inventory, and decision/change log. Dispatch a separate review instance that
 did not author the candidate to audit it against the accepted basis and group-2 decisions.
+The audit includes the product structure: each Module's steward, the
+dependency order, each Interface's one definer, that a named Deliverable
+builds every Module not yet built, the treatment of each contended Module and
+of each shared thing listed beside them, and that the Interface Register names
+no consuming Deliverable.
 Resolve mechanical defects and present remaining substantive findings without
 silently ruling them.
 
@@ -173,6 +195,10 @@ cores for the work that uses them. Within a coupled core each member still
 declares its actual needs, reciprocal ones included, in its own
 `deliverable.yaml` at setup. Do not reword, drop or sequence a need to remove
 a cycle; the integration owner settles order inside the core.
+
+Carry the Product Structure, the Interface Register and Allocation as
+structure the project keeps, as [the product structure](product-structure.md#handoff-to-setup)
+describes. They are not Deliverables, and they cannot be deferred as one.
 
 If accepted source material changes, identify which prior decisions depended on
 it, reopen only those decisions, and refresh their dependent checks before the

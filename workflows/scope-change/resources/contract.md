@@ -194,13 +194,14 @@ All protocol steps reference sections by **semantic name** and then bind those s
 | Tertiary Entities | — | — | `Knowledge Subjects` | Parented to `Knowledge Types` |
 | Vocabulary Map | — | — | `Vocabulary Map` | Canonical terms and synonyms |
 | Coverage Basis | Bounded register-validator coverage output | Bounded register-validator coverage output | `Coverage & Telemetry` + `Domain Ledger` export | Used for pre/post comparison |
+| Product Structure | — | `Product Structure`, `Interface Register`, `Allocation` where present | — | Present only in a `WORKING_ITEMS (workflow: software-decomp)` decomposition that states them; absent in earlier ones, which remain valid. Moving a Module to another steward Package is a scope change; adding or splitting a Module, or adding these sections to an earlier decomposition, is not |
 
 ### Variant-specific ID formats
 
 When validating or proposing IDs, use the originating decomposition's grammar:
 
 - `WORKING_ITEMS (workflow: project-decomp)`: `PKG-XX` / `DEL-XX-YY_{desc}`
-- `WORKING_ITEMS (workflow: software-decomp)`: `PKG-XX` / `DEL-XX-YY`
+- `WORKING_ITEMS (workflow: software-decomp)`: `PKG-XX` / `DEL-XX-YY`; where it states a product structure, also `MOD-NN` / `IF-NN`, which `tools/validation/validate_id_format.sh` does not check
 - `WORKING_ITEMS (workflow: domain-decomp)` (grammar owned by `sgttomas/chirality:workflows/domain-decomp/resources/contract.md`, private archive):
   - `HBA-<SOURCE_PREFIX>-NNNNN` for Handbook Units / atomic units (read historical `HBK-*` or unprefixed `HBA-####` aliases only when the accepted basis supplies their mapping)
   - no `OBJ-*` layer; `DOMAIN` has no Objectives section
