@@ -71,12 +71,15 @@ the old decomposition. Clearly identify the documents or portions proposed
 for acceptance and the role of preserved background material.
 
 Keep any observed-structure account ([observed-structure.md](observed-structure.md))
-in the reference account rather than inside the normative PRD. At checkpoint B
-it travels as supporting material (cleared for the successor repository and
-bound by content hash and reference revision) so `software-decomp` group 1 can
-record structure signals from it by `SourceRef` without creating Scope Items or
-re-excavating the repository; only constraints written into the accepted PRD
-bind the successor.
+in the reference account rather than inside the normative PRD. At checkpoint B,
+where a cleared standalone copy sits in the successor repository, it travels as
+supporting material (bound by successor-local path, content hash and reference
+revision) so `software-decomp` group 1 can record structure signals from it by
+`SourceRef` without creating Scope Items or re-excavating the repository; where
+no cleared copy can travel into the successor repository, record the resulting
+evidence gap in the successor handoff and keep the source locator where the
+reviewer can read it. Only constraints written into the accepted PRD bind the
+successor.
 
 For a capability expressed in several host applications, describe a connected
 activity in at least the hosts essential to the proposed claim. Identify

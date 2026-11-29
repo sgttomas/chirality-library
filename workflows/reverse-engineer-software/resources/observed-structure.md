@@ -7,20 +7,23 @@ for `software-decomp` group 1.
 **When to skip or bound.** Where the reference project already carries an
 accepted `PRODUCT_STRUCTURE.md` that the successor expects to carry by
 reference (such as a copied repository), skip the deep reads and run only two
-cheap mechanical checks: the file's `Locations` against the build-declared
-roots, and its `DependsOn` against the build dependency graph; audit the file
-in full only when either disagrees or the human asks. For a successor basis,
-run the map across the product; for a bounded reference account, limit the map
-and reconciliation to the parts inside the brief's bound and their edges to
-the rest, stating what was left outside scope.
+cheap mechanical checks at the accepted Module boundaries (noting that one
+Module may span several build roots or occupy a directory within one root):
+the file's `Locations` against the build-declared roots and directory layout,
+and its `DependsOn` against the build dependency graph (and intra-root imports
+where Modules share a root). Audit the file in full only when either check
+disagrees, when the human asks, or when the successor does not expect to carry
+it by reference. For a successor basis, run the map across the product; for a
+bounded reference account, limit the map and reconciliation to the parts inside
+the brief's bound and their edges to the rest, stating what was left outside
+scope.
 
 This account records what exists at one named revision. It is **not accepted
 scope**, carries no `Standing` (which belongs to `software-decomp`), assigns
 no successor `MOD-NN`, `IF-NN`, `PKG-XX` or `DEL-XX-YY` identifiers, and is
 **not an accepted product structure** that a decomposition may carry by
-reference. After acceptance it is kept unchanged as hash-bound supporting
-material of the accepted basis and is never maintained beside
-`PRODUCT_STRUCTURE.md`.
+reference. After acceptance, any carried copy is kept unchanged as hash-bound
+supporting material and is never maintained beside `PRODUCT_STRUCTURE.md`.
 
 ## Four perspectives on observed structure
 
@@ -42,7 +45,10 @@ organise the account by the sections below, not by perspective.
 Keep inspection proportionate (`WORKFLOW.md`: do not scan the whole repository
 by default) by capturing mechanical facts first, at **build-declared
 granularity** (workspace members, crates, packages, apps, processes or
-services). Call them **parts**, not Modules, and do not subdivide the map.
+services). Call them **parts**, not Modules, and do not subdivide the map. When
+only a running product is available without source code, record the externally
+observable surfaces and state the unavailable build, import and history checks
+as coverage gaps.
 
 At the named reference revision, within the selected scope, record:
 
@@ -139,12 +145,15 @@ holding every answer as a candidate with its warrant:
   results or fixtures may be captured or kept before any are recorded.
 - **Existing `PRODUCT_STRUCTURE.md`:** if the reference project already carries
   an accepted `PRODUCT_STRUCTURE.md` (or decomposition product structure),
-  audit it against the observed code and co-change history. Cite its existing
-  `MOD-NN` or `IF-NN` identifiers only to report drift, missing locations or
-  violated dependency rules as **findings**. Correcting the file belongs to the
-  reference project; deciding whether the successor's decomposition carries
-  that structure by reference or proposes a fresh Module structure belongs to
-  `software-decomp` group 2.
+  follow *When to skip or bound* above—running a full audit against the
+  observed code and co-change history only when the file is not expected to be
+  carried by reference, when the mechanical `Locations` or `DependsOn` check at
+  the accepted Module boundaries disagrees, or when the human asks. Cite its
+  existing `MOD-NN` or `IF-NN` identifiers only to report drift, missing
+  locations or violated dependency rules as **findings**. Correcting the file
+  belongs to the reference project; deciding whether the successor's
+  decomposition carries that structure by reference or proposes a fresh Module
+  structure belongs to `software-decomp` group 2.
 
 ## Handoff
 
@@ -156,8 +165,9 @@ framing, since real undertakings are often mixed per part.
   in a separate repository, that repository stands alone: copy only material
   cleared for its confidentiality into the successor repository, bound by
   content hash and reference revision, and never leave a path pointing back
-  into a reference repository. Material that cannot travel stays where
-  the reviewer can read it.
+  into a reference repository. Material that cannot travel stays where the
+  reviewer can read it, and its omission is recorded as an evidence gap in the
+  successor handoff.
 - **What binds vs. what advises:** a structural lesson, boundary constraint,
   compatibility obligation or external-dependency rule binds the successor
   **only when written into the accepted PRD** and accepted by the human.
@@ -168,7 +178,11 @@ framing, since real undertakings are often mixed per part.
   A and B (where any adopted constraint enters the PRD) and `software-decomp`
   group 2 (which proposes `Standing` and `Modules` with no obligation to
   preserve old part boundaries one-to-one).
-- **Handoff pointer:** name the observed-structure account in the handoff
-  record (for example `HANDOFF_STATE.md`) and the decomposition brief so
-  `software-decomp` group 1 can record structure signals from it by
-  `SourceRef` without re-excavating the repository.
+- **Handoff pointer:** where a cleared standalone copy sits in the
+  successor repository, name it in the handoff record (for example
+  `HANDOFF_STATE.md`) and the decomposition brief (by successor-local path,
+  content hash and reference revision) so `software-decomp` group 1 can record
+  structure signals from it by `SourceRef` without re-excavating the
+  repository. Where no cleared copy can travel into the successor repository,
+  record the resulting evidence gap in the successor handoff and keep the
+  source locator where the reviewer can read it.
