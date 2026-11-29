@@ -96,8 +96,8 @@ convert uncertainty into fact.
 
 Earlier document kits assigned Datasheet, Specification, Guidance and Procedure
 to the four pillars. These were implementations of the questions rather than
-necessary forms. A current ScopeOfWork or Design document can address several
-questions and use derived views for others.
+necessary forms. A current ScopeOfWork, or a design document where one is
+useful, can address several questions and use derived views for others.
 
 Dependencies.csv required `EvidenceFile`, `SourceRef` and related provenance
 fields. FACT, ASSUMPTION, PROPOSAL and TBD conventions helped identify assertion

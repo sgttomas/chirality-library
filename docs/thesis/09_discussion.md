@@ -11,13 +11,13 @@ metadata:
 
 ## 9.1 Introduction
 
-Root is both a means of producing agent-assisted work and a subject of that
+The Library is both a means of producing agent-assisted work and a subject of that
 work. Participants use its instructions, methods and tools to examine and change
 them. This gives the case both its generative character and its main risk: the
 environment can improve itself, but it can also reproduce its own assumptions
 across producers, tools and reviewers.
 
-The strongest case for Root is not that capable agents cannot work without a
+The strongest case for the Library is not that capable agents cannot work without a
 framework: they often can, and ordinary conversation, files and tools may be
 enough. Its case is that repeated undertakings expose relationships that become
 expensive to neglect: lost intent, hidden assumptions, disconnected results and
@@ -162,7 +162,7 @@ understands what they accept.
 
 ### 9.3.1 Across Engineering Domains
 
-Root's immediate subject is a development environment. The App's subject is
+The Library's immediate subject is a development environment. The App's subject is
 agent participation inside an application, first through authoring workflows.
 SWBPIPE's subject is that participation in piping design and in authoring stress
 models. Keeping these questions distinct prevents success in one from being
@@ -173,7 +173,7 @@ whether discoverable operations, host authority and interaction support useful
 work on workflows. The
 [engineering case](08_implementation.md#852-evaluative-perspective-piping) can test
 whether domain meaning and numerical evidence remain faithful through the entry
-points used by people and agents. Neither needs to reproduce Root's filesystem
+points used by people and agents. Neither needs to reproduce the Library's filesystem
 or all its methods to preserve the common orientation.
 
 The evidence concerns several forms of transfer (§8.5.5). Shared development
@@ -226,7 +226,7 @@ local success reaches an intended use. Axiology asks whether that use and the
 means chosen remain worth pursuing. These relations help explain a failure that
 no single component's specification necessarily captures.
 
-At Root, the framework is useful when it exposes a missing distinction or an
+In the Library, the framework is useful when it exposes a missing distinction or an
 unsupported claim about how work is produced. An instruction has its own
 consumer, a dependency query its basis, a review its candidate and an acceptance
 its subject. These relations can be examined without inventing another
@@ -328,7 +328,7 @@ instruction can enforce all professional conduct.
 
 ### 9.3.7 Convergent Practice: Large-Project Delivery as Prior Art
 
-Root does not need a claim that these concerns are unique to agents. People have
+The Library does not need a claim that these concerns are unique to agents. People have
 long managed dependencies, uncertainty and collective responsibility. Agents
 change the scale, pace and cost of producing candidates, and can make some
 intermediate structures themselves. That shifts which constraints dominate, but
@@ -378,7 +378,7 @@ be more informative than the analogy's author elaborating it further.
 
 ### 9.4.1 Empirical Validation
 
-The Root question calls for assessing comparable usable results, consequential
+The question for the Library calls for assessing comparable usable results, consequential
 escaped errors, recovery and total effort across the full production path. Time
 shifted from an agent to the owner, reviewer or next undertaking must not
 disappear from the account. Existing PR, CI and session evidence can support
@@ -407,7 +407,7 @@ implementation backlog.
 
 ### 9.4.3 Empirical Validation of Epistemic Representation
 
-A focused Root test can ask a fresh participant to locate the current condition
+A focused test of the Library can ask a fresh participant to locate the current condition
 for a real slice, inspect its supplier, identify the relevant consumers and
 continue within authorization. Observe whether the participant finds an actual
 source, relies on an obsolete summary, mistakes availability for suitability or
@@ -463,12 +463,12 @@ the broader architectural claim. The test is whether something valuable transfer
 while each application keeps its distinctive meanings, rather than whether both
 can use the same vocabulary.
 
-The App and SWBPIPE supply the first distinct receiving contexts. Root should be
+The App and SWBPIPE supply the first distinct receiving contexts. The Library should be
 examined for what it enables them to reuse: current sources, selected methods,
 meaningful capability descriptions and an understandable allocation of
 authority.
 The transfer need not include a common daemon, provider wrapper or record store.
-Native supplier capability can remain valuable precisely because Root avoids
+Native supplier capability can remain valuable precisely because the Library avoids
 reimplementing it without a consumer.
 
 Successive derivations add evidence over time. The App trace in §8.5.3 follows
@@ -503,7 +503,7 @@ vocabulary or organization.
 
 ## 9.5 Summary
 
-Root supplies a coherent, revisable environment for human–agent production. Its
+The Library supplies a coherent, revisable environment for human–agent production. Its
 strongest case is the connection between current artifacts, selective methods,
 queryable relationships, authority and continuing ownership through repairs.
 Its central danger is self-confirmation: producers and examiners can inherit the
@@ -519,5 +519,5 @@ without requiring success in every intended setting before the observed results
 can count.
 
 The useful way forward is continued production with discriminating examination
-of the means. Root must make its own claims as open to correction as the claims
+of the means. The Library must make its own claims as open to correction as the claims
 in the work it helps generate.

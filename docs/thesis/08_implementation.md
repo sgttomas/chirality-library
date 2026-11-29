@@ -36,7 +36,7 @@ revision. [Appendix E](appendix_e_development_history.md) supplies the history.
 Unpinned repository links provide navigation; empirical sources below identify
 their examined revisions.
 
-Root's principal contribution is normative: purposes, responsibilities, distinctions
+The Library's principal contribution is normative: purposes, responsibilities, distinctions
 and criteria guide work while remaining open to correction. Its tools also make
 some relationships operable. The App supplies the chiefly operative perspective;
 Piping supplies the chiefly evaluative perspective as an instance of domain
@@ -142,15 +142,22 @@ establish adoption by each product.
 
 ### 8.4.1 Continuing Ownership
 
-The [coordinated-knowledge-work workflow](../../workflows/coordinated-knowledge-work/WORKFLOW.md)
-organizes purpose, integration, contributions and scrutiny. Owners continue
+In the Library's current instructions, coordination across contributions is
+carried by [AGENTS.md](../../AGENTS.md#how-agents-are-organised) and the role
+texts: an assignment travels whole and a return leads with the result;
+WORKING_ITEMS owns integration and TASK a bounded contribution; and for
+package-based work,
+[package activation](../../workflows/project-setup/resources/package-activation.md)
+derives the work graph, sizes concurrency to shared budgets and serializes
+overlapping writes. Owners continue
 through ordinary repairs. Independent work can continue while an unrelated
 branch is unresolved; shared writes, interfaces, resources and review capacity
 can require coordination. A missing declared edge cannot prove independence.
 
-The implementation supplies a usable method, not proof that every undertaking
-retains intent or reaches integration. Continuity draws on current artifacts,
-conversation, tool queries and Git history, with recovery support where needed.
+These texts supply a usable practice, not proof that every undertaking retains
+intent or reaches integration. Continuity draws on current artifacts,
+conversation, tool queries and Git history; interrupted work resumes from its
+actual state and current authority rather than from a recovery note.
 Recovery requires evidence from an actual continuation: a preserved conversation
 alone does not establish that work resumed without loss or duplicated action.
 
@@ -172,9 +179,14 @@ qualification that no new tests executed. A build cache is not a prior test resu
 manual runs can obtain fresh evidence. Reuse depends on applicability to the
 candidate and concern, rather than the mere existence of a green result.
 
-The repository selects targeted regression checks and independent scrutiny for
-numerical meaning, persistence, permissions and destructive operations. Routine
-reversible work can be inspected or exercised directly. This selection principle
+The Library's current rule judges consequence by a change's effect. Every pull
+request is independently reviewed before it merges, as deeply as its change
+calls for. Changes affecting numerical meaning, persistence or destructive
+operations, permissions or standing authority, credential and leak scanners,
+consumer-read interfaces and schemas, or publication tooling also receive
+targeted regression checks, with the reviewer running the decisive comparison
+at the reviewed commit (§4.7.2). Routine reversible work can be inspected or
+exercised directly. This selection principle
 makes consequence and detectability relevant; it cannot establish that every
 important behaviour was selected or that the checks cover it adequately.
 
@@ -420,7 +432,7 @@ meaning in this longitudinal case. Repository instructions, role files, selected
 methods, deliverable sources and the query CLI are in use; the relevant Git and
 CI paths have been exercised. More substantively, the App's selected meanings
 and behaviors reached a redeveloped implementation and were extended in use.
-PR #1238 provides the accepted
+At the source basis, PR #1238 provided the then-accepted
 manuals describing that working model, but their existence does not imply that
 the whole system is fully validated.
 
@@ -457,8 +469,8 @@ and correction. Sources, methods, relationships, authorization and continuing
 ownership connect these observed production and examination paths. Each finding
 retains its actual subject, source basis and checked path.
 
-App and Piping expose operative and evaluative questions that Root alone cannot
-answer. Their findings can revise the shared means through iterative feedback.
+App and Piping expose operative and evaluative questions that the Library alone
+cannot answer. Their findings can revise the shared means through iterative feedback.
 Accountable human judgment remains situated engagement throughout that
 relationship; neither implementation traces nor passing checks establish it on
 the person's behalf.

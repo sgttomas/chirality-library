@@ -12,7 +12,7 @@ Chirality AI Ltd. (explanatory research, revised October 2026).
 **An account of professional accountability in agent-assisted work.**
 
 This compact account can be read on its own. The
-[Root thesis](README.md#reading-the-thesis) develops its sources,
+[Chirality thesis](README.md#reading-the-thesis) develops its sources,
 architecture and evidence; the [introduction](INTRODUCTION.md) relates
 it to the application cases in Chapter 8.
 
@@ -136,12 +136,15 @@ Work requires continuity of purpose, ownership of integration and a way to
 coordinate dependencies, but it need not require several agents. Roles describe
 contributions; responsibilities do not prescribe a staffing chart.
 
-In the current repository, the agent working with the owner holds Agent 0's
-responsibilities. Managers and bounded executors are engaged when useful. TASK
-does not delegate. An owner of work continues through ordinary repairs, within
+In the current repository, Agent 0 holds the perspective of the whole
+project; where the owner works with one agent and no other holds that
+perspective, that agent does. Managers, as Type 1 agents, each work in a thread
+of their own; bounded executors, as Type 2 agents, are delegated as children
+and start no other agent. Each is engaged when useful. TASK does not delegate. An owner of work continues through ordinary repairs, within
 the assignment and the host's actual permissions.
 
-Current commitments, design and dependency conditions live with the deliverables.
+Current commitments and dependency conditions live with the deliverables; code
+and design live in the project's own locations.
 Tools derive relevant relationships and observed facts. The conversation supplies
 present intent; Git and PRs retain changes and reasons. A recorded dependency
 does not prove readiness, and a missing edge does not prove independence.

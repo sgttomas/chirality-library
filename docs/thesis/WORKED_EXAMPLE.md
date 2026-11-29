@@ -39,7 +39,7 @@ the adoption of a revised design basis. The host's permissions separately limit
 which operations can run. These are different things: having a write tool
 available does not authorize every change it could make.
 
-Here Root's normative emphasis meets all four questions. There is a subject to
+Here the Library's normative emphasis meets all four questions. There is a subject to
 represent, grounds to investigate, work to do, and a purpose against which the
 consequences will be assessed.
 

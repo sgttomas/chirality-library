@@ -21,7 +21,7 @@ what a result supports and where its grounds end. How useful this arrangement is
 depends on how those contributions come together in work whose consequences
 matter.
 
-Root gives the relationship a normative account, of what should guide it. It
+The Library gives the relationship a normative account, of what should guide it. It
 names commitments to a purpose people can understand, reasons that can be
 inspected, appropriate authority, and a person who answers for the work. It
 proposes shared means through which those commitments can inform the work. The
@@ -96,7 +96,7 @@ become a compulsory handoff. A check that exposes error can become a ritual
 repeated after its evidence is already sufficient. The same mechanism can serve
 or frustrate the work under different conditions.
 
-This makes revisability of the means central to the argument. Root must
+This makes revisability of the means central to the argument. The Library must
 preserve the purpose of a distinction while allowing its representation to
 change. It must keep responsibility for integration while allowing different
 staffing. It must support accountable judgment while giving agents room for

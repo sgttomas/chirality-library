@@ -21,7 +21,7 @@ Chirality AI Ltd. (APEGA P17007)
 ## Abstract
 
 Agent capability becomes useful through a relationship to purpose, a body of
-work and a person who can answer for its use. Chirality Root sustains that
+work and a person who can answer for its use. The Chirality Library sustains that
 relationship through shared roles, methods, tools and artifacts, while keeping
 those means open to examination and improvement.
 
