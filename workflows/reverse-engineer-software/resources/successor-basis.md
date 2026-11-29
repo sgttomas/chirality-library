@@ -61,7 +61,7 @@ an identifiable home when needed. A possible arrangement is:
 | --- | --- |
 | Product vocabulary and state | Objects, distinctions, lifetimes, and meaningful transitions. |
 | Behaviour and interfaces | Operations, observations, permissions, results, failure and recovery. |
-| Architecture basis | Chosen boundaries and responsibilities; reasons, alternatives, and supplier assumptions still open. |
+| Architecture constraints and supplier basis | Product-level constraints (runtimes, trust boundaries, compatibility obligations, external suppliers and open alternatives) the PRD commits to; leaves Module boundaries, stewardship and Allocation to `software-decomp` group 2. |
 | Examination | Principal scenarios and means of checking requirements and fitness for use. |
 | Operating and project methods | Selected practices, responsibilities, conditions, and the feedback through which they may improve. |
 
@@ -69,6 +69,14 @@ The main account should work as a whole. Refer to the source project where
 evidence matters; do not make every new reader reconstruct the product from
 the old decomposition. Clearly identify the documents or portions proposed
 for acceptance and the role of preserved background material.
+
+Keep any observed-structure account ([observed-structure.md](observed-structure.md))
+in the reference account rather than inside the normative PRD. At checkpoint B
+it travels as supporting material (cleared for the successor repository and
+bound by content hash and reference revision) so `software-decomp` group 1 can
+record structure signals from it by `SourceRef` without creating Scope Items or
+re-excavating the repository; only constraints written into the accepted PRD
+bind the successor.
 
 For a capability expressed in several host applications, describe a connected
 activity in at least the hosts essential to the proposed claim. Identify

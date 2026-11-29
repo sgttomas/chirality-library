@@ -70,7 +70,12 @@ Record what the accepted intent says about the product's structure, as signals
 with a `SourceRef` and without designing: its runtimes and processes, its trust
 boundaries, its public contracts and stored formats, any stated architecture
 or constraint on which part may depend on which, the parts another project
-owns, and, where the product exists, its present parts. Where the intent is
+owns, and, where the product exists, its present parts. Where a supporting
+account of an existing product's observed structure at a named revision is
+supplied, record from it as signals with a `SourceRef` the present parts,
+observed dependencies running against a one-way order, places where past
+changes collided, and responsibilities implemented twice; it supplies structure
+signals only and creates no Scope Item of any status. Where the intent is
 silent on one of these, say so; group 2 proposes what is missing.
 
 Before the checkpoint, prepare the complete draft basis and run available

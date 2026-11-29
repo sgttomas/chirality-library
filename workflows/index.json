@@ -2906,6 +2906,7 @@
       ],
       "resources": [
         "WORKFLOW.md",
+        "resources/observed-structure.md",
         "resources/successor-basis.md",
         "resources/worked-example.md"
       ],

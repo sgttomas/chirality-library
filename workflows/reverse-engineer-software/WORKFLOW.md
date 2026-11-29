@@ -93,6 +93,15 @@ rationale and supersession; and comparison to develop a coherent account.
 Use these views as needed. Existing deliverable boundaries and IDs help locate
 evidence; they need not become the successor's decomposition.
 
+When inspecting a codebase or running product, recover its observed structure
+using [the observed-structure guide](resources/observed-structure.md) (within
+the assignment's bound for a bounded reference account, and running only the
+mechanical `Locations` and `DependsOn` check where an accepted
+`PRODUCT_STRUCTURE.md` is carried). Keep the account tied to one named revision and distinct from
+successor design: it assigns no successor identifiers and no `Standing`, and
+reconciles external entry points against connected activities so capabilities
+are not silently omitted.
+
 Compare both directions: what became of an intended capability, and what
 intention or circumstance explains a consequential implemented behaviour?
 Distinguish accepted requirements, described designs, observed execution, test
@@ -261,7 +270,14 @@ or qualified acceptance, identify the accepted portions and shared constraints;
 do not pass an unaccepted remainder to decomposition as accepted scope. The
 handoff to decomposition names the PRD identity (path, content hash, revision
 where versioned, and included set), the separate decision record, and the accepted-portions
-list with shared constraints and open work. Preserve the prior basis; changed
+list with shared constraints and open work. Where an observed-structure account
+was produced, name it in the handoff as supporting material (bound by path in
+the successor's repository, content hash and reference revision, cleared for
+that repository's confidentiality), together with any reference-twin basis and
+recommendations. Only constraints written into the accepted PRD bind the
+successor; the account itself is never an accepted structure to carry by
+reference, and `Standing`, `MOD-NN` / `IF-NN` identities, stewardship and
+`Allocation` remain `software-decomp`'s at checkpoint group 2. Preserve the prior basis; changed
 content needs affected examination and applicable acceptance. Source preservation, acceptance
 of a reference account, and acceptance of successor requirements are distinct.
 
