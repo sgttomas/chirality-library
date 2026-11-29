@@ -85,9 +85,11 @@ and list the Module as an open issue.
   manifest or lockfile, or a register every change appends to, list it
   alongside the contended Modules
   in Allocation and give it a treatment in the same way.
-- **Builders and one implementation.** A Module not yet built, whether
-  proposed or accepted, that no Deliverable lands in, and an Interface with
-  no single definer, is an open issue: the
+- **Builders and one implementation.** Every Module not yet built, whether
+  proposed or accepted, has at least one Deliverable that builds it: one that
+  adds to it or changes it. Defining one of its Interfaces builds nothing. A
+  Module with no such Deliverable, and an Interface with no single definer,
+  is an open issue: the
   human names the builder, merges the definers or removes the part. Do not
   add a Deliverable to fill the gap. Each responsibility has one Module. A
   Deliverable that replaces an implementation removes what it replaces; a
@@ -105,7 +107,9 @@ Keep the structure in proportion to the undertaking, and say in the Product
 Structure section which form was used and why.
 
 - A product of one Module says so in one line, lists its public contracts and
-  stored formats, and omits Allocation.
+  stored formats, and omits Allocation. A shared thing that many Deliverables
+  will edit, such as a manifest or a fixture, is then listed with its
+  treatment in the Product Structure section.
 - Contention arises only where Deliverables are worked at once. Where the
   human states that the undertaking will be worked one Deliverable at a time,
   treatments are omitted and the decomposition says so; they are proposed
@@ -124,7 +128,8 @@ The three sections are structure the project keeps. They are not
 Deliverables: no Deliverable has producing them as its output, and they
 cannot be deferred as one. Setup:
 
-- places them in one file the project's agents read before choosing work, and
+- places them, in the form the decomposition states, in one file the
+  project's agents read before choosing work, and
   records each Module's code locations as they are settled, as directory,
   package or crate roots and never file by file, so that the file is not
   itself edited by every change. That map from

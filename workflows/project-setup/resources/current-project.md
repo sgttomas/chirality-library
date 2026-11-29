@@ -19,7 +19,8 @@ scope-change project uses its accepted amendment as that source. Do not manufact
 an amendment or lifecycle gate for ordinary factual reconciliation.
 
 Where the decomposition states a product structure, keep it as structure and
-never as a deliverable's output. Place the three sections in one file,
+never as a deliverable's output. Place its sections, in the form the
+decomposition states (a product of one Module has no Allocation), in one file,
 `{EXECUTION_ROOT}/PRODUCT_STRUCTURE.md`, unless the project already keeps an
 accepted structure file elsewhere. Have the project's entry instructions name
 it beside the decomposition, and record each Module's code locations in it as

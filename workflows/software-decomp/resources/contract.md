@@ -127,8 +127,8 @@ remain with their actual authorities.
   - Interfaces: `IF-NN`
   - Identifiers use hyphen separators (`DEL-01-01`, not `DEL-01.01`). `tools/validation/validate_id_format.sh` also accepts `SOW-` with four digits and an optional lowercase letter; that acceptance does not establish conformance, so check against the patterns above.
   - If other instruction sets or legacy materials require a different width (e.g., `PKG-XXX`), the agent MUST surface the mismatch as a contradiction and request a human ruling before proceeding.
-  - `tools/validation/validate_id_format.sh` knows the Package, Deliverable, Scope Item and Objective types only. It rejects `MOD` and `IF` as unknown types; that is the tool's present limit and neither a tool defect nor a decomposition finding. Check `MOD-NN` and `IF-NN` by reading.
-  - Check ID format and coupling against these patterns (the register validator above reads deliverable folders as `DEL-\d{2}-\d{2}`). `tools/validation/validate_id_format.sh` accepts the Package, Deliverable, Scope Item and Objective forms (and 3-digit widths, so it does not flag `PKG-001` or enforce the 2-digit width; check the width against the patterns above); a rejection of a conforming ID by any checker is a tool defect to report, not a decomposition finding.
+  - Among this workflow's identifier types, `tools/validation/validate_id_format.sh` knows Package, Deliverable, Scope Item and Objective only. It rejects `MOD` and `IF` as unknown types; that is the tool's present limit and neither a tool defect nor a decomposition finding. Check `MOD-NN` and `IF-NN` by reading.
+  - Check ID format and coupling against these patterns. `tools/validation/validate_id_format.sh` accepts the Package, Deliverable, Scope Item and Objective forms (and 3-digit widths, so it does not flag `PKG-001` or enforce the 2-digit width; check the width against the patterns above); a rejection of a conforming ID by any checker is a tool defect to report, not a decomposition finding.
 - **Deterministic DeliverableID ↔ PackageID coupling.**
   - The first `XX` in `DEL-XX-YY` MUST equal the package numeric portion.
   - The `YY` is a sequential counter unique within that package (`01`, `02`, …).
@@ -229,7 +229,7 @@ A decomposition is consistent when:
 | Agent-executable deliverables | Deliverables are sized to be completed by a Type 2 specialist within bounded context; items that cannot be are flagged and gated |
 | One steward | Every Module has exactly one steward Package; for an `external` Module it answers for the pinned revision only |
 | One-way dependencies | The Modules can be listed so that each depends only on earlier ones; a cycle, or a present dependency against the order, is an open issue or a recorded departure |
-| One definer and a builder | Every Interface has exactly one definer, and at least one Deliverable lands in every Module not yet built, whether `proposed` or `accepted`; an `exists` or `external` Module that nothing lands in is an untouched dependency and no issue |
+| One definer and a builder | Every Interface has exactly one definer, and every Module not yet built, whether `proposed` or `accepted`, has at least one Deliverable that adds to it or changes it; defining one of its Interfaces does not build it. An `exists` or `external` Module that nothing lands in is an untouched dependency and no issue |
 | Contended Modules treated | Every contended Module has a treatment the method allows, chosen at checkpoint group 2, unless the undertaking is declared worked one Deliverable at a time |
 | One implementation | No two Modules have the same responsibility; a second implementation kept on purpose names its parity check and its end condition |
 | Interfaces by provider | Every Interface is listed under one provider Module and names no consuming Deliverable |
@@ -454,7 +454,8 @@ when it is later amended, and its project may add this section and the next
 two by its own decision without a scope change. Minimum content: one row per
 Module with the Module fields above, listed in dependency order, and one line
 for each recorded departure from that order. A product of one Module states
-that in one line. A structure carried by reference names the accepted
+that in one line and lists here, with its treatment, any shared thing that
+many Deliverables edit. A structure carried by reference names the accepted
 structure it refers to, held in this repository, and lists only the Modules
 this undertaking defines, changes or removes. The section says which
 proportionate form was used and why.

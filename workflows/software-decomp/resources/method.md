@@ -163,13 +163,15 @@ auditing the final package.
 Incorporate the first two decisions into the canonical working package. Ensure
 it contains the SSOW, Scope Ledger, Coverage & Telemetry, Vocabulary Map,
 Packages, Deliverables, Artifacts, Objectives, Context Budget QA, Examination
-and Integrated Path, Product Structure, Interface Register, Allocation,
-companion inventory, and decision/change log. Dispatch a separate review instance that
+and Integrated Path, the product structure in the form group 2 accepted
+(Product Structure, Interface Register and, unless the product is one Module,
+Allocation), companion inventory, and decision/change log. Dispatch a separate review instance that
 did not author the candidate to audit it against the accepted basis and group-2 decisions.
 The audit includes the product structure: each Module's steward, the
-dependency order, each Interface's one definer, the treatment of each
-contended Module, and that the Interface Register names no consuming
-Deliverable.
+dependency order, each Interface's one definer, that a named Deliverable
+builds every Module not yet built, the treatment of each contended Module and
+of each shared thing listed beside them, and that the Interface Register names
+no consuming Deliverable.
 Resolve mechanical defects and present remaining substantive findings without
 silently ruling them.
 
