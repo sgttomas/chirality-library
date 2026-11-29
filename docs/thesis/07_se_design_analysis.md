@@ -57,9 +57,9 @@ ownership. Nor does a locality represent an isolated module. Shared code can
 serve multiple deliverables, and one contributor can own a coherent undertaking
 across several localities. Where a software decomposition states a product
 structure, its Modules, each hiding a decision that can change without the rest
-changing and each with one steward package, are the units of encapsulation,
-and its Allocation exposes where deliverables are planned to land in the
-same Module (§4.3.6).
+changing and each with one steward package, are the units of encapsulation.
+Where there is an Allocation, it exposes where deliverables are planned to land
+in the same Module (§4.3.6).
 
 So modularity is assessed by the burden of change and integration,
 not by folder count alone. A clear local condition may reduce the investigation
@@ -174,9 +174,10 @@ actual release candidate.
 This is a principle for selecting checks, not an exemption from evidence. The
 repository's required `harness` result fails when any check in the short
 hosted route fails or does not report as required, while the full tool test
-suite runs on `main` nightly, unless the most recently finished full run already
-passed at `main`'s current head, and on dispatch; a run that does not pass
-opens or updates an issue labelled `nightly`. Passing either still does not
+suite is scheduled nightly on `main` and runs on dispatch. A scheduled run can
+skip the suite only when the most recently finished full run passed at `main`'s
+current head; a run that does not pass opens or updates an issue labelled
+`nightly`. Passing either still does not
 establish that every important behaviour was selected or adequately tested.
 Which checks run and how they behave are themselves implementation concerns.
 

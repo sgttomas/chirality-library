@@ -148,7 +148,7 @@ the project's code locations, and several deliverables can be relevant to the
 same code.
 
 Development, examination and acceptance remain distinct activities even when
-their artifacts occupy the same deliverable folder. Their meaning comes from the
+they concern the same deliverable. Their meaning comes from the
 work, evidence and applicable acts.
 
 ### 4.3.2 Stable Identifiers
@@ -234,15 +234,16 @@ Its **Modules** name the parts of the product. A Module hides something that
 can change without the rest changing, such as how results are stored or how
 calls cross a process, runtime or trust boundary, and has one steward package
 that answers for what its interfaces say must hold. The **Interface Register**
-lists, under each Module, the interfaces that need a row: public contracts and
-stored formats, boundaries between processes, runtimes or repositories,
+lists, under each Module, the interfaces that need a row: the public contracts
+and stored formats the intent names, boundaries between processes, runtimes or
+repositories,
 extension points, and contracts that are versioned, kept in step with something
 outside or frozen. A freely changing in-process surface needs a row only when it
 is contended or carries an invariant another package relies on. Each registered
 interface has exactly one definer. **Allocation** records, for each deliverable,
 the Modules its work is planned to land in, by writing product code there or by
 defining one of their interfaces, and whether it defines, adds, changes or
-removes; a deliverable whose work is not product code lands in none. A Module is
+removes. It records `none` for deliverables that do neither. A Module is
 **contended** when more than one deliverable changes it or removes from it, when
 several add to it without an extension point, or when a deliverable from
 outside its steward package does anything to it other than add through one. A
@@ -310,8 +311,9 @@ open, update and merge pull requests within authorized work, after the
 verification it requires and with required checks green on the exact head. It
 also says who merges. In outline, the Agent 0 of the session that opened a pull
 request merges it after the review its change requires; a Type 1 that the
-owner started directly reports its pull request ready to the Library's Agent 0,
-or merges it itself where it alone holds Agent 0's perspective. The grant
+owner started directly reports its pull request ready to the Library's Agent 0.
+Where the owner works with that Type 1 alone and no Agent 0 holds the project,
+it holds that perspective and merges under the grant. The grant
 excludes protection bypasses, history rewrites, force pushes, permission
 changes and releases ([AGENTS.md](../../AGENTS.md#standing-git-grant)). A merge
 is not acceptance for professional reliance.
@@ -583,8 +585,9 @@ latest runs of `main`; if `main` is failing, it disarms pull requests already
 armed and has the failure repaired or its cause reverted before merging or
 arming anything else, though the repairing pull request may merge. Overlap
 alone does not send a cleanly merging pull request back to be updated and
-re-run; a merge since its base that touched the same high-consequence area
-does, and its independent reviewer then repeats the decisive comparison. The
+re-run. If a merge to `main` since its base touched the same high-consequence
+area, it takes `main` and the independent reviewer repeats the decisive
+comparison before Agent 0 merges it or arms auto-merge. The
 arrangement moves the
 broad regression evidence from each candidate to the integration branch and
 places the decisive comparison for consequential changes with an independent

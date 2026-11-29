@@ -33,12 +33,10 @@ the development of two applications. The App supports workflow authoring;
 SWBPIPE supports piping design. Their cases test whether the methods preserve
 meaning, evidence and responsibility when used in software. Experience can
 change an operation, a method, or the understanding of what the work is for.
-The shared methods are held in the Chirality Library. The Library's records
-written before November 5, 2026 call that undertaking Chirality Root. The name
-now belongs to a separate private project, which measures and improves agent
-delivery across projects. Where the thesis names Chirality Root in the present,
-it means that project; it uses "Root" for the Library's undertaking only in
-passages about the period before the change.
+The shared methods are held in the Chirality Library. Records written before
+November 5, 2026 use "Root" for what is now the Library, while Chirality Root
+today is the separate private project that measures and improves agent
+delivery across projects.
 
 ## One undertaking, three perspectives
 
