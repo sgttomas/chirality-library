@@ -27,7 +27,7 @@ project keeps the edition it adopted; nothing is retrofitted.
 
 1. Record the accepted basis identity and accepted portions, then extract atomic scope, objectives and unresolved decisions from that accepted software intent, with what it says about the product's structure. Carry actual needed inputs with their responsible consumer, intended use/condition and source; leave unknown bindings explicit for local need authoring in setup.
 2. Define flat Packages and Deliverables, judging semantic coupling and verification demands. Beside them, propose the product's Modules and their Interfaces, allocate each Deliverable to the Modules its work lands in, and give every contended Module a treatment. State how each Deliverable will be known to be done and how each Objective will be checked, name the thin end-to-end path where the undertaking has an integrated path, and record any coupled core.
-3. Specify each Context Envelope, artifact, interface, acceptance condition, and source mapping, and prepare checks before each grouped human checkpoint.
+3. Specify each Context Envelope, artifact, interface, acceptance condition, and source mapping, and prepare checks before each grouped human checkpoint. Before the second, examine the proposal for the order its Deliverables can be worked in and for the depth of its Modules, and revise it.
 4. Preserve stable IDs through three checkpoint groups: basis; proposed structure with findings; and audited final acceptance for downstream use. For a small, reversible undertaking the human may choose to decide all three in one sitting after the independent audit.
 
 ## Resources

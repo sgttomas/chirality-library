@@ -151,10 +151,20 @@ contract's [Inputs and outputs](contract.md#inputs-and-outputs) and its
 identifier-format invariants. Prepare Coverage & Telemetry and the specific
 exception/open-issue list before asking for a decision.
 
+Those checks show that the registers are complete and agree with each other.
+They do not show that the work can be done in the order proposed, or that an
+Interface is worth what it costs its users. Before the checkpoint, examine
+the proposal for its order and for the depth of its Modules, as
+[the product structure](product-structure.md#examine-the-proposal-before-the-checkpoint)
+describes, and revise it. Run the checks above again on what the examinations
+changed.
+
 **Checkpoint group 2:** Present the proposed Packages and Deliverables together
 with the product structure and its contended Modules, coverage findings, the
 Examination and Integrated Path section, and exceptions. A coupled core is a treatment the human may choose beside a split
-or an accepted exception. The human confirms or revises the structure and the
+or an accepted exception. Where an examination of order or depth changed when
+the human will first see something working, or left a cost, say so. The human
+confirms or revises the structure and the
 recorded treatment of exceptions.
 
 After acceptance, finalize the group-2 snapshot and pointer before preparing
@@ -175,8 +185,9 @@ did not author the candidate to audit it against the accepted basis and group-2 
 The audit includes the product structure: each Module's steward, the
 dependency order, each Interface's one definer, that a named Deliverable
 builds every Module not yet built, the treatment of each contended Module and
-of each shared thing listed beside them, and that the Interface Register names
-no consuming Deliverable.
+of each shared thing listed beside them, that the Interface Register names
+no consuming Deliverable, and that no Deliverable's expected examination needs
+what a later Deliverable builds, in the order the decomposition gives.
 Resolve mechanical defects and present remaining substantive findings without
 silently ruling them.
 
