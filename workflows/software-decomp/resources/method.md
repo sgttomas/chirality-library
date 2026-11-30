@@ -151,21 +151,18 @@ contract's [Inputs and outputs](contract.md#inputs-and-outputs) and its
 identifier-format invariants. Prepare Coverage & Telemetry and the specific
 exception/open-issue list before asking for a decision.
 
-Those checks show that the registers are complete and agree with each other.
-They do not show that the work can be done in the order proposed, or that an
-Interface is worth what it costs its users. Before the checkpoint, have the
-proposal examined for its order and for the depth of its Modules, as
+Before the checkpoint, have the proposal examined for its order and for the
+depth of its Modules, as
 [the product structure](product-structure.md#examine-the-proposal-before-the-checkpoint)
-describes: by a reader that did not prepare it, or for a small undertaking by
-the preparer. Revise the proposal, and run the checks above again on what
+describes. Revise the proposal, and run the checks above again on what
 changed.
 
 **Checkpoint group 2:** Present the proposed Packages and Deliverables together
 with the product structure and its contended Modules, coverage findings, the
 Examination and Integrated Path section, and exceptions. A coupled core is a treatment the human may choose beside a split
-or an accepted exception. Say what the examinations of order and depth changed
-or left open where it bears on the decision, such as when the human will first
-see something working. The human
+or an accepted exception. Exceptions include what the examinations of order and
+depth left open, and any change they made to when the human will first see
+something working. The human
 confirms or revises the structure and the
 recorded treatment of exceptions.
 
