@@ -144,10 +144,10 @@ preparer cannot see in its own work. WORKING_ITEMS assigns both examinations
 to a TASK as one bounded contribution. The brief carries this section, the
 draft, the group 1 state the draft was prepared on (the accepted snapshot,
 or in a combined review sitting the proposed state) and the code the reader
-may read, and none of the preparer's conclusions about them. WORKING_ITEMS integrates what the
-reader returns. Where the structural risk is low, or no such reader can be
-assigned, the preparer makes the examinations. Neither case is the group 3
-audit, which is unchanged.
+may read, and none of the preparer's conclusions about them. WORKING_ITEMS
+integrates what the reader returns. Where the structural risk is low, or no
+such reader can be assigned, the preparer makes the examinations. Neither
+case is the group 3 audit, which is unchanged.
 
 **What comes of them.** The examinations change the proposal, including a
 landing that Allocation has marked wrongly. They add no section, register or
@@ -189,10 +189,10 @@ point. Mark it heavy otherwise: defining, changing, removing, adding where
 there is no extension point, and adding with an edit to a file of that Module
 that other Deliverables also edit. A shared thing outside the product
 structure is no landing; the rule for shared things covers it. Mark what a
-Deliverable writes, never what it uses. Where Allocation
-is omitted or the structure is carried by reference, ask the same questions
-of the Deliverables' descriptions and expected examinations, read beside the
-Modules and Interfaces the proposal carries.
+Deliverable writes, never what it uses. Where Allocation is omitted or the
+structure is carried by reference, ask the same questions of the
+Deliverables' descriptions and expected examinations, read beside the Modules
+and Interfaces the proposal carries.
 
 - **Each examination can be made when its Deliverable finishes.** Whatever it
   needs from another Deliverable is supplied earlier, whatever that
