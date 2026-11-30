@@ -261,7 +261,6 @@ A decomposition declares its package roles when:
 | The product structure as a Deliverable | It is what the Deliverables are allocated against; made a Deliverable, it can be deferred while the work it should have shaped goes ahead |
 | A Module as a unit of work | Work is assigned by Deliverable; a Module assigned as work turns a capability into slices no one can examine end to end |
 | A contended Module with no treatment | The Deliverables concerned write the same code and cannot be worked together |
-| A Deliverable examined on what a later one builds, in the order the decomposition gives | It cannot be shown working when it finishes, or a later Deliverable reshapes what it was built on; move it, split it, or name a coupled core |
 | An Interface with two definers | Two Deliverables each build their own version of one contract |
 | A forwarding wrapper as a Module | A part that only forwards within one process hides nothing; a part that carries calls across a process, runtime or trust boundary is a Module |
 | Deliverable pairs in the Interface Register | It becomes a second dependency network beside the local needs |

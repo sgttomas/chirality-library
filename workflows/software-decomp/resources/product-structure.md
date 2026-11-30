@@ -132,106 +132,153 @@ Structure section which form was used and why.
 
 The registers can be complete and consistent while the work cannot be done in
 the order proposed, or while an Interface costs its users more than it hides
-from them. The register validator sees neither. Before checkpoint group 2,
-examine the proposal for both, and revise it.
+from them. The register validator sees neither. Before checkpoint group 2 the
+proposal is examined for both, and revised.
 
-The examinations change the proposal. They add no section, register or
-record. What one leaves unresolved becomes something the method already has:
-a treatment, a coupled core, a provisional Interface, a recorded departure, an
-open issue, or a cost the human accepts. They apply in every proportionate
-form, including an undertaking worked one Deliverable at a time: the first
-concerns order, not contention. For a product of one Module the grid below
-has one column, and its questions are asked of the Deliverables' order and of
-the Module's Interfaces.
+**Who examines.** A reader that did not prepare the proposal finds what its
+preparer cannot see in its own work. WORKING_ITEMS assigns both examinations,
+as one bounded contribution, to a TASK that has not seen the preparation, and
+gives it the draft, the accepted intent and, where the product exists, its
+code, and no account of any of them. WORKING_ITEMS integrates what the reader
+finds. For a small undertaking, such as one decided in a combined review
+sitting, the preparer may make the examinations itself. Neither case is the
+group 3 audit, which is unchanged.
 
-A reader who did not prepare the proposal finds more than its author does.
-Where the undertaking warrants it, assign each examination to such a reader,
-and give that reader the draft and, where the product exists, its code, and
-not an account of either. Where the product exists, measure before judging:
-how much of each part is public, what other parts import from it, and how
-many places name the same path, rule or stored thing.
+**What comes of them.** The examinations change the proposal. They add no
+section, register or record, and the grid below is a working aid that is not
+kept. A finding is recorded only by correcting what the proposal already
+holds: a Deliverable's expected examination, an Interface's fields, a
+Module's `Hides` or `DependsOn`, Allocation and the shared things it lists, a
+treatment, a coupled core, a recorded departure, an open issue, or a cost the
+human accepts. They are finished when each finding that matters to the
+decision has changed the proposal or become one of those.
 
-The first examination is the design matrix of axiomatic design (Nam Suh),
-applied to work and parts. The second follows David Parnas on hiding a
-decision and John Ousterhout on deep modules.
+**How far to look.** Where the product exists, look before judging, at the
+boundaries the proposal changes: what other parts import from a part, how
+many places name the same path, rule or stored thing, and what tests, build
+scripts and generators reach into a part the proposal removes. Search and
+sample; nothing here asks for an inventory. Where an account of the product's
+observed structure was supplied at group 1, start from it.
+
+The order examination is adapted from the design matrix of axiomatic design
+(Nam Suh), which relates what a design must achieve to the parts that achieve
+it; here it relates work to the parts it writes. The depth examination
+follows David Parnas on hiding a decision and John Ousterhout on deep
+modules.
 
 ### Order
 
-Set the Deliverables against the Modules, from Allocation. List the
-Deliverables down the side in the order the proposal gives: its phase hints,
-the thin end-to-end path, and the order each treatment sets. Where it gives
-none, propose one. List the Modules across the top in dependency order. Mark
-each landing by weight: heavy where the Deliverable defines, changes or
-removes, and light where it adds through an extension point. Mark what a
-Deliverable writes, never what it uses. This grid is a working aid and is not
-kept.
+Begin with each Deliverable's expected examination, in the Examination and
+Integrated Path section, and ask what must exist and work for that
+examination to be made. Each such thing is supplied by the product as it
+stands or by a pinned external part, by the Deliverable itself, or by another
+Deliverable. The last may be something that is not product code, such as a
+fixture.
 
-- **Each Deliverable builds on what is settled.** Read along each row.
-  Every Module and Interface that the Deliverable's expected examination
-  needs working has its heavy marks in earlier rows. A Deliverable that fails
-  this cannot be shown working when it finishes, or builds on something a
-  later Deliverable reshapes. Move it, split off the part that can be
-  examined now, or name the Deliverables concerned as a coupled core.
-- **An Interface defined ahead of its first user** is sound only where the
-  defining Deliverable's own examination can judge it without that user.
-  Otherwise define it with its first user, or hold it provisional until that
-  user has used it.
-- **What an addition still edits.** For each extension point, name the
-  existing file that every Deliverable adding through it must still edit, and
-  what it edits there. The answer wanted is a known and small edit, not none.
-  The defining Deliverable's examination shows a second addition made by
-  editing only what was named.
-- **What is regenerated.** List the shared things that no Deliverable authors
-  and many refresh, such as generated bindings and lockfiles, each with the
-  command that regenerates it. They are regenerated and never merged by hand.
-  Reference data captured once is not among them: capturing it again is a
-  change to reference data, and is handled as one.
+Take the order of work from what the proposal states: an explicit sequence,
+its phase hints, the thin end-to-end path, and the order each treatment sets.
+The most specific statement governs. Where the proposal states no order among
+some Deliverables, ask only whether an order exists that satisfies the
+questions below.
+
+Where Allocation is written, a grid helps. List the Deliverables down the
+side in that order, with the members of a coupled core as one row, and the
+Modules across the top in dependency order. Mark each landing: light where
+the Deliverable only adds through an extension point, and heavy otherwise,
+which includes defining, changing, removing, and adding where there is no
+extension point. Mark what a Deliverable writes, never what it uses. Where
+Allocation is omitted or the structure is carried by reference, ask the same
+questions of the Deliverables' descriptions and expected examinations.
+
+- **Each examination can be made when its Deliverable finishes.** Whatever it
+  needs from another Deliverable is supplied earlier, whether that
+  Deliverable's landing is heavy or light. Where it is not, move the
+  Deliverable or split off the part that can be examined now. Only
+  Deliverables that are deciding a shared Interface together form a coupled
+  core; one that merely comes too early is moved.
+- **What an examination relied on is not then reshaped unnoticed.** Where a
+  later Deliverable makes a heavy mark on a Module or Interface that an
+  earlier examination relied on, say what shows the earlier result still
+  holds.
 - **Consequence follows dependency.** A heavy mark on a Module can change
-  what every Module depending on it produces. Where a comparison protects
-  those results, each Deliverable that changes something they depend on
-  carries it, and not only the Deliverables that change the results' own
-  Module.
-- **A dependency that is no Module.** Ask what every later capability will
-  have to state that the first ones do not, such as which of several sets of
-  results it reads or on whose behalf it acts. Settle it in the Interface
-  that first carries it. Introduced later, it is an edit to everything built
-  in between, and Allocation shows none of it.
+  what every Module depending on it produces. Where a comparison or other
+  check protects those results, each Deliverable that changes something they
+  depend on carries it, or the integration owner does.
+- **An Interface whose first use by another Deliverable comes later** is
+  sound where its defining Deliverable's own examination can judge it.
+  Otherwise define it with that first use, or make it provisional as the
+  treatment above provides: the preliminary form, what is held, and the
+  Deliverable that reconciles it.
+- **What accepted scope will require every earlier Interface to carry.** Ask
+  what a use already in the accepted scope will need each operation to state
+  that the first ones built do not, such as which of several sets of results
+  it reads or on whose behalf it acts. Settle it in the Interface that first
+  carries it. Introduced later, it is an edit to everything built in between,
+  and no landing in Allocation records it. This asks only about uses the
+  accepted scope names.
+- **What one more addition touches.** For each extension point the proposal
+  relies on, say what a further addition writes: files of its own only, or
+  also a shared file. For a Module not yet built, name the file its defining
+  Deliverable will create. An edit to a shared file is a change, as
+  Allocation defines, and is recorded as one. Where an extension point will
+  have had one addition or none when others come to depend on it, and being
+  wrong about it would be costly, have its defining Deliverable's examination
+  make a second addition, a synthetic one where the real second is held.
+- **Removal ahead of replacement.** Where a Deliverable removes a part and
+  later Deliverables rebuild what it did, say what protects that behaviour
+  until the last of them finishes, and check that nothing still reaches into
+  what is removed.
+
+Among the shared things Allocation lists, keep three kinds apart: what is
+authored; what is generated, such as bindings and lockfiles, which is
+regenerated by its generator and never merged by hand; and reference data
+captured once, where capturing it again is a change to reference data.
 
 ### Depth
 
 A Module's Interfaces are what it costs everything that uses it, and what it
 hides is what it is worth. Read the Modules and the Interface Register for
-the signs below. None of them is a reason for more Modules.
+the signs below. Most are answered by an Interface of a Module the proposal
+already has, such as a reader for results or one declared list, and not by a
+new Module.
 
-- **One rule on several Interfaces.** Where the same thing must hold on the
-  Interfaces of several Modules, each must remember it, and the one that
-  forgets fails without notice. Find the one place that can hold it so that
-  it cannot be skipped: a handle obtainable only through the check, a type
-  that admits only the permitted case, or one list that the others read. The
-  other Interfaces then rely on it and do not restate it.
+- **One rule that several Interfaces each enforce.** Where the same thing
+  must hold on the Interfaces of several Modules and each enforces it
+  separately, the one that forgets fails without notice. Find one place that
+  can hold it so that it cannot be skipped: a handle obtainable only through
+  the check, a type that admits only the permitted case, or one list that the
+  others read. The other Interfaces still promise it, and rely on that place
+  to keep it.
 - **One capability declared in every layer.** Where each Deliverable adds the
   same capability to several Modules in turn, such as an operation, a command
   that forwards to it and a tool that forwards to it, those layers only pass
-  calls through. Declare the capability once and let each layer serve all the
-  declarations.
-- **An Interface as wide as what it hides.** Count what a user must
-  understand to use it: the distinct questions its callers ask, or the
-  distinct shapes its readers must handle. A schema that replaces scattered
-  conditions should answer those questions and not expose its fields; a
-  result that many parts present should have few shapes.
-- **Several things hidden.** `Hides` names what can change alone. A Module
-  that hides several things is acceptable where each has its own Interface.
-  Do not split a Module whose users reach it through a small Interface.
-- **An Interface in use that the register omits.** Where a Module to be built
-  will call one that exists, name what it may call. This needs a row only
-  where [What to propose](#what-to-propose) gives it one.
-- **Results read by location.** Stored inputs that people edit are an
-  Interface and are rightly wide. Stored results are read through the Module
-  that produces them, so that where they are kept and how they are laid out
-  stay hidden.
-- **An extension point with one thing added.** It is unproven. Have the
-  defining Deliverable's examination add a second, a synthetic one where the
-  real second is held.
+  calls through. Declare the capability once, with which layers may serve it,
+  and let each layer serve what it is permitted. A layer that adds something
+  at a real boundary, such as authorisation or translation, is not passing
+  through. This can remove the need for an extension point in each layer.
+- **An Interface as wide as what it hides.** Count what a user must know to
+  use it correctly, not what is visible. For a schema that replaces scattered
+  conditions, count the distinct questions those conditions ask. For a result
+  that several parts present, count the forms a presenter must handle. For a
+  library, set the entry points a caller needs against what is public.
+- **Several things hidden, and several Deliverables changing them.** Read
+  down each column of the grid. Where several Deliverables make heavy marks
+  on one Module and its `Hides` names more than one thing, ask whether they
+  are changing the same thing. Where they are not, the rule for Modules
+  applies: divide where what is hidden differs. Leave alone a Module that
+  hides several things which nothing in this undertaking changes, or which
+  its users reach through a small Interface.
+- **A boundary crossed that the register omits.** Where one Module calls
+  another in-process and the call carries something another Package relies
+  on, [What to propose](#what-to-propose) gives it a row, whether the two
+  Modules exist or are proposed. Check this for the existing Modules that a
+  Module to be built will call, and for a dependency the code shows that
+  `DependsOn` does not.
+- **Stored things read by location.** For each stored thing, ask whether its
+  layout is a contract the product means to publish, as with inputs that
+  people edit and files exported for other tools, or a detail of the Module
+  that writes it. A detail is read through that Module, so that where it is
+  kept and how it is laid out can change.
 
 ## Handoff to setup
 
