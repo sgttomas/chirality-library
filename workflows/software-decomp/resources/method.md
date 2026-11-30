@@ -161,8 +161,8 @@ changed.
 with the product structure and its contended Modules, coverage findings, the
 Examination and Integrated Path section, and exceptions. A coupled core is a treatment the human may choose beside a split
 or an accepted exception. Exceptions include what the examinations of order and
-depth left open, and any change they made to when the human will first see
-something working. The human
+depth left open. Where they changed when the human will first see something
+working and that bears on the decision, say so. The human
 confirms or revises the structure and the
 recorded treatment of exceptions.
 

@@ -142,8 +142,9 @@ revised.
 **Who examines.** A reader that did not prepare the proposal finds what its
 preparer cannot see in its own work. WORKING_ITEMS assigns both examinations
 to a TASK as one bounded contribution. The brief carries this section, the
-draft, the accepted group 1 basis and the code the reader may read, and none
-of the preparer's conclusions about them. WORKING_ITEMS integrates what the
+draft, the group 1 state the draft was prepared on (the accepted snapshot,
+or in a combined review sitting the proposed state) and the code the reader
+may read, and none of the preparer's conclusions about them. WORKING_ITEMS integrates what the
 reader returns. Where the structural risk is low, or no such reader can be
 assigned, the preparer makes the examinations. Neither case is the group 3
 audit, which is unchanged.
@@ -182,11 +183,13 @@ sets no order of work.
 
 Where Allocation is written, a grid helps. List the Deliverables down the
 side in that order, with the members of a coupled core as one row, and the
-Modules across the top in dependency order. Mark a landing light where the
-Deliverable adds files of its own through an extension point and writes
-nothing shared. Mark it heavy otherwise: defining, changing, removing, adding
-where there is no extension point, and adding with an edit to something
-shared. Mark what a Deliverable writes, never what it uses. Where Allocation
+Modules across the top in dependency order. Mark a landing light where, in
+that Module, the Deliverable only adds files of its own through an extension
+point. Mark it heavy otherwise: defining, changing, removing, adding where
+there is no extension point, and adding with an edit to a file of that Module
+that other Deliverables also edit. A shared thing outside the product
+structure is no landing; the rule for shared things covers it. Mark what a
+Deliverable writes, never what it uses. Where Allocation
 is omitted or the structure is carried by reference, ask the same questions
 of the Deliverables' descriptions and expected examinations, read beside the
 Modules and Interfaces the proposal carries.
@@ -209,8 +212,9 @@ Modules and Interfaces the proposal carries.
 - **Consequence follows dependency.** A heavy mark on a Module can change
   what every Module depending on it produces. Where a comparison or other
   check protects those results, each Deliverable that changes something they
-  depend on carries it, or the integration owner does. Such a check also
-  needs a way to admit a change to the results that is intended.
+  depend on carries it, or the integration owner does. Where a Deliverable
+  is meant to change those results, say what must continue to hold and what
+  will show the intended difference.
 - **An Interface whose first use by another Deliverable comes later** is
   sound where its defining Deliverable's own examination can judge it.
   Otherwise define it with that first use, or make it provisional as the
@@ -259,8 +263,8 @@ new Module.
   calls through. Declare the capability once, with which layers may serve it,
   and let each layer serve what it is permitted. A layer that adds something
   at a real boundary, such as authorisation or translation, is not passing
-  through. Where a capability cannot be declared once, an extension point in
-  each layer remains the treatment.
+  through. Where a capability cannot be declared once, each layer is treated
+  as any Module that several Deliverables land in.
 - **An Interface as wide as what it hides.** Count what a user must know to
   use it correctly, not what is visible. For a schema that replaces scattered
   conditions, count the distinct questions those conditions ask. For a result
@@ -273,15 +277,16 @@ new Module.
   on one Module, ask whether they change one thing, or things that could
   change independently and that the intent distinguishes, whatever `Hides`
   says. Things that change independently fall under the rule for Modules:
-  divide where what is hidden differs. One thing changed by several
-  Deliverables is a cohesive Module, and their meeting in it is contention,
-  treated as such. Leave alone a Module whose users reach it through a small
-  Interface.
+  divide where what is hidden differs, and let users keep the Interface they
+  already reach them through. One thing changed by several Deliverables is a
+  cohesive Module, and their meeting in it is contention, treated as such.
 - **A boundary crossed that the register omits.**
   [What to propose](#what-to-propose) says when an in-process call surface
   needs a row. Check that it was applied to each existing Module that a
   Module to be built will call. Separately, check that `DependsOn` shows
-  every dependency the code shows.
+  every dependency the product will have when the work is done. A present
+  dependency that the work removes, or that runs against the order, is
+  handled as Dependency order provides.
 - **Stored things read by location.** For each stored thing, ask whether its
   layout is a contract the product means to publish, as with inputs that
   people edit and files exported for other tools, or a detail of the Module
