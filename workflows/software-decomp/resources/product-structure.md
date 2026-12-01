@@ -258,20 +258,23 @@ where it holds the decision the item is about. It shares the item where it
 does not hold that decision but must itself deliver a named part of the
 outcome or keep the condition; the item, the Interfaces' fields or the code
 may establish this. It only carries the item where it presents or forwards
-it. An outcome that no one Module owns has shares and no doer. A Module that
-merely depends on another gets no mark, so most cells stay blank. Judge from
-the item's statement, the Modules' and Interfaces' fields, Allocation and,
-where the product exists, its code. Joining the Scope Ledger to Allocation
-does not give these marks, since it marks every pairing. This is a working
-aid and is not kept. A product of one Module has nothing to set against and
-goes to the signs below.
+it. An outcome that several Modules deliver jointly may have shares and no
+doer. A Module that merely depends on another gets no mark, so most cells
+stay blank; a row left wholly blank is a finding, since nothing proposed
+delivers the item. Judge from the item's statement, the Modules' and
+Interfaces' fields, Allocation and, where the product exists, its code.
+Joining the Scope Ledger to Allocation does not give these marks, since it
+marks every pairing. This is a working aid and is not kept. A product of one
+Module has nothing to set against: it keeps the reading on a condition,
+below, and then goes to the signs.
 
 - **Along a row.** Where several Modules each share one item, ask whether
   each makes the same check separately; the sign on one rule, below, gives
   the remedy. Where an item is done only in a part that one route into the
   product reaches, such as the part that presents it, ask whether another
-  route needs the same result. If one does, it belongs where every route can
-  reach it, which is usually a Module the proposal already has.
+  route needs the same result. If one does, it belongs where every route
+  that needs it can reach it, which is usually a Module the proposal already
+  has.
 - **A condition.** Wherever an item states a condition to keep, alone or
   beside a behaviour, ask where it could fail and what already guarantees it
   there. Only where a change is needed does Allocation need to show the work.
@@ -280,10 +283,10 @@ goes to the signs below.
   distinguishes, whatever `Hides` says. The rule for Modules decides.
 - **The same shares on the same parts.** Where one set of Modules carries
   shares of several items, ask what those Modules have in common. Where
-  callers need the same promise from each, say it once, as a form their
-  existing Interfaces share. Where each implements the same hidden decision,
-  the rule for one implementation applies. Where they only look alike, leave
-  them.
+  callers need the same promise from each, state it once and let each
+  existing Interface refer to it. Where each implements the same hidden
+  decision, the rule for one implementation applies. Where they only look
+  alike, leave them.
 
 Then read the Modules and the Interface Register for the signs below.
 
