@@ -245,18 +245,55 @@ and Interfaces the proposal carries.
 ### Depth
 
 A Module's Interfaces are what it costs everything that uses it, and what it
-hides is what it is worth. Read the Modules and the Interface Register for
-the signs below. Most are answered by an Interface of a Module the proposal
-already has, such as a reader for results or one declared list, and not by a
-new Module.
+hides is what it is worth. Most of what this examination finds is answered by
+an Interface of a Module the proposal already has, such as a reader for
+results or one declared list, and not by a new Module.
 
-- **One rule that several Interfaces each enforce.** Where the same thing
-  must hold on the Interfaces of several Modules and each enforces it
-  separately, the one that forgets fails without notice. Find one place that
-  can hold it so that it cannot be skipped: a handle obtainable only through
-  the check, a type that admits only the permitted case, or one list that the
-  others read. The other Interfaces still promise it, and rely on that place
-  to keep it.
+Begin by setting what the product has to do against the parts that do it.
+List the accepted scope items down the side and the Modules across the top.
+For each scope item mark the Module that does it, which is the one that holds
+the decision the item is about; mark separately each other Module that must
+do a share of it; and mark more lightly a Module that only exposes it to a
+person or a caller. Judge each from the item's statement, the Interfaces and
+Allocation. Composing the Scope Ledger with Allocation does not give these
+marks: a Deliverable that covers several items and lands in several Modules
+would mark every pairing. Set apart the items that are constraints, which
+every part must hold and no one part performs, such as determinism or one
+parser for a format. Like the grid, this is a working aid and is not kept. A
+product of one Module has no columns to set against, and goes to the signs
+after these four.
+
+- **A function that several parts each do.** Read along each row. Where
+  several Modules each do a share of one function, ask whether they are
+  enforcing the same rule separately. If they are, the one that forgets fails
+  without notice. Find one place that can hold the rule so that it cannot be
+  skipped: a handle obtainable only through the check, a type that admits
+  only the permitted case, or one list that the others read. The other
+  Interfaces still promise it, and rely on that place to keep it. Where a
+  function is done only in a part that presents it, ask whether another
+  route into the product needs the same result; if one does, the function
+  belongs in a part every route reaches.
+- **A constraint with a holder left out.** For each constraint, mark every
+  Module that must hold it, and check that the Deliverables covering it land
+  in each of them.
+- **A part that does many functions.** Read down each column. Where one
+  Module does many functions, ask whether they are one thing, or things that
+  could change independently and that the intent distinguishes, whatever
+  `Hides` says. Functions that act on each other's state are one thing. The
+  order grid shows the same from the side of the work: several Deliverables
+  making heavy marks on one Module. Things that change independently fall
+  under the rule for Modules: divide where what is hidden differs, and let
+  users keep the Interface they already reach them through. One thing that
+  several Deliverables change is a cohesive Module, and their meeting in it
+  is contention, treated as such.
+- **The same shares falling on the same parts.** Where several functions and
+  constraints each put a share on the same set of Modules, those Modules play
+  one role. Say once what a part in that role provides, as a form their
+  Interfaces share, so that each obligation is not met separately and
+  differently in each.
+
+Then read the Modules and the Interface Register for the signs below.
+
 - **One capability declared in every layer.** Where each Deliverable adds the
   same capability to several Modules in turn, such as an operation, a command
   that forwards to it and a tool that forwards to it, those layers only pass
@@ -271,15 +308,6 @@ new Module.
   that several parts present, count the forms a presenter must handle. For a
   library, set the entry points a caller needs against what is public. Judge
   the count against what the accepted intent says a user should have to know.
-- **Several Deliverables changing one Module.** Read down each column of the
-  grid, or where there is no grid read each Module's fields beside the
-  Deliverables that land in it. Where several Deliverables make heavy marks
-  on one Module, ask whether they change one thing, or things that could
-  change independently and that the intent distinguishes, whatever `Hides`
-  says. Things that change independently fall under the rule for Modules:
-  divide where what is hidden differs, and let users keep the Interface they
-  already reach them through. One thing changed by several Deliverables is a
-  cohesive Module, and their meeting in it is contention, treated as such.
 - **A boundary crossed that the register omits.**
   [What to propose](#what-to-propose) says when an in-process call surface
   needs a row. Check that it was applied to each existing Module that a
@@ -295,8 +323,9 @@ new Module.
   does not by itself make a layout published.
 
 The order examination is adapted from the design matrix of axiomatic design
-(Nam Suh). The depth examination follows David Parnas on hiding a decision
-and John Ousterhout on deep modules.
+(Nam Suh). The depth examination opens with that matrix as he drew it, what
+must be done against the parts that do it, and follows David Parnas on hiding
+a decision and John Ousterhout on deep modules.
 
 ## Handoff to setup
 
