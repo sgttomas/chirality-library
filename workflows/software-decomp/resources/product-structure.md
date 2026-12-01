@@ -250,40 +250,40 @@ an Interface of a Module the proposal already has, such as a reader for
 results or one declared list, and not by a new Module.
 
 Begin by setting what the product has to do against the parts that do it.
-Take the `IN` scope items that state product behaviour, or for a structure
-carried by reference those the undertaking's Modules bear on, and the Modules
-that will remain. For each item mark the Module that does it, which holds the
-decision the item is about; there may be more than one, and for a condition
-that every part keeps there may be none. Mark separately each Module that
-must itself deliver a named part of it or keep the condition; a Module that
-only depends on the one that does it gets no mark. Mark more lightly a Module
-that only carries or presents it. Judge from the item's statement, the
-Modules' and Interfaces' fields, Allocation and, where the product exists,
-its code. Joining the Scope Ledger to Allocation does not give these marks,
-since it marks every pairing. This is a working aid and is not kept. A
-product of one Module has nothing to set against and goes to the signs below.
+Take the `IN` scope items that state product behaviour or a condition the
+product must keep; for a structure carried by reference take, of those, the
+ones the undertaking's Modules bear on. Set them against the Modules that
+will remain. Give a Module at most one mark for an item. It does the item
+where it holds the decision the item is about. It shares the item where it
+does not hold that decision but must itself deliver a named part of the
+outcome or keep the condition; the item, the Interfaces' fields or the code
+may establish this. It only carries the item where it presents or forwards
+it. An outcome that no one Module owns has shares and no doer. A Module that
+merely depends on another gets no mark, so most cells stay blank. Judge from
+the item's statement, the Modules' and Interfaces' fields, Allocation and,
+where the product exists, its code. Joining the Scope Ledger to Allocation
+does not give these marks, since it marks every pairing. This is a working
+aid and is not kept. A product of one Module has nothing to set against and
+goes to the signs below.
 
-- **Along a row.** Where several Modules each do a share of one item, ask
-  whether each makes the same check separately; the sign on one rule, below,
-  gives the remedy. Where an item is done only in a part that one route into
-  the product reaches, such as the part that presents it, ask whether another
-  route needs the same result. If one does, it belongs in a part every route
-  reaches.
-- **A condition.** For an item that states a condition to keep and not a
-  behaviour to perform, ask where it could fail and what already guarantees
-  it there. Only where a change is needed does Allocation need to show the
-  work.
+- **Along a row.** Where several Modules each share one item, ask whether
+  each makes the same check separately; the sign on one rule, below, gives
+  the remedy. Where an item is done only in a part that one route into the
+  product reaches, such as the part that presents it, ask whether another
+  route needs the same result. If one does, it belongs where every route can
+  reach it, which is usually a Module the proposal already has.
+- **A condition.** Wherever an item states a condition to keep, alone or
+  beside a behaviour, ask where it could fail and what already guarantees it
+  there. Only where a change is needed does Allocation need to show the work.
 - **Down a column.** Where one Module does many items, ask whether they are
   one thing, or things that could change independently and that the intent
-  distinguishes, whatever `Hides` says. The rule for Modules decides: divide
-  where what is hidden differs, and let users keep the Interface they already
-  reach them through.
+  distinguishes, whatever `Hides` says. The rule for Modules decides.
 - **The same shares on the same parts.** Where one set of Modules carries
-  shares of several items, ask whether callers need the same promise from
-  each of them, or each hides the same decision. Where they do, those Modules
-  play one role: say once what a part in that role provides, as a form their
-  Interfaces share. This often explains several findings along the rows.
-  Where they only look alike, leave them.
+  shares of several items, ask what those Modules have in common. Where
+  callers need the same promise from each, say it once, as a form their
+  existing Interfaces share. Where each implements the same hidden decision,
+  the rule for one implementation applies. Where they only look alike, leave
+  them.
 
 Then read the Modules and the Interface Register for the signs below.
 
