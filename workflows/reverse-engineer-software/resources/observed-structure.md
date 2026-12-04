@@ -23,8 +23,9 @@ This account records what exists at one named revision. It is **not accepted
 scope**, carries no `Standing` (which belongs to `software-decomp`), assigns
 no successor `MOD-NN`, `IF-NN`, `PKG-XX` or `DEL-XX-YY` identifiers, and is
 **not an accepted product structure** that a decomposition may carry by
-reference. After acceptance, any carried copy is kept unchanged as hash-bound
-supporting material and is never maintained beside `PRODUCT_STRUCTURE.md`.
+reference. After acceptance, any carried copy stays unchanged at its named
+commit SHA (and content hash when copied across repositories) as supporting
+material and is never maintained beside `PRODUCT_STRUCTURE.md`.
 
 ## Four perspectives on observed structure
 
@@ -80,13 +81,14 @@ At the named reference revision, within the selected scope, record:
   class with a reason**.
 - **Commit co-change and contention history:** where Git or PR history is
   available, count by merged pull request where they exist and by commit
-  otherwise. Report co-change per part and name the hottest files or
-  directories—both product code (command registries, generated bindings,
-  wiring spines) and non-product shared files (common test fixtures,
+  otherwise, over a bounded recent window where history is long (stating the
+  window and what preceded it). Report co-change per part and name the hottest
+  files or directories—both product code (command registries, generated
+  bindings, wiring spines) and non-product shared files (common test fixtures,
   manifests, lockfiles, append-only registers)—set against any prior
   deliverable or package boundaries. State limits when history is squashed,
-  shallow or copied. File-level citations stay in this account and do not
-  travel into `software-decomp`'s `Locations`.
+  shallow, windowed or copied. File-level citations stay in this account and
+  do not travel into `software-decomp`'s `Locations`.
 
 ## Selective findings
 
@@ -165,10 +167,11 @@ framing, since real undertakings are often mixed per part.
   reference account, separate from the normative PRD. Where the successor lives
   in a separate repository, that repository stands alone: copy only material
   cleared for its confidentiality into the successor repository, bound by
-  content hash and reference revision, and never leave a path pointing back
-  into a reference repository. Material that cannot travel stays where the
-  reviewer can read it, and its omission is recorded as an evidence gap in the
-  successor handoff.
+  successor-local path, commit SHA in the successor repository, content hash
+  and cleared reference revision, and never leave a path pointing back into a
+  reference repository. Material that cannot travel stays outside the successor
+  repository in a private reviewer channel, and its omission is recorded in
+  publishable terms as an evidence gap in the pull request handoff.
 - **What binds vs. what advises:** a structural lesson, boundary constraint,
   compatibility obligation or external-dependency rule binds the successor
   **only when written into the accepted PRD** and accepted by the human.
@@ -180,10 +183,13 @@ framing, since real undertakings are often mixed per part.
   group 2 (which proposes `Standing` and `Modules` with no obligation to
   preserve old part boundaries one-to-one).
 - **Handoff pointer:** where a cleared standalone copy sits in the
-  successor repository, name it in the handoff record (for example
-  `HANDOFF_STATE.md`) and the decomposition brief (by successor-local path,
-  content hash and reference revision) so `software-decomp` group 1 can record
-  structure signals from it by `SourceRef` without re-excavating the
-  repository. Where no cleared copy can travel into the successor repository,
-  record the resulting evidence gap in the successor handoff and keep the
-  source locator where the reviewer can read it.
+  successor repository, name it in the pull request handoff and the
+  decomposition brief (by successor-local path, commit SHA in the successor
+  repository, and cleared reference revision, plus content hash when copied
+  across repositories) so `software-decomp` group 1 can record structure
+  signals from it by `SourceRef` without re-excavating the repository. Where no
+  cleared copy can travel into the successor repository, record the resulting
+  evidence gap in publishable terms in the pull request handoff and supply the
+  restricted source locator outside the repository through a private reviewer
+  channel (never as a path inside the successor repository or public pull
+  request).
