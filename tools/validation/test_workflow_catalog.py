@@ -77,7 +77,7 @@ def test_root_index_is_fresh_and_classification_is_bounded():
     assert {item["name"] for item in workflows if item["central"]} == set(CENTRAL)
     assert {item["name"] for item in workflows if item["compatibility"] == "legacy"} == set(SUPERSEDED)
     assert all(item["compatibility"] == "canonical" for item in workflows if item["name"] not in SUPERSEDED)
-    assert len(skills) == 7 and {item["compatibility"] for item in skills} == {"canonical"}
+    assert len(skills) == 5 and {item["compatibility"] for item in skills} == {"canonical"}
     assert not any("navigation" in item for item in skills)
     # The legacy alias ledgers were retired; the index carries no alias section.
     assert "legacy" not in index
@@ -240,17 +240,6 @@ def test_canonical_skill_execution_policies_and_catalog_projection():
         "deliverable-consistency": {"commands": ["python3 tools/validation/scan_deliverable_consistency.py:*"]},
         "drawing-titleblock-page": {"commands": []},
         "proposal-format": {"commands": []},
-        "software-code-review": {"commands": [
-            "python3 tools/software_workflow/select_affected_checks.py:*",
-            "python3 tools/software_workflow/validate_change_scope.py:*",
-            "python3 tools/software_workflow/compare_structured.py:*",
-            "python3 tools/software_workflow/verify_generated_manifest.py:*",
-        ]},
-        "software-defect-diagnosis": {"commands": [
-            "python3 tools/software_workflow/discover_repository.py:*",
-            "python3 tools/software_workflow/select_affected_checks.py:*",
-            "python3 tools/software_workflow/run_registered_checks.py:*",
-        ]},
     }
     index = validate_and_build(ROOT)
     by_name = {(item["kind"], item["name"]): item for item in index["methods"]}
@@ -380,7 +369,15 @@ def test_exact_central_refs_and_retired_methods_absent():
     index = validate_and_build(ROOT)
     assert index["centralWorkflowNames"] == list(CENTRAL)
     names = {item["name"] for item in index["methods"]}
-    assert not {"change", "chirality-change", "evaluate-repository-change", "audit-agents"} & names
+    assert not {
+        "change",
+        "chirality-change",
+        "evaluate-repository-change",
+        "audit-agents",
+        "software-code-review",
+        "software-defect-diagnosis",
+        "software-test-planning",
+    } & names
     assert {"evaluation-protocol", "evaluation-report"} <= names
 
 
