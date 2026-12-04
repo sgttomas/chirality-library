@@ -167,10 +167,11 @@ framing, since real undertakings are often mixed per part.
   reference account, separate from the normative PRD. Where the successor lives
   in a separate repository, that repository stands alone: copy only material
   cleared for its confidentiality into the successor repository, bound by
-  successor-local path, commit SHA, content hash and reference revision, and
-  never leave a path pointing back into a reference repository. Material that cannot travel stays
-  where the reviewer can read it, and its omission is recorded as an evidence
-  gap in the pull request handoff.
+  successor-local path, commit SHA in the successor repository, content hash
+  and cleared reference revision, and never leave a path pointing back into a
+  reference repository. Material that cannot travel stays outside the successor
+  repository in a private reviewer channel, and its omission is recorded in
+  publishable terms as an evidence gap in the pull request handoff.
 - **What binds vs. what advises:** a structural lesson, boundary constraint,
   compatibility obligation or external-dependency rule binds the successor
   **only when written into the accepted PRD** and accepted by the human.
@@ -183,10 +184,12 @@ framing, since real undertakings are often mixed per part.
   preserve old part boundaries one-to-one).
 - **Handoff pointer:** where a cleared standalone copy sits in the
   successor repository, name it in the pull request handoff and the
-  decomposition brief (by successor-local path, commit SHA, and reference
-  revision, plus content hash when copied across repositories) so
-  `software-decomp` group 1 can record structure signals from it by
-  `SourceRef` without re-excavating the repository. Where no cleared copy can
-  travel into the successor repository, record the resulting evidence gap in
-  the pull request handoff and keep the source locator where the reviewer can
-  read it.
+  decomposition brief (by successor-local path, commit SHA in the successor
+  repository, and cleared reference revision, plus content hash when copied
+  across repositories) so `software-decomp` group 1 can record structure
+  signals from it by `SourceRef` without re-excavating the repository. Where no
+  cleared copy can travel into the successor repository, record the resulting
+  evidence gap in publishable terms in the pull request handoff and supply the
+  restricted source locator outside the repository through a private reviewer
+  channel (never as a path inside the successor repository or public pull
+  request).

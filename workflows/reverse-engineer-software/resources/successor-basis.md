@@ -57,11 +57,11 @@ product intent: the proposed product, intended users and activities, scope,
 capabilities, connected behaviour, constraints, and what an adequate result
 would allow people to do. Technical boundary contracts live in code and types
 where possible, or in a separate contract document (such as
-`docs/<contract>.md`) only when named as a technical contract and listed in an
-`IF-NN` row's `DefinedBy` once the project's accepted product structure file
-(default `execution/PRODUCT_STRUCTURE.md`) exists; do not restate intent across
-both. Other supporting documents give substantial shared subjects an
-identifiable home when needed. A possible arrangement is:
+`docs/<contract>.md`) named as a technical contract — and listed in an `IF-NN`
+row's `DefinedBy` once the project's accepted product structure file (default
+`execution/PRODUCT_STRUCTURE.md`) exists; do not restate intent across both.
+Other supporting documents give substantial shared subjects an identifiable
+home when needed. A possible arrangement is:
 
 | Subject | What a reader needs |
 | --- | --- |
@@ -80,12 +80,14 @@ Keep any observed-structure account ([observed-structure.md](observed-structure.
 in the reference account rather than inside the normative PRD. At checkpoint B,
 where a cleared standalone copy sits in the successor repository, name it in
 the pull request handoff and decomposition brief as supporting material (bound
-by successor-local path, commit SHA, and reference revision, plus content hash
-when copied across repositories) so `software-decomp` group 1 can record
-structure signals from it by `SourceRef` without creating Scope Items or
-re-excavating the repository; where no cleared copy can travel into the
-successor repository, record the resulting evidence gap in the pull request
-handoff and keep the source locator where the reviewer can read it. Only
+by successor-local path, commit SHA in the successor repository, and cleared
+reference revision, plus content hash when copied across repositories) so
+`software-decomp` group 1 can record structure signals from it by `SourceRef`
+without creating Scope Items or re-excavating the repository; where no cleared
+copy can travel into the successor repository, record the resulting evidence
+gap in publishable terms in the pull request handoff and supply the restricted
+source locator outside the repository through a private reviewer channel (never
+as a path inside the successor repository or public pull request). Only
 constraints written into the accepted PRD bind the successor.
 
 For a capability expressed in several host applications, describe a connected
