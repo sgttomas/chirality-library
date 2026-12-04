@@ -52,15 +52,21 @@ contribute differently to the successor account.
 
 ## The successor document set
 
-The PRD explains the proposed product, intended users and activities, scope,
+`PRD_TARGET` (default `docs/PRD.md`) holds concise, living, human-validated
+product intent: the proposed product, intended users and activities, scope,
 capabilities, connected behaviour, constraints, and what an adequate result
-would allow people to do. Supporting documents give substantial shared subjects
-an identifiable home when needed. A possible arrangement is:
+would allow people to do. Technical boundary contracts live in code and types
+where possible, or in a separate contract document (such as
+`docs/<contract>.md`) only when named as a technical contract and listed in an
+`IF-NN` row's `DefinedBy` once the project's accepted product structure file
+(default `execution/PRODUCT_STRUCTURE.md`) exists; do not restate intent across
+both. Other supporting documents give substantial shared subjects an
+identifiable home when needed. A possible arrangement is:
 
 | Subject | What a reader needs |
 | --- | --- |
 | Product vocabulary and state | Objects, distinctions, lifetimes, and meaningful transitions. |
-| Behaviour and interfaces | Operations, observations, permissions, results, failure and recovery. |
+| Behaviour and interfaces | Operations, observations, permissions, results, failure and recovery (named as a technical contract where code and types do not yet hold a boundary contract). |
 | Architecture constraints and supplier basis | Product-level constraints (runtimes, trust boundaries, compatibility obligations, external suppliers and open alternatives) the PRD commits to; leaves Module boundaries, stewardship and Allocation to `software-decomp` group 2. |
 | Examination | Principal scenarios and means of checking requirements and fitness for use. |
 | Operating and project methods | Selected practices, responsibilities, conditions, and the feedback through which they may improve. |
@@ -72,14 +78,15 @@ for acceptance and the role of preserved background material.
 
 Keep any observed-structure account ([observed-structure.md](observed-structure.md))
 in the reference account rather than inside the normative PRD. At checkpoint B,
-where a cleared standalone copy sits in the successor repository, it travels as
-supporting material (bound by successor-local path, content hash and reference
-revision) so `software-decomp` group 1 can record structure signals from it by
-`SourceRef` without creating Scope Items or re-excavating the repository; where
-no cleared copy can travel into the successor repository, record the resulting
-evidence gap in the successor handoff and keep the source locator where the
-reviewer can read it. Only constraints written into the accepted PRD bind the
-successor.
+where a cleared standalone copy sits in the successor repository, name it in
+the pull request handoff and decomposition brief as supporting material (bound
+by successor-local path, commit SHA, and reference revision, plus content hash
+when copied across repositories) so `software-decomp` group 1 can record
+structure signals from it by `SourceRef` without creating Scope Items or
+re-excavating the repository; where no cleared copy can travel into the
+successor repository, record the resulting evidence gap in the pull request
+handoff and keep the source locator where the reviewer can read it. Only
+constraints written into the accepted PRD bind the successor.
 
 For a capability expressed in several host applications, describe a connected
 activity in at least the hosts essential to the proposed claim. Identify
