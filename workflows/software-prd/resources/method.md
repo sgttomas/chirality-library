@@ -8,11 +8,14 @@ Locations and Git pull request records are defined in the [contract](contract.md
 
 Resolve the inputs in the contract from the assignment and actual host context.
 Before writing, inspect `PRD_TARGET` on the integration branch, any predecessor
-acceptance pull request, and concurrent edits. Draft the new candidate on its
-own task branch rather than overwriting an accepted predecessor on `main`. Do
-not replace another project's basis or overwrite unrelated work. Note the
-selected workflow's source-qualified identity; an unqualified name does not
-authorise switching to another library's version.
+acceptance pull request (or historical accepted basis and decision record when
+revising a pre-Git-route PRD), and concurrent edits. Draft the new candidate on
+its own task branch rather than overwriting an accepted predecessor on `main`.
+Do not replace another project's basis or overwrite unrelated work. Record the
+selected workflow's source-qualified identity and selected Library revision
+(commit SHA, edition tag, or workflow content digest) in the pull request
+description; an unqualified name does not authorise switching to another
+library's version.
 
 ## 1. Intake and triage
 
@@ -110,8 +113,9 @@ basis changes.
 Write the product account from the confirmed direction and identified sources.
 Keep the substantive requirements, limits, relationships, and qualifications
 concise in `PRD_TARGET` (or explicitly included normative annexes), keeping
-human-validated product intent in `docs/PRD.md` separate from technical
-boundary contracts held in code/types or in `IF-NN` `DefinedBy` documents. The
+human-validated product intent in `PRD_TARGET` separate from technical boundary
+contracts held in code/types or in `IF-NN` `DefinedBy` documents once the
+project's product structure file exists. The
 reader should not have to reconstruct a committed behaviour from trace tables,
 and authoring history stays in Git and the pull request rather than in a
 separate working-record file.
@@ -222,11 +226,23 @@ acceptance to changed bytes.
 
 ## 6. Preserve the result and hand off without starting FEED
 
-Once accepted at checkpoint B and authorised for integration, merge the pull
-request so `PRD_TARGET` on the integration branch (`main`) holds the exact
-accepted bytes at the merge commit SHA. If `main` changed concurrently or the
-merge is held, leave the pull request unmerged and report the conflict or hold;
-do not claim acceptance or delivery from an unmerged candidate.
+Once accepted at checkpoint B, check whether merging into the integration branch
+(`main`) leaves `PRD_TARGET` and every included normative annex byte-identical
+to the examined and accepted pull request head commit (unrelated changes on
+`main` do not block a merge when the normative set is unchanged). If any
+normative file changed concurrently on `main` — even if Git merges cleanly — do
+not merge or transfer acceptance to the changed bytes: update the branch,
+re-examine the affected content, and obtain renewed checkpoint B acceptance on
+the new commit SHA.
+
+If checkpoint B accepted the examined head commit but integration is held (for
+example, under a project merge hold or an explicit owner hold on merging), keep
+the pull request unmerged and report the actual state: accepted at the examined
+head SHA, integration pending, with the predecessor on `main` still current. Do
+not claim delivery to `main` until merged. Once merged, verify that the merged
+normative files match the examined head commit; on partial acceptance
+(`accepted with a limited basis`), unaccepted or excluded portions stay out of
+`PRD_TARGET` or sit in a clearly marked section matching the checkpoint B block.
 
 The handoff — `PRD_TARGET` path, merge commit SHA, pull request link quoting
 the owner's checkpoint B response, and any accepted-portions boundary — gives

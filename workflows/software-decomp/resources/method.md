@@ -37,7 +37,12 @@ combined review sitting). Propose it where it fits; the human chooses it. Then:
 - Present the three groups together against that audited pull request head SHA.
   The human's decision records which groups it covers, and the pull request
   description quotes the owner's words and names that exact audited commit SHA.
-- After acceptance, merge the audited commit to the integration branch (`main`).
+- After acceptance, confirm that merging leaves the decomposition files under
+  `DECOMP_ROOT` byte-identical to the audited commit SHA (unrelated changes on
+  `main` do not block merging); if `main` changed any decomposition file
+  concurrently — even if Git merges cleanly — update on a new commit and
+  re-audit and re-confirm the affected groups before merging to the integration
+  branch (`main`).
 - A material change found during the sitting reopens the groups it affects
   and every later group. Refresh their dependent preparation and audit on a new
   commit before they are decided; only earlier, unaffected groups may still be
@@ -196,9 +201,15 @@ Write or render the accepted output around that accepted state; output writing
 does not add another checkpoint.
 
 After acceptance, quote the owner's group-3 acceptance and the audited commit
-SHA in the pull request description and merge to the integration branch (`main`)
-before any downstream handoff; the merge commit SHA and pull request link are
-the accepted decomposition basis for `project-setup`. Carry actual source-grounded needed
+SHA in the pull request description, confirm that merging leaves the
+decomposition files under `DECOMP_ROOT` byte-identical to that audited commit
+(if `main` changed any decomposition file concurrently — even if Git merges
+cleanly — update on a new commit and re-audit/re-confirm affected groups rather
+than transferring acceptance to unaudited bytes), and merge to the integration
+branch (`main`) before any downstream handoff. The merge commit SHA and pull
+request link are the accepted decomposition basis for `project-setup`; if
+integration is held after group-3 acceptance, report the decomposition as
+accepted at the audited commit SHA with integration pending. Carry actual source-grounded needed
 inputs with the responsible consuming Deliverable, intended use/condition,
 case/trigger and source location; retain unknown sources and technical holds.
 Setup authors the corresponding local needs after scope exists. Do not create

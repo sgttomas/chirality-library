@@ -121,22 +121,27 @@ workflow identity, `WORKING_ROOT` (the project repository), `PRD_TARGET`, and
 permitted writes. When it names no location and the project has no convention,
 the default is `PRD_TARGET = docs/PRD.md` (relative to `WORKING_ROOT`).
 
-**Intent and boundary contracts.** `docs/PRD.md` holds concise, living,
-human-validated product intent. Technical boundary contracts live in code and
-types where possible, or in a separate `docs/<contract>.md` only when an
-`IF-NN` row in `PRODUCT_STRUCTURE.md` names it in `DefinedBy`, without
-restating intent across both.
+**Intent and boundary contracts.** `PRD_TARGET` (default `docs/PRD.md`) holds
+concise, living, human-validated product intent. Technical boundary contracts
+live in code and types where possible, or in a separate contract document (such
+as `docs/<contract>.md`) only when named as a technical contract and listed in
+an `IF-NN` row's `DefinedBy` once the project's accepted product structure file
+(default `execution/PRODUCT_STRUCTURE.md`) exists, without restating intent
+across both.
 
 Git and the pull request hold the records: the examined candidate is the pull
 request head commit; checkpoints A and B are recorded in the pull request
 description quoting the owner's actual words (including any partial-acceptance
-boundary, shared constraints, exclusions, and conditions); the merge commit SHA
-is the content-addressed acceptance identity; and `PRD_TARGET` on the
-integration branch (`main`) is the current accepted basis. Do not write a
-`planning/prd/` run folder, working record, manifest CSV, or snapshot
-directory. The handoff to `software-decomp` group 1 is the `PRD_TARGET` path,
-its merge commit SHA, the pull request link quoting the owner's acceptance, and
-any accepted-portions boundary, constraints, exclusions, and open work.
+boundary, shared constraints, exclusions, and conditions) together with the
+selected Library revision or workflow digest; the merge commit SHA is the
+content-addressed acceptance identity; and `PRD_TARGET` on the integration
+branch (`main`) is the current accepted basis (with any unaccepted or excluded
+sections kept out of `PRD_TARGET` or clearly marked to match the pull request's
+checkpoint B block). Do not write a `planning/prd/` run folder, working record,
+manifest CSV, or snapshot directory. The handoff to `software-decomp` group 1 is
+the `PRD_TARGET` path, its merge commit SHA, the pull request link quoting the
+owner's acceptance, and any accepted-portions boundary, constraints,
+exclusions, and open work.
 
 ## Resources
 
@@ -144,5 +149,5 @@ Load [inputs, outputs, and the handoff contract](resources/contract.md) when
 framing the assignment and again before checkpoint B. Use
 [the detailed method](resources/method.md) for the current step. The
 [product questions](resources/product-questions.md) support steps 1 to 3; the
-[record and review guide](resources/records-and-review.md) supports the working
-record, the independent examination, and interruption.
+[record and review guide](resources/records-and-review.md) supports source
+treatment, the independent examination, and interruption.

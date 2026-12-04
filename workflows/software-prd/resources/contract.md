@@ -19,14 +19,16 @@ resolve:
 - the human decision-maker, or the allocation of decision rights, including any
   technical reviewers whose competence or authority the project requires;
 - the selected workflow's source-qualified identity (`kind`, `source`,
-  `sourceRootId`, `name`) and the active role;
+  `sourceRootId`, `name`), its selected Library revision (commit SHA, edition
+  tag, or workflow content digest), and the active role;
 - `WORKING_ROOT`, the authorised project repository;
 - `PRD_TARGET`, the reader-facing location of the PRD (default `docs/PRD.md`,
   relative to `WORKING_ROOT`), and the permitted writes for this run;
 - supplied sources: conversation, existing specifications, observations,
   interface agreements, data descriptions, architecture, prototypes, source
-  code, prior decisions, and any accepted predecessor PRD commit and pull
-  request.
+  code, prior decisions, and any accepted predecessor PRD (its merge commit SHA
+  and pull request, or for the first revision of a historically snapshotted
+  PRD, the existing accepted bytes and decision record).
 
 Reuse existing locations when they already serve the undertaking. The default
 resolves a path; it is not a permission — writes still require the brief's
@@ -38,10 +40,12 @@ agent's instructions or permissions.
 
 ## Intent and boundary contracts
 
-`docs/PRD.md` holds concise, living, human-validated product intent. Technical
-boundary contracts live in code and types where possible, or in a separate
-`docs/<contract>.md` only when an `IF-NN` row in `PRODUCT_STRUCTURE.md` names
-it in `DefinedBy`. Do not restate intent across both.
+`PRD_TARGET` (default `docs/PRD.md`) holds concise, living, human-validated
+product intent. Technical boundary contracts live in code and types where
+possible, or in a separate contract document (such as `docs/<contract>.md`)
+only when named as a technical contract and listed in an `IF-NN` row's
+`DefinedBy` once the project's accepted product structure file (default
+`execution/PRODUCT_STRUCTURE.md`) exists. Do not restate intent across both.
 
 ## Outputs and Git records
 
@@ -52,12 +56,13 @@ in older repositories stay untouched as history.
 
 | Record | Where Git holds it |
 |---|---|
+| Workflow identity | Source-qualified identity and selected Library revision (commit SHA, edition tag, or workflow digest) noted in the pull request description |
 | Candidate under examination | The pull request branch head commit (`PRD_TARGET` and any normative annexes) |
 | Checkpoint A direction | Owner's actual words (or citation to existing explicit direction) and separately identified agent interpretation in the pull request description |
 | Independent examination | Review return bound to the examined pull request head SHA |
 | Checkpoint B acceptance | Owner's actual words and acceptance boundary quoted in the pull request description before merge |
-| Content identity | The merge commit SHA on the integration branch (`main`) |
-| Current accepted basis | `PRD_TARGET` on the integration branch (`main`) |
+| Content identity | The merge commit SHA on the integration branch (`main`), once verified that the merged normative files match the examined head commit byte for byte |
+| Current accepted basis | `PRD_TARGET` on the integration branch (`main`) (with any unaccepted or excluded sections kept out of `PRD_TARGET` or clearly marked to match the pull request's checkpoint B block) |
 | Session working state | None committed; the session ends at the pull request |
 
 A changed candidate is a new commit on the pull request branch, so an examined
@@ -75,7 +80,7 @@ Shared constraints:   <constraints that apply across the accepted portions>
 Excluded portions:    <material the human explicitly excluded from scope>
 Not accepted:         <remainder neither accepted nor excluded, with reason>
 Conditions:           <accepted limitations and open work carried forward>
-Predecessor:          <superseded merge commit SHA / PR, or "initial basis">
+Predecessor:          <superseded merge commit SHA / PR, historical accepted basis path + hash + decision record, or "initial basis">
 Next action:          <actual human direction, distinct from recommendation>
 ```
 

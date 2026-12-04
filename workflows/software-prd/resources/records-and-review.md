@@ -106,15 +106,21 @@ record:
 
 - The pull request head commit SHA identifies the exact examined candidate
   (`PRD_TARGET` and any normative annexes).
-- The pull request description holds the checkpoint A note, source summary,
-  review evidence, and the checkpoint B acceptance block quoting the owner's
-  actual words — keeping acceptance outside the PRD text itself.
+- The pull request description holds the selected workflow identity and Library
+  revision (or workflow digest), checkpoint A note, source summary, review
+  evidence, and the checkpoint B acceptance block quoting the owner's actual
+  words — keeping acceptance outside the PRD text itself.
 - The merge commit SHA on the integration branch (`main`) binds the accepted
-  bytes, and `PRD_TARGET` on `main` is the current accepted basis.
+  bytes once verified byte-identical to the examined head commit, and
+  `PRD_TARGET` on `main` is the current accepted basis. If checkpoint B
+  accepted the examined head commit while merge is held, report accepted at the
+  examined head SHA with integration pending and the predecessor on `main`
+  still current.
 
 If the human accepts only a feature within a broader document, name that
-portion and its common constraints in the checkpoint B block; do not present
-the remainder as accepted or consume it during FEED.
+portion and its common constraints in the checkpoint B block, and keep
+unaccepted or excluded material out of `PRD_TARGET` or clearly marked to match
+that block; do not present the remainder as accepted or consume it during FEED.
 
 ## Pause, resumption, and return
 

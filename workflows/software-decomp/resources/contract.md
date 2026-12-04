@@ -47,11 +47,14 @@ project's `EXECUTION_ROOT` (often `execution/`):
 Git commits and pull requests hold checkpoint records: the pull request head
 commit is the examined candidate, the pull request description quotes the
 owner's decisions for each accepted checkpoint group against that commit SHA,
-the merge commit SHA is the content-addressed acceptance, and `DECOMP_ROOT` on
-the integration branch (`main`) is the current accepted decomposition. Do not
-write `checkpoint_snapshots/` folders or `_LATEST_GROUP*` / `_LATEST_ACCEPTED.md`
-pointer files for `software-decomp`; existing historical snapshot folders in
-older repositories stay untouched as history.
+the merge commit SHA is the content-addressed acceptance (once verified that
+the merged decomposition files match the audited commit byte for byte), and
+`DECOMP_ROOT` on the integration branch (`main`) is the current accepted
+decomposition. Do not write `checkpoint_snapshots/` folders or `_LATEST_GROUP*`
+/ `_LATEST_ACCEPTED.md` pointer files for `software-decomp`; existing
+historical snapshot folders in older repositories stay untouched as history,
+and an in-flight decomposition already using snapshots may finish on that
+route.
 
 When registers are kept as companion files, use these headers, because the
 register validator reads these names (list cells are separated by `;`):
@@ -119,9 +122,11 @@ remain with their actual authorities.
   words and the reviewed commit SHA on the pull request, and each later group
   consumes that accepted commit rather than unreviewed mutable edits (except in
   a combined review sitting, where all three decisions bind one audited commit
-  before merge). After checkpoint group 3, merging to the integration branch
-  (`main`) establishes the accepted decomposition at that merge commit; never
-  transfer an old acceptance to changed bytes.
+  before merge). After checkpoint group 3, check that merging leaves the
+  decomposition files byte-identical to the audited commit before merging to
+  the integration branch (`main`); if `main` changed any decomposition file
+  concurrently, update on a new commit and re-audit/re-confirm affected groups
+  rather than transferring an old acceptance to changed bytes.
 - **No invention.** Do not create scope items, objectives, packages, deliverables, or artifacts beyond what the user’s intent supports. If unknown, mark `TBD` and surface as an open issue.
 - **Two breakdowns.** Packages and Deliverables divide the work; Modules divide the product; Allocation relates them. A Module or an Interface is a design proposal, accepted by the human at checkpoint group 2. It is not scope and justifies no Scope Item.
 - **The product structure is not a Deliverable.** No Deliverable has the Product Structure, the Interface Register or Allocation as its output, and none can be deferred as one. They are part of the accepted decomposition and are carried to setup as structure the project keeps.
