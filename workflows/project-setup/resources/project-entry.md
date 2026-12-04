@@ -220,18 +220,20 @@ session says how many reviewers. A reviewer examines the artifacts and what
 governs them directly, not the author's account, and says what it read and
 what it did not. Ground reviews in building and running the code where
 practical. A blocking finding must be a failing check, a reproduction (or
-trial-by-use miss), or a named written criterion that is unmet; anything else
-is a note the integrator may drop, and a reproduced defect lands as a check.
-For an instruction or workflow change that claims agents will act differently,
-normal evidence is a blind trial by use (a fresh agent carrying out the changed
-instruction on a real case with none of the author's conclusions); removing
-redundant text needs none. Each review is a fresh reviewer. One round is
-normal; when blocking findings require repair, at most one second check runs,
-and it only re-runs what failed (the check, reproduction, trial, or reading of
-the named criterion against the repair) rather than re-reading the whole change.
-Stop at two rounds, at which point unresolved findings return to whoever
-integrates the work to decide within its authority; ending the rounds waives no
-required check or reserved choice.
+trial-by-use miss), or a named written acceptance criterion or contract
+requirement that is unmet; anything else is a note the integrator may drop,
+and a reproduced defect lands as a check. For an instruction or workflow
+change that claims agents will act differently, normal evidence by use is a
+blind trial (a fresh agent carrying out the changed instruction on a
+representative case with none of the author's conclusions), commissioned by
+the author or reviewer alongside review; removing redundant text needs no
+trial. Each review uses a fresh reviewer. One round is normal; when blocking
+findings require repair, at most one second check runs (by a fresh reviewer
+given the earlier findings and repair), and it only re-runs what failed —
+including confirming any landed defect check — rather than re-reading the
+whole change. Stop at two rounds, at which point unresolved findings return to
+whoever integrates the work to decide within its authority; ending the rounds
+waives no required check or reserved choice.
 
 **The INTERLOCUTOR** is a seldom-used second opinion for Agent 0 on a
 consequential decision in a session the owner opts in; it is never an entry or
@@ -397,8 +399,9 @@ The text below covers the rest and repeats none of it.
   commit rather than relying on the author's record. Never change an expected
   result merely to silence a failure. Every required check names in one line
   what it holds (a criterion, an Interface invariant, a boundary rule, or a fixed
-  defect), so a failure identifies the broken rule and a check that can name
-  none is deleted. Before a pull request merges, three
+  defect), so a failure identifies the broken rule; a check that can name none
+  is removed (under the owner's authority where it changes required checks).
+  Before a pull request merges, three
   things apply: (1) one required short hosted check — safety scans on every
   change (credentials, escaping links, conflict markers, declarative execution
   boundary, structural/metadata/instruction validators), plus lint and
