@@ -227,7 +227,7 @@ A decomposition is consistent when:
 | Terminology consistent | Canonical terms are used consistently; synonyms are mapped |
 | Decisions explicit | Non-trivial choices are recorded and referencable |
 | Agent-executable deliverables | Deliverables are sized to be completed by a Type 2 specialist within bounded context; items that cannot be are flagged and gated |
-| One steward | Every Module has exactly one steward Package; for an `external` Module it answers for the pinned revision only |
+| One steward | Every Module has exactly one steward Package (except under the pre-decomposition brownfield form in [product-structure.md](product-structure.md#proportion), where `TBD` is listed as an open issue until scope decomposition names product Packages); for an `external` Module it answers for the pinned revision only |
 | One-way dependencies | The Modules can be listed so that each depends only on earlier ones; a cycle, or a present dependency against the order, is an open issue or a recorded departure |
 | One definer and a builder | Every Interface has exactly one definer, and every Module not yet built, whether `proposed` or `accepted`, has at least one Deliverable that adds to it or changes it; defining one of its Interfaces does not build it. An `exists` or `external` Module that nothing lands in is an untouched dependency and no issue |
 | Contended Modules treated | Every contended Module has a treatment the method allows, chosen at checkpoint group 2, unless the undertaking is declared worked one Deliverable at a time |
@@ -264,6 +264,8 @@ A decomposition declares its package roles when:
 | An Interface with two definers | Two Deliverables each build their own version of one contract |
 | A forwarding wrapper as a Module | A part that only forwards within one process hides nothing; a part that carries calls across a process, runtime or trust boundary is a Module |
 | Deliverable pairs in the Interface Register | It becomes a second dependency network beside the local needs |
+| Deriving Packages from existing Modules or crates | Freezes today's code boundaries instead of testing them against scope; derive Packages from accepted product intent first, then assign stewards so disagreements surface as refactoring findings |
+| Committing Order or Depth grids as maintained registers | The grids are transient diagnostic working aids for decomposition and refactoring, not kept repository artifacts |
 | Monolithic main document embedding heavy companion truth | Inflates the working surface, makes narrow diffs harder and invites disagreement with the companion registers |
 
 ## Artifacts and schemas

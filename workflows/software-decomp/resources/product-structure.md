@@ -131,6 +131,14 @@ Structure section which form was used and why.
   another, the structure referred to is the one carried in the copy, with the
   revision it was copied from recorded; the repository stands alone and does
   not point into its source.
+- Where an existing product predates any decomposition and adds these sections
+  ahead of decomposing its product scope into Packages, `StewardPackageID` may
+  be `TBD` and listed as one open issue, with stewardship carried provisionally
+  by reviewing Interface changes against `MustHold`. When product scope is
+  later decomposed, derive Packages from the accepted product intent and
+  release scope first, then assign stewards to Modules; never derive Packages
+  from existing crates or Modules, because disagreements between scope-derived
+  Packages and existing Modules are refactoring findings.
 
 ## Examine the proposal before the checkpoint
 
@@ -333,6 +341,12 @@ Then read the Modules and the Interface Register for the signs below.
   that writes it. A detail is read through that Module, so that where it is
   kept and how it is laid out can change. Being the product's state on disk
   does not by itself make a layout published.
+- **A boundary policed only by a custom parser.** Where a Module boundary
+  within one build unit cannot be enforced by the compiler or build graph and
+  requires a custom source parser in CI, treat that as a packaging finding:
+  either promote the boundary to a compiler-enforced unit (such as a separate
+  crate, package or visibility boundary) or confirm that the hidden decision
+  justifies maintaining the bespoke check.
 
 The order examination is adapted from the design matrix of axiomatic design
 (Nam Suh). The depth examination opens with a second adaptation of it,
@@ -362,12 +376,21 @@ cannot be deferred as one. Setup:
   its need of the settled form. Allocation itself is no dependency record;
 - carries stewardship into the project's review: the independent review the
   project already requires examines a change to a Module's Interface against
-  what that Interface says must hold. This adds no reviewer and no gate;
+  what that Interface says must hold. Deliverables carry the why and what at
+  the time work lands; Interfaces (`MustHold`) and executable checks carry the
+  lasting what across later changes. This adds no reviewer and no gate;
 - where the project's tooling allows, establishes a check that every location
   of product code belongs to one Module and that dependencies run in the
-  accepted order, with the recorded departures excepted. A boundary a program
-  checks holds under pressure; one stated only in prose is crossed without
-  anyone noticing.
+  accepted order, with the recorded departures excepted. Derive ownership and
+  dependency edges from native build and compiler metadata first (workspace
+  manifests, crate or package graphs, visibility rules, package `files` and
+  `exports`) rather than duplicating them in a parsed Markdown mini-language;
+  keep `PRODUCT_STRUCTURE.md` to coarse Module roots (`Locations`) and
+  structure native tooling cannot express (`Responsibility`, `Hides`,
+  `StewardPackageID`, `Interfaces` and `MustHold`, `ChangeRule`, `Recorded
+  departures`, and cross-language `DefinedBy`). A
+  boundary a program checks holds under pressure; one stated only in prose is
+  crossed without anyone noticing.
 
 The project corrects the structure in the change that adds or splits a
 Module. Moving a Module to another steward Package changes the accepted
@@ -375,9 +398,9 @@ decomposition and is handled as a scope change. Where the project's own rules
 order changes that touch the same module, they mean a Module of this
 structure, and the order they keep is the treatment's.
 
-A project whose decomposition was accepted without these sections may add
-them by its own decision. Adding them changes no Scope Item, Package or
-Deliverable and is not a scope change; the human accepts them as at
-checkpoint group 2. It keeps them in the same file at the same location as a
-project that received them from setup, and names that file in its entry
-instructions.
+A project whose decomposition was accepted without these sections, or whose
+existing product predates a decomposition, may add them by its own decision.
+Adding them changes no Scope Item, Package or Deliverable and is not a scope
+change; the human accepts them as at checkpoint group 2. It keeps them in the
+same file at the same location as a project that received them from setup, and
+names that file in its entry instructions.
