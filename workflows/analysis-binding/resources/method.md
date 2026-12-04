@@ -90,7 +90,7 @@ Design the known-answer tests and property tests ([kat.md](kat.md)). Include:
   unparseable dates, a single station, or zero emission;
 - application-level pipeline tests that set the relevant state.
 
-Use `software-test-planning` to map risks to tests where the component is new code.
+Where the component is new code, give each risk and acceptance claim a check of stated kind and state how a missing or defective implementation would fail it.
 
 ## 7. Examine
 
