@@ -58,7 +58,8 @@ and executable checks carry the lasting what across later changes. When later
 work with authority to change that commitment intentionally supersedes behaviour
 an earlier criterion stated, amend or retire the earlier criterion in the same
 pull request (or through the project's scope-change route where adopted) and
-update any check warrant pointing to it so neither scopes nor warrants rot.
+update any required check that names it as what it holds so neither scopes nor
+checks rot.
 
 **Requirements and their grounds.** State what the deliverable must achieve and
 explain the reasons needed to understand its boundaries and trade-offs. Write

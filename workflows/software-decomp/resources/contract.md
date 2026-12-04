@@ -113,7 +113,7 @@ remain with their actual authorities.
 - **No invention.** Do not create scope items, objectives, packages, deliverables, or artifacts beyond what the user’s intent supports. If unknown, mark `TBD` and surface as an open issue.
 - **Two breakdowns.** Packages and Deliverables divide the work; Modules divide the product; Allocation relates them. A Module or an Interface is a design proposal, accepted by the human at checkpoint group 2. It is not scope and justifies no Scope Item.
 - **The product structure is not a Deliverable.** No Deliverable has the Product Structure, the Interface Register or Allocation as its output, and none can be deferred as one. They are part of the accepted decomposition and are carried to setup as structure the project keeps.
-- **One steward, one definer, one implementation.** Every Module has exactly one steward Package. Every Interface has exactly one definer. Each responsibility has one Module; a second implementation kept on purpose is recorded with its parity check and its end condition.
+- **One steward, one definer, one implementation.** Every Module has exactly one steward Package (except under the pre-decomposition brownfield form in [product-structure.md](product-structure.md#proportion) until scope decomposition names product Packages). Every Interface has exactly one definer. Each responsibility has one Module; a second implementation kept on purpose is recorded with its parity check and its end condition.
 - **Packages are flat.** Do not create sub-packages.
 - **No overlap / no gaps at the package level.** Every SSOW scope item, whether `IN`, `OUT` or `TBD`, must be assigned to exactly one Package as its accountable home (forced decision if ambiguous; human resolves at checkpoint group 2). Only IN items map to Deliverables; an OUT or TBD item keeps its Package home and `SourceRef` for traceability and needs no production mapping.
 - **Deliverables are the smallest unit.** There is no task sub-level inside a deliverable. Therefore deliverables MUST be sized to be executable by a Type 2 specialist with bounded context. A Module is not a unit of production: work is assigned by Deliverable, and a Deliverable may land in several Modules.
@@ -330,7 +330,7 @@ their extension points is not thereby larger, and is not the cross-domain
 - `Name`
 - `Responsibility` (what it does for the product, in one sentence)
 - `Hides` (what can change without the rest changing)
-- `StewardPackageID` (exactly one; for an `external` Module, the Package that answers for the pinned revision and for changing it)
+- `StewardPackageID` (exactly one, except `TBD` under the pre-decomposition brownfield form in [product-structure.md](product-structure.md#proportion) until scope decomposition names product Packages; for an `external` Module, the Package that answers for the pinned revision and for changing it)
 - `DependsOn` (ModuleIDs; empty for a Module that depends on none)
 - `Runtime` (the process or runtime it runs in, where the product has more than one)
 - `Standing`: `proposed` (under preparation), `accepted` (accepted at checkpoint group 2, not yet built), `exists` (accepted and already part of the product), `external` (the product depends on it and another project owns it; its Interface is defined by the pinned revision or specification), or `retiring` (a Deliverable removes it)

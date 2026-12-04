@@ -40,11 +40,14 @@ when their bindings change, even when the need conditions remain unchanged.
 When later work with authority to change that commitment intentionally
 supersedes behaviour stated by an earlier deliverable's acceptance criterion,
 amend or retire the earlier criterion in the same pull request (or through the
-project's scope-change route where adopted) and update any check warrant that
-cited it. A bounded post-merge defect repair or gate-hardening change needs no
-new deliverable wrapper: cite the repaired deliverable or defect, stay outside
-any other active deliverable's declared boundary exclusions, land the defect
-check, and reconcile affected scopes or pointers only where they changed.
+project's scope-change route where adopted) and update any required check that
+names it as what it holds. A bounded post-merge defect repair or gate-hardening
+change needs no new deliverable wrapper: carry it as its own bounded repair
+(never inside another active deliverable's pull request whose boundary excludes
+that repair), keep it within its assigned scope without encroaching on work
+reserved to another deliverable, cite the repaired deliverable or defect, land
+the defect check, and reconcile affected scopes or pointers only where they
+changed.
 
 Check the changed documents together with affected consumers. Where a comparison
 finds no warranted edit, report that result without creating a record. Where it

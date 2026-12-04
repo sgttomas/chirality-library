@@ -136,9 +136,10 @@ Structure section which form was used and why.
   be `TBD` and listed as one open issue, with stewardship carried provisionally
   by reviewing Interface changes against `MustHold`. When product scope is
   later decomposed, derive Packages from the accepted product intent and
-  release scope first, then assign stewards to Modules; never derive Packages
-  from existing crates or Modules, because disagreements between scope-derived
-  Packages and existing Modules are refactoring findings.
+  release scope first, then assign stewards to Modules (assigning those initial
+  stewards resolves that open issue and is not a steward move); never derive
+  Packages from existing crates or Modules, because disagreements between
+  scope-derived Packages and existing Modules are refactoring findings.
 
 ## Examine the proposal before the checkpoint
 
