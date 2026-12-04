@@ -22,11 +22,14 @@ conflict as a contradiction and request the human's resolution.
 Inputs:
 
 - The accepted software intent (for example, a PRD handed off by
-  `software-prd` or a successor PRD handed off by
-  `reverse-engineer-software`), identified by path, content hash, and the
-  separate acceptance decision record, together with its accepted portions and
-  shared constraints. Material outside the accepted portions is not accepted
-  scope; see Group 1 preparation in the [method](method.md).
+  `software-prd`, a successor PRD handed off by `reverse-engineer-software`, or
+  an accepted specification handed off by `data-app-spec`), identified by path,
+  commit SHA (or content hash where an upstream producer supplies one), and
+  acceptance decision record (the pull request quoting the owner's words, or
+  decision file where an upstream producer supplies one), together with its
+  accepted portions and shared constraints. Material outside the accepted
+  portions is not accepted scope; see Group 1 preparation in the
+  [method](method.md).
 - Supporting requirements, tickets, notes, architecture, constraints, and prior
   decompositions named in the brief.
 
@@ -40,8 +43,15 @@ project's `EXECUTION_ROOT` (often `execution/`):
 | `ScopeLedger.csv` | authoritative companion register, when registers are kept as files |
 | `ContextBudgetQA.csv` | authoritative companion register, when registers are kept as files |
 | `Companion_Inventory.csv` | optional file backing the main document's required companion-inventory section (filename, package role, description for every companion) |
-| `{DECOMP_ROOT}/checkpoint_snapshots/<group>-<UTC>/{DECISION.md,ACCEPTED_MANIFEST.csv,HANDOFF_STATE.md}` | immutable accepted checkpoint snapshot |
-| `{DECOMP_ROOT}/checkpoint_snapshots/_LATEST_GROUP1.md`, `_LATEST_GROUP2.md`, `_LATEST_ACCEPTED.md` | pointers to the accepted snapshots |
+
+Git commits and pull requests hold checkpoint records: the pull request head
+commit is the examined candidate, the pull request description quotes the
+owner's decisions for each accepted checkpoint group against that commit SHA,
+the merge commit SHA is the content-addressed acceptance, and `DECOMP_ROOT` on
+the integration branch (`main`) is the current accepted decomposition. Do not
+write `checkpoint_snapshots/` folders or `_LATEST_GROUP*` / `_LATEST_ACCEPTED.md`
+pointer files for `software-decomp`; existing historical snapshot folders in
+older repositories stay untouched as history.
 
 When registers are kept as companion files, use these headers, because the
 register validator reads these names (list cells are separated by `;`):
@@ -103,13 +113,15 @@ remain with their actual authorities.
   Internal analysis and repair evidence does not add prompts.
   For a small, reversible undertaking the human may choose to decide all three
   groups in one sitting; the independent audit still precedes the decision
-  and the three snapshots are still written in order (see the method).
-- **Checkpoint snapshots.** Each accepted group finalizes a new immutable
-  snapshot under `checkpoint_snapshots/` with `DECISION.md`,
-  `ACCEPTED_MANIFEST.csv`, and `HANDOFF_STATE.md`, then updates that group's
-  authorized pointer. Each later group consumes the preceding accepted
-  snapshot rather than mutable working files alone (except in a combined
-  review sitting, where snapshots are written in order after the decision).
+  and the pull request records all three decisions against that audited commit
+  before merge (see the method).
+- **Checkpoint records in Git.** Each accepted group records the owner's actual
+  words and the reviewed commit SHA on the pull request, and each later group
+  consumes that accepted commit rather than unreviewed mutable edits (except in
+  a combined review sitting, where all three decisions bind one audited commit
+  before merge). After checkpoint group 3, merging to the integration branch
+  (`main`) establishes the accepted decomposition at that merge commit; never
+  transfer an old acceptance to changed bytes.
 - **No invention.** Do not create scope items, objectives, packages, deliverables, or artifacts beyond what the user’s intent supports. If unknown, mark `TBD` and surface as an open issue.
 - **Two breakdowns.** Packages and Deliverables divide the work; Modules divide the product; Allocation relates them. A Module or an Interface is a design proposal, accepted by the human at checkpoint group 2. It is not scope and justifies no Scope Item.
 - **The product structure is not a Deliverable.** No Deliverable has the Product Structure, the Interface Register or Allocation as its output, and none can be deferred as one. They are part of the accepted decomposition and are carried to setup as structure the project keeps.
@@ -180,8 +192,8 @@ four labels:
 
 - the main decomposition document is the **working surface**
 - any companion CSV/JSON files are **authoritative companion registers**
-- an accepted checkpoint or amendment snapshot, or a handoff-state record, is a
-  **snapshot / handoff artifact**
+- an active scope-change amendment snapshot or historical checkpoint snapshot,
+  where present, is a **snapshot / handoff artifact**
 - any assembled review/publication bundles are **derived publication artifacts**
 
 A companion register is authoritative for its machine-truth unless the package

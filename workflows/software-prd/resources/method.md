@@ -2,18 +2,17 @@
 
 Each step below states the work, the preparation before any human decision, and
 what to do when inputs are incomplete, checks fail, or work is interrupted.
-Locations, records, and the acceptance snapshot are defined in the
-[contract](contract.md).
+Locations and Git pull request records are defined in the [contract](contract.md).
 
 ## Before starting
 
 Resolve the inputs in the contract from the assignment and actual host context.
-Before writing, inspect `PRD_TARGET`, any predecessor PRD and its acceptance
-record, and concurrent edits. Keep the new candidate separate from an accepted
-predecessor. Do not replace another project's basis or overwrite unrelated
-work. Record the selected workflow's source-qualified identity and content
-hash; an unqualified name does not authorise switching to another library's
-version.
+Before writing, inspect `PRD_TARGET` on the integration branch, any predecessor
+acceptance pull request, and concurrent edits. Draft the new candidate on its
+own task branch rather than overwriting an accepted predecessor on `main`. Do
+not replace another project's basis or overwrite unrelated work. Note the
+selected workflow's source-qualified identity; an unqualified name does not
+authorise switching to another library's version.
 
 ## 1. Intake and triage
 
@@ -101,18 +100,21 @@ matters satisfies the checkpoint; cite it and identify its scope rather than
 asking for the same decision again. The checkpoint neither accepts the eventual
 PRD nor freezes every design detail or heading.
 
-Record the human's actual words and their source as a note in `PRD_RECORD.md`,
-distinguish your interpretation, and carry the resulting decisions into the
-draft. Checkpoint A needs no immutable snapshot; only checkpoint B is always
-snapshotted. Reopen only affected decisions when the basis changes.
+Record the human's actual words and their source in the pull request
+description (or draft pull request), distinguish your interpretation, and carry
+the resulting decisions into the draft. Reopen only affected decisions when the
+basis changes.
 
 ## 3. Author the PRD and carry its open work
 
 Write the product account from the confirmed direction and identified sources.
-Keep the substantive requirements, limits, relationships, and qualifications in
-the body or explicitly included normative annexes. The reader should not have
-to reconstruct a committed behaviour from trace tables. Place detailed source
-tracking and authoring history in the working record.
+Keep the substantive requirements, limits, relationships, and qualifications
+concise in `PRD_TARGET` (or explicitly included normative annexes), keeping
+human-validated product intent in `docs/PRD.md` separate from technical
+boundary contracts held in code/types or in `IF-NN` `DefinedBy` documents. The
+reader should not have to reconstruct a committed behaviour from trace tables,
+and authoring history stays in Git and the pull request rather than in a
+separate working-record file.
 
 Give each consequential requirement a stable reference, using the project's
 existing convention or distinct PRD-local references. State the subject,
@@ -153,26 +155,29 @@ Cross-section contradictions return for repair or human decision.
 
 ## 4. Examine the complete candidate and repair it
 
-Identify the complete candidate, including every normative annex and
-incorporated reference necessary to interpret its commitments, and freeze it
-with its candidate manifest. Check links, identities, requirement references,
-open-question treatment, source currency, and the correspondence between the
-accepted direction and the authored account. Tools can check represented
-structure; their success does not establish that a requirement captures the
-intended product.
+Identify the complete candidate on its pull request branch, including every
+normative annex and incorporated reference necessary to interpret its
+commitments, and record the exact pull request head commit SHA. Check links,
+identities, requirement references, open-question treatment, source currency,
+and the correspondence between the accepted direction and the authored account.
+Tools can check represented structure; their success does not establish that a
+requirement captures the intended product.
 
 Obtain a separate examination from a competent human reviewer or a separate
-review instance that did not author the candidate. Give the reviewer the frozen
-candidate, the relevant original directions and sources, open questions, and a
-bounded brief (see the [record and review guide](records-and-review.md)) to
-seek defects and unsupported claims across the whole product account, including
-interfaces, exclusions, acceptance scenarios, and the grounds for consequential
-assumptions. A same-model reviewer is independent in preparation, not model
-diversity. Its report is a contribution for human assessment.
+review instance that did not author the candidate. Give the reviewer the
+candidate at its pull request head SHA, the relevant original directions and
+sources, open questions, and a bounded brief (see the
+[record and review guide](records-and-review.md)) to seek defects,
+contradictions, and unsupported claims across the whole product account,
+including interfaces, exclusions, acceptance scenarios, and the grounds for
+consequential assumptions. Apply the project's standing review rules (such as
+the Finding Rule and bounded review rounds where adopted). A same-model reviewer
+is independent in preparation, not model diversity. Its report is a
+contribution for human assessment.
 
 When a separate reviewer or required source cannot be obtained, retain the
-candidate and report the outstanding examination. Author self-checks remain
-useful but do not satisfy this step. Do not mark the candidate ready for
+candidate unmerged and report the outstanding examination. Author self-checks
+remain useful but do not satisfy this step. Do not mark the candidate ready for
 acceptance until the required examination is complete. Discussion with the
 human can continue meanwhile.
 
@@ -182,21 +187,22 @@ within authority. Present changes to commitments, source authority, accepted
 constraints, or the treatment of consequential uncertainty to the human; do not
 request a ruling on every typographical correction.
 
-Backcheck corrections and assess related sections. Changes after review require
-coverage of the changed content and its effects under a new candidate identity.
-A targeted rerun may suffice, but the final assembled set must have a coherent
-review account. Report coverage and limitations; a lack of findings is not proof
-of completeness.
+Verify corrections and assess related sections on the updated pull request
+head SHA. A targeted second check of what failed or changed suffices; the final
+assembled set must have a coherent review account at the reviewed commit SHA.
+Report coverage and limitations; a lack of findings is not proof of
+completeness.
 
 ## 5. Obtain acceptance of the identified product basis
 
-**Prepare checkpoint B.** Freeze the final candidate and its manifest. Assemble
-the exact normative set, the source and review account, remaining findings and
-open questions, the proposed accepted portions, shared constraints, and any
-proposed exclusions, and the proposed next use. Explain what the human is
-accepting, what remains to be developed, and which limitations the next phase
-must preserve. Include relevant technical reviewers where the project requires
-their competence or authority.
+**Prepare checkpoint B.** Push the final examined candidate commit to the pull
+request. Assemble in the pull request description the exact reviewed head SHA
+and normative set, the source and review account, remaining findings and open
+questions, the proposed accepted portions, shared constraints, and any proposed
+exclusions, and the proposed next use. Explain what the human is accepting,
+what remains to be developed, and which limitations the next phase must
+preserve. Include relevant technical reviewers where the project requires their
+competence or authority.
 
 **Checkpoint B: reviewed PRD and passage to FEED.** The human may accept, return
 for revision, accept a clearly identified limited basis with an explicit
@@ -205,44 +211,46 @@ directions and any material ambiguity about which content is accepted before
 relying on the decision. Accepted limitations cannot waive higher-priority
 obligations or imply that a missing review occurred.
 
-Write the checkpoint B snapshot defined in the [contract](contract.md) from the
-actual response. Update `_LATEST_ACCEPTED.md` only for an accepted or
-limited-basis acceptance; a returned or stopped outcome leaves the pointer on
-the predecessor. Use the host's established
-approval mechanism where one exists. A changed candidate requires renewed
-examination and an applicable acceptance of its changed basis; preserve
-unaffected prior decisions and the historical candidate, and never transfer an
-old acceptance to new bytes.
+Record the checkpoint B acceptance block defined in the [contract](contract.md)
+in the pull request description from the actual response. Merge the pull
+request only for an `accepted` or `accepted with a limited basis` outcome; a
+returned or stopped outcome leaves the pull request unmerged so the integration
+branch stays on the predecessor accepted basis. A changed candidate requires
+renewed examination and an applicable acceptance of its new commit SHA;
+preserve unaffected prior decisions in Git history and never transfer an old
+acceptance to changed bytes.
 
 ## 6. Preserve the result and hand off without starting FEED
 
-When authorised, place the accepted PRD, or a byte-identical working copy, at
-`PRD_TARGET` and verify its hash against the snapshot. If that target changed
-concurrently or cannot be written, stop that write, preserve the accepted
-candidate, and record issue to `PRD_TARGET` as outstanding in
-`HANDOFF_STATE.md`. Do not claim delivery from a prepared but unverified copy.
+Once accepted at checkpoint B and authorised for integration, merge the pull
+request so `PRD_TARGET` on the integration branch (`main`) holds the exact
+accepted bytes at the merge commit SHA. If `main` changed concurrently or the
+merge is held, leave the pull request unmerged and report the conflict or hold;
+do not claim acceptance or delivery from an unmerged candidate.
 
-The handoff gives WORKING_ITEMS the exact accepted input for `software-decomp`
-when the human directs FEED. `software-decomp` performs its own three grouped
-checkpoints; this workflow neither supplies their decisions nor manufactures the
-Scope Ledger, Context Envelopes, Packages, Deliverables, or setup state. Existing
+The handoff — `PRD_TARGET` path, merge commit SHA, pull request link quoting
+the owner's checkpoint B response, and any accepted-portions boundary — gives
+WORKING_ITEMS the exact accepted input for `software-decomp` when the human
+directs FEED. `software-decomp` performs its own three grouped checkpoints;
+this workflow neither supplies their decisions nor manufactures the Scope
+Ledger, Context Envelopes, Packages, Deliverables, or setup state. Existing
 human direction may already authorise that continuation; otherwise the accepted
 PRD supplies no independent permission to start it.
 
 For continuity, prefer carrying the context through PRD acceptance,
 decomposition, and setup where the project's loop allows it. If interrupted
-sooner, retain the current candidate, actual decisions, sources, findings, work
-position, and next bounded action in the working record. On resumption inspect
-actual files and concurrent changes; do not repeat completed work or treat a
-recommendation in a handoff as authority. Do not pretend a project graph or
-execution root exists before setup.
+sooner, push the draft branch and leave actual decisions, sources, findings,
+work position, and the next bounded action on the draft pull request. On
+resumption inspect the actual branch, pull request, and `main` commit; do not
+repeat completed work or treat a recommendation on a pull request as authority.
+Do not pretend a project graph or execution root exists before setup.
 
-For later PRD amendments, prepare a candidate against the accepted predecessor,
-identify the changed commitments and downstream consumers, and repeat affected
-examination and checkpoint B. If accepted decomposition is affected, hand the
-amendment and its impact to `scope-change` through the applicable owner; do not
-edit decomposition or its derivatives under this assignment. PRD acceptance
-does not close those propagation obligations.
+For later PRD amendments, prepare a pull request against the accepted basis on
+`main`, identify the changed commitments and downstream consumers, and repeat
+affected examination and checkpoint B. If accepted decomposition is affected,
+hand the amendment and its impact to `scope-change` through the applicable
+owner; do not edit decomposition or its derivatives under this assignment. PRD
+acceptance does not close those propagation obligations.
 
 Stop at the present authoring boundary. Neither a completed PRD nor registration
 of this method automatically launches another workflow.

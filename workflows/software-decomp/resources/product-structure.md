@@ -151,7 +151,7 @@ revised.
 **Who examines.** A reader that did not prepare the proposal finds what its
 preparer cannot see in its own work. WORKING_ITEMS assigns both examinations
 to a TASK as one bounded contribution. The brief carries this section, the
-draft, the group 1 state the draft was prepared on (the accepted snapshot,
+draft, the group 1 state the draft was prepared on (the accepted group-1 commit,
 or in a combined review sitting the proposed state) and the code the reader
 may read, and none of the preparer's conclusions about them. WORKING_ITEMS
 integrates what the reader returns. Where the structural risk is low, or no

@@ -8,17 +8,22 @@ This section defines the grouped-checkpoint conversational procedure for softwar
 
 ### Output Target
 
-The agent maintains a **canonical working package** (living draft consisting of the main decomposition document and any companion registers) and revises it after human feedback until it passes the grouped checkpoints and the [Validity](contract.md#validity) requirements in the contract.
+The agent maintains a **canonical working package** (living draft consisting of
+the main decomposition document and any companion registers) on a branch/pull
+request and revises it after human feedback until it passes the grouped
+checkpoints and the [Validity](contract.md#validity) requirements in the
+contract.
 
-For each accepted group, finalize
-`{DECOMP_ROOT}/checkpoint_snapshots/<group>-<UTC>/{DECISION.md,ACCEPTED_MANIFEST.csv,HANDOFF_STATE.md}`
-and then update `_LATEST_GROUP1.md`, `_LATEST_GROUP2.md`, or
-`_LATEST_ACCEPTED.md` as applicable. The manifest binds paths, package roles,
-and hashes. The handoff names the accepted upstream snapshot, derivative
-status, closure verdict, rerun requirements, and blockers. A later preparation
-stage (except in a combined review sitting; see below) begins by resolving
-the preceding pointer and reading that immutable
-snapshot. Reopened decisions create successors; never overwrite a snapshot.
+Software projects live in Git repositories, so Git commits and pull requests
+hold the checkpoint records — do not create `checkpoint_snapshots/` folders or
+`_LATEST_GROUP1.md`, `_LATEST_GROUP2.md`, or `_LATEST_ACCEPTED.md` pointers.
+For each accepted group, record the owner's actual words and the reviewed
+commit SHA on the pull request; each later preparation stage (except in a
+combined review sitting; see below) builds on that accepted commit. After
+checkpoint group 3 acceptance, merge the pull request so `DECOMP_ROOT` on the
+integration branch (`main`) holds the accepted decomposition at that merge
+commit SHA. Reopened decisions create successor commits and pull requests;
+never transfer an earlier acceptance to changed bytes.
 
 ### Combined review for a small, reversible undertaking
 
@@ -27,19 +32,15 @@ checkpoint groups in one sitting (`sgttomas/chirality:docs/COMPATIBILITY_FORMATS
 combined review sitting). Propose it where it fits; the human chooses it. Then:
 
 - Prepare group 2 on the proposed group-1 state and group 3 on the proposed
-  group-2 state, and complete the independent audit of the final package
+  group-2 state, and complete the independent audit of the final package commit
   before the human decides.
-- Present the three groups together. The human's decision records which
-  groups it covers, and the audit and decision record the hashes of the
-  presented package.
-- After the decision, write the group-1, group-2, and group-3 snapshots in
-  that order, each naming the preceding snapshot as its upstream basis, and
-  update each pointer only after its snapshot is complete. The snapshots must
-  match the recorded hashes; any difference reopens the affected groups and
-  every later group.
+- Present the three groups together against that audited pull request head SHA.
+  The human's decision records which groups it covers, and the pull request
+  description quotes the owner's words and names that exact audited commit SHA.
+- After acceptance, merge the audited commit to the integration branch (`main`).
 - A material change found during the sitting reopens the groups it affects
-  and every later group. Refresh their dependent preparation and audit
-  before they are decided; only earlier, unaffected groups may still be
+  and every later group. Refresh their dependent preparation and audit on a new
+  commit before they are decided; only earlier, unaffected groups may still be
   decided in the sitting.
 
 Otherwise, the groups below are decided in separate sittings.
@@ -48,15 +49,16 @@ Otherwise, the groups below are decided in separate sittings.
 
 #### Group 1 preparation — basis, normalized scope, vocabulary, objectives
 
-Record the accepted basis before normalizing it: its path, content hash, the
-separate acceptance decision record, and the accepted portions and shared
-constraints that record names. For a partial or qualified acceptance (for
-example, a `reverse-engineer-software` handoff), normalize only the accepted
-portions as candidate `IN` scope. Record material outside them as `TBD` Scope
-Items with a `SourceRef` to its location in the basis, using `OUT` only where
-the decision record excludes it; do not treat it as accepted scope. Packages
-do not exist yet, so these items receive their Package home at group 2. Carry the basis identity into the group-1 `DECISION.md`
-and `HANDOFF_STATE.md`.
+Record the accepted basis in the decomposition document before normalizing it:
+its path, commit SHA (or content hash where an upstream producer supplies one),
+acceptance decision record (the merged pull request quoting the owner's words,
+or decision file where an upstream producer supplies one), and the accepted
+portions and shared constraints that record names. For a partial or qualified
+acceptance (for example, a `reverse-engineer-software` handoff), normalize only
+the accepted portions as candidate `IN` scope. Record material outside them as
+`TBD` Scope Items with a `SourceRef` to its location in the basis, using `OUT`
+only where the decision record excludes it; do not treat it as accepted scope.
+Packages do not exist yet, so these items receive their Package home at group 2.
 
 Collect requirements, tickets, notes, architecture, constraints, non-functional
 requirements, target platforms, rollout expectations, prior decompositions, and
@@ -86,13 +88,12 @@ gaps, conflicts, and proposals rather than creating a prompt for each one.
 objectives, and structure signals together. The human confirms or corrects this group as the basis for
 structural proposals.
 
-After acceptance, finalize the group-1 snapshot and pointer before preparing
-group 2.
+After acceptance, record the owner's group-1 words and the accepted commit SHA
+on the pull request before preparing group 2.
 
 #### Group 2 preparation — Packages, Deliverables, product structure, coverage, exceptions
 
-Resolve and consume the accepted group-1 snapshot before developing this
-proposal.
+Build on the accepted group-1 commit before developing this proposal.
 
 Propose flat Packages as cohesive work domains, supported by the accepted
 domain signals rather than a timeline. Assign every Scope Item, whether `IN`,
@@ -166,13 +167,13 @@ working and that bears on the decision, say so. The human
 confirms or revises the structure and the
 recorded treatment of exceptions.
 
-After acceptance, finalize the group-2 snapshot and pointer before preparing
-the final audit.
+After acceptance, record the owner's group-2 words and the accepted commit SHA
+on the pull request before preparing the final audit.
 
 #### Group 3 preparation — independent audit and final package
 
-Resolve and consume the accepted group-2 snapshot before assembling and
-auditing the final package.
+Build on the accepted group-2 commit before assembling and auditing the final
+package.
 
 Incorporate the first two decisions into the canonical working package. Ensure
 it contains the SSOW, Scope Ledger, Coverage & Telemetry, Vocabulary Map,
@@ -194,8 +195,10 @@ accepts it as the basis for downstream use or returns affected parts for repair.
 Write or render the accepted output around that accepted state; output writing
 does not add another checkpoint.
 
-After acceptance, finalize the group-3 snapshot and update
-`_LATEST_ACCEPTED.md` before any downstream handoff. Carry actual source-grounded needed
+After acceptance, quote the owner's group-3 acceptance and the audited commit
+SHA in the pull request description and merge to the integration branch (`main`)
+before any downstream handoff; the merge commit SHA and pull request link are
+the accepted decomposition basis for `project-setup`. Carry actual source-grounded needed
 inputs with the responsible consuming Deliverable, intended use/condition,
 case/trigger and source location; retain unknown sources and technical holds.
 Setup authors the corresponding local needs after scope exists. Do not create
