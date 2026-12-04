@@ -245,10 +245,50 @@ and Interfaces the proposal carries.
 ### Depth
 
 A Module's Interfaces are what it costs everything that uses it, and what it
-hides is what it is worth. Read the Modules and the Interface Register for
-the signs below. Most are answered by an Interface of a Module the proposal
-already has, such as a reader for results or one declared list, and not by a
-new Module.
+hides is what it is worth. Most of what this examination finds is answered by
+an Interface of a Module the proposal already has, such as a reader for
+results or one declared list, and not by a new Module.
+
+Begin by setting what the product has to do against the parts that do it.
+Take the `IN` scope items that state product behaviour or a condition the
+product must keep; for a structure carried by reference take, of those, the
+ones the undertaking's Modules bear on. Set them against the Modules that
+will remain. Give a Module at most one mark for an item. It does the item
+where it holds the decision the item is about. It shares the item where it
+does not hold that decision but must itself deliver a named part of the
+outcome or keep the condition; the item, the Interfaces' fields or the code
+may establish this. It only carries the item where it presents or forwards
+it. An outcome that several Modules deliver jointly may have shares and no
+doer. A Module that merely depends on another gets no mark, so most cells
+stay blank; a row left wholly blank is a finding, since nothing proposed
+delivers the item. Judge from the item's statement, the Modules' and
+Interfaces' fields, Allocation and, where the product exists, its code.
+Joining the Scope Ledger to Allocation does not give these marks, since it
+marks every pairing. This is a working aid and is not kept. A product of one
+Module has nothing to set against: it keeps the reading on a condition,
+below, and then goes to the signs.
+
+- **Along a row.** Where several Modules each share one item, ask whether
+  each makes the same check separately; the sign on one rule, below, gives
+  the remedy. Where an item is done only in a part that one route into the
+  product reaches, such as the part that presents it, ask whether another
+  route needs the same result. If one does, it belongs where every route
+  that needs it can reach it, which is usually a Module the proposal already
+  has.
+- **A condition.** Wherever an item states a condition to keep, alone or
+  beside a behaviour, ask where it could fail and what already guarantees it
+  there. Only where a change is needed does Allocation need to show the work.
+- **Down a column.** Where one Module does many items, ask whether they are
+  one thing, or things that could change independently and that the intent
+  distinguishes, whatever `Hides` says. The rule for Modules decides.
+- **The same shares on the same parts.** Where one set of Modules carries
+  shares of several items, ask what those Modules have in common. Where
+  callers need the same promise from each, state it once and let each
+  existing Interface refer to it. Where each implements the same hidden
+  decision, the rule for one implementation applies. Where they only look
+  alike, leave them.
+
+Then read the Modules and the Interface Register for the signs below.
 
 - **One rule that several Interfaces each enforce.** Where the same thing
   must hold on the Interfaces of several Modules and each enforces it
@@ -295,8 +335,10 @@ new Module.
   does not by itself make a layout published.
 
 The order examination is adapted from the design matrix of axiomatic design
-(Nam Suh). The depth examination follows David Parnas on hiding a decision
-and John Ousterhout on deep modules.
+(Nam Suh). The depth examination opens with a second adaptation of it,
+required behaviour against proposed Modules with conditions read apart, and
+follows David Parnas on hiding a decision and John Ousterhout on deep
+modules.
 
 ## Handoff to setup
 
