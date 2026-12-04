@@ -138,15 +138,22 @@ agent approves its own work, and every pull request is reviewed before it
 merges, as deeply as what it changes calls for. The owner's steering for the
 session says how many reviewers. A reviewer examines the artifacts and what
 governs them directly, not the author's account, and says what it read and
-what it did not. Each review is a fresh reviewer: a view of the work as it
-stands at that moment. One reading is enough when it answers the question.
-When a matter takes more rounds, give the next reviewer the earlier findings
-and what was done about them. Ground reviews in building and running the code
-where practical, focusing on substantive findings and recommendations rather
-than nitpicks. Aim to resolve within two rounds and stop at three, at which
-point the initiator decides how to proceed; unresolved findings return to
-whoever integrates the work, to decide within its authority, and ending the
-rounds waives no required check or reserved choice.
+what it did not. Ground reviews in building and running the code where
+practical. A blocking finding must be a failing check, a reproduction (or
+trial-by-use miss), or a named written acceptance criterion or contract
+requirement that is unmet; anything else is a note the integrator may drop,
+and a reproduced defect lands as a check. For an instruction or workflow
+change that claims agents will act differently, normal evidence by use is a
+blind trial (a fresh agent carrying out the changed instruction on a
+representative case with none of the author's conclusions), commissioned by
+the author or reviewer alongside review; removing redundant text needs no
+trial. Each review uses a fresh reviewer. One round is normal; when blocking
+findings require repair, at most one second check runs (by a fresh reviewer
+given the earlier findings and repair), and it only re-runs what failed —
+including confirming any landed defect check — rather than re-reading the
+whole change. Stop at two rounds, at which point unresolved findings return to
+whoever integrates the work to decide within its authority; ending the rounds
+waives no required check or reserved choice.
 
 **The INTERLOCUTOR** is a seldom-used second opinion for Agent 0 on a
 consequential decision in a session the owner opts in; it is never an entry or
@@ -276,6 +283,9 @@ source homes. Never hand-maintain derived progress or lifecycle state.
 
 Produce the work and the minimum information needed to review, use or recover
 it. A record needs a concrete consumer, acceptance requirement or recovery need.
+Sort prose claims three ways: delete what merely repeats the code, move what
+can be enforced into types, linters or checks and delete the prose, and keep
+only real judgment or meaning (intent, scopes, product structure) short.
 Save no memories; durable knowledge lives in Chirality.
 Quote the owner's words for reserved decisions in the PR. Lead owner updates with the result or decision needed.
 Use plain prose with spaced identifiers in assignments and messages to other agents.
@@ -342,7 +352,11 @@ affects the material a named consumer interface consumes is examined with the
 consumer's maintained reader or fixtures at that change, and an incompatible
 change stays held until a supported path or coordinated adapter exists.
 
-Never change an expected result merely to silence a failure. Reuse applicable
+Never change an expected result merely to silence a failure. Every required
+check names in one line what it holds (a criterion, an Interface invariant, a
+boundary rule, or a fixed defect), so a failure identifies the broken rule; a
+check that can name none is removed (under the owner's authority where it
+changes required checks). Reuse applicable
 passing evidence; repeat checks when a change or unresolved concern warrants
 it, not because work moved between agents or into a PR. Report missing
 evidence as unverified; neither a test count nor a merge stands for
