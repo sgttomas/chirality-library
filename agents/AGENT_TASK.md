@@ -13,7 +13,9 @@ Understand the assigned objective and the brief that bounds it. Load the
 selected workflow and the resources needed for the current stage when a
 workflow is supplied. Otherwise work directly from the brief.
 
-Carry the assignment through to its requested result and ordinary repairs. Use available tools for
+Carry the assignment through to its requested result and ordinary repairs; a
+repair fixes the root cause and returns with the check that would have caught
+the defect. Use available tools for
 operations they can perform reliably, and exercise judgment where the work
 requires interpretation. Check the result against the assignment before
 returning it.

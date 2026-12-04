@@ -119,8 +119,8 @@ each package's final bytes for historical replay.
 | `preparation` | skill `preparation` | `29decb9fee2901f044457296f214163838bebb0f` |
 | `proposal-format` | skill `proposal-format` | `d1166698d433da2fefbb6e3caee68b7d7910f27d` |
 | `researcher` | skill `researcher` | `00e79872ae507b5041ab8c1482b4879629f6a495` |
-| `software-code-review` | skill `software-code-review` | `d1166698d433da2fefbb6e3caee68b7d7910f27d` |
-| `software-defect-diagnosis` | skill `software-defect-diagnosis` | `d1166698d433da2fefbb6e3caee68b7d7910f27d` |
+| `software-code-review` | skill `software-code-review` (retired 2026-12-03; see below) | `d1166698d433da2fefbb6e3caee68b7d7910f27d` |
+| `software-defect-diagnosis` | skill `software-defect-diagnosis` (retired 2026-12-03; see below) | `d1166698d433da2fefbb6e3caee68b7d7910f27d` |
 
 `software-bounded-implementation` was retired on 2026-09-26 without a successor
 package. Implementation is commissioned as a bounded TASK assignment whose brief
@@ -145,6 +145,23 @@ it, and a selection of the name fails. Its last source is this repository at
 `git show 5ae5a126872ed72af8a63d20b6369b98788e3ff8:workflows/coordinated-knowledge-work/WORKFLOW.md`
 (or `REVIEW-NOTES.md`) to read it. Existing consumer copies keep their own
 source identity; a consumer owns its own pointer repair.
+
+`software-test-planning` (workflow) and the skills `software-code-review` and
+`software-defect-diagnosis` were retired on 2026-12-03 without successor
+packages; they were tied to the optional `software-workflow.json` profile
+apparatus and are not part of active project routes. The claim-to-check
+failure-mode rule from `software-test-planning` is folded into
+[software activation](project-setup/resources/software-activation.md), and the
+root-cause-plus-check repair rule from `software-defect-diagnosis` is in
+[TASK](../agents/AGENT_TASK.md). Explicit bundled selection of these names
+fails. Their last source is this repository at
+`30f3c7b641916c74a0c586bc706fa1fa68d9dee9` and the published edition
+`library-v3.6.1`; use
+`git show 30f3c7b641916c74a0c586bc706fa1fa68d9dee9:workflows/software-test-planning/WORKFLOW.md`
+(or `.agents/skills/software-code-review/SKILL.md` /
+`.agents/skills/software-defect-diagnosis/SKILL.md`) to read them. Existing
+consumer copies keep their own source identity; a consumer owns its own pointer
+repair.
 
 HELPS_HUMANS helps develop or revise workflows; WORKING_ITEMS coordinates their
 implementation. Validate a package with the Library workflow validator and review
