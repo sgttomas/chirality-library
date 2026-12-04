@@ -25,8 +25,12 @@ intended, under what conditions, and what would establish that it is adequate.
   criterion is examined.
 - **Axiology:** the values that govern trade-offs, including one or two
   sentences on which way is better, each naming the measure that improves and
-  what it may never trade away. A new capability is not a direction; it enters
-  by scope change.
+  what it may never trade away. Because acceptance criteria are additive,
+  include simplicity or low reader load where relevant — preferring less code,
+  deletion and native-toolchain enforcement over bespoke machinery without
+  trading away criteria or `MustHold` invariants; refactoring deliverables
+  state the simplification or reader-load reduction that justifies the diff. A
+  new capability is not a direction; it enters by scope change.
 - **Matrix:** output → objective → requirement → acceptance → verification →
   evidence expectation.
 
@@ -47,6 +51,15 @@ implementation" notes, no resolved open items, quoted approvals, repeated
 disclaimers or quoted legacy document kits, and no hashes or revision pins of
 the project's own mutable files. An exact edition is named only for an external
 source such as a published standard.
+
+**Deliverables and lasting invariants.** A deliverable's scope states the why
+and the what at the time the work lands; a Module's Interfaces (`MustHold`)
+and executable checks carry the lasting what across later changes. When later
+work with authority to change that commitment intentionally supersedes behaviour
+an earlier criterion stated, amend or retire the earlier criterion in the same
+pull request (or through the project's scope-change route where adopted) and
+update any required check that names it as what it holds so neither scopes nor
+checks rot.
 
 **Requirements and their grounds.** State what the deliverable must achieve and
 explain the reasons needed to understand its boundaries and trade-offs. Write

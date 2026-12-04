@@ -36,7 +36,10 @@ examines a change to a Module's Interface against what that Interface says
 must hold; this adds no reviewer and no gate. Where the project's tooling
 allows, establish a check that every location of product code belongs to one
 Module and that dependencies run in the accepted order, with the recorded
-departures excepted. A decomposition
+departures excepted. Prefer native build and compiler metadata (workspace
+manifests, crate or package graphs, visibility rules, package `files` and
+`exports`) over a parsed Markdown mini-language, keeping `PRODUCT_STRUCTURE.md`
+to coarse Module roots and structure native tooling cannot express. A decomposition
 accepted without these sections needs none of this.
 
 Inspect the relevant existing localities before writing. Classify each as absent,
