@@ -217,10 +217,11 @@ whoever integrates the affected work. Whoever owns a result owns its repair.
 agent approves its own work. By default, every pull request is reviewed before
 it merges, as deeply as what it changes calls for; where a project has
 established a fast deterministic pull-request gate that passes its adversarial
-gate-attack suite under its standing verification rules, ordinary
-within-boundary code pull requests may merge on green, and independent review
-runs on mechanically diff-routed triggers and at deliverable activation and
-completion. The owner's steering for the session says how many reviewers. A reviewer examines the artifacts and what
+gate-attack suite and is accepted by the owner under its standing verification
+rules, ordinary within-boundary code pull requests may merge on green, and
+independent review runs on mechanically diff-routed triggers and at deliverable
+activation and completion. The owner's steering for the session says how many
+reviewers. A reviewer examines the artifacts and what
 governs them directly, not the author's account, and says what it read and
 what it did not. Ground reviews in building and running the code where
 practical. A blocking finding must be a failing check, a reproduction (or
@@ -399,44 +400,51 @@ The text below covers the rest and repeats none of it.
   focused check; high-consequence changes (judged by effect, not file location)
   get targeted regression checks and an independent reviewer who runs the
   decisive comparison itself at the reviewed commit rather than relying on the
-  author's record (where a deterministic comparison runs in the gate, the
-  reviewer verifies what the gate does not cover). Never change an expected
-  result merely to silence a failure. Every required check names in one line
-  what it holds (a criterion, an Interface invariant, a boundary rule, or a
-  fixed defect), so a failure identifies the broken rule; a check that can name
-  none is removed (under the owner's authority where it changes required
-  checks).
+  author's record (where a deterministic comparison runs in a gate-active
+  project's required gate, the reviewer verifies what the gate does not cover).
+  Never change an expected result merely to silence a failure. Every required
+  check names in one line what it holds (a criterion, an Interface invariant, a
+  boundary rule, or a fixed defect), so a failure identifies the broken rule; a
+  check that can name none is removed (under the owner's authority where it
+  changes required checks).
   Before a pull request merges, three things apply under one gate-conditioned
   rule:
-  - *Default (before a fast pull-request gate passes its adversarial
-    gate-attack suite):* a pull request is the record of a change, not the
-    quality gate, and nothing at merge requires running a full test suite.
-    Before merge: (1) one required short hosted check — safety scans on every
-    change (credentials, escaping links, conflict markers, declarative
-    execution boundary, structural/metadata/instruction validators), plus lint
-    and syntax or compile check for code or workflow changes, with no full
-    product test suite on pull requests and only scans and structural checks on
-    a document-only change; (2) evidence by use — the author exercises what the
-    change bears on locally at the head commit and records that commit, the
-    commands and what they showed in the pull request in a form safe to publish
-    (private evidence stays out of the pull request and any public repository,
-    kept where the reviewer can read it until merge; writing tests along the
-    way is fine); and (3) independent review of every pull request as stated in
-    the common passage.
+  - *Default (until a fast pull-request gate passes its adversarial gate-attack
+    suite and is accepted by the owner):* a pull request is the record of a
+    change, not the quality gate, and nothing at merge requires running a full
+    test suite. Before merge: (1) one required short hosted check — safety
+    scans on every change (credentials, escaping links, conflict markers,
+    declarative execution boundary, structural/metadata/instruction
+    validators), plus lint and syntax or compile check for code or workflow
+    changes, with no full product test suite on pull requests and only scans
+    and structural checks on a document-only change; (2) evidence by use — the
+    author exercises what the change bears on locally at the head commit and
+    records that commit, the commands and what they showed in the pull request
+    in a form safe to publish (private evidence stays out of the pull request
+    and any public repository, kept where the reviewer can read it until merge;
+    writing tests along the way is fine); and (3) independent review of every
+    pull request as stated in the common passage.
   - *Gate-active software projects:* once the fast pull-request gate defined in
     [software activation](software-activation.md#the-pull-request-gate-and-diff-routing)
-    exists, passes its permanent adversarial gate-attack suite, and is accepted
-    by the owner (with its `HighConsequence` Module flags and any change to
-    branch protections, required checks or Git grant), fast build-graph-selected
-    pull-request checks (guardrails, comment/hygiene lints, boundary check,
-    warrant check, targeted/property tests, changed-line coverage, diff-scoped
-    mutation where within budget, and thin-path user evidence) **are** the
-    merge gate for code pull requests. Ordinary within-boundary code pull
-    requests may merge on green (with automatic `disarm-on-main-failure`);
-    independent review triggers mechanically via the diff router (weakened
-    checks/fixtures/lints/gate config or added suppressions,
-    `PRODUCT_STRUCTURE.md` or Interface changes, `ScopeOfWork.md` criterion
-    changes, `HighConsequence` Modules, standing authority/prose) plus at
+    exists, passes its permanent adversarial gate-attack suite (with published
+    Interfaces in `HighConsequence: no` Modules mechanically mapped or held for
+    review), and is accepted by the owner (with its `HighConsequence` Module
+    flags and any change to branch protections, required checks or Git grant),
+    fast build-graph-selected pull-request checks (guardrails, comment/hygiene
+    lints, boundary check, warrant check, targeted/property tests, changed-line
+    coverage, diff-scoped mutation where within budget, and thin-path user
+    evidence) **are** the merge gate for code pull requests. Ordinary
+    within-boundary code pull requests may merge on green when the owner's Git
+    grant permits and no failing-`main`, contended-Module serialization or
+    overlapping high-consequence hold applies (with automated disarm on `main`
+    failure where supported); independent review triggers mechanically under
+    the five authoritative diff-router classes in
+    [software activation](software-activation.md#the-pull-request-gate-and-diff-routing)
+    (modifying, weakening or removing checks, fixtures, expected values or
+    lint/CI/gate config, or adding skip/ignore/suppression markers;
+    `PRODUCT_STRUCTURE.md`, Interface or external-pin changes; `ScopeOfWork.md`
+    commitment, criterion or verification-entry changes; `HighConsequence`
+    Modules; standing authority, workflows or governing prose) plus at
     deliverable activation and completion. Evidence by use still applies.
   After a merge, the pull-request check runs again on every push to `main`, and
   the full suite runs on `main` nightly (skipped only when the most recently
@@ -488,7 +496,7 @@ The text below covers the rest and repeats none of it.
   merging and arming auto-merge: before either, Agent 0 reads open `nightly`
   failure issues and the latest runs of `main`, because the absence of an issue
   does not show that `main` passed; if `main` is failing, Agent 0 disarms pull
-  requests already armed — backed by automated `disarm-on-main-failure` where
+  requests already armed — backed by automated disarm on `main` failure where
   supported — and has the failure repaired or the cause reverted
   before merging or arming anything else, while the repairing pull request may
   merge); and **conflicts and overlap** (a pull request that Git merges cleanly

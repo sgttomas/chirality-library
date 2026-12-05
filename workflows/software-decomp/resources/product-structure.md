@@ -348,13 +348,14 @@ Then read the Modules and the Interface Register for the signs below.
   either promote the boundary to a compiler-enforced unit (such as a separate
   crate, package or visibility boundary) or confirm that the hidden decision
   justifies maintaining the bespoke check.
-- **High-consequence effect smeared across Modules.** Where a high-consequence
+- **High-consequence effect smeared across Modules.** Where a project uses or
+  plans Module-level `HighConsequence` diff routing and a high-consequence
   effect (such as numerical meaning, persistence, permissions, wire protocol,
   or destructive operations) is spread across several ordinary Modules so no
-  Module-root `HighConsequence` mark can isolate it for diff routing, treat
-  that as a Depth finding: pull the high-consequence decision into one cohesive
-  Module whose Interface shields it, or route the affected files explicitly via
-  Interface rows.
+  Module-root `HighConsequence` mark can isolate it, treat that as a Depth
+  finding: pull the high-consequence decision into one cohesive Module whose
+  Interface shields it, mark each affected Module `HighConsequence: yes`, or
+  route the affected files explicitly via Interface rows.
 
 The order examination is adapted from the design matrix of axiomatic design
 (Nam Suh). The depth examination opens with a second adaptation of it,

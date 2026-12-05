@@ -137,10 +137,11 @@ whoever integrates the affected work. Whoever owns a result owns its repair.
 agent approves its own work. By default, every pull request is reviewed before
 it merges, as deeply as what it changes calls for; where a project has
 established a fast deterministic pull-request gate that passes its adversarial
-gate-attack suite under its standing verification rules, ordinary
-within-boundary code pull requests may merge on green, and independent review
-runs on mechanically diff-routed triggers and at deliverable activation and
-completion. The owner's steering for the session says how many reviewers. A reviewer examines the artifacts and what
+gate-attack suite and is accepted by the owner under its standing verification
+rules, ordinary within-boundary code pull requests may merge on green, and
+independent review runs on mechanically diff-routed triggers and at deliverable
+activation and completion. The owner's steering for the session says how many
+reviewers. A reviewer examines the artifacts and what
 governs them directly, not the author's account, and says what it read and
 what it did not. Ground reviews in building and running the code where
 practical. A blocking finding must be a failing check, a reproduction (or
