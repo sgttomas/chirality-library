@@ -39,7 +39,11 @@ Module and that dependencies run in the accepted order, with the recorded
 departures excepted. Prefer native build and compiler metadata (workspace
 manifests, crate or package graphs, visibility rules, package `files` and
 `exports`) over a parsed Markdown mini-language, keeping `PRODUCT_STRUCTURE.md`
-to coarse Module roots and structure native tooling cannot express. A decomposition
+to coarse Module roots and structure native tooling cannot express. For a
+software project standing up or operating its post-setup development
+environment (boundary and comment controls, fast diff-routed PR gate,
+anti-vacuity coverage/mutation checks, and adversarial gate-attack suite),
+follow [software activation](software-activation.md). A decomposition
 accepted without these sections needs none of this.
 
 Inspect the relevant existing localities before writing. Classify each as absent,

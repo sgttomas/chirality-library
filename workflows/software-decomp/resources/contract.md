@@ -127,7 +127,7 @@ remain with their actual authorities.
   the integration branch (`main`); if `main` changed any decomposition file
   concurrently, update on a new commit and re-audit/re-confirm affected groups
   rather than transferring an old acceptance to changed bytes.
-- **No invention.** Do not create scope items, objectives, packages, deliverables, or artifacts beyond what the user’s intent supports. If unknown, mark `TBD` and surface as an open issue.
+- **No invention.** Do not create scope items, objectives, packages, deliverables, or artifacts beyond what the user’s intent supports. If unknown, mark `TBD` and surface as an open issue. For a software project establishing a development and verification environment, group 2 may propose enabling-foundation Deliverables (such as Module/dependency boundary enforcement, fast diff-routed PR gate and comment/hygiene checks, thin-path runner, and adversarial gate-attack suite — typed `CI_CD_CHANGE` / `TEST_SUITE` and sequenced first by the Order examination) for explicit human acceptance; they stay proposed until accepted at checkpoint group 2, justify no invented product Scope Item, and trace to the accepted verification or environment Scope Items (or the human's explicit group-2 enabling decision) so `ScopeOfWork.md` frontmatter stays valid.
 - **Two breakdowns.** Packages and Deliverables divide the work; Modules divide the product; Allocation relates them. A Module or an Interface is a design proposal, accepted by the human at checkpoint group 2. It is not scope and justifies no Scope Item.
 - **The product structure is not a Deliverable.** No Deliverable has the Product Structure, the Interface Register or Allocation as its output, and none can be deferred as one. They are part of the accepted decomposition and are carried to setup as structure the project keeps.
 - **One steward, one definer, one implementation.** Every Module has exactly one steward Package (except under the pre-decomposition brownfield form in [product-structure.md](product-structure.md#proportion) until scope decomposition names product Packages). Every Interface has exactly one definer. Each responsibility has one Module; a second implementation kept on purpose is recorded with its parity check and its end condition.
@@ -351,7 +351,8 @@ their extension points is not thereby larger, and is not the cross-domain
 - `DependsOn` (ModuleIDs; empty for a Module that depends on none)
 - `Runtime` (the process or runtime it runs in, where the product has more than one)
 - `Standing`: `proposed` (under preparation), `accepted` (accepted at checkpoint group 2, not yet built), `exists` (accepted and already part of the product), `external` (the product depends on it and another project owns it; its Interface is defined by the pinned revision or specification), or `retiring` (a Deliverable removes it)
-- `Locations` (its code locations, as directory, package or crate roots and never file by file; `TBD` until setup settles them)
+- `HighConsequence` (`yes | no`, optional until the project adopts a diff-routed PR gate): Module-root approximation of the project's effect-based high-consequence classes, accepted by the human at checkpoint group 2; Interface rows still route cross-boundary files in a `no` Module
+- `Locations` (its code locations, as coarse directory, package or crate roots — with optional `!` exclusions for unshipped test/build files — and never file by file; `TBD` until setup settles them)
 - `Notes`
 
 #### Interface (what a Module publishes)
@@ -363,7 +364,7 @@ their extension points is not thereby larger, and is not the cross-domain
 - `DefinedBy` (exactly one definer: the DeliverableID that will define it, an existing schema, contract file or document, or an external specification or pinned revision; name the Deliverable wherever it is known, and keep `TBD` for what is really unknown)
 - `ChangeRule`: `free` (the provider and its callers inside the product change together), `versioned` (it carries a version and earlier versions stay readable), `in step` (it follows an external specification or a named counterpart and changes only with it), `frozen` (it does not change once records depend on it), or `provisional` (a preliminary form in use under a hold, with the Deliverable that reconciles it named)
 - `Standing` (`proposed | accepted | exists | retiring`, as for a Module; an Interface of an `external` Module is `exists`)
-- `Notes`
+- `Notes` (where a project runs a diff-routed PR gate, may include `Routed with:` naming non-definer files that carry or check part of the Interface so the router covers them without making them definers)
 
 #### Artifact (software-aware)
 Artifacts are anticipated tangible outputs. They MAY be listed plainly or structured.
