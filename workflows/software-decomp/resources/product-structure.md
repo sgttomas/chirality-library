@@ -348,6 +348,14 @@ Then read the Modules and the Interface Register for the signs below.
   either promote the boundary to a compiler-enforced unit (such as a separate
   crate, package or visibility boundary) or confirm that the hidden decision
   justifies maintaining the bespoke check.
+- **High-consequence effect smeared across Modules.** Where a project uses or
+  plans Module-level `HighConsequence` diff routing and a high-consequence
+  effect (such as numerical meaning, persistence, permissions, wire protocol,
+  or destructive operations) is spread across several ordinary Modules so no
+  Module-root `HighConsequence` mark can isolate it, treat that as a Depth
+  finding: pull the high-consequence decision into one cohesive Module whose
+  Interface shields it, mark each affected Module `HighConsequence: yes`, or
+  route the affected files explicitly via Interface rows.
 
 The order examination is adapted from the design matrix of axiomatic design
 (Nam Suh). The depth examination opens with a second adaptation of it,
@@ -388,8 +396,9 @@ cannot be deferred as one. Setup:
   `exports`) rather than duplicating them in a parsed Markdown mini-language;
   keep `PRODUCT_STRUCTURE.md` to coarse Module roots (`Locations`) and
   structure native tooling cannot express (`Responsibility`, `Hides`,
-  `StewardPackageID`, `Interfaces` and `MustHold`, `ChangeRule`, `Recorded
-  departures`, and cross-language `DefinedBy`). A
+  `StewardPackageID`, `HighConsequence` where a diff-routed PR gate is used,
+  `Interfaces` and `MustHold`, `ChangeRule`, `Recorded departures`, and
+  cross-language `DefinedBy`). A
   boundary a program checks holds under pressure; one stated only in prose is
   crossed without anyone noticing.
 
