@@ -65,14 +65,16 @@ than prose reminders:
     code comments. Structured step warrants in CI workflow, build, or
     gate-check files (such as `# Warrant:` lines naming an acceptance criterion
     or Interface invariant) are check metadata, not source graffiti.
-  - *Separate doc and safety comments from inline noise:* keep public
-    API/interface doc comments and required safety/invariant comments (such as
-    `// SAFETY:` or `clippy::missing_safety_doc`) distinct from inline noise.
-    One judgment rule stays in prose: an inline comment states only a
-    non-obvious invariant, domain or safety constraint, or why the obvious
-    alternative is wrong — never *what* the code does, and never a workaround
-    or deprecation left for later agents to imitate; fix the code, name, or
-    type instead.
+  - *Default to no inline comments:* let code, types, and names speak for
+    themselves, keeping source comments strictly to compiler- or tool-required
+    annotations (such as `// SAFETY:`, `clippy::missing_safety_doc`, required
+    suppression reasons, or extracted public API docs). Where durable meaning,
+    intent, or constraints need recording, update `ScopeOfWork.md`,
+    `deliverable.yaml`, or `PRODUCT_STRUCTURE.md` through
+    `bounded-reconciliation` before pull-request closeout; leave
+    change-specific commentary in the pull request rather than in source files.
+    Never leave workaround or deprecation comments for later agents to imitate;
+    fix the code, name, or type instead.
 - **Purpose-bound fast pull-request gate and warrant check.** Structure the
   project's required pull-request check (for example `harness`) into a small
   set of fast, build-graph-selected routes (such as docs/structure-only, narrow
@@ -130,9 +132,11 @@ than prose reminders:
      source comments, or a missing step warrant);
   5. *Hard-fail (where in-gate) or activation scrutiny:* adding a vacuous check
      (caught by diff-scoped mutation testing or Deliverable activation check);
-  6. *Mechanical review routing:* modifying, weakening, or removing an existing
-     check, fixture, expected value, or lint/CI/gate config, or adding a test
-     skip/ignore marker or reasoned suppression (blocking merge-on-green).
+  6. *Mechanical review routing:* one routing attack case per active
+     diff-router trigger below (including modifying, weakening, or removing an
+     existing check, fixture, expected value, or lint/CI/gate config, or adding
+     a test skip/ignore marker or reasoned suppression), confirming each blocks
+     merge-on-green.
   Run the gate-attack suite on every PR that modifies gate, router, boundary,
   or comment-check configuration and in the full suite on `main`; if it fails
   on `main`, failing-`main` discipline halts merges until repaired.
@@ -172,8 +176,9 @@ Two postures follow one precondition:
 - **Gate-active regime.** Activates only once (a) the fast PR gate above exists
   and passes its permanent adversarial gate-attack suite on the real gate
   configuration, (b) every published Interface in a `HighConsequence: no`
-  Module has a mechanical file mapping (`DefinedBy` path or `Routed with:`
-  paths, or routes changes in that Module to review until mapped), and (c) the
+  Module either has a mechanical file mapping (`DefinedBy` path or
+  `Routed with:` paths) or routes changes in that Module to review until
+  mapped, and (c) the
   owner explicitly accepts the gate, its `HighConsequence` Module flags, and
   any change to repository branch protections, required checks, or standing Git
   grant:

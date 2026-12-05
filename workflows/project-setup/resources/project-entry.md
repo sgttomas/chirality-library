@@ -470,8 +470,11 @@ The text below covers the rest and repeats none of it.
   checks and delete the prose, and keep only real judgment or meaning (intent,
   scopes, product structure) short. Apply the same rule to source comments:
   enforce bans on workaround/deprecation markers, bare lint suppressions,
-  commented-out code and workflow narration in linters and checks, and keep
-  inline comments to non-obvious invariants or domain constraints. Decisions edit
+  commented-out code and workflow narration in linters and checks; default to
+  no inline comments beyond compiler- or tool-required annotations (such as
+  `// SAFETY:` or extracted public API docs), recording durable meaning via
+  `bounded-reconciliation` before closeout and leaving change-specific
+  commentary in the pull request. Decisions edit
   the text they govern,
   not append registers. No receipts, notices, run records, accounts of the
   work, recovery notes or handoff chains; never hand-maintain derived progress
