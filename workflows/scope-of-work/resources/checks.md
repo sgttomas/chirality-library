@@ -46,10 +46,13 @@ boundaries; whether the text is honest is the workflow's independent review.
     candidate is selected for integration.
 18. Repeated checklist derivation is byte-identical, and invalid or ambiguous
     input without the exact variance fails without an output artifact.
-19. Every upstream deliverable's local ID is cited either in the qualified form
-    (`DEL-NN-NN/REQ-NNN`) or inside a blockquote carrying an explicit
-    upstream-context carve-out; no own-voice prose carries a bare ID-shaped
-    token that is not a local definition or local reference.
+19. Every upstream local ID — whether from another deliverable or from an
+    upstream PRD or specification — is cited either in slash-qualified form
+    (`DEL-NN-NN/REQ-NNN`, `PRD/REQ-NNN`), by document section, or inside a
+    blockquote carrying an explicit upstream-context carve-out; no own-voice
+    prose carries a bare ID-shaped token that is not a local definition or
+    local reference (for example, `PRD REQ-NNN` with a space scans as an
+    unresolved local `REQ-NNN`).
 20. No Output and Evaluation Matrix row groups multiple `AC-*` whose own
     verification method sets differ — grouping is permitted only when every
     grouped criterion is verified by exactly the same methods, and the row's
@@ -59,7 +62,11 @@ boundaries; whether the text is honest is the workflow's independent review.
 21. Every act excluded by a boundary-exclusion requirement resolves one-for-one
     to a named owner in a claim that requirement cites, and
     `check_boundary_owner_resolution.py` reports no `UNRESOLVED_OWNER` or
-    `UNDEFINED_CLAIM` finding for the contract.
+    `UNDEFINED_CLAIM` finding for the contract. Within a coupled core whose
+    members integrate through a joint pull request, scope each member's
+    boundary exclusions to that member's own contribution rather than
+    forbidding partner acts required in the joint integration, and judge the
+    joint diff against the union of the coupled members' scopes.
 
 22. For `REVISE`: the amendment is accepted at checkpoint group 3 and its
     accepted action basis (register where adopted) names this deliverable with `MODIFY` or `RECLASSIFY`; the

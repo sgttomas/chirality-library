@@ -376,7 +376,13 @@ cannot be deferred as one. Setup:
   itself edited by every change. That map from
   code to Modules is what keeps the structure true, and it lets the project
   set where Allocation said work would land beside the code paths each
-  Deliverable comes to declare;
+  Deliverable comes to declare. In a brownfield repository whose live boundary
+  check validates `Locations` and `DefinedBy` against tracked files, accepted
+  target Modules and proposed Interfaces whose code does not exist yet sit in a
+  separate non-parsed ratified target section of `PRODUCT_STRUCTURE.md` (so
+  their ratified `MustHold` and `ChangeRule` remain visible for review) and
+  move row by row into the live parsed tables in the pull request that creates
+  each build unit or contract file;
 - turns each treatment into needs. A Deliverable that adds through an
   extension point declares its need of that extension point in its own
   `deliverable.yaml`; one that changes a Module after another declares its

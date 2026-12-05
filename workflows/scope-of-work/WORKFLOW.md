@@ -155,8 +155,13 @@ failure, not permission to switch profiles.
    implement verification but never create scope or acceptance criteria.
 4. Refine the working contract. Define stable IDs, complete the
    output/evaluation matrix, preserve epistemic labels, and mark substantive
-   ambiguity `CONFLICT`. Under `INIT`, state each verification entry's kind
-   (see [Verification entries](#verification-entries)). For `CONVERT`, the working contract is the evidence
+   ambiguity `CONFLICT`. Cite upstream local IDs — whether from another
+   deliverable or from an upstream PRD or specification — in slash-qualified
+   form (`DEL-NN-NN/REQ-NNN`, `PRD/REQ-NNN`) or by document section (never with
+   a space before a bare ID-shaped token such as `PRD REQ-NNN`, which scans as
+   an unresolved local reference). Under `INIT`, state each verification
+   entry's kind (see [Verification entries](#verification-entries)). For
+   `CONVERT`, the working contract is the evidence
    candidate and its conversion source markers are never dropped. For `INIT`,
    the working contract is the production `ScopeOfWork.md` itself; there is no
    evidence candidate and no source marker.

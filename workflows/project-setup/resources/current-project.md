@@ -25,7 +25,13 @@ decomposition states (a product of one Module has no Allocation), in one file,
 accepted structure file elsewhere. Have the project's entry instructions name
 it beside the decomposition, and record each Module's code locations in it as
 they are settled, as directory, package or crate roots and never file by
-file. Turn each treatment into needs when authoring the
+file. In a brownfield repository whose live boundary check validates
+`Locations` and `DefinedBy` against tracked files, place accepted target
+Modules and proposed Interfaces whose code does not exist yet in a separate
+non-parsed ratified target section of `PRODUCT_STRUCTURE.md` (keeping their
+ratified `MustHold` and `ChangeRule` visible for review), and move each row
+into the live parsed tables in the pull request that creates its build unit or
+contract file. Turn each treatment into needs when authoring the
 deliverables concerned: a deliverable that adds through an extension point
 declares its need of that extension point; one that changes a Module after
 another declares its need of the earlier result; one that proceeds against a
@@ -88,7 +94,11 @@ readiness, lifecycle or acceptance follows from an empty needs list or a pass.
 For a missing contract, use `scope-of-work` `MODE=INIT` with accepted decomposition,
 scope/objective references, allowed writes and `STATUS_POLICY: NO_STATUS_TOUCH`.
 Author the real `ScopeOfWork.md` directly, then validate its format and content
-with the method's tools. An absent lifecycle file remains absent. Existing
+with the method's tools. Within a coupled core whose members integrate through
+a joint pull request, scope each member's boundary exclusions to that member's
+own contribution rather than forbidding partner acts required in the joint
+integration, and judge the joint diff against the union of the coupled members'
+scopes. An absent lifecycle file remains absent. Existing
 contracts are read and reconciled; never rerun initialization over them.
 
 Each verification entry that setup authors states its kind as `scope-of-work`
@@ -99,8 +109,12 @@ Where the project's standing instructions call for independent scrutiny of a
 class of change, for example numerical meaning, persistence, permissions or
 destructive operations, someone who did not write the entry asks whether it
 could pass while the criterion is unmet, before dependent implementation
-relies on it. This is proportionate examination under the project's own
-rules. It is not a setup gate and names no standing reviewer.
+relies on it; for multi-Deliverable setups, running a cross-Deliverable
+adversarial `VER-*` sweep across high-consequence contracts right at
+`project-setup` closeout catches contract reversals and cross-boundary
+verification loopholes before implementation starts. This is proportionate
+examination under the project's own rules. It is not a setup gate and names no
+standing reviewer.
 
 After authoring, check the current locality without `--prepared`; this checks
 presence and identity, separately from substantive ScopeOfWork validation:

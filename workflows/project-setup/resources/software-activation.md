@@ -66,11 +66,14 @@ than prose reminders:
     gate-check files (such as `# Warrant:` lines naming an acceptance criterion
     or Interface invariant) are check metadata, not source graffiti.
   - *Default to no inline comments:* let code, types, and names speak for
-    themselves, keeping source comments strictly to compiler- or tool-required
+    themselves, restricting source comments to compiler- or tool-required
     annotations (such as `// SAFETY:`, `clippy::missing_safety_doc`, required
-    suppression reasons, or extracted public API docs). Where durable meaning,
-    intent, or constraints need recording, update `ScopeOfWork.md`,
-    `deliverable.yaml`, or `PRODUCT_STRUCTURE.md` through
+    suppression reasons, or extracted public API docs) and brief one-line local
+    *why* invariants where a non-obvious OS, concurrency, or protocol
+    constraint cannot be expressed in types or names and removing it would
+    reintroduce a subtle defect (backed by a regression test where practical).
+    Where durable meaning, intent, or constraints need recording, update
+    `ScopeOfWork.md`, `deliverable.yaml`, or `PRODUCT_STRUCTURE.md` through
     `bounded-reconciliation` before pull-request closeout; leave
     change-specific commentary in the pull request rather than in source files.
     Never leave workaround or deprecation comments for later agents to imitate;
@@ -223,6 +226,10 @@ Two postures follow one precondition:
        checks, properties, or statecharts could pass while the criterion is
        unmet and whether they mean what the owner intends (authored separately
        from implementation where practical, complementing mutation testing).
+       For multi-Deliverable setups, running a cross-Deliverable adversarial
+       `VER-*` sweep across high-consequence contracts right at `project-setup`
+       closeout (not only per Deliverable later) catches contract reversals and
+       cross-boundary verification loopholes before implementation starts.
     2. *Deliverable completion:* once the Deliverable's changes finish, an
        independent reader verifies honesty against `ScopeOfWork.md`,
        `deliverable.yaml`, and exercised product behaviour.
@@ -258,3 +265,9 @@ briefs or `AGENTS.md`:
   gate-attack case when adding a new sub-control (edits to lint or gate config
   route to independent review under Trigger 1, and any change to required
   hosted checks stays an owner act).
+- When a brownfield structural move or crate/package split must precede the
+  code landing without letting the move pull request edit its own gate, land a
+  transitional two-branch pre-cut gate pull request first: enforce the floor on
+  the old path while the new path is absent and on the new path once present
+  (never weakening the floor or accepting zero checked units), then remove the
+  old branch once the move lands.
