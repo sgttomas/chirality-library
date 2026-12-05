@@ -46,13 +46,19 @@ boundaries; whether the text is honest is the workflow's independent review.
     candidate is selected for integration.
 18. Repeated checklist derivation is byte-identical, and invalid or ambiguous
     input without the exact variance fails without an output artifact.
-19. Every upstream local ID — whether from another deliverable or from an
-    upstream PRD or specification — is cited either in slash-qualified form
-    (`DEL-NN-NN/REQ-NNN`, `PRD/REQ-NNN`), by document section, or inside a
-    blockquote carrying an explicit upstream-context carve-out; no own-voice
-    prose carries a bare ID-shaped token that is not a local definition or
-    local reference (for example, `PRD REQ-NNN` with a space scans as an
-    unresolved local `REQ-NNN`).
+19. Every upstream local ID cited in the contract — whether from another
+    deliverable or from an upstream PRD or specification — uses one of the two
+    routes in `WORKFLOW.md`: slash-qualified form (`DEL-NN-NN/REQ-NNN`,
+    `PRD/REQ-NNN`) or a blockquote carrying an explicit upstream-context
+    carve-out (when an upstream ID is omitted, cite by document section with no
+    ID-shaped token, such as `docs/PRD.md §4`, never `PRD §4 (REQ-NNN)`). No
+    own-voice prose carries a bare ID-shaped token that is not a local
+    definition or local reference (for example, `PRD REQ-NNN` with a space
+    scans as an unresolved local `REQ-NNN` or silently binds to a same-numbered
+    local ID). Inside a whole-requirement boundary exclusion checked by Check
+    21, cite external claims by document section with no `CLM-NNN` token so
+    `check_boundary_owner_resolution.py` does not scan `/CLM-NNN` as an
+    `UNDEFINED_CLAIM`.
 20. No Output and Evaluation Matrix row groups multiple `AC-*` whose own
     verification method sets differ — grouping is permitted only when every
     grouped criterion is verified by exactly the same methods, and the row's

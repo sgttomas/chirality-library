@@ -26,12 +26,15 @@ accepted structure file elsewhere. Have the project's entry instructions name
 it beside the decomposition, and record each Module's code locations in it as
 they are settled, as directory, package or crate roots and never file by
 file. In a brownfield repository whose live boundary check validates
-`Locations` and `DefinedBy` against tracked files, place accepted target
-Modules and proposed Interfaces whose code does not exist yet in a separate
-non-parsed ratified target section of `PRODUCT_STRUCTURE.md` (keeping their
-ratified `MustHold` and `ChangeRule` visible for review), and move each row
-into the live parsed tables in the pull request that creates its build unit or
-contract file. Turn each treatment into needs when authoring the
+`Locations` and `DefinedBy` against tracked files, place not-yet-built Modules
+and Interfaces (preserving each row's actual `Standing`, such as `accepted`
+after group 2 or `proposed` before acceptance) in a separate non-parsed target
+section of `PRODUCT_STRUCTURE.md` (keeping their `MustHold` and `ChangeRule`
+visible for review), and move each row into the live parsed tables in the pull
+request that creates its build unit or contract file — updating `Locations` to
+the created root and `DefinedBy` from the defining `DEL-XX-YY` to the tracked
+contract path (plus `Routed with:` where needed). Turn each treatment into
+needs when authoring the
 deliverables concerned: a deliverable that adds through an extension point
 declares its need of that extension point; one that changes a Module after
 another declares its need of the earlier result; one that proceeds against a
@@ -109,12 +112,12 @@ Where the project's standing instructions call for independent scrutiny of a
 class of change, for example numerical meaning, persistence, permissions or
 destructive operations, someone who did not write the entry asks whether it
 could pass while the criterion is unmet, before dependent implementation
-relies on it; for multi-Deliverable setups, running a cross-Deliverable
-adversarial `VER-*` sweep across high-consequence contracts right at
-`project-setup` closeout catches contract reversals and cross-boundary
-verification loopholes before implementation starts. This is proportionate
-examination under the project's own rules. It is not a setup gate and names no
-standing reviewer.
+relies on it; for multi-Deliverable setups, run a cross-Deliverable adversarial
+`VER-*` sweep across contracts bearing on those high-consequence classes (or
+`HighConsequence: yes` Modules) right at `project-setup` closeout to catch
+contract reversals and cross-boundary verification loopholes before
+implementation starts. This is proportionate examination under the project's
+own rules. It is not a setup gate and names no standing reviewer.
 
 After authoring, check the current locality without `--prepared`; this checks
 presence and identity, separately from substantive ScopeOfWork validation:
