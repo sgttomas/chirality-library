@@ -155,8 +155,19 @@ failure, not permission to switch profiles.
    implement verification but never create scope or acceptance criteria.
 4. Refine the working contract. Define stable IDs, complete the
    output/evaluation matrix, preserve epistemic labels, and mark substantive
-   ambiguity `CONFLICT`. Under `INIT`, state each verification entry's kind
-   (see [Verification entries](#verification-entries)). For `CONVERT`, the working contract is the evidence
+   ambiguity `CONFLICT`. When citing an upstream local ID — whether from
+   another deliverable (`DEL-NN-NN/REQ-NNN`) or from an upstream PRD or
+   specification (`PRD/REQ-NNN`) — use the slash-qualified form or a carve-out
+   blockquote (never a space before a bare ID-shaped token such as `PRD
+   REQ-NNN`, which scans as an unresolved local reference or silently binds to
+   a same-numbered local ID); alternatively omit the ID token and cite by
+   document section (`docs/PRD.md §4`, never `PRD §4 (REQ-NNN)`). Inside a
+   whole-requirement boundary exclusion checked by
+   `check_boundary_owner_resolution.py`, always cite external claims by
+   document section rather than `PRD/CLM-NNN`, because its claim matcher reads
+   `CLM-NNN` after `/` as a local claim. Under `INIT`, state each verification
+   entry's kind (see [Verification entries](#verification-entries)). For
+   `CONVERT`, the working contract is the evidence
    candidate and its conversion source markers are never dropped. For `INIT`,
    the working contract is the production `ScopeOfWork.md` itself; there is no
    evidence candidate and no source marker.
@@ -276,18 +287,24 @@ and recording any later transition is a separate authorized act.
 - Do not treat `MIGRATION_DUAL` as an accepted deliverable baseline.
 - Never integrate the evidence-rich migration candidate. Production must be
   the exact deterministic finalization and contain no migration-only metadata.
-- Cite an upstream deliverable's local IDs by one of exactly two routes, never
-  as a bare ID. Local-ID syntax is deliverable-scoped: a bare `REQ-004` in
-  contract prose always means *this* contract's `REQ-004`, so an upstream ID
-  written bare in own-voice prose either collides with a local definition or
-  scans as an unresolved local reference.
+- Cite an upstream local ID — from another deliverable or from an upstream PRD
+  or specification — by one of exactly two routes, never as a bare ID (if an
+  upstream ID need not be named, cite by document section with no ID-shaped
+  token, such as `docs/PRD.md §4`). Local-ID syntax is deliverable-scoped: a
+  bare `REQ-004` in contract prose always means *this* contract's `REQ-004`, so
+  an upstream ID written bare in own-voice prose (including after a space, such
+  as `PRD REQ-004`) either collides with a local definition or scans as an
+  unresolved local reference. Inside a whole-requirement boundary exclusion
+  checked by `check_boundary_owner_resolution.py`, cite external claims by
+  document section with no `CLM-NNN` token (because `CLAIM_REF_RE` matches
+  `CLM-NNN` even after `/`).
   - **Qualified form (canonical for own-voice prose):** write the upstream
-    deliverable ID, a `/`, then the local ID — `DEL-01-02/REQ-003`. Extraction
-    ignores any ID preceded by `-`, `/`, or a word character, so a qualified
-    citation is never harvested as a local definition or reference. The
-    hyphen-separated spelling `DEL-01-02-REQ-004` is guarded identically, but
-    the slash form is canonical because it parses back into its parts
-    unambiguously.
+    source or deliverable ID, a `/`, then the local ID — `DEL-01-02/REQ-003` or
+    `PRD/REQ-019`. Extraction ignores any ID preceded by `-`, `/`, or a word
+    character, so a qualified citation is never harvested as a local definition
+    or reference. The hyphen-separated spelling `DEL-01-02-REQ-004` is guarded
+    identically, but the slash form is canonical because it parses back into
+    its parts unambiguously.
   - **Blockquote form:** quote the upstream text in a `> ` blockquote and add
     an explicit carve-out sentence — "ID-shaped text inside this quotation is
     upstream source context, not a local definition or reference" — naming the

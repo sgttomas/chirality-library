@@ -19,9 +19,14 @@ Build the executable environment early — as enabling-foundation Deliverables
 2 and sequenced ahead of dependent product Deliverables via `PhaseHint` or
 stated order (checked by the Order examination), or verified and extended
 before product lanes open in an existing repository (using a formal scope
-amendment if new Deliverables are added after setup). Make the easy path the
-right path so every subsequent agent works inside enforced constraints rather
-than prose reminders:
+amendment if new Deliverables are added after setup). For multi-Deliverable
+setups, run a cross-Deliverable adversarial `VER-*` sweep across contracts
+bearing on the project's high-consequence classes (or `HighConsequence: yes`
+Modules) right at `project-setup` closeout — regardless of whether the
+gate-active regime is enabled yet — to catch contract reversals and
+cross-boundary verification loopholes before implementation starts. Make the
+easy path the right path so every subsequent agent works inside enforced
+constraints rather than prose reminders:
 
 - **Module and dependency boundary enforcement.** Establish a mechanical check
   verifying that every tracked file belongs to exactly one Module in
@@ -66,11 +71,14 @@ than prose reminders:
     gate-check files (such as `# Warrant:` lines naming an acceptance criterion
     or Interface invariant) are check metadata, not source graffiti.
   - *Default to no inline comments:* let code, types, and names speak for
-    themselves, keeping source comments strictly to compiler- or tool-required
+    themselves, restricting source comments to compiler- or tool-required
     annotations (such as `// SAFETY:`, `clippy::missing_safety_doc`, required
-    suppression reasons, or extracted public API docs). Where durable meaning,
-    intent, or constraints need recording, update `ScopeOfWork.md`,
-    `deliverable.yaml`, or `PRODUCT_STRUCTURE.md` through
+    suppression reasons, or extracted public API docs) and brief one-line local
+    *why* invariants where a non-obvious OS, concurrency, or protocol
+    constraint cannot be expressed in types or names and removing it would
+    reintroduce a subtle defect (backed by a regression test where practical).
+    Where durable meaning, intent, or constraints need recording, update
+    `ScopeOfWork.md`, `deliverable.yaml`, or `PRODUCT_STRUCTURE.md` through
     `bounded-reconciliation` before pull-request closeout; leave
     change-specific commentary in the pull request rather than in source files.
     Never leave workaround or deprecation comments for later agents to imitate;
@@ -219,10 +227,11 @@ Two postures follow one precondition:
     run record):
     1. *Deliverable activation:* before dependent implementation relies on a
        Deliverable's acceptance checks (building on `current-project.md`'s
-       verification-entry scrutiny), an independent reader checks whether the
-       checks, properties, or statecharts could pass while the criterion is
-       unmet and whether they mean what the owner intends (authored separately
-       from implementation where practical, complementing mutation testing).
+       verification-entry scrutiny and any setup-closeout `VER-*` sweep), an
+       independent reader checks whether the checks, properties, or statecharts
+       could pass while the criterion is unmet and whether they mean what the
+       owner intends (authored separately from implementation where practical,
+       complementing mutation testing).
     2. *Deliverable completion:* once the Deliverable's changes finish, an
        independent reader verifies honesty against `ScopeOfWork.md`,
        `deliverable.yaml`, and exercised product behaviour.
@@ -258,3 +267,13 @@ briefs or `AGENTS.md`:
   gate-attack case when adding a new sub-control (edits to lint or gate config
   route to independent review under Trigger 1, and any change to required
   hosted checks stays an owner act).
+- When a brownfield structural move or crate/package split must precede the
+  code landing without letting the move pull request edit its own gate logic
+  (updating `PRODUCT_STRUCTURE.md` rows in the move pull request routes as
+  structure under Trigger 2, not gate logic), land a transitional pre-cut gate
+  pull request first: enforce the check (such as minimum checked-unit count,
+  coverage, or lint floor) across the **union of both roots while in-scope
+  units exist under both** (or verify complete relocation before switching,
+  never weakening the floor or accepting zero checked units) and include a
+  mixed-state regression case covering a partial split. Once the move lands,
+  remove the old-path branch in its own follow-up pull request.

@@ -472,9 +472,12 @@ The text below covers the rest and repeats none of it.
   enforce bans on workaround/deprecation markers, bare lint suppressions,
   commented-out code and workflow narration in linters and checks; default to
   no inline comments beyond compiler- or tool-required annotations (such as
-  `// SAFETY:` or extracted public API docs), recording durable meaning via
-  `bounded-reconciliation` before closeout and leaving change-specific
-  commentary in the pull request. Decisions edit
+  `// SAFETY:` or extracted public API docs) and brief one-line local *why*
+  invariants where a non-obvious OS, concurrency or protocol constraint cannot
+  be expressed in types or names and removing it would reintroduce a subtle
+  defect (backed by a regression test where practical), recording durable
+  meaning via `bounded-reconciliation` before closeout and leaving
+  change-specific commentary in the pull request. Decisions edit
   the text they govern,
   not append registers. No receipts, notices, run records, accounts of the
   work, recovery notes or handoff chains; never hand-maintain derived progress
