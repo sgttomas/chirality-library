@@ -129,8 +129,12 @@ presence and identity, separately from substantive ScopeOfWork validation:
 
 ```sh
 zsh tools/validation/check_min_viable_fileset.sh --current <DEL-path> <accepted-DEL-ID>
-python3 tools/scope_of_work/validate_scope_of_work.py <DEL-path>/ScopeOfWork.md --json
+python3 tools/scope_of_work/validate_scope_of_work.py <DEL-path>/ScopeOfWork.md --json --require-verification-kind
 ```
+
+`--require-verification-kind` is for a contract setup authored; leave it off
+for one setup did not author
+([usage](../../scope-of-work/resources/tools.md#stated-kind-check)).
 
 Once local scope exists, use `dependency-extract` to author actual inputs/use
 conditions in each consumer's `deliverable.yaml`, retaining source references,
@@ -142,6 +146,18 @@ Use `python3 -m tools.deliverables --project <project> check` and a bounded
 `neighborhood`, `impact` or `touches` query where applicable. The current query
 CLI requires Git/HEAD and PyYAML. If unavailable, inspect sources directly and
 state the limit. A successful query cannot decide suitability or acceptance.
+
+Once authoring and needs are in place, run the setup cross-check once:
+
+```sh
+python3 tools/validation/validate_setup_crosschecks.py <execution-root> --main-document <main decomposition document>
+```
+
+Its [usage contract](../../../tools/validation/README.md#setup-cross-checks-xsu)
+states what it reads, what it leaves uncompared and how it exits. It finds the
+main document and its Allocation section as the decomposition's structure
+checks do (family `STR`, with its own
+[usage contract](../../../tools/validation/README.md#decomposition-structure-checks-str)).
 
 ## Reconciliation before integration
 

@@ -516,13 +516,14 @@
       ]
     },
     {
-      "description": "Scaffolding imports declaration parsing; evaluation executes the dependency CLI.",
+      "description": "Scaffolding imports declaration parsing; evaluation executes the dependency CLI; the setup cross-check in validation imports the needs reader.",
       "paths": [
         "tools/deliverables/*.py"
       ],
       "checks": [
         "scaffolding",
-        "evaluation"
+        "evaluation",
+        "validation"
       ]
     },
     {
