@@ -118,10 +118,10 @@ relies on it; for multi-Deliverable setups, run a cross-Deliverable adversarial
 contract reversals and cross-boundary verification loopholes before
 implementation starts. A finding from this examination names the criterion at
 risk and the wrong or incomplete implementation that would pass the entry as
-written while missing it, or the correct one that would fail it. Where the
-project's review rules ask a blocking finding for a reproduction or a named
-unmet criterion, a finding shown this way supplies it, and is reported as
-blocking and not as a note. This is proportionate examination under the project's
+written while missing it. Report it as blocking under the project's review
+rules, and not as a note, when the case shows that the entry fails to
+establish a named written acceptance criterion or contract requirement. This
+is proportionate examination under the project's
 own rules. It is not a setup gate and names no standing reviewer.
 
 After authoring, check the current locality without `--prepared`; this checks
