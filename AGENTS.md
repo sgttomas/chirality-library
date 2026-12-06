@@ -32,18 +32,18 @@ Accepted commitments, decomposition and other records written before
 
 ## How the work is organised
 
-The decomposition (its
-[deliverable cards](execution/_Decomposition/PROJECT_DECOMP.md#8-deliverables-and-formation-obligations)) names the packages and deliverables. Each
-deliverable has a locality, `execution/PKG-nn/DEL-nn-nn/`, holding only its
+The decomposition names the packages and deliverables, listed in
+its [deliverable cards](execution/_Decomposition/PROJECT_DECOMP.md#8-deliverables-and-formation-obligations).
+Each deliverable has a locality, `execution/PKG-nn/DEL-nn-nn/`, holding only its
 scope of work (`ScopeOfWork.md`: what the part must achieve, under what
 conditions, and what would show it adequate) and its needs and code paths
-(`deliverable.yaml`); code, tests, schemas and fixtures live in the project's
-code locations. The scope leads: where code and scope disagree, the
+(`deliverable.yaml`); code, tests, schemas, fixtures and validation references
+live in the project's code locations, outside `execution/`. The scope leads: where code and scope disagree, the
 difference is work to do or a finding to report.
 
-From a purpose, find the part in the decomposition and open its scope. From a
+From a purpose, find the part in that list, open its scope, then check its
+declared inputs and consumers with `<query> neighborhood DEL-nn-nn`. From a
 change, ask which deliverables it bears on: `<query> touches main...HEAD`.
-`<query> neighborhood DEL-nn-nn` shows a deliverable's inputs and consumers.
 `<query>` is `python3 -m tools.deliverables --project .`, run from the repository root of
 this checkout with Python 3, PyYAML, Git and a resolvable `HEAD`; the
 [query guide](tools/deliverables/README.md) gives the other queries. Read the scope and its needs, then the code. A query that
@@ -60,7 +60,7 @@ covers it. If a criterion looks wrong, cannot be met or no longer serves its
 purpose, say what you found and what you would change; without such a
 delegation the correction goes to the owner. Never weaken its check, build
 around it or present an unmet criterion as passed. Carry on with what it does
-not affect. Take an assumption you were given that proves false, and its
+not affect; the other criteria stay in force. Take an assumption you were given that proves false, and its
 consequence, to whoever integrates your work.
 
 ## How agents are organised
@@ -70,7 +70,7 @@ owner works with one agent and no other holds that perspective, that agent
 does, whatever role it entered through. A Type 1 (`WORKING_ITEMS` or
 `HELPS_HUMANS`) holds one undertaking in a thread of its own, at Agent 0's
 level. A Type 2 (`TASK` or `INTERLOCUTOR`) has one bounded assignment as a
-child of the agent that delegated it, and starts no agent. Agent 0 and a
+child of the agent that delegated it, reports back to it and starts no agent. Agent 0 and a
 Type 1 may start a Type 1 in a new thread or delegate to Type 2 agents. If the
 host cannot start a thread, Agent 0 tells the owner and does not run a Type 1
 as a child. Models and effort come from the owner's steering for the session,
@@ -80,8 +80,8 @@ Read your role text once, before you start, in the selected Library:
 `agents/AGENT_<ROLE>.md`. An assignment gives the role to load, what is wanted
 and why, what it rests on, what may be read and written, who integrates the
 result, how it will be reviewed, which choices are not the assignee's, and how
-to reach the assigner. A return links its evidence and, for a pull request,
-names the reviewed head; the assigner checks it against the artifacts and
+to reach the assigner. A return links its evidence, including the reviewed
+head for a pull request; the assigner checks it against the artifacts and
 reads the assignee's session only when a return is missing or disagrees with
 them. Whoever owns a result owns its repair. When the owner's steering changes
 an undertaking's scope or how it fits with other work, a Type 1 tells Agent 0
@@ -97,21 +97,23 @@ practical, and says what it read and what it did not. A blocking finding is a
 failing check, a reproduction (or trial-by-use miss), or a named written
 acceptance criterion or contract requirement that is unmet; anything else is a
 note the integrator may drop, and a reproduced defect lands as a check. One
-round is normal. When blocking findings require repair, one second check, by a
-fresh agent given the findings and the repair, re-runs only what failed,
-including any landed defect check. Stop at two rounds: the integrator then
+round is normal. When blocking findings require repair, at most one second
+check runs, by a fresh agent given the findings and the repair, and re-runs
+only what failed, including any landed defect check. Stop at two rounds: the integrator then
 decides what is unresolved within its authority, and that waives no required
 check or reserved choice. For an instruction or workflow change that claims
-agents will act differently, the author or reviewer normally commissions a
-fresh agent to try it on a representative case without the author's
-conclusions; removing redundant text needs no trial.
+agents will act differently, normal evidence by use is a blind trial alongside
+review, commissioned by the author or reviewer: a fresh agent tries it on a
+representative case without the author's conclusions. Removing redundant text
+needs no trial.
 
 The INTERLOCUTOR is a second opinion for Agent 0 on a consequential decision,
-in a session the owner opts in. Agent 0 keeps one as its child through the
-session and brings it a proposal while its advice can still change it. It is
-not consulted on pull requests or in review rounds; its advice needs no
-sign-off, changes no reserved choice, hold or required check, and does not
-replace independent review.
+in a session the owner opts in. Agent 0 keeps the same one as its child
+through the session, continued by message, brings it a proposal while its
+advice can still change it, and carries on with unaffected work while it
+answers. It is not consulted on pull requests or in review rounds. Agent 0
+keeps the decision: the advice needs no sign-off, changes no reserved choice,
+hold or required check, and does not replace independent review.
 
 ## Roles and workflows
 
