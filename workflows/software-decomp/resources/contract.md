@@ -66,6 +66,9 @@ register validator reads these names (list cells are separated by `;`):
 The entity fields below map to these columns: a Deliverable's `ParentPackageID`
 is the `PackageID` column, and a Scope Item's `DeliverableID(s)` and
 `ObjectiveID(s)` are the `DeliverableIDs` and `ObjectiveIDs` columns.
+`PhaseHint` is free text; the setup cross-check
+(`tools/validation/validate_setup_crosschecks.py`) compares phases only where
+it opens with a number (`2 - after the coupled core`).
 
 Before checkpoint groups 2 and 3, check the registers with
 `python3 tools/validation/validate_decomposition_registers.py <EXECUTION_ROOT> --families XRG`
@@ -73,10 +76,15 @@ Before checkpoint groups 2 and 3, check the registers with
 `ContextBudgetQA.csv` independently of dependency storage or locality layout;
 `--list-checks` lists the scope/objective/context checks).
 Findings route repair or are presented as exceptions; they do not add a
-checkpoint. The validator does not read the Product Structure, the Interface
-Register or Allocation. Check those by reading, against [Validity](#validity);
-the three conditions that most need it are one steward for each Module, one
-definer for each Interface, and a treatment for each contended Module.
+checkpoint. Where the main document holds the structure sections, select
+`--families XRG,STR --main-document <main document>`. STR reports a Deliverable
+of `Deliverables.csv` that the Allocation section or the Examination and
+Integrated Path section does not name, and a Module whose Standing is
+`proposed` or `accepted` with no landing marked `adds` or `changes`; a section
+it does not find, or a Standing it cannot read, is reported as a check not
+made. The rest is checked by reading, against [Validity](#validity): one
+steward for each Module, one definer for each Interface, a treatment for each
+contended Module, and everything the Interface Register holds.
 
 The accepted package is consumed downstream by `project-setup`, then by
 `scope-of-work` with `MODE=INIT` for each deliverable's production contract.
@@ -500,7 +508,10 @@ product of one Module. Minimum content:
 - per contended Module, and per shared thing outside the product structure
   that many Deliverables edit: the Deliverables concerned and its treatment,
   or one line stating that the undertaking is worked one Deliverable at a
-  time.
+  time. An order may be written as DeliverableIDs joined by `>` or `->`
+  (`MOD-03 order: DEL-04-03 > DEL-02-04`); the setup cross-check reads an
+  order written so against the needs setup authors, and an order stated
+  otherwise is checked by reading.
 
 Allocation says where work lands. It is not a dependency record: what a
 Deliverable relies on is a need, authored at setup.

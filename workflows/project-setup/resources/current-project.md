@@ -124,8 +124,11 @@ presence and identity, separately from substantive ScopeOfWork validation:
 
 ```sh
 zsh tools/validation/check_min_viable_fileset.sh --current <DEL-path> <accepted-DEL-ID>
-python3 tools/scope_of_work/validate_scope_of_work.py <DEL-path>/ScopeOfWork.md --json
+python3 tools/scope_of_work/validate_scope_of_work.py <DEL-path>/ScopeOfWork.md --json --require-verification-kind
 ```
+
+`--require-verification-kind` is for a contract setup authored; leave it off
+for one setup did not author.
 
 Once local scope exists, use `dependency-extract` to author actual inputs/use
 conditions in each consumer's `deliverable.yaml`, retaining source references,
@@ -137,6 +140,17 @@ Use `python3 -m tools.deliverables --project <project> check` and a bounded
 `neighborhood`, `impact` or `touches` query where applicable. The current query
 CLI requires Git/HEAD and PyYAML. If unavailable, inspect sources directly and
 state the limit. A successful query cannot decide suitability or acceptance.
+
+Once authoring and needs are in place, run the setup cross-check once:
+
+```sh
+python3 tools/validation/validate_setup_crosschecks.py <execution-root> --main-document <main decomposition document>
+```
+
+It is report-only. It compares each scope's identity and references with
+`Deliverables.csv`, each need with the phase hints, and each order that
+Allocation writes with `>` with the needs that carry it. Its summary counts
+what it did not compare, including the orders it read.
 
 ## Reconciliation before integration
 

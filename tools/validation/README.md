@@ -53,6 +53,34 @@ The Library's `.editorconfig` settings may trim trailing whitespace in compatibl
 editors. Preserve intentional Markdown hard breaks and raw evidence bytes;
 formatting alone does not warrant an evidence-repair or approval cycle.
 
+## Decomposition and setup cross-checks
+
+Both tools are read-only and report-only: exit 0 with no errors, 1 with
+findings (`--strict` counts warnings), 2 when an input is unusable.
+`--list-checks` prints each check code with the rule it holds.
+
+`validate_decomposition_registers.py <EXECUTION_ROOT>` checks a decomposition
+before its checkpoints. Family `XRG`, the default, cross-checks
+`Deliverables.csv`, `ScopeLedger.csv` and `ContextBudgetQA.csv`. Family `STR`
+(`--families XRG,STR --main-document <path>`) reads the main document's
+Product Structure, Allocation and Examination and Integrated Path sections
+against `Deliverables.csv`. A section is found by its heading text at any
+level, whatever number leads it; a Deliverable is named by its identifier or
+within a span of one Package (`DEL-01-01`–`DEL-01-03`), and a landing is read
+as `MOD-NN` followed by its mark. Without `--main-document`, STR takes the one
+Markdown file in the register folder that holds such a heading, and exits 2
+when there is not exactly one. A check STR could not make is a `STR-004`
+warning, never a pass.
+
+`validate_setup_crosschecks.py <EXECUTION_ROOT>` (family `XSU`) checks setup's
+files once scopes and needs are authored: each `ScopeOfWork.md` frontmatter
+and each `deliverable.yaml` under `PKG-*/DEL-*` against `Deliverables.csv`
+and the main document's Allocation section. It reads an order only where
+Allocation writes DeliverableIDs joined by `>` or `->`, and compares a
+`PhaseHint` only where it opens with a number; its summary counts the orders
+read and the needs and pairs it did not compare. It parses needs with the
+`tools.deliverables` reader and needs PyYAML.
+
 ## Role and workflow validation
 
 Run `python3 tools/validation/validate_agent_instructions.py --json` and

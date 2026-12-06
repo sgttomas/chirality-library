@@ -7,6 +7,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 HERE = Path(__file__).resolve().parent
 
 from common import load_catalog  # noqa: E402
@@ -911,3 +913,178 @@ def test_boundary_owner_resolution_counts_an_uncited_exclusion_separately(tmp_pa
     # Unresolvable, but not a contract failure — it is reported, not gated.
     assert report.status == "OK"
     assert report.as_dict()["requirements_without_cited_claim"] == 1
+
+
+# --------------------------------------------------------------------------
+# --require-verification-kind: every VER definition opens by stating its kind.
+
+AUTHORED_SOW = """\
+---
+schema: chirality-deliverable-sow/v1
+deliverable_id: DEL-07-06
+package_id: PKG-07
+decomposition_basis: execution/_Decomposition/DECOMPOSITION.md
+project_scope_refs: [SOW-001]
+package_objective_refs: [OBJ-007]
+---
+
+# Export
+
+## Purpose and Objective Traceability
+
+Serves OBJ-007 under SOW-001.
+
+## Deliverable Definition — Ontology
+
+- **OUT-001** — The exported file.
+
+## Completion and Reliance Basis — Epistemology
+
+- **AC-001** — The exported rows equal the displayed table.
+- **AC-002** — The export matches the published layout.
+- **AC-003** — The wording is clear to an operator.
+
+## Production and Verification Method — Praxeology
+
+- **VER-001** — Executable check (observes the exported file's rows against the displayed table): fails when a row differs.
+- **VER-002** — Comparison with a named reference (the published layout, revision B): fails when a column differs.
+- **VER-003** — Judgment by the independent reviewer of the delivering pull request: reads the wording.
+
+## Governing Values and Decisions — Axiology
+
+None beyond the accepted basis.
+
+## Output and Evaluation Matrix
+
+| Output | Objective refs | Requirement/claim refs | Acceptance refs | Verification refs | Evidence expectation |
+|---|---|---|---|---|---|
+| OUT-001 | OBJ-007 | - | AC-001 | VER-001 | Test output |
+| OUT-001 | OBJ-007 | - | AC-002 | VER-002 | Comparison output |
+| OUT-001 | OBJ-007 | - | AC-003 | VER-003 | Review record |
+"""
+
+KIND_LINES = {
+    "VER-001": "- **VER-001** — Executable check (observes the exported file's rows against the displayed table): fails when a row differs.\n",
+    "VER-002": "- **VER-002** — Comparison with a named reference (the published layout, revision B): fails when a column differs.\n",
+    "VER-003": "- **VER-003** — Judgment by the independent reviewer of the delivering pull request: reads the wording.\n",
+}
+
+
+def authored(tmp_path: Path, text: str = AUTHORED_SOW) -> Path:
+    deliverable = tmp_path / "PKG-07" / "DEL-07-06"
+    deliverable.mkdir(parents=True, exist_ok=True)
+    (deliverable / "ScopeOfWork.md").write_text(text, encoding="utf-8")
+    return deliverable
+
+
+def kind_issue(ver_id: str) -> str:
+    return (
+        f"verification entry does not open by stating its kind: {ver_id} (open its one-line definition "
+        "with Executable check, Comparison with a named reference or Judgment by a named role)"
+    )
+
+
+def test_require_verification_kind_passes_entries_that_open_with_each_kind(tmp_path: Path) -> None:
+    deliverable = authored(tmp_path)
+    result = run(VALIDATE, deliverable, "--require-verification-kind", "--json")
+    assert result.returncode == 0, result.stdout
+    report = json.loads(result.stdout)
+    assert report["valid"] is True and report["issues"] == []
+    assert report["verification_kind"] == {"entries": 3, "stating_kind": 3, "missing": []}
+
+
+@pytest.mark.parametrize("opening", [
+    "executable check: observes the rows.",
+    "EXECUTABLE CHECK (observes the rows) and judgment by the reviewer: reads them.",
+    "**Executable check:** observes the rows.",
+    "Comparison with a named reference (the layout) and executable check: both.",
+    "judgment by a reader who did not write it: reads the rows.",
+])
+def test_require_verification_kind_matches_case_insensitively_and_combined_kinds(tmp_path: Path, opening: str) -> None:
+    deliverable = authored(tmp_path, AUTHORED_SOW.replace(KIND_LINES["VER-001"], f"- **VER-001** — {opening}\n"))
+    result = run(VALIDATE, deliverable, "--require-verification-kind")
+    assert result.returncode == 0, result.stdout
+    assert result.stdout == f"PASS format=SOW_V1 target={deliverable}\n"
+
+
+@pytest.mark.parametrize("opening", [
+    "Runs the export and reads the rows.",
+    "AC-001, executable check (observes the rows): fails when a row differs.",
+    "A test, which is an executable check, observes the rows.",
+    "Executable checks observe the rows.",
+])
+def test_require_verification_kind_fails_an_entry_that_does_not_open_with_a_kind(tmp_path: Path, opening: str) -> None:
+    deliverable = authored(tmp_path, AUTHORED_SOW.replace(KIND_LINES["VER-001"], f"- **VER-001** — {opening}\n"))
+
+    result = run(VALIDATE, deliverable, "--require-verification-kind", "--json")
+    assert result.returncode == 1
+    report = json.loads(result.stdout)
+    assert report["format"] == "SOW_V1" and report["valid"] is False
+    assert report["issues"] == [kind_issue("VER-001")]
+    assert report["verification_kind"] == {"entries": 3, "stating_kind": 2, "missing": ["VER-001"]}
+
+    text = run(VALIDATE, deliverable, "--require-verification-kind")
+    assert text.returncode == 1
+    assert text.stdout == f"FAIL format=SOW_V1 target={deliverable}\n- {kind_issue('VER-001')}\n"
+
+
+def test_require_verification_kind_reports_every_entry_and_keeps_format_issues(tmp_path: Path) -> None:
+    text = AUTHORED_SOW
+    for ver_id, line in KIND_LINES.items():
+        text = text.replace(line, f"- **{ver_id}** — Looks at the result.\n")
+    deliverable = authored(tmp_path, text.replace("- **AC-003** — The wording is clear to an operator.\n", ""))
+
+    report = json.loads(run(VALIDATE, deliverable, "--require-verification-kind", "--json").stdout)
+
+    assert report["format"] == "INVALID"
+    assert report["issues"] == [
+        "format state is INVALID",
+        "unresolved local references: AC-003",
+        *(kind_issue(ver_id) for ver_id in KIND_LINES),
+    ]
+
+
+def test_require_verification_kind_adds_nothing_where_no_contract_is_read(tmp_path: Path) -> None:
+    legacy = fixture(tmp_path)
+    with_flag = run(VALIDATE, legacy, "--require-verification-kind", "--json")
+    assert with_flag.returncode == 0
+    assert with_flag.stdout == run(VALIDATE, legacy, "--json").stdout
+
+    broken = tmp_path / "DEL-07-05_Invalid"
+    broken.mkdir()
+    (broken / "ScopeOfWork.md").write_text("# not the schema\n", encoding="utf-8")
+    assert run(VALIDATE, broken, "--require-verification-kind", "--json").stdout == run(VALIDATE, broken, "--json").stdout
+
+
+def test_validation_without_the_flag_is_unchanged_for_entries_stating_no_kind(tmp_path: Path) -> None:
+    """Interface invariant: without --require-verification-kind, output and exit code stay as they were.
+
+    The method says an unchanged entry that states no kind is not a failure.
+    """
+    text = AUTHORED_SOW
+    for ver_id, line in KIND_LINES.items():
+        text = text.replace(line, f"- **{ver_id}** — Looks at the result.\n")
+    deliverable = authored(tmp_path, text)
+
+    plain = run(VALIDATE, deliverable)
+    assert (plain.returncode, plain.stdout, plain.stderr) == (
+        0, f"PASS format=SOW_V1 target={deliverable}\n", "")
+    as_json = run(VALIDATE, deliverable / "ScopeOfWork.md", "--json")
+    assert (as_json.returncode, as_json.stderr) == (0, "")
+    assert as_json.stdout == (
+        "{\n"
+        '  "format": "SOW_V1",\n'
+        '  "issues": [],\n'
+        f'  "target": "{deliverable / "ScopeOfWork.md"}",\n'
+        '  "valid": true\n'
+        "}\n"
+    )
+
+    (deliverable / "ScopeOfWork.md").write_text(text.replace("| AC-003 | VER-003 |", "| AC-003 | - |"), encoding="utf-8")
+    failing = run(VALIDATE, deliverable)
+    assert (failing.returncode, failing.stdout) == (1, (
+        f"FAIL format=INVALID target={deliverable}\n"
+        "- format state is INVALID\n"
+        "- matrix output lacks acceptance or verification reference: OUT-001\n"
+        "- defined verification methods missing from matrix: VER-003\n"
+    ))

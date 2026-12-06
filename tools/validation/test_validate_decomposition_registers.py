@@ -462,3 +462,397 @@ def test_extra_context_identity_and_optional_context_qa(tmp_path):
     report = vdr.run(execution_root)
     assert report['findings'] == []
     assert report['skipped'] == ['XRG ContextBudgetQA checks (ContextBudgetQA.csv absent)']
+
+
+# --------------------------------------------------------------------------
+# STR family — structure sections of the main decomposition document
+
+MAIN_DOCUMENT = """\
+# Example — Decomposition
+
+## 11. Product Structure
+
+| ModuleID | Name | StewardPackageID | Standing | Notes |
+|---|---|---|---|---|
+| MOD-01 | Store | PKG-01 | exists | |
+| MOD-02 | Parser | PKG-02 | proposed | |
+| MOD-03 | Engine | PKG-02 | external | |
+
+**Recorded departures.**
+
+| From | To | What |
+|---|---|---|
+| MOD-01 | MOD-02 | A table whose rows open with a Module and which has no Standing column |
+
+## 12. Interface Register
+
+| InterfaceID | ProviderModuleID | DefinedBy | Standing |
+|---|---|---|---|
+| IF-01 | MOD-02 | DEL-02-01 | proposed |
+
+## 13. Allocation
+
+| DeliverableID | Lands in |
+|---|---|
+| DEL-01-01 | MOD-01 changes (schema) |
+| DEL-02-01 | MOD-02 adds (parser; defines IF-01) |
+
+## 14. Examination and Integrated Path
+
+| DeliverableID | Expected examination | Cheap |
+|---|---|---|
+| DEL-01-01 + DEL-02-01 | Shared check | yes |
+
+## 15. Open Issues
+
+DEL-09-09 is named here, outside the structure sections.
+"""
+
+
+def write_main(execution_root: Path, text: str = MAIN_DOCUMENT, name: str = "DECOMPOSITION.md") -> Path:
+    path = execution_root / "_Decomposition" / name
+    path.write_text(text, encoding="utf-8")
+    return path
+
+
+def str_run(execution_root: Path, **kwargs) -> dict:
+    return vdr.run(execution_root, families=("STR",), **kwargs)
+
+
+def not_made(report: dict) -> list[str]:
+    return [f["detail"] for f in report["findings"] if f["code"] == "STR-004"]
+
+
+def test_str_passes_a_document_naming_every_deliverable_and_building_every_module(tmp_path: Path) -> None:
+    """STR-001 to STR-003 hold; several Deliverables named in one cell count by token."""
+    execution_root = build_workspace(tmp_path)
+    main = write_main(execution_root)
+
+    report = str_run(execution_root)
+
+    assert report["findings"] == []
+    assert report["main_document"] == str(main)  # discovered: the one file with these headings
+    assert report["families"] == ["STR"]
+
+
+def test_str_001_deliverable_named_nowhere_in_allocation(tmp_path: Path) -> None:
+    execution_root = build_workspace(tmp_path)
+    write_main(execution_root, MAIN_DOCUMENT.replace(
+        "| DEL-02-01 | MOD-02 adds (parser; defines IF-01) |\n",
+        "| DEL-02-010 | MOD-02 adds (parser) |\n"))  # a longer identifier is another token
+
+    report = str_run(execution_root)
+
+    assert ids_for(report, "STR-001") == ["DEL-02-01"]
+    assert "STR-002" not in codes(report)
+    assert report["error_count"] == 1
+
+
+def test_str_002_deliverable_named_nowhere_in_examination(tmp_path: Path) -> None:
+    execution_root = build_workspace(tmp_path)
+    write_main(execution_root, MAIN_DOCUMENT.replace("| DEL-01-01 + DEL-02-01 |", "| DEL-02-01 |"))
+
+    report = str_run(execution_root)
+
+    assert codes(report) == {"STR-002": 1}
+    assert ids_for(report, "STR-002") == ["DEL-01-01"]
+
+
+@pytest.mark.parametrize("cell", [
+    "DEL-01-01, DEL-02-01", "DEL-01-01 + DEL-02-01", "`DEL-01-01`; `DEL-02-01`", "{DEL-01-01, DEL-02-01}",
+])
+def test_str_counts_each_identifier_of_a_shared_row(tmp_path: Path, cell: str) -> None:
+    execution_root = build_workspace(tmp_path)
+    write_main(execution_root, MAIN_DOCUMENT.replace("DEL-01-01 + DEL-02-01", cell))
+
+    assert str_run(execution_root)["findings"] == []
+
+
+@pytest.mark.parametrize("cell,missing", [
+    ("DEL-01-01–DEL-01-03", []),
+    ("`DEL-01-01`–`DEL-01-03`", []),
+    ("DEL-01-01 through DEL-01-03", []),
+    ("DEL-01-01 - DEL-01-03", []),
+    ("DEL-01-01, DEL-01-03", ["DEL-01-02"]),          # a list is not a span
+    ("DEL-01-03–DEL-01-01", ["DEL-01-02"]),           # nor is a descending pair
+    ("DEL-01-01–DEL-02-03", ["DEL-01-02", "DEL-01-03"]),  # nor a pair across Packages
+])
+def test_str_reads_a_span_of_one_package_as_naming_its_members(tmp_path, cell, missing) -> None:
+    """The contract allows a range in prose; only a span within one Package is expanded."""
+    extra = {"Name": "n", "Description": "d", "Type": "CODE", "ResponsibleParty": "TBD",
+             "AnticipatedArtifacts": "a", "CoversScopeItems": "", "SupportsObjectives": "",
+             "ContextEnvelope": "S", "ContextEnvelopeNotes": "", "PhaseHint": "1"}
+    execution_root = build_workspace(tmp_path, deliverables=[
+        {"DeliverableID": f"DEL-01-0{n}", "PackageID": "PKG-01", **extra} for n in (1, 2, 3)])
+    text = MAIN_DOCUMENT.replace("| DEL-01-01 | MOD-01 changes (schema) |", f"| {cell} | MOD-01 changes |")
+    write_main(execution_root, text.replace("| DEL-01-01 + DEL-02-01 |", "| DEL-01-01, DEL-01-02, DEL-01-03 |"))
+
+    assert ids_for(str_run(execution_root), "STR-001") == missing
+
+
+@pytest.mark.parametrize("landing", ["MOD-02 defines (IF-01)", "MOD-02 removes (old parser)", "uses MOD-02"])
+def test_str_003_unbuilt_module_without_a_builder(tmp_path: Path, landing: str) -> None:
+    """Defining an Interface, removing, or merely naming a Module builds nothing."""
+    execution_root = build_workspace(tmp_path)
+    write_main(execution_root, MAIN_DOCUMENT.replace("MOD-02 adds (parser; defines IF-01)", landing))
+
+    report = str_run(execution_root)
+
+    assert codes(report) == {"STR-003": 1}
+    assert ids_for(report, "STR-003") == ["MOD-02"]
+
+
+@pytest.mark.parametrize("standing,landing,expected", [
+    ("accepted", "MOD-02 changes (parser)", {}),
+    ("`proposed`", "`MOD-02` adds", {}),
+    ("proposed (pending)", "MOD-02: changes", {}),
+    ("accepted", "MOD-02 defines IF-01", {"STR-003": 1}),
+    ("exists", "none", {}),
+    ("retiring", "none", {}),
+])
+def test_str_003_reads_standing_and_landing_forms(tmp_path, standing, landing, expected) -> None:
+    execution_root = build_workspace(tmp_path)
+    text = MAIN_DOCUMENT.replace("| PKG-02 | proposed |", f"| PKG-02 | {standing} |")
+    write_main(execution_root, text.replace("MOD-02 adds (parser; defines IF-01)", landing))
+
+    assert codes(str_run(execution_root)) == expected
+
+
+def test_str_003_a_builder_for_another_module_does_not_count(tmp_path: Path) -> None:
+    execution_root = build_workspace(tmp_path)
+    write_main(execution_root, MAIN_DOCUMENT.replace(
+        "MOD-02 adds (parser; defines IF-01)", "MOD-020 adds; MOD-01 adds; MOD-02 removes"))
+
+    assert ids_for(str_run(execution_root), "STR-003") == ["MOD-02"]
+
+
+def test_str_absent_sections_are_warnings_naming_the_check_not_made(tmp_path: Path) -> None:
+    """An absent section is never passed silently and is no error by itself."""
+    execution_root = build_workspace(tmp_path)
+    one_module = MAIN_DOCUMENT.split("## 13. Allocation")[0] + "## 14. Examination and Integrated Path\n" \
+        + MAIN_DOCUMENT.split("## 14. Examination and Integrated Path\n")[1]
+    write_main(execution_root, one_module)
+
+    report = str_run(execution_root)
+
+    assert codes(report) == {"STR-004": 2}
+    assert not_made(report) == [
+        "STR-001 was not made: the main document has no Allocation section",
+        "STR-003 was not made: the main document has no Allocation section",
+    ]
+    assert report["error_count"] == 0 and report["warning_count"] == 2
+
+    write_main(execution_root, "# Example\n\n## 13. Allocation\n\nDEL-01-01 and DEL-02-01: none.\n")
+    assert not_made(str_run(execution_root)) == [
+        "STR-002 was not made: the main document has no Examination and Integrated Path section",
+        "STR-003 was not made: the main document has no Product Structure section",
+    ]
+
+
+def test_str_unreadable_standing_is_a_warning_and_other_modules_are_still_checked(tmp_path: Path) -> None:
+    execution_root = build_workspace(tmp_path)
+    text = MAIN_DOCUMENT.replace("| PKG-01 | exists |", "| PKG-01 | TBD |")
+    write_main(execution_root, text.replace("MOD-02 adds (parser; defines IF-01)", "none"))
+
+    report = str_run(execution_root)
+
+    assert codes(report) == {"STR-003": 1, "STR-004": 1}
+    assert not_made(report) == ["STR-003 was not made: the Standing of MOD-01 cannot be read ('TBD')"]
+    assert ids_for(report, "STR-003") == ["MOD-02"]
+
+
+def test_str_product_structure_without_a_standing_column_is_not_passed_silently(tmp_path: Path) -> None:
+    execution_root = build_workspace(tmp_path)
+    write_main(execution_root, MAIN_DOCUMENT.replace("| Standing |", "| State |"))
+
+    report = str_run(execution_root)
+
+    assert codes(report) == {"STR-004": 1}
+    assert "has no table whose rows open with a MOD-NN identifier" in not_made(report)[0]
+
+
+def test_str_without_deliverables_register_reports_the_checks_not_made(tmp_path: Path) -> None:
+    execution_root = build_workspace(tmp_path)
+    write_main(execution_root)
+    (execution_root / "_Decomposition" / "Deliverables.csv").unlink()
+
+    report = vdr.run(execution_root, families=("XRG", "STR"))
+
+    assert not_made(report) == [
+        "STR-001 was not made: Deliverables.csv is absent from the register folder",
+        "STR-002 was not made: Deliverables.csv is absent from the register folder",
+    ]
+    assert report["skipped"] == ["XRG family (Deliverables.csv and/or ScopeLedger.csv absent)"]
+
+
+@pytest.mark.parametrize("heading", [
+    "## 13. Allocation", "#### 13) Allocation", "### 13 Allocation:", "## **13. Allocation**", "## Allocation",
+])
+def test_str_finds_a_section_at_any_level_whatever_number_leads_it(tmp_path: Path, heading: str) -> None:
+    execution_root = build_workspace(tmp_path)
+    write_main(execution_root, MAIN_DOCUMENT.replace("## 13. Allocation", heading))
+
+    assert str_run(execution_root)["findings"] == []
+
+
+def test_str_reads_an_ampersand_in_a_heading_as_and(tmp_path: Path) -> None:
+    execution_root = build_workspace(tmp_path)
+    write_main(execution_root, MAIN_DOCUMENT.replace(
+        "## 14. Examination and Integrated Path", "## 14. Examination & Integrated Path"))
+
+    assert str_run(execution_root)["findings"] == []
+
+
+def test_str_a_higher_level_section_holds_the_lower_headings_after_it(tmp_path: Path) -> None:
+    """A level-one Allocation section runs past the level-two headings that follow it."""
+    execution_root = build_workspace(tmp_path)
+    text = MAIN_DOCUMENT.replace("## 13. Allocation", "# Allocation")
+    write_main(execution_root, text.replace("| DEL-02-01 | MOD-02 adds (parser; defines IF-01) |\n", ""))
+
+    # DEL-02-01 is still named inside the section, in the Examination table below it.
+    assert codes(str_run(execution_root)) == {"STR-003": 1}
+
+
+def test_str_section_runs_to_the_next_heading_of_the_same_or_a_higher_level(tmp_path: Path) -> None:
+    """A subsection belongs to its section; text after the section does not."""
+    execution_root = build_workspace(tmp_path)
+    text = MAIN_DOCUMENT.replace(
+        "| DEL-02-01 | MOD-02 adds (parser; defines IF-01) |\n",
+        "\n### Second lane\n\n| DEL-02-01 | MOD-02 adds |\n")
+    write_main(execution_root, text)
+    assert str_run(execution_root)["findings"] == []
+
+    # Named only under Open Issues, DEL-02-01 is outside the Allocation section.
+    text = MAIN_DOCUMENT.replace("| DEL-02-01 | MOD-02 adds (parser; defines IF-01) |\n", "")
+    write_main(execution_root, text.replace("DEL-09-09 is named", "DEL-02-01, MOD-02 adds, is named"))
+    assert codes(str_run(execution_root)) == {"STR-001": 1, "STR-003": 1}
+
+
+def test_str_ignores_headings_inside_fenced_code(tmp_path: Path) -> None:
+    execution_root = build_workspace(tmp_path)
+    write_main(execution_root, MAIN_DOCUMENT.replace(
+        "| DEL-02-01 | MOD-02 adds (parser; defines IF-01) |\n",
+        "\n```\n## 14. Examination and Integrated Path\n```\n\n| DEL-02-01 | MOD-02 adds |\n"))
+
+    assert str_run(execution_root)["findings"] == []
+
+
+def test_str_main_document_resolution(tmp_path: Path) -> None:
+    execution_root = build_workspace(tmp_path)
+    decomposition = execution_root / "_Decomposition"
+    with pytest.raises(vdr.OperationalError, match="0 Markdown file"):
+        str_run(execution_root)
+
+    write_main(execution_root)
+    (decomposition / "Notes.md").write_text("# Notes\n\nNo structure section here.\n")
+    assert str_run(execution_root)["findings"] == []
+
+    write_main(execution_root, name="Earlier.md")
+    with pytest.raises(vdr.OperationalError, match="2 Markdown file"):
+        str_run(execution_root)
+    explicit = str_run(execution_root, main_document=decomposition / "DECOMPOSITION.md")
+    assert explicit["main_document"] == str(decomposition / "DECOMPOSITION.md")
+    with pytest.raises(vdr.OperationalError, match="--main-document is not a file"):
+        str_run(execution_root, main_document=decomposition / "absent.md")
+
+
+def test_str_cli_selection_exit_codes_and_read_only(tmp_path: Path) -> None:
+    execution_root = build_workspace(tmp_path)
+    main = write_main(execution_root, MAIN_DOCUMENT.replace("| DEL-01-01 + DEL-02-01 |", "| DEL-02-01 |"))
+    before = {path: path.read_bytes() for path in execution_root.rglob("*") if path.is_file()}
+
+    def cli(*args):
+        return subprocess.run([sys.executable, str(TOOL), *map(str, args)], text=True, capture_output=True)
+
+    both = cli(execution_root, "--families", "XRG,STR", "--main-document", main)
+    assert both.returncode == 1, both.stdout + both.stderr
+    assert "ERROR STR-002 _Decomposition/DECOMPOSITION.md [DEL-01-01]" in both.stdout
+    assert f"  Main document: {main}" in both.stdout
+    assert cli(execution_root, "--families", "XRG").returncode == 0  # STR is not run unless selected
+    assert cli(execution_root).returncode == 0
+
+    main.write_text(MAIN_DOCUMENT.split("## 13. Allocation")[0])
+    warned = cli(execution_root, "--families", "STR")
+    assert warned.returncode == 0 and "WARNING STR-004" in warned.stdout
+    assert cli(execution_root, "--families", "STR", "--strict").returncode == 1
+
+    main.unlink()
+    unresolved = cli(execution_root, "--families", "XRG,STR")
+    assert unresolved.returncode == 2 and "name it with --main-document" in unresolved.stderr
+
+    listing = cli("--list-checks", "--families", "XRG,STR")
+    assert "STR-001" in listing.stdout and "STR-004" in listing.stdout and "XRG-001" in listing.stdout
+    assert {path: path.read_bytes() for path in before if path != main} == {
+        path: data for path, data in before.items() if path != main}
+
+
+# --------------------------------------------------------------------------
+# The default family's output is an interface: adding STR leaves it unchanged.
+
+XRG_CATALOGUE = """\
+code      family  severity description
+XRG-001   XRG     ERROR    ScopeLedger DeliverableIDs names a deliverable absent from Deliverables.csv
+XRG-002   XRG     ERROR    Deliverables CoversScopeItems names a scope item absent from ScopeLedger.csv
+XRG-003   XRG     ERROR    Scope-coverage link is non-reciprocal between ScopeLedger.csv and Deliverables.csv
+XRG-004   XRG     WARNING  Ledger item's home Package holds none of its linked deliverables (supporting deliverables in other Packages are allowed)
+XRG-005   XRG     ERROR    Scope item's ObjectiveIDs are not propagated to the covering deliverable's SupportsObjectives
+XRG-006   XRG     WARNING  IN-scope ledger item has no DeliverableIDs
+XRG-007   XRG     ERROR    Non-IN ledger item carries DeliverableIDs
+XRG-008   XRG     WARNING  Deliverables.csv row has a blank PhaseHint
+XRG-009   XRG     ERROR    ContextBudgetQA.csv and Deliverables.csv cover different deliverable sets
+XRG-010   XRG     ERROR    ContextEnvelope disagrees between ContextBudgetQA.csv and Deliverables.csv
+XRG-011   XRG     ERROR    IN-scope ledger item has no PackageID
+XRG-013   XRG     WARNING  OUT or TBD ledger item has no PackageID (D-GOV-48: every scope item has one Package home)
+XRG-014   XRG     ERROR    Ledger item names more than one PackageID (D-GOV-48: exactly one Package home)
+XRG-015   XRG     WARNING  Ledger item's PackageID names no Package found in Deliverables.csv
+"""
+
+XRG_REPORT = """\
+Register validation — execution
+  Families: XRG
+  Deliverables declared: 2
+
+Findings
+  ERROR XRG-005 _Decomposition/ScopeLedger.csv [SOW-001] — SOW-001 maps to OBJ-099, but covering deliverable DEL-01-01 does not support it
+  WARNING XRG-008 _Decomposition/Deliverables.csv [DEL-02-01] — DEL-02-01 has a blank PhaseHint
+
+Summary by check code
+  ERROR   XRG-005      1  Scope item's ObjectiveIDs are not propagated to the covering deliverable's SupportsObjectives
+  WARNING XRG-008      1  Deliverables.csv row has a blank PhaseHint
+
+  ERROR findings:   1
+  WARNING findings: 1
+
+  JSON report: report.json
+"""
+
+XRG_JSON_KEYS = [
+    "tool", "execution_root", "registers_dir", "families", "deliverables_declared",
+    "findings_by_code", "error_count", "warning_count", "skipped", "findings",
+]
+
+
+def test_default_xrg_output_is_unchanged_by_the_str_family(tmp_path: Path) -> None:
+    """Interface invariant: default and --families XRG output, text and JSON, stay as they were."""
+    execution_root = build_workspace(tmp_path)
+    decomposition = execution_root / "_Decomposition"
+    write_main(execution_root, MAIN_DOCUMENT.split("## 13. Allocation")[0])  # STR would report here
+    ledger = list(csv.DictReader((decomposition / "ScopeLedger.csv").open(encoding="utf-8-sig")))
+    ledger[0]["ObjectiveIDs"] = "OBJ-099"
+    write_csv(decomposition / "ScopeLedger.csv", LEDGER_COLUMNS, ledger)
+    deliverables = list(csv.DictReader((decomposition / "Deliverables.csv").open(encoding="utf-8-sig")))
+    deliverables[1]["PhaseHint"] = ""
+    write_csv(decomposition / "Deliverables.csv", DELIVERABLE_COLUMNS, deliverables)
+
+    def cli(*args):
+        return subprocess.run([sys.executable, str(TOOL), *args], text=True, capture_output=True, cwd=tmp_path)
+
+    for selection in ([], ["--families", "XRG"]):
+        result = cli("execution", *selection, "--json", "report.json")
+        assert (result.returncode, result.stdout, result.stderr) == (1, XRG_REPORT, "")
+        report = json.loads((tmp_path / "report.json").read_text())
+        assert list(report) == XRG_JSON_KEYS
+        assert list(report["findings"][0]) == [
+            "code", "family", "severity", "path", "line", "row_id", "row_class", "detail"]
+        listing = cli("--list-checks", *selection)
+        assert (listing.returncode, listing.stdout) == (0, XRG_CATALOGUE)

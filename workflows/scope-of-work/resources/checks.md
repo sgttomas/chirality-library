@@ -23,8 +23,10 @@ boundaries; whether the text is honest is the workflow's independent review.
 8. Every `OUT-*` maps to declared scope/objective references.
 9. Every `AC-*` maps to `VER-*` or an explicit human-review method. Under
    `INIT` and `REVISE`, each verification entry the run wrote or changed states
-   its kind as the workflow's Verification entries section describes. An
-   unchanged entry that states no kind is not a failure in any mode.
+   its kind as the workflow's Verification entries section describes
+   (`validate_scope_of_work.py --require-verification-kind` checks this for a
+   contract `INIT` authored). An unchanged entry that states no kind is not a
+   failure in any mode.
 10. Finalization is deterministic; its external report binds the evidence
     candidate, clean production hash, source metadata, authority, and any
     `ISSUED` preparation metadata.
