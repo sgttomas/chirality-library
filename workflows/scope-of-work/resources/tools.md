@@ -32,10 +32,8 @@
    `CONVERT` the clean finalized candidate produced by step 5, in `INIT` the
    `ScopeOfWork.md` authored in step 3, in `REVISE` the revised contract. Steps 6–8 take the same production
    contract as input in every mode; only how it was produced differs. Under
-   `INIT`, add `--require-verification-kind`: it fails a `VER-*` definition
-   that does not open by stating its kind (a reference to its own criterion
-   may come first). It reads every entry, so it is not
-   for a contract holding entries the run did not write.
+   `INIT`, add `--require-verification-kind`
+   ([usage](#stated-kind-check)).
 7. Run `derive_review_checklist.py` against that production contract; preserve
    its exact `AC-*` order, text, source binding, and matrix linkage.
 8. Run `render_scope_of_work.py` only from that production contract and only
@@ -47,6 +45,20 @@
    whole-requirement exclusion citing no claim) are neither passes nor
    failures: both route that requirement to the workflow's own boundary-owner QA
    method. `NOT_APPLICABLE` marks a contract outside the `REQ-NNN` grammar.
+
+## Stated-kind check
+
+- **Invocation.** `python3 tools/scope_of_work/validate_scope_of_work.py <ScopeOfWork.md or its deliverable directory> --require-verification-kind [--json]`, from any directory.
+- **Inputs.** The production `ScopeOfWork.md`: its `VER-*` one-line definitions and its Output and Evaluation Matrix.
+- **Dependencies.** Python 3 only.
+- **Outputs.** The validator's usual `PASS` or `FAIL` line and issues, with one further issue for each failing entry. With `--json`, the report also holds `verification_kind`: the number of entries, the number stating a kind, and the identifiers that fail.
+- **Write effects.** None.
+- **Failure behaviour.** Exit 1 when the contract is invalid or an entry fails, 0 otherwise. Where no `ScopeOfWork.md` can be read, the flag adds nothing to the validator's own result.
+- **Limits.**
+  - An entry passes when its definition opens with `Executable check`, `Comparison with a named reference` or `Judgment by`, in any letter case; an entry that combines kinds opens with one of them. The kinds are matched as written here: `Executable checks` does not pass.
+  - Only the entry's own criteria may come before the kind (`AC-001, executable check (…)`): `AC-*` identifiers that the matrix links to that entry. Any other identifier there fails the entry.
+  - It reads every entry, so it is for a contract `INIT` authored and not for one holding entries the run did not write. Without the flag the validator's behaviour and output are unchanged.
+  - A stated kind describes the intended examination. It does not show that the check exists, runs or passes.
 
 ## Allowed tools
 

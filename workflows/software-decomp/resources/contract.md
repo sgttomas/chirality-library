@@ -78,11 +78,12 @@ Before checkpoint groups 2 and 3, check the registers with
 Findings route repair or are presented as exceptions; they do not add a
 checkpoint. Where the main document holds the structure sections, select
 `--families XRG,STR --main-document <main document>`. STR reports a Deliverable
-of `Deliverables.csv` that the Allocation section or the Examination and
-Integrated Path section does not name, and a Module whose Standing is
-`proposed` or `accepted` with no landing marked `adds` or `changes`; a section
-it does not find, or a Standing it cannot read, is reported as a check not
-made. STR shows that a row exists, not that it is complete. The rest is
+of `Deliverables.csv` with no entry of its own (a table row or list item it
+opens) in the Allocation section or the Examination and Integrated Path
+section, and a Module whose Standing is `proposed` or `accepted` that no such
+entry marks `adds` or `changes`; a check it could not make is reported as not
+made ([usage](../../../tools/validation/README.md#decomposition-structure-checks-str)).
+STR shows that a row exists, not that it is complete. The rest is
 checked by reading, against [Validity](#validity): that each Allocation row
 names every Module the Deliverable's work lands in, one steward for each
 Module, one definer for each Interface, a treatment for each contended Module,
@@ -510,10 +511,12 @@ product of one Module. Minimum content:
 - per contended Module, and per shared thing outside the product structure
   that many Deliverables edit: the Deliverables concerned and its treatment,
   or one line stating that the undertaking is worked one Deliverable at a
-  time. An order may be written as DeliverableIDs joined by `>` or `->`
-  (`MOD-03 order: DEL-04-03 > DEL-02-04`); the setup cross-check reads an
-  order written so against the needs setup authors, and an order stated
-  otherwise is checked by reading.
+  time. An order may be declared in one list item or one table cell, with
+  the word `order` and a colon ahead of whole DeliverableIDs joined by `>` or
+  `->` (`MOD-03 order: DEL-04-03 > DEL-02-04`); the setup cross-check reads
+  an order declared so against the needs setup authors, and warns where a
+  declared element is not a whole DeliverableID. An order stated otherwise,
+  or inside a blockquote, fenced code or a heading, is checked by reading.
 
 Allocation says where work lands. It is not a dependency record: what a
 Deliverable relies on is a need, authored at setup.

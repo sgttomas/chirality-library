@@ -990,7 +990,8 @@ def test_require_verification_kind_passes_entries_that_open_with_each_kind(tmp_p
     assert result.returncode == 0, result.stdout
     report = json.loads(result.stdout)
     assert report["valid"] is True and report["issues"] == []
-    assert report["verification_kind"] == {"entries": 3, "stating_kind": 3, "missing": []}
+    assert report["verification_kind"] == {
+        "entries": 3, "stating_kind": 3, "missing": [], "prefix_not_own_criteria": []}
 
 
 @pytest.mark.parametrize("opening", [
@@ -1004,7 +1005,9 @@ def test_require_verification_kind_passes_entries_that_open_with_each_kind(tmp_p
     "`AC-001` — Judgment by the independent reviewer: reads the rows.",
 ])
 def test_require_verification_kind_matches_case_insensitively_and_combined_kinds(tmp_path: Path, opening: str) -> None:
-    deliverable = authored(tmp_path, AUTHORED_SOW.replace(KIND_LINES["VER-001"], f"- **VER-001** — {opening}\n"))
+    # VER-001 verifies AC-001 and AC-002, so either may come before its kind.
+    text = AUTHORED_SOW.replace("| AC-002 | VER-002 |", "| AC-002 | VER-001, VER-002 |")
+    deliverable = authored(tmp_path, text.replace(KIND_LINES["VER-001"], f"- **VER-001** — {opening}\n"))
     result = run(VALIDATE, deliverable, "--require-verification-kind")
     assert result.returncode == 0, result.stdout
     assert result.stdout == f"PASS format=SOW_V1 target={deliverable}\n"
@@ -1025,11 +1028,37 @@ def test_require_verification_kind_fails_an_entry_that_does_not_open_with_a_kind
     report = json.loads(result.stdout)
     assert report["format"] == "SOW_V1" and report["valid"] is False
     assert report["issues"] == [kind_issue("VER-001")]
-    assert report["verification_kind"] == {"entries": 3, "stating_kind": 2, "missing": ["VER-001"]}
+    assert report["verification_kind"] == {
+        "entries": 3, "stating_kind": 2, "missing": ["VER-001"], "prefix_not_own_criteria": []}
 
     text = run(VALIDATE, deliverable, "--require-verification-kind")
     assert text.returncode == 1
     assert text.stdout == f"FAIL format=SOW_V1 target={deliverable}\n- {kind_issue('VER-001')}\n"
+
+
+@pytest.mark.parametrize("opening,foreign", [
+    ("AC-002, executable check: observes the rows.", "AC-002"),
+    ("OUT-001, executable check: observes the rows.", "OUT-001"),
+    ("AC-001 and AC-002: comparison with a named reference (the layout).", "AC-002"),
+    ("VER-002, AC-001: executable check.", "VER-002"),
+])
+def test_require_verification_kind_allows_only_the_entrys_own_criteria_before_the_kind(
+    tmp_path: Path, opening: str, foreign: str
+) -> None:
+    """The matrix links VER-001 to AC-001 alone; no other reference may precede its kind."""
+    deliverable = authored(tmp_path, AUTHORED_SOW.replace(KIND_LINES["VER-001"], f"- **VER-001** — {opening}\n"))
+
+    result = run(VALIDATE, deliverable, "--require-verification-kind", "--json")
+
+    assert result.returncode == 1, result.stdout
+    report = json.loads(result.stdout)
+    assert report["issues"] == [
+        "verification entry puts a reference that is not one of its own criteria before its kind: "
+        f"VER-001 ({foreign}; only AC identifiers the Output and Evaluation Matrix links to it may come first)"
+    ]
+    assert report["verification_kind"] == {
+        "entries": 3, "stating_kind": 2, "missing": [], "prefix_not_own_criteria": ["VER-001"]}
+    assert run(VALIDATE, deliverable, "--json").returncode == 0  # without the flag, no failure
 
 
 def test_require_verification_kind_reports_every_entry_and_keeps_format_issues(tmp_path: Path) -> None:

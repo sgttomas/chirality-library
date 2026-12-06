@@ -9,38 +9,67 @@ import re
 import sys
 from pathlib import Path
 
-from common import SowError, load_catalog, parse_sow, resolve_production_format
+from common import SowError, load_catalog, parse_sow, resolve_production_format, section_text
 from derive_review_checklist import definition_records
 
 # The kinds a verification entry states, as scope-of-work's "Verification
 # entries" names them. An entry that combines kinds opens with one of them.
-# References to the entry's own criteria may come before the kind
-# ("AC-001, executable check (...)").
 VERIFICATION_KINDS = ("Executable check", "Comparison with a named reference", "Judgment by")
 KIND_RE = re.compile(
-    r"(?:[`*_]*[A-Z]+-\d+[`*_]*\s*(?:,|;|:|and\b|&|\u2014|\u2013|-)?\s*)*"
     r"[`*_]*(?:" + "|".join(re.escape(kind) for kind in VERIFICATION_KINDS) + r")\b",
     re.IGNORECASE,
 )
+# References that may come before the kind ("AC-001, executable check (...)").
+# Only the entry's own criteria are allowed there: AC identifiers that the
+# Output and Evaluation Matrix links to the entry.
+PREFIX_RE = re.compile(r"(?:[`*_]*[A-Z]+-\d+[`*_]*\s*(?:,|;|:|and\b|&|\u2014|\u2013|-)?\s*)*")
+LOCAL_ID_RE = re.compile(r"[A-Z]+-\d+")
+
+
+def matrix_criteria(body: str, width: int) -> dict[str, set[str]]:
+    """For each VER identifier, the AC identifiers its matrix rows link to it."""
+    linked: dict[str, set[str]] = {}
+    for line in section_text(body, "Output and Evaluation Matrix").splitlines():
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) < 5 or not re.fullmatch(rf"OUT-\d{{{width}}}", cells[0]):
+            continue
+        criteria = re.findall(rf"\bAC-\d{{{width}}}\b", cells[3])
+        for ver_id in re.findall(rf"\bVER-\d{{{width}}}\b", cells[4]):
+            linked.setdefault(ver_id, set()).update(criteria)
+    return linked
 
 
 def verification_kind_report(sow_path: Path) -> tuple[dict[str, object], list[str]]:
     """Which VER definitions open their one-line definition by stating a kind."""
     doc = parse_sow(sow_path)
+    width = load_catalog().width
     ver_ids = list(dict.fromkeys(item for item in doc.definitions if item.startswith("VER-")))
-    records = definition_records(doc, ("VER",), load_catalog().width)
-    missing = [
-        ver_id for ver_id in ver_ids
-        if ver_id not in records or not KIND_RE.match(str(records[ver_id]["text"]))
-    ]
+    records = definition_records(doc, ("VER",), width)
+    linked = matrix_criteria(doc.body, width)
+    missing: list[str] = []
+    foreign: dict[str, list[str]] = {}
+    for ver_id in ver_ids:
+        text = str(records[ver_id]["text"]) if ver_id in records else ""
+        prefix = PREFIX_RE.match(text)
+        if not KIND_RE.match(text, prefix.end()):
+            missing.append(ver_id)
+            continue
+        others = [reference for reference in LOCAL_ID_RE.findall(prefix.group(0))
+                  if reference not in linked.get(ver_id, set())]
+        if others:
+            foreign[ver_id] = others
     issues = [
         f"verification entry does not open by stating its kind: {ver_id} "
         f"(open its one-line definition with {', '.join(VERIFICATION_KINDS[:-1])} or "
         f"{VERIFICATION_KINDS[-1]} a named role)"
-        for ver_id in missing
+        if ver_id in missing else
+        f"verification entry puts a reference that is not one of its own criteria before its "
+        f"kind: {ver_id} ({', '.join(foreign[ver_id])}; only AC identifiers the Output and "
+        f"Evaluation Matrix links to it may come first)"
+        for ver_id in ver_ids if ver_id in missing or ver_id in foreign
     ]
-    return {"entries": len(ver_ids), "stating_kind": len(ver_ids) - len(missing),
-            "missing": missing}, issues
+    return {"entries": len(ver_ids), "stating_kind": len(ver_ids) - len(missing) - len(foreign),
+            "missing": missing, "prefix_not_own_criteria": sorted(foreign)}, issues
 
 
 def main() -> int:

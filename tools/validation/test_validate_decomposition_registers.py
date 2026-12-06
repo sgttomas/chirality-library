@@ -856,3 +856,205 @@ def test_default_xrg_output_is_unchanged_by_the_str_family(tmp_path: Path) -> No
             "code", "family", "severity", "path", "line", "row_id", "row_class", "detail"]
         listing = cli("--list-checks", *selection)
         assert (listing.returncode, listing.stdout) == (0, XRG_CATALOGUE)
+
+
+# --------------------------------------------------------------------------
+# A Deliverable is named by an entry of its own, and a landing is read only
+# inside such an entry (independent review of pull request 72, findings 1 and 2).
+
+OWN_ROW = "| DEL-01-01 | MOD-01 changes (schema) |\n"
+EXAMINATION_ROW = "| DEL-01-01 + DEL-02-01 | Shared check | yes |\n"
+
+
+@pytest.mark.parametrize("mention", [
+    "\n### DEL-01-01 reference\n\n| DEL-02-02 | none |\n",
+    "\n- DEL-01-01 will review the overall change.\n",
+    "\nDEL-01-01 is covered by the row above.\n",
+    "\n> | DEL-01-01 | MOD-01 changes |\n",
+    "\n```\n| DEL-01-01 | MOD-01 changes |\n```\n",
+    "| DEL-01-01-legacy | MOD-01 changes |\n",
+    "| DEL-01-010 | MOD-01 changes |\n",
+    "| MOD-01 | DEL-01-01 changes it |\n",
+    "| DEL-02-02 | MOD-01 changes, as DEL-01-01 asked |\n",
+    "\n- Reviewed by DEL-01-01: MOD-01 changes\n",
+])
+def test_str_001_a_mention_that_is_not_the_deliverables_own_entry_does_not_name_it(tmp_path, mention) -> None:
+    """STR-001: headings, prose, quotes, fenced code, longer tokens and other rows are not entries."""
+    execution_root = build_workspace(tmp_path)
+    assert OWN_ROW in MAIN_DOCUMENT
+    write_main(execution_root, MAIN_DOCUMENT.replace(
+        OWN_ROW + "| DEL-02-01 | MOD-02 adds (parser; defines IF-01) |\n",
+        "| DEL-02-01 | MOD-02 adds (parser; defines IF-01) |\n" + mention))
+
+    report = str_run(execution_root)
+
+    assert ids_for(report, "STR-001") == ["DEL-01-01"]
+    assert "STR-002" not in codes(report)
+
+
+@pytest.mark.parametrize("mention", [
+    "\n| ObjectiveID | Check |\n|---|---|\n| OBJ-01 | DEL-01-01 carries the integrated path |\n",
+    "\n### DEL-01-01 reference\n",
+    "\n- DEL-01-01 will review the overall change.\n",
+    "\n```\n| DEL-01-01 | Its check | yes |\n```\n",
+    "| DEL-01-01-legacy | Its check | yes |\n",
+])
+def test_str_002_a_mention_that_is_not_the_deliverables_own_entry_does_not_name_it(tmp_path, mention) -> None:
+    execution_root = build_workspace(tmp_path)
+    assert EXAMINATION_ROW in MAIN_DOCUMENT
+    write_main(execution_root, MAIN_DOCUMENT.replace(
+        EXAMINATION_ROW, "| DEL-02-01 | Shared check | yes |\n" + mention))
+
+    report = str_run(execution_root)
+
+    assert ids_for(report, "STR-002") == ["DEL-01-01"]
+    assert "STR-001" not in codes(report)
+
+
+@pytest.mark.parametrize("entry", [
+    "| DEL-01-01 | MOD-01 changes |\n",
+    "| `DEL-01-01` (completed) | MOD-01 changes |\n",
+    "| **DEL-01-01** — Schema | MOD-01 changes |\n",
+    "\n- DEL-01-01: MOD-01 changes\n",
+    "\n- **`DEL-01-01`** — MOD-01 changes\n",
+    "\n* DEL-01-01 (completed): none\n",
+    "\n1. DEL-01-01 - MOD-01 changes\n",
+    "\n- DEL-01-01\n",
+    "\n- PKG-01\n  - DEL-01-01: MOD-01 changes\n",
+])
+def test_str_001_reads_a_table_row_or_a_labelled_list_item_as_an_entry(tmp_path: Path, entry: str) -> None:
+    execution_root = build_workspace(tmp_path)
+    write_main(execution_root, MAIN_DOCUMENT.replace(
+        OWN_ROW + "| DEL-02-01 | MOD-02 adds (parser; defines IF-01) |\n",
+        "| DEL-02-01 | MOD-02 adds (parser; defines IF-01) |\n" + entry))
+
+    assert str_run(execution_root)["findings"] == []
+
+
+LANDING_DOCUMENT = """\
+# Example
+
+## Product Structure
+
+| ModuleID | Standing |
+|---|---|
+| MOD-01 | proposed |
+| MOD-02 | accepted |
+
+## Allocation
+
+{allocation}
+
+## Examination and Integrated Path
+
+| DeliverableID | Expected examination |
+|---|---|
+| DEL-01-01 | A check |
+| DEL-02-01 | A check |
+"""
+
+
+def landing_run(tmp_path: Path, allocation: str) -> dict:
+    execution_root = build_workspace(tmp_path)
+    write_main(execution_root, LANDING_DOCUMENT.format(allocation=allocation))
+    return str_run(execution_root)
+
+
+@pytest.mark.parametrize("allocation,unbuilt", [
+    # The Module then its mark.
+    ("| DeliverableID | Lands in |\n|---|---|\n| DEL-01-01 | MOD-01 changes; MOD-02 adds |", []),
+    # The mark then its Module (the reviewer's row).
+    ("| DeliverableID | Lands in |\n|---|---|\n| DEL-01-01 | changes MOD-01 |\n| DEL-02-01 | adds: `MOD-02` |", []),
+    # A grid: header cells name Modules, body cells hold marks (the reviewer's grid).
+    ("| DeliverableID | MOD-01 |\n|---|---|\n| DEL-01-01 | changes |", ["MOD-02"]),
+    ("| DeliverableID | MOD-01 Store | MOD-02 | Notes |\n|---|---|---|---|\n"
+     "| DEL-01-01 | changes | | first |\n| DEL-02-01 | defines | adds, changes | second |", []),
+    ("| DeliverableID | MOD-01 | MOD-02 |\n|---|---|---|\n| DEL-01-01 | defines | removes |\n| DEL-02-01 | - | - |",
+     ["MOD-01", "MOD-02"]),
+    # Several Modules sharing one mark, in either direction.
+    ("| DEL-01-01 | MOD-01, MOD-02 changes |", []),
+    ("| DEL-01-01 | changes MOD-01 and MOD-02 |", []),
+    # A Module column and a mark column.
+    ("| DeliverableID | Module | Mark |\n|---|---|---|\n| DEL-01-01 | MOD-01 | adds |\n| DEL-02-01 | MOD-02 | removes |",
+     ["MOD-02"]),
+    # List items, with landings in the item or in items nested under it.
+    ("- DEL-01-01: MOD-01 adds\n- DEL-02-01:\n  - MOD-02 changes\n  - MOD-01 removes", []),
+    # A segment is read in one direction: this is not "changes MOD-02".
+    ("| DEL-01-01 | MOD-01 changes; MOD-02 removes |", ["MOD-02"]),
+    ("| DEL-01-01 | adds MOD-01; removes MOD-02 |", ["MOD-02"]),
+    ("| DEL-01-01 | MOD-01 removes, changes MOD-02 |", ["MOD-01", "MOD-02"]),
+    # Words between a Module and a mark do not make a landing.
+    ("| DEL-01-01 | MOD-01 adds; MOD-02 is used where MOD-01 changes |", ["MOD-02"]),
+    # A longer token is another Module.
+    ("| DEL-01-01 | MOD-01 adds; MOD-020 changes; MOD-02-legacy changes |", ["MOD-02"]),
+])
+def test_str_003_reads_landings_in_three_forms_inside_entries(tmp_path, allocation, unbuilt) -> None:
+    report = landing_run(tmp_path, allocation)
+
+    assert ids_for(report, "STR-003") == unbuilt
+    assert not_made(report) == []
+
+
+@pytest.mark.parametrize("outside", [
+    "No work marked MOD-02 changes has been allocated.",
+    "- MOD-02 changes are deferred.",
+    "> | DEL-02-01 | MOD-02 changes |",
+    "```\n| DEL-02-01 | MOD-02 changes |\n```",
+    "### MOD-02 changes",
+    "| Shared thing | Treatment |\n|---|---|\n| A manifest | MOD-02 changes follow the stated order |",
+])
+def test_str_003_does_not_read_a_landing_outside_a_deliverable_entry(tmp_path: Path, outside: str) -> None:
+    report = landing_run(
+        tmp_path, "| DeliverableID | Lands in |\n|---|---|\n| DEL-01-01 | MOD-01 changes |\n\n" + outside)
+
+    assert ids_for(report, "STR-003") == ["MOD-02"]
+
+
+def test_str_003_a_denial_in_prose_is_not_a_landing(tmp_path: Path) -> None:
+    """The reviewer's case: the only entry lands nowhere and a sentence denies the landing."""
+    report = landing_run(
+        tmp_path, "| DEL-01-01 | none |\n\nNo work marked MOD-01 changes has been allocated.")
+
+    assert "STR-003" not in codes(report)  # nothing was read, so nothing is passed or failed
+    assert not_made(report) == [
+        "STR-003 was not made: no landing could be read in a recognised form from the 1 "
+        "Deliverable entry of the Allocation section"]
+    assert report["warning_count"] == 1
+
+
+@pytest.mark.parametrize("allocation,reason", [
+    ("| DEL-01-01 | lands in the store |\n| DEL-02-01 | lands in the parser |",
+     "no landing could be read in a recognised form from the 2 Deliverable entries of the Allocation section"),
+    ("MOD-01 changes and MOD-02 adds, by DEL-01-01.",
+     "the Allocation section has no entry for a Deliverable"),
+])
+def test_str_003_entries_without_a_readable_landing_are_a_check_not_made(tmp_path, allocation, reason) -> None:
+    report = landing_run(tmp_path, allocation)
+
+    assert "STR-003" not in codes(report)
+    assert f"STR-003 was not made: {reason}" in not_made(report)
+
+
+def test_str_003_ignores_a_fenced_or_quoted_product_structure_table(tmp_path: Path) -> None:
+    execution_root = build_workspace(tmp_path)
+    text = LANDING_DOCUMENT.format(allocation="| DEL-01-01 | MOD-01 adds; MOD-02 adds |")
+    write_main(execution_root, text.replace(
+        "## Allocation", "```\n| ModuleID | Standing |\n|---|---|\n| MOD-09 | proposed |\n```\n\n## Allocation"))
+
+    assert ids_for(str_run(execution_root), "STR-003") == []
+
+
+@pytest.mark.parametrize("following", [
+    "> MOD-02 changes",
+    "### MOD-02 changes",
+    "```\nMOD-02 changes\n```",
+    "\nMOD-02 changes, in a later paragraph.",
+])
+def test_str_003_a_list_entry_does_not_take_in_a_quote_heading_fence_or_later_paragraph(tmp_path, following) -> None:
+    """Only the item's own wrapped lines and the items nested under it belong to an entry."""
+    report = landing_run(tmp_path, "- DEL-01-01: MOD-01 adds\n- DEL-02-01: none\n" + following)
+
+    assert ids_for(report, "STR-003") == ["MOD-02"]
+
+    wrapped = landing_run(tmp_path / "wrapped", "- DEL-01-01: MOD-01 adds\n- DEL-02-01: lands in\n  MOD-02 changes")
+    assert ids_for(wrapped, "STR-003") == []

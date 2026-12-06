@@ -53,33 +53,48 @@ The Library's `.editorconfig` settings may trim trailing whitespace in compatibl
 editors. Preserve intentional Markdown hard breaks and raw evidence bytes;
 formatting alone does not warrant an evidence-repair or approval cycle.
 
-## Decomposition and setup cross-checks
+## Decomposition structure checks (STR)
 
-Both tools are read-only and report-only: exit 0 with no errors, 1 with
-findings (`--strict` counts warnings), 2 when an input is unusable.
-`--list-checks` prints each check code with the rule it holds.
+`validate_decomposition_registers.py` checks a decomposition before its
+checkpoints. Its default family `XRG` cross-checks the companion registers;
+this section is the usage contract of the optional family `STR`.
 
-`validate_decomposition_registers.py <EXECUTION_ROOT>` checks a decomposition
-before its checkpoints. Family `XRG`, the default, cross-checks
-`Deliverables.csv`, `ScopeLedger.csv` and `ContextBudgetQA.csv`. Family `STR`
-(`--families XRG,STR --main-document <path>`) reads the main document's
-Product Structure, Allocation and Examination and Integrated Path sections
-against `Deliverables.csv`. A section is found by its heading text at any
-level, whatever number leads it; a Deliverable is named by its identifier or
-within a span of one Package (`DEL-01-01`–`DEL-01-03`), and a landing is read
-as `MOD-NN` followed by its mark. Without `--main-document`, STR takes the one
-Markdown file in the register folder that holds such a heading, and exits 2
-when there is not exactly one. A check STR could not make is a `STR-004`
-warning, never a pass.
+- **Invocation.** `python3 tools/validation/validate_decomposition_registers.py <EXECUTION_ROOT> --families XRG,STR [--main-document <path>] [--registers-dir <dir>] [--json <report>] [--strict] [--max-per-code <n>]`, from any directory. `--list-checks --families XRG,STR` prints each check code with the rule it holds.
+- **Inputs.** `Deliverables.csv` in `<EXECUTION_ROOT>/_Decomposition` or `--registers-dir`, and the main decomposition document. Without `--main-document`, it is the one Markdown file in the register folder that holds a Product Structure, Allocation or Examination and Integrated Path heading. A section is found by its heading text at any level, whatever number leads it, and runs to the next heading of the same or a higher level.
+- **Dependencies.** Python 3 only.
+- **Outputs.** A report on standard output: the findings, each with its code, severity, file, line where one applies and identifier, then a count by code. `STR-001` and `STR-002` (ERROR) report a Deliverable of `Deliverables.csv` with no entry of its own in the Allocation section or in the Examination and Integrated Path section. `STR-003` (ERROR) reports a Module whose Standing is `proposed` or `accepted` that no entry of the Allocation section marks `adds` or `changes`. `STR-004` (WARNING) names a check that was not made and why.
+- **Write effects.** None, except the report file `--json` names.
+- **Failure behaviour.** Exit 0 with no ERROR finding, 1 with one (`--strict` counts warnings), and 2 with a message on standard error when an input is unusable: the execution root or register folder is not a directory, a register cannot be read, `--main-document` is not a file, or no single main document is found.
+- **Limits.**
+  - An entry is a table row whose first cell opens with one or more DeliverableIDs, or a list item that opens with them as its label (`- DEL-01-01: …`, `- DEL-01-01 — …`). A shared entry (`DEL-01-01, DEL-01-02`, `DEL-02-01 + DEL-04-03`) and a span within one Package (`DEL-01-01`–`DEL-01-03`) name each member. Headings, fenced code, blockquotes and running prose are not read, and `DEL-01-01-legacy` is not `DEL-01-01`.
+  - A landing is read only inside an entry, in three forms: the Module then its mark (`MOD-02 changes`), the mark then its Module (`changes MOD-02`), and a grid whose header cells name Modules and whose body cells hold marks. Where the Allocation section has entries and no landing can be read from any of them, `STR-003` is not made and `STR-004` says so.
+  - `STR-003` reads Module rows from tables of the Product Structure section that have a `Standing` column. A Standing it cannot read is a `STR-004` for that Module.
+  - STR shows that an entry exists, not that it is complete or right. It does not read the Interface Register, stewards, definers or treatments. A pass is a structural check; whether the decomposition is fit is the checkpoint's decision.
 
-`validate_setup_crosschecks.py <EXECUTION_ROOT>` (family `XSU`) checks setup's
-files once scopes and needs are authored: each `ScopeOfWork.md` frontmatter
-and each `deliverable.yaml` under `PKG-*/DEL-*` against `Deliverables.csv`
-and the main document's Allocation section. It reads an order only where
-Allocation writes DeliverableIDs joined by `>` or `->`, and compares a
-`PhaseHint` only where it opens with a number; its summary counts the orders
-read and the needs and pairs it did not compare. It parses needs with the
-`tools.deliverables` reader and needs PyYAML.
+## Setup cross-checks (XSU)
+
+`validate_setup_crosschecks.py` compares setup's files with the accepted
+decomposition, once scopes and needs are authored.
+
+- **Invocation.** `python3 tools/validation/validate_setup_crosschecks.py <EXECUTION_ROOT> [--main-document <path>] [--registers-dir <dir>] [--json <report>] [--strict] [--max-per-code <n>]`, from any directory. `--list-checks` prints each check code with the rule it holds.
+- **Inputs.** `Deliverables.csv` in `<EXECUTION_ROOT>/_Decomposition` or `--registers-dir`; each `ScopeOfWork.md` frontmatter and each `deliverable.yaml` under `<EXECUTION_ROOT>/PKG-*/DEL-*`; and the Allocation section of the main decomposition document, found as STR finds it.
+- **Dependencies.** Python 3 and PyYAML, since needs are parsed with the `tools.deliverables` reader. It needs no Git and no `HEAD`. Without PyYAML it exits 2 and compares nothing; the same files are then compared by reading, and that limit is stated.
+- **Outputs.** A report on standard output: what was read and what was not compared, then the findings and a count by code.
+  - `XSU-001` (ERROR): a scope's `deliverable_id` is absent from `Deliverables.csv`.
+  - `XSU-002` (ERROR): its `package_id` differs from the register's `PackageID`.
+  - `XSU-003`: `project_scope_refs` against `CoversScopeItems`, and `package_objective_refs` against `SupportsObjectives`. A reference the register row does not hold is an ERROR; one the frontmatter omits is a WARNING.
+  - `XSU-004` (ERROR): a need whose source Deliverable is in a strictly later phase than its consumer.
+  - `XSU-005` (ERROR): a declared order that no need carries. `XSU-006` (WARNING): the later Deliverable declares no need of the earlier and reaches it only through other needs.
+  - `XSU-007` (WARNING): a declared order that could not be read, and so was not checked.
+- **Write effects.** None, except the report file `--json` names.
+- **Failure behaviour.** Exit 0 with no ERROR finding, 1 with one (`--strict` counts warnings), and 2 with a message on standard error when an input is unusable: the execution root or register folder is not a directory, `--main-document` is not a file, the register cannot be read, a `deliverable.yaml` does not parse or disagrees with its folder's identity, or, with the register present, a scope's frontmatter does not parse. A check whose input is absent is printed as `SKIPPED` with its reason and does not change the exit code.
+- **Limits.**
+  - Only localities at `PKG-*/DEL-*` are read. Without `Deliverables.csv`, `XSU-001` to `XSU-004` are skipped and the scopes are reported as found and not read.
+  - `XSU-004` compares the leading integer of each `PhaseHint`. A need whose consumer or source has a `PhaseHint` that opens with no number, or has no register row, is counted as not compared. Two Deliverables in one cycle of the needs graph are exempt; `python3 -m tools.deliverables --project <project> check` reports the cycle.
+  - An order is read only where a list item or a table cell of the Allocation section declares it with the word `order` and a colon ahead of DeliverableIDs joined by `>` or `->`: `MOD-03 order: DEL-04-03 > DEL-02-04`. The chain may wrap within that item. Every element must be a whole DeliverableID; otherwise the declaration is an `XSU-007` and no part of it is checked. An order stated any other way, and anything in a heading, fenced code, a blockquote or prose outside a list item or cell, is not read; the summary gives the number of chains read, so that zero is visible.
+  - For each adjacent pair, a direct need is read from the later Deliverable's own `deliverable.yaml`, whether or not the earlier one has a file. Where the later Deliverable has no `deliverable.yaml`, the pair is counted and not reported.
+  - A product of one Module has no Allocation section; orders it states in its Product Structure section are not read.
+  - A pass is a structural check. It does not show that a need's condition is right, that an order is complete, or that a scope is suitable; those remain the reader's and the owner's.
 
 ## Role and workflow validation
 

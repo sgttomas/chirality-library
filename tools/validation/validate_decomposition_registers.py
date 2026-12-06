@@ -47,10 +47,10 @@ CHECKS: dict[str, tuple[str, str, str]] = {
     "XRG-013": ("XRG", WARNING, "OUT or TBD ledger item has no PackageID (D-GOV-48: every scope item has one Package home)"),
     "XRG-014": ("XRG", ERROR, "Ledger item names more than one PackageID (D-GOV-48: exactly one Package home)"),
     "XRG-015": ("XRG", WARNING, "Ledger item's PackageID names no Package found in Deliverables.csv"),
-    "STR-001": ("STR", ERROR, "Deliverables.csv DeliverableID is named nowhere in the main document's Allocation section"),
-    "STR-002": ("STR", ERROR, "Deliverables.csv DeliverableID is named nowhere in the main document's Examination and Integrated Path section"),
-    "STR-003": ("STR", ERROR, "Module not yet built (Standing proposed or accepted) has no landing marked adds or changes in the Allocation section"),
-    "STR-004": ("STR", WARNING, "A structure check was not made: its section is absent or a Module's Standing cannot be read"),
+    "STR-001": ("STR", ERROR, "Deliverables.csv DeliverableID has no entry of its own (a table row or list item it opens) in the main document's Allocation section"),
+    "STR-002": ("STR", ERROR, "Deliverables.csv DeliverableID has no entry of its own (a table row or list item it opens) in the main document's Examination and Integrated Path section"),
+    "STR-003": ("STR", ERROR, "Module not yet built (Standing proposed or accepted) has no landing marked adds or changes in a Deliverable entry of the Allocation section"),
+    "STR-004": ("STR", WARNING, "A structure check was not made: its section is absent, no landing can be read from its entries, or a Module's Standing cannot be read"),
 }
 
 PRODUCT_STRUCTURE = "Product Structure"
@@ -62,20 +62,32 @@ STANDINGS = (*UNBUILT_STANDINGS, "exists", "external", "retiring")
 
 HEADING_RE = re.compile(r"^ {0,3}(#{1,6})[ \t]+(.*?)[ \t]*#*[ \t]*$")
 FENCE_RE = re.compile(r"^ {0,3}(```|~~~)")
-DELIVERABLE_TOKEN_RE = re.compile(r"(?<![A-Za-z0-9])DEL-\d+-\d+(?!\d)")
-# A span of one Package's Deliverables, which the contract allows in prose
-# (`DEL-01-01`–`DEL-01-04`, "DEL-01-01 through DEL-01-04").
-DELIVERABLE_RANGE_RE = re.compile(
-    r"(?<![A-Za-z0-9])DEL-(\d+)-(\d+)[`*]*\s*(?:[–—-]|through|to)\s*[`*]*DEL-(\d+)-(\d+)(?!\d)"
-)
-MODULE_ID_RE = re.compile(r"MOD-\d+(?!\d)")
-# A landing is a Module identifier directly followed by its mark; up to six
-# characters of punctuation (a closing backtick, a colon, a cell border) may
-# stand between them.
-LANDING_RE = re.compile(
-    r"(?<![A-Za-z0-9])(MOD-\d+)(?!\d)[^A-Za-z0-9\n]{0,6}(defines|adds|changes|removes)\b",
+BLOCKQUOTE_RE = re.compile(r"^\s*>")
+LIST_ITEM_RE = re.compile(r"^(\s*)(?:[-*+]|\d+[.)])\s+(\S.*)?$")
+TABLE_RULE_RE = re.compile(r"^[\s|:-]+$")
+DELIVERABLE_ID_RE = re.compile(r"DEL-\d+-\d+")
+MODULE_ID_RE = re.compile(r"MOD-\d+")
+MARKS = ("defines", "adds", "changes", "removes")
+MARK_RE = re.compile(r"\b(?:" + "|".join(MARKS) + r")\b", re.IGNORECASE)
+# Module identifiers and marks, in the order an entry writes them.
+LANDING_TOKEN_RE = re.compile(
+    r"(?<![A-Za-z0-9_-])(?P<module>MOD-\d+)(?![A-Za-z0-9_]|-[A-Za-z0-9])"
+    r"|\b(?P<mark>" + "|".join(MARKS) + r")\b",
     re.IGNORECASE,
 )
+# A Module and its mark stand together: at most six characters of punctuation
+# (a closing backtick, a colon, a cell border) may come between them.
+TIGHT_GAP_RE = re.compile(r"[^A-Za-z0-9\n]{0,6}")
+# Modules, or marks, that share one mark, or one Module: "MOD-01, MOD-02 changes".
+LIST_GAP_RE = re.compile(r"[`*_\s]*(?:,|&|\+|/|and)[`*_\s]*", re.IGNORECASE)
+OPEN_RE = re.compile(r"[`*_{(\[\s]*")
+CLOSE_RE = re.compile(r"[`*_})\]]*")
+SPAN_JOIN_RE = re.compile(r"\s*(?:[–—-]|through\b|to\b)\s*", re.IGNORECASE)
+ID_SEPARATOR_RE = re.compile(r"\s*(?:,|;|\+|&|/|and\b)\s*", re.IGNORECASE)
+# What may follow the identifiers that open a list item, so that the item is
+# an entry for them and not a sentence about them.
+LABEL_END_RE = re.compile(r"[`*_})\]\s]*(?:\([^()\n]*\)[`*_\s]*)?(?:$|[:—–|=]|-(?:\s|$))")
+
 
 class OperationalError(Exception):
     """Input could not be read or the invocation is unusable."""
@@ -180,39 +192,208 @@ def table_cells(line: str) -> list[str]:
     return [cell.strip() for cell in re.split(r"(?<!\\)\|", stripped)]
 
 
-def named_deliverables(text: str) -> set[str]:
-    """Every DeliverableID `text` names, by token and by a span within one Package."""
-    named = set(DELIVERABLE_TOKEN_RE.findall(text))
-    for package, first, end_package, last in DELIVERABLE_RANGE_RE.findall(text):
-        if package == end_package and 0 < int(last) - int(first) < 100:
-            named.update(f"DEL-{package}-{str(number).zfill(len(first))}"
-                         for number in range(int(first), int(last) + 1))
-    return named
+def whole_identifier(pattern: re.Pattern[str], text: str, position: int) -> tuple[str, int] | None:
+    """The identifier at `position` when it is a whole token: not `DEL-01-01-legacy`."""
+    match = pattern.match(text, position)
+    if not match:
+        return None
+    rest = text[match.end():]
+    if re.match(r"[A-Za-z0-9_]", rest):
+        return None
+    if re.match(r"-[A-Za-z0-9]", rest) and not re.match(r"-[`*_]*DEL-\d+-\d+", rest):
+        return None
+    return match.group(0), match.end()
+
+
+def leading_deliverables(text: str) -> tuple[list[str], int]:
+    """The DeliverableIDs that open `text`, and where they end.
+
+    Reads a shared entry ("DEL-01-01, DEL-01-02", "DEL-02-01 + DEL-04-03") and
+    a span within one Package ("DEL-01-01–DEL-01-03", "through"), which names
+    its members. Reading stops at the first thing that is not a whole
+    identifier, so nothing later in the text is taken.
+    """
+    named: list[str] = []
+    position = OPEN_RE.match(text).end()
+    end = 0
+    while True:
+        first = whole_identifier(DELIVERABLE_ID_RE, text, position)
+        if first is None:
+            break
+        identifier, end = first[0], CLOSE_RE.match(text, first[1]).end()
+        named.append(identifier)
+        join = SPAN_JOIN_RE.match(text, end)
+        last = whole_identifier(DELIVERABLE_ID_RE, text, OPEN_RE.match(text, join.end()).end()) if join else None
+        if last is not None:
+            end = CLOSE_RE.match(text, last[1]).end()
+            named.append(last[0])
+            _, package, low = identifier.split("-")
+            _, end_package, high = last[0].split("-")
+            if package == end_package and 0 < int(high) - int(low) < 100:
+                named.extend(f"DEL-{package}-{str(number).zfill(len(low))}"
+                             for number in range(int(low) + 1, int(high)))
+        separator = ID_SEPARATOR_RE.match(text, end)
+        if not separator:
+            break
+        position = OPEN_RE.match(text, separator.end()).end()
+    return named, end
+
+
+def read_blocks(section: list[tuple[int, str]]) -> tuple[list[dict], list[dict]]:
+    """The table rows and list items of a section.
+
+    A row is {line, cells, header}; `header` is its table's header cells, or
+    None for a table with no rule line. An item is {line, indent, text, group}:
+    `text` is the item with its wrapped lines, and items of one list share a
+    `group`. Headings, fenced code, blockquotes and running prose are not read.
+    """
+    rows: list[dict] = []
+    items: list[dict] = []
+    fenced = False
+    table: list[dict] | None = None
+    item: dict | None = None
+    blank = False
+    group = 0
+    for number, line in section:
+        if FENCE_RE.match(line):
+            fenced = not fenced
+            table = item = None
+            group += 1
+            continue
+        if fenced or BLOCKQUOTE_RE.match(line):
+            continue
+        if not line.strip():
+            blank = True
+            table = None
+            continue
+        was_blank, blank = blank, False
+        if HEADING_RE.match(line):
+            table = item = None
+            group += 1
+            continue
+        if line.lstrip().startswith("|"):
+            item = None
+            group += 1
+            cells = table_cells(line)
+            if TABLE_RULE_RE.match(line):
+                if table is not None and len(table) == 1:
+                    # The row above a rule line is the header, not an entry.
+                    table[0]["header"] = table[0]["cells"]
+                    rows.remove(table[0])
+                continue
+            row = {"line": number, "cells": cells,
+                   "header": table[0]["header"] if table else None}
+            if table is None:
+                table = []
+            table.append(row)
+            rows.append(row)
+            continue
+        table = None
+        marker = LIST_ITEM_RE.match(line)
+        if marker:
+            item = {"line": number, "indent": len(marker.group(1).expandtabs(4)),
+                    "text": marker.group(2) or "", "group": group}
+            items.append(item)
+            continue
+        indent = len(line.expandtabs(4)) - len(line.expandtabs(4).lstrip())
+        if item is not None and (not was_blank or indent > item["indent"]):
+            item["text"] += "\n" + line.strip()
+            continue
+        item = None  # running prose ends the list
+        group += 1
+    return rows, items
+
+
+def read_entries(section: list[tuple[int, str]]) -> list[dict]:
+    """The per-Deliverable entries of a section: {line, ids, segments, grid}.
+
+    An entry is a table row whose first cell opens with DeliverableIDs, or a
+    list item that opens with them as its label. `segments` hold what the entry
+    says, for reading landings: the row's other cells, or the item's text and
+    that of the items nested under it. `grid` holds (ModuleID, cell) for the
+    cells that stand under a header cell naming a Module.
+    """
+    rows, items = read_blocks(section)
+    entries: list[dict] = []
+    for row in rows:
+        ids, _ = leading_deliverables(row["cells"][0]) if row["cells"] else ([], 0)
+        if not ids:
+            continue
+        grid, plain = [], []
+        for index, cell in enumerate(row["cells"][1:], 1):
+            header = row["header"][index] if row["header"] and index < len(row["header"]) else ""
+            module = whole_identifier(MODULE_ID_RE, header, OPEN_RE.match(header).end())
+            if module:
+                grid.append((module[0].upper(), cell))
+            else:
+                plain.append(cell)
+        entries.append({"line": row["line"], "ids": ids, "segments": [" | ".join(plain)], "grid": grid})
+    for index, item in enumerate(items):
+        ids, end = leading_deliverables(item["text"])
+        if not ids or not LABEL_END_RE.match(item["text"], end):
+            continue
+        segments = [item["text"][end:]]
+        for nested in items[index + 1:]:
+            if nested["group"] != item["group"] or nested["indent"] <= item["indent"]:
+                break
+            segments.append(nested["text"])
+        entries.append({"line": item["line"], "ids": ids, "segments": segments, "grid": []})
+    return sorted(entries, key=lambda entry: entry["line"])
+
+
+def read_landings(entry: dict) -> list[tuple[str, str]]:
+    """(ModuleID, mark) for each landing an entry states in a recognised form.
+
+    Three forms are read: the Module then its mark ("MOD-02 changes"), the mark
+    then its Module ("changes MOD-02"), and a grid cell holding marks under a
+    header cell that names the Module. A segment is read in one direction, the
+    one its first Module or mark sets, so that "MOD-01 changes; MOD-02 removes"
+    is never read as "changes MOD-02". Several Modules may share a mark
+    ("MOD-01, MOD-02 changes", "changes MOD-01, MOD-02").
+    """
+    landings = [(module, mark) for module, cell in entry["grid"] for mark in MARK_RE.findall(cell)]
+    for segment in entry["segments"]:
+        tokens = list(LANDING_TOKEN_RE.finditer(segment))
+        if not tokens:
+            continue
+        module_first = tokens[0].group("module") is not None
+        lead = "module" if module_first else "mark"
+        leaders: list[str] = []
+        paired = False  # the current leaders already hold a follower
+        previous = None
+        for token in tokens:
+            gap = segment[previous.end():token.start()] if previous is not None else ""
+            after_leader = previous is not None and previous.group(lead) is not None
+            if token.group(lead):
+                shares = after_leader and not paired and LIST_GAP_RE.fullmatch(gap)
+                leaders = [*leaders, token.group(lead)] if shares else [token.group(lead)]
+                paired = False
+            elif leaders and previous is not None and (
+                (after_leader and TIGHT_GAP_RE.fullmatch(gap))
+                or (not module_first and not after_leader and paired and LIST_GAP_RE.fullmatch(gap))
+            ):
+                follower = token.group(0)
+                landings.extend((leader, follower) if module_first else (follower, leader)
+                                for leader in leaders)
+                paired = True
+            else:
+                leaders, paired = [], False
+            previous = token
+    return [(module.upper(), mark.lower()) for module, mark in landings]
 
 
 def read_module_standings(section: list[tuple[int, str]]) -> list[tuple[str, int, str]]:
     """(ModuleID, line, Standing cell) for Module rows of tables with a Standing column."""
-    rows: list[tuple[str, int, str]] = []
-    standing_column: int | None = None
-    in_table = False
-    for number, line in section:
-        if not line.lstrip().startswith("|"):
-            in_table = False
-            standing_column = None
+    found: list[tuple[str, int, str]] = []
+    for row in read_blocks(section)[0]:
+        names = [re.sub(r"[`*_]", "", cell).strip().casefold() for cell in row["header"] or []]
+        if "standing" not in names or not row["cells"]:
             continue
-        cells = table_cells(line)
-        if not in_table:
-            in_table = True
-            names = [re.sub(r"[`*_]", "", cell).strip().casefold() for cell in cells]
-            standing_column = names.index("standing") if "standing" in names else None
-            continue
-        if standing_column is None:
-            continue
-        module = MODULE_ID_RE.match(re.sub(r"[`*_]", "", cells[0]).strip()) if cells else None
+        module = whole_identifier(MODULE_ID_RE, row["cells"][0], OPEN_RE.match(row["cells"][0]).end())
         if module:
-            cell = cells[standing_column] if standing_column < len(cells) else ""
-            rows.append((module.group(0), number, cell))
-    return rows
+            column = names.index("standing")
+            found.append((module[0], row["line"], row["cells"][column] if column < len(row["cells"]) else ""))
+    return found
 
 
 class Finding:
@@ -421,11 +602,11 @@ def check_structure(
         if section is None:
             not_made(code, f"the main document has no {title} section")
             continue
-        named = named_deliverables("\n".join(line for _, line in section))
+        named = {identifier for entry in read_entries(section) for identifier in entry["ids"]}
         for deliverable_id in deliverable_ids:
             if deliverable_id not in named:
                 findings.append(
-                    Finding(code, path, f"{deliverable_id} is named nowhere in the {title} section",
+                    Finding(code, path, f"{deliverable_id} has no entry in the {title} section",
                             row_id=deliverable_id)
                 )
 
@@ -439,11 +620,14 @@ def check_structure(
         not_made("STR-003", "the Product Structure section has no table whose rows open with "
                             "a MOD-NN identifier and which has a Standing column")
         return
-    built_by = {
-        module.upper() for module, mark in
-        LANDING_RE.findall("\n".join(line for _, line in allocation))
-        if mark.lower() in ("adds", "changes")
-    }
+    entries = read_entries(allocation)
+    landings = [landing for entry in entries for landing in read_landings(entry)]
+    if not landings:
+        not_made("STR-003", "the Allocation section has no entry for a Deliverable" if not entries else
+                 f"no landing could be read in a recognised form from the {len(entries)} "
+                 f"Deliverable entr{'y' if len(entries) == 1 else 'ies'} of the Allocation section")
+        return
+    built_by = {module for module, mark in landings if mark in ("adds", "changes")}
     seen: set[str] = set()
     for module, line, cell in modules:
         if module in seen:
@@ -454,11 +638,11 @@ def check_structure(
         if standing not in STANDINGS:
             not_made("STR-003", f"the Standing of {module} cannot be read ({cell!r})",
                      line=line, row_id=module)
-        elif standing in UNBUILT_STANDINGS and module not in built_by:
+        elif standing in UNBUILT_STANDINGS and module.upper() not in built_by:
             findings.append(
                 Finding("STR-003", path,
-                        f"{module} is {standing} and no landing in the Allocation section "
-                        f"marks it adds or changes", line=line, row_id=module)
+                        f"{module} is {standing} and no Deliverable entry of the Allocation "
+                        f"section marks it adds or changes", line=line, row_id=module)
             )
 
 

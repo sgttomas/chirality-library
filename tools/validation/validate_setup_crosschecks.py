@@ -6,9 +6,10 @@ each ScopeOfWork.md frontmatter and each deliverable.yaml under
 EXECUTION_ROOT/PKG-*/DEL-*, and the Allocation section of the main
 decomposition document. Checks that each scope's identity and references agree
 with the register, that no need runs against the phase hints, and that an
-order Allocation writes with ">" or "->" is carried by needs. An order stated
-in prose is not read. No input is modified; needs are parsed with the
-tools.deliverables reader, whose queries are unchanged.
+order Allocation declares ("MOD-03 order: DEL-04-03 > DEL-02-04") is carried
+by needs. An order stated otherwise is not read. No input is modified; needs
+are parsed with the tools.deliverables reader, whose queries are unchanged.
+The usage contract is in tools/validation/README.md.
 
 Exit 0: no errors (or warnings with --strict); 1: findings; 2: unusable input.
 """
@@ -30,14 +31,18 @@ for _entry in (str(_HERE), str(_REPO)):
 
 from validate_decomposition_registers import (  # noqa: E402
     ALLOCATION,
+    CLOSE_RE,
+    DELIVERABLE_ID_RE,
     ERROR,
     WARNING,
     OperationalError,
+    read_blocks,
     read_document,
     read_register,
     read_section,
     resolve_main_document,
     split_list,
+    whole_identifier,
 )
 
 _COMMON_PATH = _REPO / "tools" / "scope_of_work" / "common.py"
@@ -55,16 +60,17 @@ CHECKS: dict[str, tuple[str, str, str]] = {
     "XSU-002": (FAMILY, ERROR, "ScopeOfWork.md frontmatter package_id differs from the Deliverable's PackageID in Deliverables.csv"),
     "XSU-003": (FAMILY, ERROR, "ScopeOfWork.md scope or objective references differ from the register row's CoversScopeItems or SupportsObjectives (a reference the frontmatter omits is a WARNING)"),
     "XSU-004": (FAMILY, ERROR, "A need's source Deliverable is in a strictly later phase than its consumer by the leading integer of each PhaseHint, outside a cycle of the needs graph"),
-    "XSU-005": (FAMILY, ERROR, "An order written with > in the Allocation section is carried by no need: the later Deliverable neither declares a need of the earlier nor reaches it"),
-    "XSU-006": (FAMILY, WARNING, "An order written with > in the Allocation section is carried only through other needs: the later Deliverable declares no need of the earlier"),
+    "XSU-005": (FAMILY, ERROR, "An order declared in the Allocation section is carried by no need: the later Deliverable neither declares a need of the earlier nor reaches it"),
+    "XSU-006": (FAMILY, WARNING, "An order declared in the Allocation section is carried only through other needs: the later Deliverable declares no need of the earlier"),
+    "XSU-007": (FAMILY, WARNING, "An order declared in the Allocation section could not be read as whole DeliverableIDs joined by > or ->, so it was not checked"),
 }
 
 DELIVERABLE = r"DEL-\d+-\d+(?!\d)"
-# DeliverableIDs joined by ">" or "->", each optionally in backticks or
-# emphasis; the joiner may sit at a line wrap.
-CHAIN_RE = re.compile(
-    rf"(?<![A-Za-z0-9-])[`*]*{DELIVERABLE}[`*]*(?:\s*-?>\s*[`*]*{DELIVERABLE}[`*]*)+"
-)
+# An order is declared by the word "order" and a colon ahead of the chain.
+ORDER_RE = re.compile(r"\border\b[`*_]*\s*:[`*_\s]*", re.IGNORECASE)
+JOINER_RE = re.compile(r"\s*-?>\s*")
+WRAP_RE = re.compile(r"[`*_\s]*")
+SENTENCE_END_RE = re.compile(r"\.(?:\s|[`*_]*$)")
 PHASE_RE = re.compile(r"\s*(\d+)")
 REFERENCE_FIELDS = (
     ("project_scope_refs", "CoversScopeItems"),
@@ -103,15 +109,24 @@ def load_needs(execution_root: Path) -> dict[str, dict]:
 
 
 def needs_graph(documents: dict[str, dict]) -> tuple[dict[str, set[str]], dict[str, int]]:
-    """The native needs graph and, for each Deliverable in a cycle, its cycle's index."""
+    """Each Deliverable's declared sources and, for each one in a cycle, its cycle's index.
+
+    The sources are read from the consumer's own declaration, whether or not
+    the source Deliverable has a file. Cycles are those the deliverables check
+    query reports, which holds only Deliverables that have one.
+    """
     from tools.deliverables import cli
     from tools.deliverables.graph import find_sccs
     rows = [dict(need, consumer=identifier)
             for identifier, document in documents.items() for need in document["needs"]]
-    graph = cli.graph_of(rows, documents)
-    cycle_of = {member: index for index, cycle in enumerate(find_sccs(graph, documents))
-                for member in cycle}
-    return graph, cycle_of
+    cycles = find_sccs(cli.graph_of(rows, documents), documents)
+    cycle_of = {member: index for index, cycle in enumerate(cycles) for member in cycle}
+    sources = {
+        identifier: {need["from"] for need in document["needs"]
+                     if re.fullmatch(DELIVERABLE, need["from"]) and need.get("direction") != "downstream"}
+        for identifier, document in documents.items()
+    }
+    return sources, cycle_of
 
 
 def reaches(graph: dict[str, set[str]], origin: str, target: str) -> bool:
@@ -205,17 +220,45 @@ def check_phases(documents: dict[str, dict], register: dict[str, dict[str, str]]
     return {"deliverable_needs_compared": compared, "deliverable_needs_not_compared": not_compared}
 
 
-def read_chains(section: list[tuple[int, str]]) -> list[tuple[int, list[str]]]:
-    """(line, DeliverableIDs in order) for each chain written with > or ->."""
-    offsets, text = [], ""
-    for number, line in section:
-        offsets.append((len(text), number))
-        text += line + "\n"
-    chains = []
-    for match in CHAIN_RE.finditer(text):
-        line = next(number for start, number in reversed(offsets) if start <= match.start())
-        chains.append((line, re.findall(DELIVERABLE, match.group(0))))
-    return chains
+def read_orders(section: list[tuple[int, str]]) -> tuple[list[tuple[int, list[str]]], list[tuple[int, str]]]:
+    """The orders the section declares: chains read, and declarations not read.
+
+    An order is read where a list item or a table cell declares it with the
+    word "order" and a colon ahead of DeliverableIDs joined by > or ->
+    ("MOD-03 order: DEL-04-03 > DEL-02-04"); the chain may wrap within the
+    item. Every element must be a whole DeliverableID: a declaration that uses
+    a joiner and has any other element is returned as not read, never as a
+    shorter chain. Headings, fenced code, blockquotes and prose outside a list
+    item or cell are not read, and neither is a declared order that uses no
+    joiner at all.
+    """
+    rows, items = read_blocks(section)
+    texts = [(item["line"], item["text"]) for item in items]
+    texts += [(row["line"], cell) for row in rows for cell in row["cells"]]
+    chains: list[tuple[int, list[str]]] = []
+    unread: list[tuple[int, str]] = []
+    for line, text in sorted(texts):
+        for declaration in ORDER_RE.finditer(text):
+            clause = SENTENCE_END_RE.split(text[declaration.end():], maxsplit=1)[0]
+            parts = JOINER_RE.split(clause)
+            if len(parts) < 2 or not DELIVERABLE_ID_RE.search(clause):
+                continue  # an order stated in prose, or not one of Deliverables
+            chain: list[str] = []
+            for index, part in enumerate(parts):
+                element = whole_identifier(DELIVERABLE_ID_RE, part, WRAP_RE.match(part).end())
+                rest = part[CLOSE_RE.match(part, element[1]).end():] if element else ""
+                # Only the last element may be followed by words, and those
+                # may name no further Deliverable.
+                if element is None or (DELIVERABLE_ID_RE.search(rest) if index == len(parts) - 1
+                                       else rest.strip()):
+                    chain = []
+                    break
+                chain.append(element[0])
+            if chain:
+                chains.append((line, chain))
+            else:
+                unread.append((line, " ".join(text[declaration.start():].split())[:120]))
+    return chains, unread
 
 
 def check_orders(chains: list[tuple[int, list[str]]], documents: dict[str, dict],
@@ -270,9 +313,10 @@ def run(execution_root: Path, registers_dir: Path | None = None,
     graph, cycle_of = needs_graph(documents)
     summary["deliverable_yaml_read"] = len(documents)
 
+    summary["scopes_found"] = len(list(execution_root.glob("PKG-*/DEL-*/ScopeOfWork.md")))
     if register is None:
-        skipped.append("XSU-001 to XSU-004 (Deliverables.csv absent)")
-        summary["scopes_read"] = len(list(execution_root.glob("PKG-*/DEL-*/ScopeOfWork.md")))
+        skipped.append("XSU-001 to XSU-004 (Deliverables.csv absent; no ScopeOfWork.md was read)")
+        summary["scopes_read"] = 0
     else:
         summary["scopes_read"] = check_scopes(
             execution_root, register, os.path.relpath(deliverables_path, execution_root), findings)
@@ -284,16 +328,21 @@ def run(execution_root: Path, registers_dir: Path | None = None,
     except OperationalError as exc:
         if main_document is not None:
             raise
-        skipped.append(f"XSU-005 and XSU-006 ({exc})")
+        skipped.append(f"XSU-005 to XSU-007 ({exc})")
     if document_path is not None:
         section = read_section(read_document(document_path), ALLOCATION)
         if section is None:
-            skipped.append("XSU-005 and XSU-006 (the main document has no Allocation section)")
+            skipped.append("XSU-005 to XSU-007 (the main document has no Allocation section)")
         else:
-            chains = read_chains(section)
+            chains, unread = read_orders(section)
+            relative = os.path.relpath(document_path, execution_root)
             summary["order_chains_read"] = len(chains)
-            summary.update(check_orders(
-                chains, documents, graph, os.path.relpath(document_path, execution_root), findings))
+            summary["order_declarations_not_read"] = len(unread)
+            for line, text in unread:
+                findings.append(finding(
+                    "XSU-007", relative,
+                    f"declared order could not be read and was not checked: {text!r}", line=line))
+            summary.update(check_orders(chains, documents, graph, relative, findings))
 
     by_code: dict[str, int] = {}
     for item in findings:
@@ -313,11 +362,13 @@ def run(execution_root: Path, registers_dir: Path | None = None,
 
 
 SUMMARY_LABELS = (
+    ("scopes_found", "ScopeOfWork.md found"),
     ("scopes_read", "ScopeOfWork.md read"),
     ("deliverable_yaml_read", "deliverable.yaml read"),
     ("deliverable_needs_compared", "Needs of a Deliverable compared by phase"),
     ("deliverable_needs_not_compared", "Needs of a Deliverable not compared (a PhaseHint without a leading integer, or no register row)"),
-    ("order_chains_read", "Order chains read in Allocation (written with > or ->)"),
+    ("order_chains_read", "Order chains read in Allocation (declared with \"order:\", joined by > or ->)"),
+    ("order_declarations_not_read", "Order declarations not read (an element is not a whole DeliverableID)"),
     ("order_pairs_checked", "Order pairs checked"),
     ("order_pairs_without_deliverable_yaml", "Order pairs not checked (the later Deliverable has no deliverable.yaml)"),
 )
