@@ -157,6 +157,13 @@ contract's [Inputs and outputs](contract.md#inputs-and-outputs) and its
 identifier-format invariants. Prepare Coverage & Telemetry and the specific
 exception/open-issue list before asking for a decision.
 
+List each behaviour of an outside tool, a supplier's program or the operating
+system that a Module boundary, an Interface or the order of work rests on and
+that nobody has observed at the version in use, and try the ones that are
+cheap to try. Revise the proposal where a trial warrants it; an assumption
+left untried that would change the structure if it were false is an open issue
+for group 2.
+
 Before the checkpoint, have the proposal examined for its order and for the
 depth of its Modules, as
 [the product structure](product-structure.md#examine-the-proposal-before-the-checkpoint)
@@ -192,6 +199,11 @@ dependency order, each Interface's one definer, that a named Deliverable
 builds every Module not yet built, the treatment of each contended Module and
 of each shared thing listed beside them, and that the Interface Register names
 no consuming Deliverable.
+Where the product exists, the audit also compares what the candidate says
+about existing code with that code, sampling by risk, and tries each change
+the decomposition plans to an existing check where it can be tried, saying
+which it could not; registers that agree with each other and a passing
+validator show none of this.
 Resolve mechanical defects and present remaining substantive findings without
 silently ruling them.
 
