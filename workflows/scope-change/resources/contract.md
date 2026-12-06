@@ -201,7 +201,7 @@ All protocol steps reference sections by **semantic name** and then bind those s
 When validating or proposing IDs, use the originating decomposition's grammar:
 
 - `WORKING_ITEMS (workflow: project-decomp)`: `PKG-XX` / `DEL-XX-YY_{desc}`
-- `WORKING_ITEMS (workflow: software-decomp)`: `PKG-XX` / `DEL-XX-YY`; where it states a product structure, also `MOD-NN` / `IF-NN`, which `tools/validation/validate_id_format.sh` does not check
+- `WORKING_ITEMS (workflow: software-decomp)`: `PKG-XX` / `DEL-XX-YY`; where it states a product structure, also `MOD-NN` / `IF-NN`
 - `WORKING_ITEMS (workflow: domain-decomp)` (grammar owned by `sgttomas/chirality:workflows/domain-decomp/resources/contract.md`, private archive):
   - `HBA-<SOURCE_PREFIX>-NNNNN` for Handbook Units / atomic units (read historical `HBK-*` or unprefixed `HBA-####` aliases only when the accepted basis supplies their mapping)
   - no `OBJ-*` layer; `DOMAIN` has no Objectives section
