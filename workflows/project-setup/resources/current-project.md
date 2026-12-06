@@ -116,9 +116,12 @@ relies on it; for multi-Deliverable setups, run a cross-Deliverable adversarial
 `VER-*` sweep across contracts bearing on those high-consequence classes (or
 `HighConsequence: yes` Modules) right at `project-setup` closeout to catch
 contract reversals and cross-boundary verification loopholes before
-implementation starts. A finding from this examination names the wrong or
-incomplete implementation that would pass the entry as written; so named, it
-is a blocking finding and not a note. This is proportionate examination under the project's
+implementation starts. A finding from this examination names the criterion at
+risk and the wrong or incomplete implementation that would pass the entry as
+written while missing it, or the correct one that would fail it. Where the
+project's review rules ask a blocking finding for a reproduction or a named
+unmet criterion, a finding shown this way supplies it, and is reported as
+blocking and not as a note. This is proportionate examination under the project's
 own rules. It is not a setup gate and names no standing reviewer.
 
 After authoring, check the current locality without `--prepared`; this checks

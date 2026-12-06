@@ -19,12 +19,12 @@ Build the executable environment early — as enabling-foundation Deliverables
 2 and sequenced ahead of dependent product Deliverables via `PhaseHint` or
 stated order (checked by the Order examination), or verified and extended
 before product lanes open in an existing repository (using a formal scope
-amendment if new Deliverables are added after setup). Where checks already run
-before the decomposition moves code, search the gate scripts and CI
-configuration at setup, for each Module the decomposition creates or moves,
-for lists and paths of the present build units and for how cached build output
-is cleaned when units change, and repair what the move would break ahead of
-it. For multi-Deliverable
+amendment if new Deliverables are added after setup). At setup, where the
+decomposition creates, moves or removes a Module in a repository that already
+has checks, search the gate scripts, their tests and fixtures and the CI
+configuration for lists and paths of the present build units, and for whether
+and how cached build output is cleaned when units change, and arrange for what
+the change would break to be repaired before it lands. For multi-Deliverable
 setups, run a cross-Deliverable adversarial `VER-*` sweep across contracts
 bearing on the project's high-consequence classes (or `HighConsequence: yes`
 Modules) right at `project-setup` closeout — regardless of whether the
