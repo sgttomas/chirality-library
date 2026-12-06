@@ -14,8 +14,11 @@ from derive_review_checklist import definition_records
 
 # The kinds a verification entry states, as scope-of-work's "Verification
 # entries" names them. An entry that combines kinds opens with one of them.
+# References to the entry's own criteria may come before the kind
+# ("AC-001, executable check (...)").
 VERIFICATION_KINDS = ("Executable check", "Comparison with a named reference", "Judgment by")
 KIND_RE = re.compile(
+    r"(?:[`*_]*[A-Z]+-\d+[`*_]*\s*(?:,|;|:|and\b|&|\u2014|\u2013|-)?\s*)*"
     r"[`*_]*(?:" + "|".join(re.escape(kind) for kind in VERIFICATION_KINDS) + r")\b",
     re.IGNORECASE,
 )

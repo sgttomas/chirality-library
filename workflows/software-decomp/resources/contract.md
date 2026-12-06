@@ -82,9 +82,11 @@ of `Deliverables.csv` that the Allocation section or the Examination and
 Integrated Path section does not name, and a Module whose Standing is
 `proposed` or `accepted` with no landing marked `adds` or `changes`; a section
 it does not find, or a Standing it cannot read, is reported as a check not
-made. The rest is checked by reading, against [Validity](#validity): one
-steward for each Module, one definer for each Interface, a treatment for each
-contended Module, and everything the Interface Register holds.
+made. STR shows that a row exists, not that it is complete. The rest is
+checked by reading, against [Validity](#validity): that each Allocation row
+names every Module the Deliverable's work lands in, one steward for each
+Module, one definer for each Interface, a treatment for each contended Module,
+and everything the Interface Register holds.
 
 The accepted package is consumed downstream by `project-setup`, then by
 `scope-of-work` with `MODE=INIT` for each deliverable's production contract.

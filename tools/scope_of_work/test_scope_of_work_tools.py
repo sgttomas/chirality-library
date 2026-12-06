@@ -999,6 +999,9 @@ def test_require_verification_kind_passes_entries_that_open_with_each_kind(tmp_p
     "**Executable check:** observes the rows.",
     "Comparison with a named reference (the layout) and executable check: both.",
     "judgment by a reader who did not write it: reads the rows.",
+    "AC-001, executable check (observes the rows): fails when a row differs.",
+    "AC-001 and AC-002: comparison with a named reference (the layout).",
+    "`AC-001` — Judgment by the independent reviewer: reads the rows.",
 ])
 def test_require_verification_kind_matches_case_insensitively_and_combined_kinds(tmp_path: Path, opening: str) -> None:
     deliverable = authored(tmp_path, AUTHORED_SOW.replace(KIND_LINES["VER-001"], f"- **VER-001** — {opening}\n"))
@@ -1009,7 +1012,8 @@ def test_require_verification_kind_matches_case_insensitively_and_combined_kinds
 
 @pytest.mark.parametrize("opening", [
     "Runs the export and reads the rows.",
-    "AC-001, executable check (observes the rows): fails when a row differs.",
+    "AC-001 is examined by a test that reads the rows.",
+    "AC-001, a test, which is an executable check, observes the rows.",
     "A test, which is an executable check, observes the rows.",
     "Executable checks observe the rows.",
 ])

@@ -33,7 +33,8 @@
    `ScopeOfWork.md` authored in step 3, in `REVISE` the revised contract. Steps 6–8 take the same production
    contract as input in every mode; only how it was produced differs. Under
    `INIT`, add `--require-verification-kind`: it fails a `VER-*` definition
-   that does not open by stating its kind. It reads every entry, so it is not
+   that does not open by stating its kind (a reference to its own criterion
+   may come first). It reads every entry, so it is not
    for a contract holding entries the run did not write.
 7. Run `derive_review_checklist.py` against that production contract; preserve
    its exact `AC-*` order, text, source binding, and matrix linkage.
