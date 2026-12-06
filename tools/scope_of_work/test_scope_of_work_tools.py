@@ -11,7 +11,7 @@ import pytest
 
 HERE = Path(__file__).resolve().parent
 
-from common import load_catalog  # noqa: E402
+from common import fenced_code_lines, load_catalog  # noqa: E402
 from check_boundary_owner_resolution import check_document  # noqa: E402
 MIGRATION_AUTHORITY = "D-GOV-16@7584718aa32b112e415331736d1a8e68c12ac176"
 ISSUED_ACCEPTED_BASIS = "execution/_Decomposition/SOFTWARE_DECOMP.md@abc123"
@@ -1121,3 +1121,56 @@ def test_validation_without_the_flag_is_unchanged_for_entries_stating_no_kind(tm
         "- matrix output lacks acceptance or verification reference: OUT-001\n"
         "- defined verification methods missing from matrix: VER-003\n"
     ))
+
+
+@pytest.mark.parametrize("after_matrix", [
+    "```text\n| OUT-001 | OBJ-007 | - | AC-002 | VER-001 | Example only |\n```",       # the reviewer's case
+    "````markdown\n```\n| OUT-001 | OBJ-007 | - | AC-002 | VER-001 | Example only |\n```\n````",
+    "An example row follows.\n\n| OUT-001 | OBJ-007 | - | AC-002 | VER-001 | Example only |",
+    "> | OUT-001 | OBJ-007 | - | AC-002 | VER-001 | Example only |",
+])
+def test_require_verification_kind_reads_links_only_from_the_matrix_table(tmp_path: Path, after_matrix: str) -> None:
+    """VER-001 is linked to AC-001 alone; a row outside the matrix's own table links nothing."""
+    text = AUTHORED_SOW.replace(
+        KIND_LINES["VER-001"], "- **VER-001** — AC-002, executable check: observes the rows.\n")
+    deliverable = authored(tmp_path, text + "\n" + after_matrix + "\n")
+
+    result = run(VALIDATE, deliverable, "--require-verification-kind", "--json")
+
+    assert result.returncode == 1, result.stdout
+    report = json.loads(result.stdout)
+    assert report["format"] == "SOW_V1"
+    assert report["verification_kind"]["prefix_not_own_criteria"] == ["VER-001"]
+    assert run(VALIDATE, deliverable, "--json").returncode == 0  # the contract itself stays valid
+
+
+@pytest.mark.parametrize("lines,expected", [
+    (["a", "```", "b", "```", "c"], [False, True, True, True, False]),
+    (["````markdown", "```", "b", "```", "````", "c"], [True, True, True, True, True, False]),
+    (["~~~~", "~~~", "b", "~~~", "~~~~", "c"], [True, True, True, True, True, False]),
+    (["```", "~~~", "b", "```", "c", "~~~"], [True, True, True, True, False, True]),
+    (["```", "b", "`````", "c"], [True, True, True, False]),              # a longer fence closes
+    (["```", "``` text", "b", "```", "c"], [True, True, True, True, False]),  # a closing fence holds nothing else
+    (["``` a `b`", "c"], [False, False]),                                 # inline code is not a fence
+    (["``", "c", "``"], [False, False, False]),
+    (["  ```", "b", "    ```", "c"], [True, True, True, False]),
+    (["```", "b"], [True, True]),                                         # unclosed: to the last line
+])
+def test_fenced_code_lines_follow_commonmark(lines: list[str], expected: list[bool]) -> None:
+    assert fenced_code_lines(lines) == expected
+
+
+def test_require_verification_kind_ignores_a_fenced_example_matrix_ahead_of_the_real_one(tmp_path: Path) -> None:
+    header = "| Output | Objective refs | Requirement/claim refs | Acceptance refs | Verification refs | Evidence expectation |"
+    assert header in AUTHORED_SOW
+    example = f"```text\n{header}\n|---|---|---|---|---|---|\n| OUT-001 | OBJ-007 | - | AC-002 | VER-001 | Example only |\n```\n\n"
+    text = AUTHORED_SOW.replace(header, example + header, 1)
+
+    foreign = authored(tmp_path, text.replace(
+        KIND_LINES["VER-001"], "- **VER-001** — AC-002, executable check: observes the rows.\n"))
+    report = json.loads(run(VALIDATE, foreign, "--require-verification-kind", "--json").stdout)
+    assert report["verification_kind"]["prefix_not_own_criteria"] == ["VER-001"]
+
+    own = authored(tmp_path / "own", text.replace(
+        KIND_LINES["VER-001"], "- **VER-001** — AC-001, executable check: observes the rows.\n"))
+    assert run(VALIDATE, own, "--require-verification-kind").returncode == 0  # the real matrix is still read

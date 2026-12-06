@@ -199,6 +199,36 @@ def parse_sow(path: Path, catalog: Catalog | None = None) -> SowDocument:
     return parse_sow_text(path, path.read_text(encoding="utf-8"), catalog)
 
 
+FENCE_LINE_RE = re.compile(r"^[ \t]*(`{3,}|~{3,})(.*)$")
+
+
+def fenced_code_lines(lines: Iterable[str]) -> list[bool]:
+    """For each line, whether it is a code fence or lies inside fenced code.
+
+    As CommonMark has it: a fence opens on a line of three or more backticks
+    or tildes, and closes only on a line holding a fence of the same character
+    and at least that length and nothing else. A shorter or different fence
+    inside is content, so a four-backtick block can hold three-backtick lines.
+    A fence left unclosed runs to the last line. This is the one fence reader
+    of the Scope-of-Work tools and of the decomposition and setup validators.
+    """
+    mask: list[bool] = []
+    opened: tuple[str, int] | None = None
+    for line in lines:
+        fence = FENCE_LINE_RE.match(line)
+        if opened is None:
+            # A backtick fence's information string holds no backtick.
+            if fence and not (fence.group(1)[0] == "`" and "`" in fence.group(2)):
+                opened = (fence.group(1)[0], len(fence.group(1)))
+            mask.append(opened is not None)
+            continue
+        mask.append(True)
+        if (fence and fence.group(1)[0] == opened[0] and len(fence.group(1)) >= opened[1]
+                and not fence.group(2).strip()):
+            opened = None
+    return mask
+
+
 def heading_positions(body: str) -> list[tuple[str, int]]:
     return [(match.group(1).strip(), match.start()) for match in re.finditer(r"^##\s+(.+?)\s*$", body, re.MULTILINE)]
 

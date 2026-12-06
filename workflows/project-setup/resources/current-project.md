@@ -149,7 +149,10 @@ python3 tools/validation/validate_setup_crosschecks.py <execution-root> --main-d
 ```
 
 Its [usage contract](../../../tools/validation/README.md#setup-cross-checks-xsu)
-states what it reads, what it leaves uncompared and how it exits.
+states what it reads, what it leaves uncompared and how it exits. It finds the
+main document and its Allocation section as the decomposition's structure
+checks do (family `STR`, with its own
+[usage contract](../../../tools/validation/README.md#decomposition-structure-checks-str)).
 
 ## Reconciliation before integration
 

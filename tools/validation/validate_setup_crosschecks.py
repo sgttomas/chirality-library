@@ -16,7 +16,6 @@ Exit 0: no errors (or warnings with --strict); 1: findings; 2: unusable input.
 from __future__ import annotations
 
 import argparse
-import importlib.util
 import json
 import os
 import re
@@ -41,17 +40,11 @@ from validate_decomposition_registers import (  # noqa: E402
     read_register,
     read_section,
     resolve_main_document,
+    sow_common as _common,
     split_list,
     whole_identifier,
 )
 
-_COMMON_PATH = _REPO / "tools" / "scope_of_work" / "common.py"
-_spec = importlib.util.spec_from_file_location("chirality_scope_of_work_common", _COMMON_PATH)
-if _spec is None or _spec.loader is None:
-    raise ImportError(f"cannot load Scope-of-Work common module: {_COMMON_PATH}")
-_common = importlib.util.module_from_spec(_spec)
-sys.modules[_spec.name] = _common
-_spec.loader.exec_module(_common)
 
 FAMILY = "XSU"
 CHECKS: dict[str, tuple[str, str, str]] = {
@@ -227,8 +220,8 @@ def read_orders(section: list[tuple[int, str]]) -> tuple[list[tuple[int, list[st
     word "order" and a colon ahead of DeliverableIDs joined by > or ->
     ("MOD-03 order: DEL-04-03 > DEL-02-04"); the chain may wrap within the
     item. Every element must be a whole DeliverableID: a declaration that uses
-    a joiner and has any other element is returned as not read, never as a
-    shorter chain. Headings, fenced code, blockquotes and prose outside a list
+    a joiner and has any other element, or none that is one, is returned as
+    not read, never as a shorter chain. Headings, fenced code, blockquotes and prose outside a list
     item or cell are not read, and neither is a declared order that uses no
     joiner at all.
     """
@@ -241,8 +234,8 @@ def read_orders(section: list[tuple[int, str]]) -> tuple[list[tuple[int, list[st
         for declaration in ORDER_RE.finditer(text):
             clause = SENTENCE_END_RE.split(text[declaration.end():], maxsplit=1)[0]
             parts = JOINER_RE.split(clause)
-            if len(parts) < 2 or not DELIVERABLE_ID_RE.search(clause):
-                continue  # an order stated in prose, or not one of Deliverables
+            if len(parts) < 2:
+                continue  # no joiner: an order stated in prose
             chain: list[str] = []
             for index, part in enumerate(parts):
                 element = whole_identifier(DELIVERABLE_ID_RE, part, WRAP_RE.match(part).end())
@@ -453,8 +446,12 @@ def main(argv: list[str]) -> int:
 
     if args.json_out:
         out_path = Path(args.json_out)
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(json.dumps(report, indent=2, sort_keys=False) + "\n", encoding="utf-8")
+        try:
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(json.dumps(report, indent=2, sort_keys=False) + "\n", encoding="utf-8")
+        except OSError as exc:
+            print(f"ERROR: report not written: {out_path}: {exc.strerror or exc}", file=sys.stderr)
+            return 2
         print(f"\n  JSON report: {out_path}")
 
     if report["error_count"]:

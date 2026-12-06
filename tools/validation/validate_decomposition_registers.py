@@ -17,11 +17,24 @@ from __future__ import annotations
 
 import argparse
 import csv
+import importlib.util
 import json
 import os
 import re
 import sys
 from pathlib import Path
+
+# The one fence reader, shared with the Scope-of-Work tools and the setup
+# cross-check so that what counts as fenced code cannot differ between them.
+_COMMON_PATH = Path(__file__).resolve().parents[1] / "scope_of_work" / "common.py"
+_spec = importlib.util.spec_from_file_location("chirality_scope_of_work_common", _COMMON_PATH)
+if _spec is None or _spec.loader is None:
+    raise ImportError(f"cannot load Scope-of-Work common module: {_COMMON_PATH}")
+sow_common = sys.modules.get(_spec.name) or importlib.util.module_from_spec(_spec)
+if _spec.name not in sys.modules:
+    sys.modules[_spec.name] = sow_common
+    _spec.loader.exec_module(sow_common)
+fenced_code_lines = sow_common.fenced_code_lines
 
 ERROR = "ERROR"
 WARNING = "WARNING"
@@ -61,7 +74,6 @@ UNBUILT_STANDINGS = ("proposed", "accepted")
 STANDINGS = (*UNBUILT_STANDINGS, "exists", "external", "retiring")
 
 HEADING_RE = re.compile(r"^ {0,3}(#{1,6})[ \t]+(.*?)[ \t]*#*[ \t]*$")
-FENCE_RE = re.compile(r"^ {0,3}(```|~~~)")
 BLOCKQUOTE_RE = re.compile(r"^\s*>")
 LIST_ITEM_RE = re.compile(r"^(\s*)(?:[-*+]|\d+[.)])\s+(\S.*)?$")
 TABLE_RULE_RE = re.compile(r"^[\s|:-]+$")
@@ -76,8 +88,14 @@ LANDING_TOKEN_RE = re.compile(
     re.IGNORECASE,
 )
 # A Module and its mark stand together: at most six characters of punctuation
-# (a closing backtick, a colon, a cell border) may come between them.
-TIGHT_GAP_RE = re.compile(r"[^A-Za-z0-9\n]{0,6}")
+# (a closing backtick, a colon, a cell border) may come between them, and no
+# comma, which separates one landing or one listed Module from the next.
+TIGHT_GAP_RE = re.compile(r"[^A-Za-z0-9,\n]{0,6}")
+# A grid cell that holds marks holds a list of them and nothing else.
+MARK_LIST_RE = re.compile(
+    r"[`*_\s]*(?:{m})(?:[`*_\s]*(?:,|&|\+|/|and\b)?[`*_\s]*(?:{m}))*[`*_\s]*".format(m="|".join(MARKS)),
+    re.IGNORECASE,
+)
 # Modules, or marks, that share one mark, or one Module: "MOD-01, MOD-02 changes".
 LIST_GAP_RE = re.compile(r"[`*_\s]*(?:,|&|\+|/|and)[`*_\s]*", re.IGNORECASE)
 OPEN_RE = re.compile(r"[`*_{(\[\s]*")
@@ -132,11 +150,7 @@ def read_section(text: str, title: str) -> list[tuple[int, str]] | None:
     """
     lines = text.splitlines()
     headings: list[tuple[int, int, str]] = []
-    fenced = False
-    for index, line in enumerate(lines):
-        if FENCE_RE.match(line):
-            fenced = not fenced
-            continue
+    for index, (line, fenced) in enumerate(zip(lines, fenced_code_lines(lines))):
         match = None if fenced else HEADING_RE.match(line)
         if match:
             headings.append((index, len(match.group(1)), heading_key(match.group(2))))
@@ -249,18 +263,16 @@ def read_blocks(section: list[tuple[int, str]]) -> tuple[list[dict], list[dict]]
     """
     rows: list[dict] = []
     items: list[dict] = []
-    fenced = False
     table: list[dict] | None = None
     item: dict | None = None
     blank = False
     group = 0
-    for number, line in section:
-        if FENCE_RE.match(line):
-            fenced = not fenced
+    for (number, line), fenced in zip(section, fenced_code_lines(line for _, line in section)):
+        if fenced:
             table = item = None
             group += 1
             continue
-        if fenced or BLOCKQUOTE_RE.match(line):
+        if BLOCKQUOTE_RE.match(line):
             continue
         if not line.strip():
             blank = True
@@ -341,19 +353,55 @@ def read_entries(section: list[tuple[int, str]]) -> list[dict]:
     return sorted(entries, key=lambda entry: entry["line"])
 
 
+def without_notes(text: str) -> str:
+    """`text` with every parenthetical note removed; an unclosed one runs to the end."""
+    kept: list[str] = []
+    depth = 0
+    for character in text:
+        if character == "(":
+            depth += 1
+        elif character == ")" and depth:
+            depth -= 1
+        elif not depth:
+            kept.append(character)
+    return "".join(kept)
+
+
+def landing_pieces(segment: str) -> list[str]:
+    """The landings of a segment, each on its own.
+
+    Notes in parentheses are dropped first, so nothing in one is a Module or a
+    mark. The rest divides at semicolons and line ends, and at commas where
+    every part then holds both a Module and a mark; otherwise a comma lists
+    Modules that share a mark ("MOD-01, MOD-02 changes").
+    """
+    pieces: list[str] = []
+    for part in re.split(r"[;\n]", without_notes(segment)):
+        landings = part.split(",")
+        whole = all(
+            {"module", "mark"} <= {token.lastgroup for token in LANDING_TOKEN_RE.finditer(landing)}
+            for landing in landings
+        )
+        pieces.extend(landings if whole else [part])
+    return pieces
+
+
 def read_landings(entry: dict) -> list[tuple[str, str]]:
     """(ModuleID, mark) for each landing an entry states in a recognised form.
 
     Three forms are read: the Module then its mark ("MOD-02 changes"), the mark
-    then its Module ("changes MOD-02"), and a grid cell holding marks under a
-    header cell that names the Module. A segment is read in one direction, the
-    one its first Module or mark sets, so that "MOD-01 changes; MOD-02 removes"
-    is never read as "changes MOD-02". Several Modules may share a mark
-    ("MOD-01, MOD-02 changes", "changes MOD-01, MOD-02").
+    then its Module ("changes MOD-02"), and a grid cell holding a list of marks
+    under a header cell that names the Module. Each landing is read on its own,
+    in the direction its first Module or mark sets, so that in
+    "MOD-01 changes; adds MOD-02" neither is read for the other. Several
+    Modules may share a mark ("MOD-01, MOD-02 changes", "changes MOD-01,
+    MOD-02"). A note in parentheses is never a source of marks.
     """
-    landings = [(module, mark) for module, cell in entry["grid"] for mark in MARK_RE.findall(cell)]
-    for segment in entry["segments"]:
-        tokens = list(LANDING_TOKEN_RE.finditer(segment))
+    landings = [(module, mark) for module, cell in entry["grid"]
+                if MARK_LIST_RE.fullmatch(without_notes(cell))
+                for mark in MARK_RE.findall(without_notes(cell))]
+    for piece in (piece for segment in entry["segments"] for piece in landing_pieces(segment)):
+        tokens = list(LANDING_TOKEN_RE.finditer(piece))
         if not tokens:
             continue
         module_first = tokens[0].group("module") is not None
@@ -362,7 +410,7 @@ def read_landings(entry: dict) -> list[tuple[str, str]]:
         paired = False  # the current leaders already hold a follower
         previous = None
         for token in tokens:
-            gap = segment[previous.end():token.start()] if previous is not None else ""
+            gap = piece[previous.end():token.start()] if previous is not None else ""
             after_leader = previous is not None and previous.group(lead) is not None
             if token.group(lead):
                 shares = after_leader and not paired and LIST_GAP_RE.fullmatch(gap)
@@ -800,8 +848,16 @@ def main(argv: list[str]) -> int:
 
     if args.json_out:
         out_path = Path(args.json_out)
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(json.dumps(report, indent=2, sort_keys=False) + "\n", encoding="utf-8")
+        try:
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(json.dumps(report, indent=2, sort_keys=False) + "\n", encoding="utf-8")
+        except OSError as exc:
+            # With XRG alone, what the tool did before the STR family stays
+            # as it was: the error is not handled here.
+            if "STR" not in families:
+                raise
+            print(f"ERROR: report not written: {out_path}: {exc.strerror or exc}", file=sys.stderr)
+            return 2
         print(f"\n  JSON report: {out_path}")
 
     if report["error_count"]:

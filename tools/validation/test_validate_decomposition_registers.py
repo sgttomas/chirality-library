@@ -982,7 +982,27 @@ def landing_run(tmp_path: Path, allocation: str) -> dict:
     # A segment is read in one direction: this is not "changes MOD-02".
     ("| DEL-01-01 | MOD-01 changes; MOD-02 removes |", ["MOD-02"]),
     ("| DEL-01-01 | adds MOD-01; removes MOD-02 |", ["MOD-02"]),
-    ("| DEL-01-01 | MOD-01 removes, changes MOD-02 |", ["MOD-01", "MOD-02"]),
+    # Each landing is read on its own, in its own direction (second review, item 2).
+    ("| DEL-01-01 | MOD-01 changes; adds MOD-02 |", []),
+    ("| DEL-01-01 | adds MOD-01; MOD-02 changes |", []),
+    ("| DEL-01-01 | MOD-01 removes, changes MOD-02 |", ["MOD-01"]),
+    ("| DEL-01-01 | MOD-01 changes |\n| DEL-02-01 | adds MOD-02 |", []),
+    # Within one landing a mark is not handed on to the Modules after it.
+    ("| DEL-01-01 | MOD-01 removes, changes MOD-02, MOD-03 |", ["MOD-01", "MOD-02"]),
+    # A comma does not join a Module to a mark.
+    ("| DEL-01-01 | MOD-01 adds, MOD-02, changes |", ["MOD-02"]),
+    # A note in parentheses is never a source of marks, in any form.
+    ("| DEL-01-01 | MOD-02 changes (own crate; defines IF-13; IF-03 kept as is); MOD-01 adds (assembly) |", []),
+    ("| DEL-01-01 | MOD-01 defines (MOD-02 changes later); MOD-02 removes (adds nothing) |", ["MOD-01", "MOD-02"]),
+    ("| DEL-01-01 | defines MOD-01 (changes MOD-02); MOD-02 (adds) removes |", ["MOD-01", "MOD-02"]),
+    ("| DeliverableID | MOD-01 | MOD-02 |\n|---|---|---|\n"
+     "| DEL-01-01 | defines (fixture changes downstream) | adds |", ["MOD-01"]),
+    ("| DeliverableID | MOD-01 | MOD-02 |\n|---|---|---|\n"
+     "| DEL-01-01 | adds (first), changes (later) | `changes` |", []),
+    # A grid cell holds a list of marks and nothing else.
+    ("| DeliverableID | MOD-01 | MOD-02 |\n|---|---|---|\n| DEL-01-01 | no changes | adds |", ["MOD-01"]),
+    ("| DeliverableID | MOD-01 | MOD-02 |\n|---|---|---|\n| DEL-01-01 | removes; changes are deferred | adds |",
+     ["MOD-01"]),
     # Words between a Module and a mark do not make a landing.
     ("| DEL-01-01 | MOD-01 adds; MOD-02 is used where MOD-01 changes |", ["MOD-02"]),
     # A longer token is another Module.
@@ -1058,3 +1078,95 @@ def test_str_003_a_list_entry_does_not_take_in_a_quote_heading_fence_or_later_pa
 
     wrapped = landing_run(tmp_path / "wrapped", "- DEL-01-01: MOD-01 adds\n- DEL-02-01: lands in\n  MOD-02 changes")
     assert ids_for(wrapped, "STR-003") == []
+
+
+# --------------------------------------------------------------------------
+# Fenced code, read as CommonMark reads it (second review, item 1).
+
+NESTED_FENCE = "````markdown\n```\n{row}\n```\n````"
+
+
+@pytest.mark.parametrize("fenced", [
+    NESTED_FENCE.format(row="| DEL-01-01 | MOD-01 changes |"),          # the reviewer's case
+    "~~~~\n~~~\n| DEL-01-01 | MOD-01 changes |\n~~~\n~~~~",
+    "```\n~~~\n| DEL-01-01 | MOD-01 changes |\n~~~\n```",              # the other character is content
+    "~~~\n```\n| DEL-01-01 | MOD-01 changes |\n```\n~~~",
+    "`````\n````\n```\n| DEL-01-01 | MOD-01 changes |\n```\n````\n`````",
+    "```\n``` not a closing fence\n| DEL-01-01 | MOD-01 changes |\n```",
+    "  ```text\n  | DEL-01-01 | MOD-01 changes |\n  ```",
+    "```\n| DEL-01-01 | MOD-01 changes |",                               # unclosed: runs to the end
+])
+def test_str_001_a_row_inside_nested_fenced_code_is_not_an_entry(tmp_path: Path, fenced: str) -> None:
+    """With DEL-01-02's the only real Allocation row, DEL-01-01 has no entry."""
+    extra = {"Name": "n", "Description": "d", "Type": "CODE", "ResponsibleParty": "TBD",
+             "AnticipatedArtifacts": "a", "CoversScopeItems": "", "SupportsObjectives": "",
+             "ContextEnvelope": "S", "ContextEnvelopeNotes": "", "PhaseHint": "1"}
+    execution_root = build_workspace(tmp_path, deliverables=[
+        {"DeliverableID": f"DEL-01-0{n}", "PackageID": "PKG-01", **extra} for n in (1, 2)])
+    main = write_main(execution_root, (
+        "# Example\n\n## Product Structure\n\n| ModuleID | Standing |\n|---|---|\n| MOD-01 | proposed |\n\n"
+        "## Examination and Integrated Path\n\n| DeliverableID | Check |\n|---|---|\n"
+        "| DEL-01-01 | A check |\n| DEL-01-02 | A check |\n\n"
+        "## Allocation\n\n| DeliverableID | Lands in |\n|---|---|\n| DEL-01-02 | MOD-01 changes |\n\n"
+        + fenced + "\n"))
+
+    report = str_run(execution_root)
+
+    assert codes(report) == {"STR-001": 1}
+    assert ids_for(report, "STR-001") == ["DEL-01-01"]
+    cli = subprocess.run([sys.executable, str(TOOL), str(execution_root), "--families", "STR",
+                          "--main-document", str(main)], text=True, capture_output=True)
+    assert cli.returncode == 1
+
+
+def test_str_a_fence_closes_on_the_same_character_at_least_as_long(tmp_path: Path) -> None:
+    """After a three-backtick block closed by four backticks, a real row is read again."""
+    execution_root = build_workspace(tmp_path)
+    write_main(execution_root, MAIN_DOCUMENT.replace(
+        OWN_ROW, "\n```\n| DEL-09-09 | an example |\n````\n\n" + OWN_ROW))
+
+    assert str_run(execution_root)["findings"] == []
+
+
+def test_str_a_heading_or_table_inside_nested_fenced_code_is_not_read(tmp_path: Path) -> None:
+    execution_root = build_workspace(tmp_path)
+    example = NESTED_FENCE.format(
+        row="## 13. Allocation\n\n| DEL-01-01 | MOD-01 changes |\n\n## 11. Product Structure\n\n"
+            "| ModuleID | Standing |\n|---|---|\n| MOD-09 | proposed |")
+    write_main(execution_root, MAIN_DOCUMENT.replace("## 12. Interface Register", example + "\n\n## 12. Interface Register"))
+
+    assert str_run(execution_root)["findings"] == []  # no second Allocation section, no MOD-09
+
+    write_main(execution_root, MAIN_DOCUMENT.replace(
+        EXAMINATION_ROW, "| DEL-02-01 | Shared check | yes |\n\n" + NESTED_FENCE.format(row="| DEL-01-01 | Its check | yes |") + "\n"))
+    assert ids_for(str_run(execution_root), "STR-002") == ["DEL-01-01"]
+
+
+# --------------------------------------------------------------------------
+# The report file (second review, item 5).
+
+def test_str_report_that_cannot_be_written_is_exit_2_and_xrg_alone_is_as_before(tmp_path: Path) -> None:
+    execution_root = build_workspace(tmp_path)
+    main = write_main(execution_root)
+    target = tmp_path / "a-directory"
+    target.mkdir()
+
+    def cli(*args):
+        return subprocess.run([sys.executable, str(TOOL), str(execution_root), *map(str, args)],
+                              text=True, capture_output=True)
+
+    (target / "report.json").write_text("{}")
+    for unwritable in (target, target / "report.json" / "under-a-file"):
+        failed = cli("--families", "XRG,STR", "--main-document", main, "--json", unwritable)
+        assert failed.returncode == 2, failed.stderr
+        assert failed.stderr.startswith(f"ERROR: report not written: {unwritable}: ")
+        assert failed.stderr.count("\n") == 1 and "Traceback" not in failed.stderr
+
+    # Interface invariant: with XRG alone the tool handles this no differently than before.
+    default = cli("--json", target)
+    assert default.returncode == 1 and "IsADirectoryError" in default.stderr
+
+    # Missing parent directories of the report are created, as they always were.
+    nested = tmp_path / "new" / "folders" / "report.json"
+    assert cli("--families", "XRG,STR", "--main-document", main, "--json", nested).returncode == 0
+    assert json.loads(nested.read_text())["families"] == ["XRG", "STR"]

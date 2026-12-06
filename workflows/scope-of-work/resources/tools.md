@@ -48,7 +48,7 @@
 
 ## Stated-kind check
 
-- **Invocation.** `python3 tools/scope_of_work/validate_scope_of_work.py <ScopeOfWork.md or its deliverable directory> --require-verification-kind [--json]`, from any directory.
+- **Invocation.** `python3 tools/scope_of_work/validate_scope_of_work.py <ScopeOfWork.md or its deliverable directory> --require-verification-kind [--json]`, run from the Library root as written. From another directory, give the script's own path (`python3 <library>/tools/scope_of_work/validate_scope_of_work.py …`); the target path is read relative to the current directory.
 - **Inputs.** The production `ScopeOfWork.md`: its `VER-*` one-line definitions and its Output and Evaluation Matrix.
 - **Dependencies.** Python 3 only.
 - **Outputs.** The validator's usual `PASS` or `FAIL` line and issues, with one further issue for each failing entry. With `--json`, the report also holds `verification_kind`: the number of entries, the number stating a kind, and the identifiers that fail.
@@ -56,7 +56,7 @@
 - **Failure behaviour.** Exit 1 when the contract is invalid or an entry fails, 0 otherwise. Where no `ScopeOfWork.md` can be read, the flag adds nothing to the validator's own result.
 - **Limits.**
   - An entry passes when its definition opens with `Executable check`, `Comparison with a named reference` or `Judgment by`, in any letter case; an entry that combines kinds opens with one of them. The kinds are matched as written here: `Executable checks` does not pass.
-  - Only the entry's own criteria may come before the kind (`AC-001, executable check (…)`): `AC-*` identifiers that the matrix links to that entry. Any other identifier there fails the entry.
+  - Only the entry's own criteria may come before the kind (`AC-001, executable check (…)`): `AC-*` identifiers that the matrix links to that entry. Any other identifier there fails the entry. Links are read from the rows of the matrix's own table alone, not from fenced code, a quoted row or a later table.
   - It reads every entry, so it is for a contract `INIT` authored and not for one holding entries the run did not write. Without the flag the validator's behaviour and output are unchanged.
   - A stated kind describes the intended examination. It does not show that the check exists, runs or passes.
 

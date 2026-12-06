@@ -9,7 +9,15 @@ import re
 import sys
 from pathlib import Path
 
-from common import SowError, load_catalog, parse_sow, resolve_production_format, section_text
+from common import (
+    MATRIX_COLUMNS,
+    SowError,
+    fenced_code_lines,
+    load_catalog,
+    parse_sow,
+    resolve_production_format,
+    section_text,
+)
 from derive_review_checklist import definition_records
 
 # The kinds a verification entry states, as scope-of-work's "Verification
@@ -27,10 +35,26 @@ LOCAL_ID_RE = re.compile(r"[A-Z]+-\d+")
 
 
 def matrix_criteria(body: str, width: int) -> dict[str, set[str]]:
-    """For each VER identifier, the AC identifiers its matrix rows link to it."""
+    """For each VER identifier, the AC identifiers its matrix rows link to it.
+
+    Only the rows of the matrix itself are read: the table that opens with the
+    matrix's header, up to the first line that is not a table row. A fenced
+    example, a quoted row or a later table in the section links nothing.
+    """
     linked: dict[str, set[str]] = {}
-    for line in section_text(body, "Output and Evaluation Matrix").splitlines():
+    lines = section_text(body, "Output and Evaluation Matrix").splitlines()
+    in_matrix = False
+    for line, fenced in zip(lines, fenced_code_lines(lines)):
+        if fenced or not line.strip().startswith("|"):
+            if in_matrix:
+                break
+            continue
         cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if not in_matrix:
+            if tuple(cells) != MATRIX_COLUMNS:
+                break  # the section's first table is not the matrix
+            in_matrix = True
+            continue
         if len(cells) < 5 or not re.fullmatch(rf"OUT-\d{{{width}}}", cells[0]):
             continue
         criteria = re.findall(rf"\bAC-\d{{{width}}}\b", cells[3])

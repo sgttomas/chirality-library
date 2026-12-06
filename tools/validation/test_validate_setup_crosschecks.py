@@ -415,6 +415,8 @@ def allocation_of(body: str) -> str:
     "- MOD-01 order: DEL-01-01\n> DEL-01-02",                   # a quote marker is not a joiner
     "- MOD-01 order: DEL-01-01\n  > DEL-01-02 was quoted",
     "- MOD-01 order:\n### DEL-01-01 > DEL-01-02",
+    "````markdown\n```\n- MOD-01 order: DEL-01-01 > DEL-01-02\n```\n````",   # second review, item 3
+    "~~~~\n~~~\n- MOD-01 order: DEL-01-01 > DEL-01-02\n~~~\n~~~~",
     "MOD-01 order: DEL-01-01 > DEL-01-02",                      # prose, not a list item or a cell
     "- DEL-01-01 > DEL-01-02",                                  # not declared with the word and a colon
     "- MOD-01 order. DEL-01-01 > DEL-01-02",                    # no colon
@@ -448,6 +450,9 @@ def test_a_declared_order_is_read_in_a_list_item_or_a_table_cell(tmp_path, body,
 
 @pytest.mark.parametrize("body", [
     "- MOD-01 order: DEL-01-01 > DEL-01-02-legacy",             # the reviewer's case
+    "- MOD-01 order: DEL-01-XX > DEL-01-YY",                    # second review: no element is one
+    "- MOD-01 order: first > second",
+    "- MOD-01 order: > DEL-01-02",
     "- MOD-01 order: DEL-01-01 > DEL-01-02 > DEL-02-01-legacy",  # never a shorter chain
     "- MOD-01 order: DEL-01-01-legacy > DEL-01-02",
     "- MOD-01 order: DEL-01-01 > the rest",
@@ -543,3 +548,25 @@ def test_without_pyyaml_the_tool_exits_2_and_compares_nothing(tmp_path: Path) ->
     assert result.returncode == 2
     assert result.stdout == ""
     assert result.stderr.startswith("ERROR: tools.deliverables reader unavailable (PyYAML required)")
+
+
+def test_report_that_cannot_be_written_is_exit_2_with_one_line(tmp_path: Path) -> None:
+    """Usage contract: the report file and its missing parent directories are the only writes."""
+    execution_root = build(tmp_path)
+    target = tmp_path / "a-directory"
+    target.mkdir()
+    (target / "report.json").write_text("{}")
+
+    def cli(*args):
+        return subprocess.run([sys.executable, str(TOOL), str(execution_root), *map(str, args)],
+                              text=True, capture_output=True)
+
+    for unwritable in (target, target / "report.json" / "under-a-file"):
+        failed = cli("--json", unwritable)
+        assert failed.returncode == 2, failed.stderr
+        assert failed.stderr.startswith(f"ERROR: report not written: {unwritable}: ")
+        assert failed.stderr.count("\n") == 1 and "Traceback" not in failed.stderr
+
+    nested = tmp_path / "new" / "folders" / "report.json"
+    assert cli("--json", nested).returncode == 0
+    assert json.loads(nested.read_text())["tool"] == "validate_setup_crosschecks.py"
