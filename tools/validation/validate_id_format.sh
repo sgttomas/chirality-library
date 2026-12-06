@@ -5,7 +5,7 @@
 # Usage: ./validate_id_format.sh <ID_TYPE> <ID_VALUE>
 #
 # Inputs:
-#   ID_TYPE  — One of: PKG, DEL, DEP, SOW, OBJ, CAT, KTY, SUB
+#   ID_TYPE  — One of: PKG, DEL, DEP, SOW, OBJ, MOD, IF, CAT, KTY, SUB
 #   ID_VALUE — The ID string to validate
 #
 # Exit codes:
@@ -18,7 +18,9 @@
 # Numeric segments accept the two- or three-digit forms used by docs/TYPES.md §2,
 # docs/SPEC.md §6.8 (DependencyID = DEP-{PKG}-{DEL}-{SEQ}) and the ID_PATTERN
 # of the native deliverable query tools (e.g. PKG-02, DEL-02-08,
-# DEP-01-01-001). Domain-family IDs (CAT/KTY/SUB) are validated as bare IDs;
+# DEP-01-01-001). Module and Interface IDs (MOD, IF) take exactly the two-digit
+# forms of workflows/software-decomp/resources/contract.md (MOD-NN, IF-NN).
+# Domain-family IDs (CAT/KTY/SUB) are validated as bare IDs;
 # strip any `_{shortDesc}` folder suffix before calling. The script uses only
 # POSIX shell features and also runs under bash where zsh is not installed.
 
@@ -31,11 +33,13 @@ case "$ID_TYPE" in
   DEP)  PATTERN='^DEP-[0-9]{2,3}-[0-9]{2,3}-[0-9]{3}$' ;;
   SOW)  PATTERN='^SOW-[0-9]{3,4}[a-z]?$' ;;
   OBJ)  PATTERN='^OBJ-[0-9]{3}$' ;;
+  MOD)  PATTERN='^MOD-[0-9]{2}$' ;;
+  IF)   PATTERN='^IF-[0-9]{2}$' ;;
   CAT)  PATTERN='^CAT-[0-9]{2,3}$' ;;
   KTY)  PATTERN='^KTY-[0-9]{2,3}-[0-9]{2,3}$' ;;
   SUB)  PATTERN='^SUB-[0-9]{2,3}-[0-9]{2,3}-[0-9]{2,3}$' ;;
   *)
-    echo "ERROR: Unknown ID type '$ID_TYPE'. Valid: PKG, DEL, DEP, SOW, OBJ, CAT, KTY, SUB" >&2
+    echo "ERROR: Unknown ID type '$ID_TYPE'. Valid: PKG, DEL, DEP, SOW, OBJ, MOD, IF, CAT, KTY, SUB" >&2
     exit 1
     ;;
 esac
