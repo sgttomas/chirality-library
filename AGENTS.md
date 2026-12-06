@@ -32,156 +32,88 @@ Accepted commitments, decomposition and other records written before
 
 ## How the work is organised
 
-- A **package** (`execution/PKG-nn/`) groups related deliverables; the
-  decomposition names each package and what it covers.
-- A **deliverable** (`execution/PKG-nn/DEL-nn-nn/`) is one identifiable,
-  composable part of the product.
-- Its **scope of work** (`ScopeOfWork.md`) states what the part must achieve,
-  under what conditions, and what would show that it is adequate. The scope
-  leads. Code is measured against it, and where the two disagree, the
-  difference is either the work to do or a finding to report.
-- Its **needs** (`deliverable.yaml`) state what it relies on: the source
-  (another deliverable, a document, an outside party, or one not yet known),
-  what the input must provide for this use, and when that applies. A need
-  describes what this part consumes; it commits no one to supply it.
-- Its **code paths** (the same file) point to the code, tests and other
-  artifacts that bear on it. They show relevance, not exclusive ownership, and
-  an empty list means none are declared. Keep them accurate.
+The decomposition names the packages and deliverables, listed in
+its [deliverable cards](execution/_Decomposition/PROJECT_DECOMP.md#8-deliverables-and-formation-obligations).
+Each deliverable has a locality, `execution/PKG-nn/DEL-nn-nn/`, holding only its
+scope of work (`ScopeOfWork.md`: what the part must achieve, under what
+conditions, and what would show it adequate) and its needs and code paths
+(`deliverable.yaml`); code, tests, schemas, fixtures and validation references
+live in the project's code locations, outside `execution/`. The scope leads: where code and scope disagree, the
+difference is work to do or a finding to report.
 
-A locality is its `ScopeOfWork.md` and `deliverable.yaml`; it has no `Work/`
-folder. Code, tests, schemas,
-fixtures and validation references live in the project's code locations, not
-under `execution/`.
+From a purpose, find the part in that list, open its scope, then check its
+declared inputs and consumers with `<query> neighborhood DEL-nn-nn`. From a
+change, ask which deliverables it bears on: `<query> touches main...HEAD`.
+`<query>` is `python3 -m tools.deliverables --project .`, run from the repository root of
+this checkout with Python 3, PyYAML, Git and a resolvable `HEAD`; the
+[query guide](tools/deliverables/README.md) gives the other queries. Read the scope and its needs, then the code. A query that
+fails is not an empty answer: read the files and say the check was
+unavailable.
 
-There are two ways in, and neither proves you have found everything:
+Before a pull request merges, whoever did the work reconciles it with each
+scope, need and code path that `<query> touches main...HEAD` shows it bears on
+(method: `bounded-reconciliation`), making the warranted edits within their
+authority in the same pull request; whoever integrates checks that they agree.
 
-- From a purpose: find the part in the deliverable cards of the
-  [decomposition](execution/_Decomposition/PROJECT_DECOMP.md#8-deliverables-and-formation-obligations),
-  whose numeric prefixes name the localities, open its scope, then ask what
-  surrounds it.
-- From changes already committed: ask which deliverables they bear on.
-
-```sh
-<query> neighborhood DEL-nn-nn    # its declared inputs, and the deliverables that consume it
-<query> touches HEAD              # deliverables whose locality or code paths match that one commit
-<query> touches main...HEAD       # the same for a whole branch
-```
-
-Read the scope and its needs, then the code. An input can be used when its
-need's condition is met; it does not wait for the whole neighbour to be
-finished. The queries show what is declared, not whether an input is fit for
-your use: read the condition. A query that fails is not an empty answer: read
-the files and say the check was unavailable.
-
-Correct a scope's description only when the thing being made has materially
-changed or the description is materially wrong, and correct a need the work
-showed to be wrong, missing or no longer applicable in the same pull request. A changed commitment or criterion
-is the owner's, unless an explicit delegation covers it. If a criterion looks wrong, cannot be met or no longer serves its purpose, say
-what you found and what you would change. Decide the correction only within an
-explicit delegation; otherwise it goes to the owner. Never weaken its check,
-build around it or present an unmet criterion as passed. Carry on with what it
-does not affect; the other criteria stay in force. Treat an
-assumption you were given that turns out false the same way, taking it and its
-consequence to whoever integrates your work.
-
-`<query>` is `python3 -m tools.deliverables --project .`, run from the
-repository root of this checkout with Python 3, PyYAML, Git and a resolvable
-`HEAD`. The [query guide](tools/deliverables/README.md) gives the other
-queries (`impact`, `check`, `dag-diff`), their prerequisites and limits.
+A changed commitment or criterion is the owner's unless an explicit delegation
+covers it. If a criterion looks wrong, cannot be met or no longer serves its
+purpose, say what you found and what you would change; without such a
+delegation the correction goes to the owner. Never weaken its check, build
+around it or present an unmet criterion as passed. Carry on with what it does
+not affect; the other criteria stay in force. Take an assumption you were given that proves false, and its
+consequence, to whoever integrates your work.
 
 ## How agents are organised
 
-- **Agent 0** has the perspective of the whole project: its purpose, the
-  choices the owner has reserved, and how the undertakings in progress fit
-  together. Where the owner works with one agent and no other holds that
-  perspective, that agent does, whatever role it entered through.
-- A **Type 1** agent has the perspective of the locality of its assignment:
-  the deliverables it concerns, what they need and who relies on them. It
-  works in a new thread of its own, at the same level as Agent 0's thread and
-  any other Type 1 thread, so that the owner can start one or work with it
-  directly, as with Agent 0; that does not change its type. Type 1 agents are
-  peers: none owns another's work, and Agent 0 keeps them aligned.
-- A **Type 2** agent has one bounded assignment and deliberately limited
-  means. It is a child of the agent that delegated it, reports back to that
-  agent and starts no other agent.
+Agent 0 (role `HELP_HUMAN`) holds the whole project with the owner; where the
+owner works with one agent and no other holds that perspective, that agent
+does, whatever role it entered through. A Type 1 (`WORKING_ITEMS` or
+`HELPS_HUMANS`) holds one undertaking in a thread of its own, at Agent 0's
+level. A Type 2 (`TASK` or `INTERLOCUTOR`) has one bounded assignment as a
+child of the agent that delegated it, reports back to it and starts no agent. Agent 0 and a
+Type 1 may start a Type 1 in a new thread or delegate to Type 2 agents. If the
+host cannot start a thread, Agent 0 tells the owner and does not run a Type 1
+as a child. Models and effort come from the owner's steering for the session,
+never from a file.
 
-Two words are kept apart here and in every assignment: a Type 1 is **started
-in a new thread**, and a Type 2 is **delegated** as a child. What either is
-given is its **assignment**.
-
-How much of the work to give to other agents, and to how many, is the judgment
-of the agent holding it. Agent 0 may start a Type 1 in a new thread or
-delegate to Type 2 agents. A Type 1 may delegate to Type 2 agents or start
-another Type 1 in a new thread. Any agent may message any other; assignments
-and returns usually follow the line of assignment, which is what lets an
-assigner examine a result and Agent 0 keep the undertakings aligned. A script
-suits mechanical work; it does not replace an agent that holds an assignment
-and answers for a result. If the host cannot start a new thread, Agent 0 tells
-the owner; it does not run a Type 1 as a child.
-
-**An assignment travels whole.** It gives the role to load, what is wanted and
-why, what it rests on, what may be read and written, who integrates the
+Read your role text once, before you start, in the selected Library:
+`agents/AGENT_<ROLE>.md`. An assignment gives the role to load, what is wanted
+and why, what it rests on, what may be read and written, who integrates the
 result, how it will be reviewed, which choices are not the assignee's, and how
-to reach the assigner.
+to reach the assigner. A return links its evidence, including the reviewed
+head for a pull request; the assigner checks it against the artifacts and
+reads the assignee's session only when a return is missing or disagrees with
+them. Whoever owns a result owns its repair. When the owner's steering changes
+an undertaking's scope or how it fits with other work, a Type 1 tells Agent 0
+and whoever integrates the affected work.
 
-**A return leads with the result.** It links the evidence (for a pull request,
-the reviewed head), states its limits and names who acts next. The assigner
-checks it against the artifacts, and reads the assignee's session only when a
-return is missing or disagrees with them. A Type 1 also tells its assigner as
-it goes: when it starts another Type 1, is blocked, meets a reserved choice
-or has a pull request ready. When the owner's steering changes an
-undertaking's scope or how it fits with other work, it tells Agent 0 and
-whoever integrates the affected work. Whoever owns a result owns its repair.
+No agent approves its own work. Every pull request is reviewed before it
+merges; the only exception is the one the project's verification rules state
+for ordinary within-boundary code pull requests under an owner-accepted gate.
+The owner's steering says how many reviewers. Each review uses a fresh agent
+that did not write the work, examines the artifacts and what governs them
+directly and not the author's account, builds and runs the code where
+practical, and says what it read and what it did not. A blocking finding is a
+failing check, a reproduction (or trial-by-use miss), or a named written
+acceptance criterion or contract requirement that is unmet; anything else is a
+note the integrator may drop, and a reproduced defect lands as a check. One
+round is normal. When blocking findings require repair, at most one second
+check runs, by a fresh agent given the findings and the repair, and re-runs
+only what failed, including any landed defect check. Stop at two rounds: the integrator then
+decides what is unresolved within its authority, and that waives no required
+check or reserved choice. For an instruction or workflow change that claims
+agents will act differently, normal evidence by use is a blind trial alongside
+review, commissioned by the author or reviewer: a fresh agent tries it on a
+representative case without the author's conclusions. Removing redundant text
+needs no trial.
 
-**An independent review** is made by an agent that did not write the work: no
-agent approves its own work. By default, every pull request is reviewed before
-it merges, as deeply as what it changes calls for; where a project has
-established a fast deterministic pull-request gate that passes its adversarial
-gate-attack suite and is accepted by the owner under its standing verification
-rules, ordinary within-boundary code pull requests may merge on green, and
-independent review runs on mechanically diff-routed triggers and at deliverable
-activation and completion. The owner's steering for the session says how many
-reviewers. A reviewer examines the artifacts and what
-governs them directly, not the author's account, and says what it read and
-what it did not. Ground reviews in building and running the code where
-practical. A blocking finding must be a failing check, a reproduction (or
-trial-by-use miss), or a named written acceptance criterion or contract
-requirement that is unmet; anything else is a note the integrator may drop,
-and a reproduced defect lands as a check. For an instruction or workflow
-change that claims agents will act differently, normal evidence by use is a
-blind trial (a fresh agent carrying out the changed instruction on a
-representative case with none of the author's conclusions), commissioned by
-the author or reviewer alongside review; removing redundant text needs no
-trial. Each review uses a fresh reviewer. One round is normal; when blocking
-findings require repair, at most one second check runs (by a fresh reviewer
-given the earlier findings and repair), and it only re-runs what failed —
-including confirming any landed defect check — rather than re-reading the
-whole change. Stop at two rounds, at which point unresolved findings return to
-whoever integrates the work to decide within its authority; ending the rounds
-waives no required check or reserved choice.
-
-**The INTERLOCUTOR** is a seldom-used second opinion for Agent 0 on a
-consequential decision in a session the owner opts in; it is never an entry or
-default role. Agent 0 keeps the same one as its child through the session,
-continued by message; a replacement starts only if it is lost or the owner
-asks. It is worth most early: bring it a consequential proposal while its
-advice can still change it, and carry on with unaffected work while it answers.
-It is not consulted on pull requests or in review rounds, and it advises Agent
-0 only. Agent 0 keeps the decision; the advice needs no sign-off and changes
-no reserved choice, hold or required check. It does not replace independent
-review.
-
-Each agent loads its own role text once, at the start of its session, from the
-selected Library: `agents/AGENT_<ROLE>.md`.
-
-| Relationship | Role text |
-| --- | --- |
-| Agent 0 | `HELP_HUMAN` |
-| Type 1 | `WORKING_ITEMS`, `HELPS_HUMANS` |
-| Type 2 | `TASK`, `INTERLOCUTOR` |
-
-Which models and effort serve in each relationship comes from the owner's
-steering for the session, never from a file.
+The INTERLOCUTOR is a second opinion for Agent 0 on a consequential decision,
+in a session the owner opts in. Agent 0 keeps the same one as its child
+through the session, continued by message, brings it a proposal while its
+advice can still change it, and carries on with unaffected work while it
+answers. It is not consulted on pull requests or in review rounds. Agent 0
+keeps the decision: the advice needs no sign-off, changes no reserved choice,
+hold or required check, and does not replace independent review.
 
 ## Roles and workflows
 
