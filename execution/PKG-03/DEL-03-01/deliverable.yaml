@@ -65,6 +65,8 @@ code_paths:
 - tools/validation/test_validate_decomposition_registers.py
 - tools/validation/test_validate_setup_crosschecks.py
 - tools/validation/README.md
+- tools/validation/validate_id_format.sh
+- tools/validation/test_validate_id_format.py
 # Shared with DEL-04-01. Here: the statements of the preparation, checking and query commands and of
 # what they create and require. The reconciliation steps are DEL-04-01's.
 - workflows/project-setup/resources/current-project.md
