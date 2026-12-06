@@ -58,6 +58,13 @@ code_paths:
 - tools/workflow_runtime/test_normalize_brief.py
 - tools/workflow_runtime/fixtures/method_normalization_cases.json
 - tools/validation/check_min_viable_fileset.sh
+# The decomposition and setup cross-checks that current-project.md and the software-decomp contract
+# invoke, with their usage contract in the validators' guide.
+- tools/validation/validate_decomposition_registers.py
+- tools/validation/validate_setup_crosschecks.py
+- tools/validation/test_validate_decomposition_registers.py
+- tools/validation/test_validate_setup_crosschecks.py
+- tools/validation/README.md
 # Shared with DEL-04-01. Here: the statements of the preparation, checking and query commands and of
 # what they create and require. The reconciliation steps are DEL-04-01's.
 - workflows/project-setup/resources/current-project.md
