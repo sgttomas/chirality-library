@@ -13,11 +13,23 @@ Use a reference for the question it can answer. Identify its jurisdiction, purpo
 
 The course series adapts these project principles: establish the basis, allocate work, define dependencies, examine results, control change, integrate, and transfer responsibility.
 
+- [Chirality in Practice](../alignment-manual/Chirality_in_Practice_Edition_3.html), third edition. Chapters 3 to 6 follow a product decision into the work and its examination. Chapter 12 considers what a team can learn from the way it worked.
 - [Project Management for Human Agent Teams](../alignment-manual/Project_Management_for_Human_Agent_Teams_Consolidated_v9.html), management manual, Edition 9.
 
 The courses teach people to direct and examine agent work within human professional and organizational responsibilities. They do not import the manuals' agent role hierarchy, repository commands, or fixed stage labels.
 
-The [Root thesis](../thesis/README.md) provides background on evidence, judgment, and professional reliance. Its architecture and regulatory interpretations are arguments to examine, not regulator determinations.
+The [Chirality thesis](../thesis/README.md) provides background on evidence, judgment, and professional reliance. Its architecture and regulatory interpretations are arguments to examine, not regulator determinations.
+
+## The methods behind Alder Creek
+
+The exercise draws on [Chirality Library 3.8.0](https://github.com/sgttomas/chirality-library/releases/tag/library-v3.8.0). These are optional readings. The exercise gives you the facts and questions you need.
+
+- To develop a product with a person, compare [writing from intent](../../workflows/software-prd/WORKFLOW.md) with [examining an existing product for a successor](../../workflows/reverse-engineer-software/WORKFLOW.md).
+- To examine the division of work, read the [three decisions in decomposition](../../workflows/software-decomp/resources/method.md) and the [examination of order and depth](../../workflows/software-decomp/resources/product-structure.md#examine-the-proposal-before-the-checkpoint).
+- To set up the work, read [project setup](../../workflows/project-setup/resources/current-project.md), [standing instructions](../../workflows/project-setup/resources/project-entry.md) and [the development environment](../../workflows/project-setup/resources/software-activation.md).
+- To judge a proposed check, read [verification entries](../../workflows/scope-of-work/WORKFLOW.md#verification-entries). To follow a change, compare [reconciling the result](../../workflows/bounded-reconciliation/WORKFLOW.md) with [questioning the method](../../workflows/reflect-on-work/WORKFLOW.md).
+
+For actual development records, the [Engine's decomposition](https://github.com/sgttomas/chirality-engine/pull/47) and [setup](https://github.com/sgttomas/chirality-engine/pull/49) can be read alongside the [resulting changes to the Library methods](https://github.com/sgttomas/chirality-library/pull/71). The [SWBPIPE setup findings](https://github.com/sgttomas/SWBPIPE/pull/741) show a decision about which work must be done before an imported model can be examined. These records describe particular projects. Alder Creek uses its own exercise conditions.
 
 ## Professional practice
 

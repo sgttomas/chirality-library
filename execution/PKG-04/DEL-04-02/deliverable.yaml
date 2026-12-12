@@ -47,7 +47,7 @@ needs:
     an identified committed Markdown source and, with `--check`, fails when the existing HTML differs.
   when: Generating or checking the book's HTML
 code_paths:
-- docs/alignment-manual/Chirality_in_Practice_Edition_2.*
+- docs/alignment-manual/Chirality_in_Practice_Edition_3.*
 # Also under DEL-02-01's agents/**, which covers how a role is changed. Here: the passages on intended
 # outcome, changed questions, commitments and continuity, testing a premise, diagnosing waiting and
 # when to finish. The rest of what the role says is allocated to no deliverable.

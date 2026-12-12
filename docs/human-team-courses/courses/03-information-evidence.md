@@ -116,7 +116,7 @@ The classical method assumes that people build the index by hand and retrieve th
 
 Agents can search the content of sources, not only the index, so an agent can often find a source that the index omits. That reduces the cost of an omission like A07's. It does not remove the need for the index, for two reasons.
 
-First, an agent's search is not visible in the way an index is. A reader can see what an index covers; they usually cannot see what an agent searched, what it skipped, or why. When an agent reports that no source addresses a question, that report is only as good as its coverage, and the coverage is often unstated.
+First, the return may omit what the agent searched. “No electrical survey found” could mean the index had no entry, a search of all accessible records found no survey, or the search could not run. Those answers justify different next steps.
 
 Second, the index records relationships that content search does not reveal: that A02 Rev 1 replaces Rev 0, that A03's values were copied from a planning estimate, that A05 proposes a change without amending A02. These relationships need someone's judgment to record, and they govern what a retrieved source means.
 
@@ -125,6 +125,8 @@ Second, the index records relationships that content search does not reveal: tha
 Keep the index for exact retrieval and for the relationships that affect meaning. Use agent search for discovery, and treat what it finds as candidates to place in the index, with their qualifications.
 
 When an agent reports that a source is absent, ask it to state what it searched: which sources, which terms, and which parts it could not read. Rely on an absence only as far as that coverage supports it.
+
+Try the question both ways. Starting with the need for a connection voltage, find the observation and its limits. Starting with a correction to that observation, find the work that relied on it. A07 already reports one missing index entry. Other links may be missing too. Ask the agent to check a use directly wherever a missing link would change the decision. A failed search leaves the question open.
 
 Run the retrieval test with a person, as the classical method requires. An agent can also run it, but an agent that already knows the records is not testing the index.
 
@@ -177,7 +179,7 @@ Require each claim an agent returns to carry the exact source identity, revision
 
 Compare each agent summary with its source condition by condition. Ask which qualifications the source states and whether each one survived.
 
-Treat agent output as derived information. Its provenance includes the brief, the sources it was given, and the date. Do not let an agent summary enter the library as a source; cite the record it summarizes.
+Treat agent output as derived information. Its provenance includes the brief, the sources it was given, and the date. Cite the original for the fact. Keep a summary as a finding aid only where somebody needs it.
 
 | Choice | Gain | Cost |
 | --- | --- | --- |

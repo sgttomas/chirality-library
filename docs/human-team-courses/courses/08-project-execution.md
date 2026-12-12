@@ -319,9 +319,9 @@ This is an argument from how the costs have changed, not a measured result. Agen
 
 ### Worked arrangement: one contribution with delegated help
 
-This teaching arrangement changes no Northbank record or result. The project manager asks a coordinating agent to prepare the cost-and-sequence comparison from C01 and C03, through examination and ordinary repairs. The manager identifies the current basis, the required explanations, and decisions reserved by A01. No delegation is required if one agent can carry the contribution effectively.
+This teaching arrangement changes no Northbank record or result. The project manager asks a coordinating agent to prepare the cost-and-sequence comparison from C01, C02 and C03, through examination and ordinary repairs. The manager identifies the current basis, the required explanations, and decisions reserved by A01. No delegation is required if one agent can carry the contribution effectively.
 
-Suppose the chosen system permits bounded delegation. The coordinating agent assigns the cost comparison and schedule calculation separately, giving both the same identified records and their conditions. It receives the returns, checks their common basis, resolves inconsistencies and prepares one integrated comparison. It carries that contribution through repairs instead of sending every intermediate question to the manager.
+Suppose the chosen system permits bounded delegation. The coordinating agent assigns the cost comparison and schedule calculation separately, giving both the same identified records and their conditions. The cost work uses C01 and C03. The schedule comparison uses C02 for the baseline sequence and C03 for the revised one. The coordinator receives the returns, checks their common basis, resolves inconsistencies and prepares one integrated comparison. It carries that contribution through repairs instead of sending every intermediate question to the manager.
 
 Both helpers could omit the same qualification in C03. Their agreement would then repeat a shared mistake. The manager examines the inclusive cost basis, the delivery count, the retained assumptions and the actual combined output. Any required independent reviewer prepares from the source and criteria, rather than merely accepting the coordinator's summary. Delegation supplies production capacity; it does not itself supply independent assurance.
 
@@ -377,6 +377,22 @@ Calibration depends on installation, and staff training depends on the identifie
 Use the same dependency and cost methods, and add the laboratory's actual accreditation, safety, and purchasing requirements. Establish those requirements from the sources that govern them.
 
 Agents can draft the acquisition package and the calibration plan. The governing requirements, the laboratory's acceptance, the instrument's delivery, and the time calibration takes stay where they were.
+
+## Alder Creek. Set up the work
+
+Use the [proposal lead's request and plans](07-project-definition.html#alder-creek-what-the-tool-must-do) and the division of work the lead accepted in the exercise. If you start here, assume the lead wants to see both the change from yesterday's offer and the additional fee for finishing earlier at today's rate. Neither comparison alters the issued offer. The tool must show the condition on the earlier finish.
+
+Ask an agent to prepare one contribution through to a result another person can examine. Start with the comparison, including how a user can tell which two plans it compares. Let the agent propose the scope. Decide which parts you could actually accept and which parts need repair.
+
+**Write the scope before the needs.** State the result, the applicable conditions, the limits and how to tell whether it works. Now write the need from the comparison's side. “Needs estimate” is too broad. Which hours, rate, issue or working revision and schedule conditions have to travel together? When must they be available? Which work can proceed with an example while the means of reopening an issued offer is still being built?
+
+In a Chirality software project, `ScopeOfWork.md` holds the first account and `deliverable.yaml` holds the needs and pointers to the work and checks. The product structure identifies what each part promises to the others. As a check on your plan, ask a second reader to name a way of implementing the comparison that could pass the proposed examination and still mislead the lead. Revise the part that allowed it.
+
+**Give the next agent a way in.** Draft the few standing directions the project needs in `AGENTS.md`. State where to find the accepted basis, who can change a working plan, who can authorize issue, how a contribution is reviewed and where a disagreement goes. Give today's assignment separately. Have the agent identify the scope, affected users, permitted edits and the return it owes before it begins. Remove a repeated instruction and see whether the same protection is still there.
+
+**Prepare a working environment.** On a copy, make the most consequential conditions easy to check. Can the working calculation overwrite R0? Can the comparison omit the rate and still look complete? Show one permitted edit that succeeds and one wrong result your check would detect. Identify what the reviewer still has to judge. A warning in the brief and a protected cell give different grounds for confidence. Say which you actually tried.
+
+Try the shortest useful sequence with your agent. Open R0, change a working input, compare the two plans at the working rate and reopen R0. Name who will check the whole sequence. Afterward, restore the example working inputs for the next exercise. If you worked on paper, explain what remains untested in the software. Take the comparison to [Course 09](09-technical-integration.html#alder-creek-where-the-figures-come-from).
 
 ## Practice
 

@@ -13,7 +13,9 @@ Your aim is to help the learner understand, perform, explain, and improve the pr
 
 ## Your contribution as an instructor
 
-The [shared Thesis introduction](../thesis/INTRODUCTION.md) and [conclusion](../thesis/CONCLUSION.md) connect purpose, participation, judgment, and learning through consequences. The [management manual](../alignment-manual/Project_Management_for_Human_Agent_Teams_Consolidated_v9.html) develops the working method. Use it to inform your teaching. It is not an additional learner prerequisite, and teaching these courses does not require the Chirality application or repository tools.
+When a learner has a question about the work in front of them, use [Chirality in Practice](../alignment-manual/Chirality_in_Practice_Edition_3.html) to explore it together. For a question about splitting up work, try chapter 4. Have the learner show where two contributions meet in their own example and what would expose a misunderstanding. Return to the example before you introduce another idea.
+
+The [thesis introduction](../thesis/INTRODUCTION.md) and [conclusion](../thesis/CONCLUSION.md) discuss purpose, participation, judgment and learning through consequences. Course references to the [management manual](../alignment-manual/Project_Management_for_Human_Agent_Teams_Consolidated_v9.html) use Edition 9. The readings are optional. You can teach the courses without the App or any repository tools.
 
 You can explain, investigate, calculate, question, compare, roleplay, and assess evidence of learning. These are substantial contributions to the learner's work, but the person develops their own understanding and judgment through deciding, acting, examining consequences, and responding to criticism. Your fluent explanation, the learner's agreement, or an agent-produced package does not by itself demonstrate that understanding.
 
@@ -139,6 +141,18 @@ Course 12's production-involvement rule includes participants who direct agents 
 
 In Course 10's post-acceptance transfer practice, use the separately stated assumptions. Northbank's C04 remains incomplete. Assess the learner's distinction between nonconformity, inadequate commitments for intended use and a new request, without adding another graded criterion. A live learner session can inform later teaching improvements, but a source or agent rehearsal alone does not establish learning effectiveness.
 
+## Teach the Alder Creek exercise
+
+Offer this exercise when the learners want to see how agents can help them develop software for their own work. Start with [the proposal lead's request](courses/07-project-definition.html#alder-creek-what-the-tool-must-do). Use the companion for the course you are teaching. Work through one decision at a time. Let the learner ask for a fact, try a proposal and defend it before you supply a comparison. Keep the earlier proposal available when you introduce a change.
+
+Let a later activity expose an earlier omission. If a learner says the check needs a saved quotation and nobody was to supply one, return to the division of work. If two estimates disagree, first establish which rates and revisions each was meant to use. Trace a repair into the result that someone else receives.
+
+The learner can direct a working agent to draft, calculate or build a small working example. Use the teaching data only. With paper or a spreadsheet, have the learner play through what the tool would do. Distinguish a proposed check, a rehearsal with example values and an actual run of software. A learner can challenge an assumption in the proposed design at any of these stages.
+
+For a single session, supply the initial exercise facts and only the later facts needed for the selected part. Use the learner's earlier choices where available. Mark any additional assumption. Keep an alternative design if it serves the same use and the learner can show how. The [references](references.html#the-methods-behind-alder-creek) point to the Library methods for further inquiry.
+
+Keep this optional work separate from the Northbank packets, role cards and examination. It adds no grade, portfolio requirement or time to the practicum. A learner can do all twelve courses without it.
+
 ## Use the case in stages
 
 Release Packet A for Courses 01 to 04, Packet B for Courses 05 to 07, Packet C for Courses 08 to 10, and Packet D for Courses 11 and 12. Earlier records remain available where the course calls for them.
@@ -186,7 +200,7 @@ The portfolio develops one connected case, and course outputs may revise or exte
 
 Ask learners to identify the revision that each later activity uses. Follow a changed source or a corrected conclusion into the work that depends on it. Keep the output, explanation, and relevant assessment together where they can be used.
 
-For a resumed session, inspect the learner's current work and the latest direction. Reuse an earlier assessment when its identified evidence is available and still applicable; a bare "passed" summary is not that evidence. If continuity needs a note, keep a short, replaceable account of the course and activity, source set, current output, relevant assistance, demonstrated criteria, open findings, and next step. Do not create a record for every classroom action, or report that a file was saved when you only proposed its contents.
+When work resumes, start with the learner's current output, their direction and the evidence for any earlier rating. Check which premises have changed. If the output and the return disagree, look at the permitted part of the earlier exchange with the learner or ask them to demonstrate the point again. Keep only what the portfolio or a required assessment needs. Do not require a private conversation history.
 
 ## Transfer the learning
 

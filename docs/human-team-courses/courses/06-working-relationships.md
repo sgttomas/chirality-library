@@ -11,7 +11,7 @@ metadata:
 
 Project participants hold different knowledge, interests, and responsibilities, but their contributions must become a common understanding that supports coordinated action. Good communication makes evidence, disagreement, decisions, and obligations clear, and it also gives people a practical way to correct that understanding.
 
-This course teaches communication, persuasion, negotiation, and supervision within a team where people work with AI agents. Each participant remains responsible for the work and decisions assigned to them. The agents hold no such assignment, so the people who brief them remain responsible for what the agents contribute.
+This course teaches communication, persuasion, negotiation, and supervision within a team where people work with AI agents. Each participant remains responsible for the work and decisions assigned to them. Agents can carry assignments through repair. Northbank's appointments and their duties stay with the people who hold them.
 
 ## Prerequisites and outcomes
 
@@ -77,9 +77,9 @@ The ambiguous terms matter more. An agent that reads “approved” in the recor
 
 ### The extended method
 
-Treat the brief as the agent's shared picture. Name the activity and the decision, define the terms that change the meaning, and give the sources with their revisions and status.
+Separate what belongs to the project from what belongs to this assignment. A standing instruction can say who may issue a document. The brief identifies the draft to prepare today, the decision it will support, which sources govern and where the draft may be changed.
 
-The check through consequences works with agents too. For consequential work, ask the agent, before it produces anything, to state what it understands the task to be, which decision its output supports, and what it will return. Correct a misunderstanding there, where it costs least.
+For a long or ambiguous assignment, ask the agent to explain the task through its consequences before starting. “If operations asks for automatic changeover, what would you change in the record, and what would you leave open?” The answer will tell you more than an acknowledgment.
 
 ## Lesson 2: Understand interests and authority
 
@@ -281,7 +281,7 @@ Write the brief as the assignment the classical method describes, and add what a
 
 Specify the return. It reports the output, the scope completed, the checks performed and what each examined, the limits, and the open choices. It distinguishes what the agent prepared from what it actually changed.
 
-Keep ownership through repair. Return a finding to the same agent session where its context helps the repair, and keep the person who briefed the agent responsible for the result.
+Name the person or agent bringing the contributions together, the person who will examine the result and how an unresolved question reaches them. Keep a contributor responsible for an ordinary repair. If the brief itself caused the error, correct it and find the other returns that used it.
 
 Among people, the team's communication paths still grow with its size, and the people who examine and decide become the network through which agent work reaches the project.
 
@@ -334,6 +334,16 @@ After the meeting, an agent drafts the record from the engineer's notes. The eng
 The participants still explain the next action in their own words. That check establishes the common understanding; the drafted record cannot.
 
 The engineer then briefs agents for bounded follow-up work, such as a draft list of operating questions for operations. Each brief identifies the sources with their status, asks the agent to list missing inputs instead of filling them, and names the person who will examine the return.
+
+### What goes in the next brief?
+
+Suppose the project engineer will be away tomorrow. A colleague must finish the operating questions. Which directions should apply every time someone works on this project? Which belong only to tomorrow's assignment? Which answer can the colleague obtain by reading the current records?
+
+In a Chirality software project, a short opening prompt helps the agent locate the project and its standing instructions in `AGENTS.md`. Those instructions say where the agent can find the accepted scope, how assignments and reviews work, and which decisions are reserved. The assignment can then be quite short.
+
+> Draft the questions for operations about the changeover function. Use A02 Rev 1, A05 Rev 0 and B03 Rev 0 under A01 Rev 0. Edit the question sheet only. Link the draft for the project engineer to check and include in the meeting package. Bring any conflict back to the project engineer. Leave the choice of function and any scope decision open.
+
+Give another reader the standing directions and the brief. Ask what they can change, who receives their work and what would send it back. Try shortening the brief. If the new wording lets the reader edit the approved basis, you have changed the assignment.
 
 ## Transfer example: A hospital refurbishment
 

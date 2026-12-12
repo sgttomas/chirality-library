@@ -19,7 +19,7 @@ Complete Courses 01 to 06 and bring your source index, interpretation, decision 
 
 ### How this course is built
 
-The series index explains [how the series is built](../index.html#how-the-series-is-built). In this course the shifted constraint is the size of a contribution: both production capacity and the capacity to examine and integrate constrain it, and agents can change their relative costs, as Lesson 4 explains. Agents also read the basis they are given literally, so Lesson 2 assembles it for them, and Lesson 6 treats the division of work between people and agents as a design problem.
+The series index explains [how the series is built](../index.html#how-the-series-is-built). In this course the shifted constraint is the size of a contribution: both production capacity and the capacity to examine and integrate constrain it, and agents can change their relative costs, as Lesson 4 explains. Lesson 2 examines which basis reaches the agents, and Lesson 6 treats the division of work between people and agents as a design problem.
 
 ### The teaching arrangement
 
@@ -123,11 +123,11 @@ The classical method assumes that the people who use the basis can tell which re
 
 ### What changes with agents
 
-Agents read the basis they are given, quickly and literally, and they do not ask a colleague. An agent given the shared folder may use A02 Rev 0's 15 litres per second as readily as Rev 1's 18, or the 480 V that A03 lists. An agent given A05 without its status may treat 22 litres per second as the requirement. Every output the agent produces then carries that basis, and it can produce many outputs quickly.
+An agent given the shared folder may use A02 Rev 0's 15 litres per second as readily as Rev 1's 18, or the 480 V that A03 lists. An agent given A05 without its status may treat 22 litres per second as the requirement. Several agents can then make the same mistake in separate contributions.
 
 So the basis must be assembled so that agents read the identified basis, with revisions and status, and proposals such as A05 stay proposals. The classical instruction to explain whether a newer record supplements, replaces, or proposes to change the basis becomes an instruction you give the agents explicitly.
 
-Agents can also help check the assembled basis. They can cross-read it for incompatible assumptions, unclear terms, and missing boundaries faster than a person reading it whole. They cannot decide how a conflict is resolved, and a clean cross-reading does not establish that the basis expresses the intended result.
+Agents can compare sections, follow references and take a proposed activity through the assembled basis. Give them room to resolve ordinary drafting inconsistencies. Refer a conflict that would change the intended result or a reserved decision to the person with the authority to settle it.
 
 ### The extended method
 
@@ -225,7 +225,7 @@ The classical method assumes that the division of work follows what one person o
 
 ### What changes with agents
 
-With agents, production capacity stops setting the size of a contribution, because an agent can draft a large contribution quickly. The division then follows what a person can examine and integrate. A contribution that no competent person can examine in the time available does not make a usable boundary, however quickly an agent can produce it.
+An agent may be able to draft more than the intended examiner can check. Other work still needs specialist investigations, supplier input or time on site. Size each contribution so that the producer can complete it and someone can examine it in the conditions available.
 
 Accountability does not move to agents. Each obligation still needs one accountable home, and that home is a person or organization with an assigned responsibility. An agent holds no appointment under A01, so it cannot be an accountable home or a reviewer under A01. Discipline engineers keep responsibility for their technical contributions, including the parts that agents draft.
 
@@ -236,6 +236,8 @@ Agent assignments create boundaries of their own. Each assignment boundary is an
 For each deliverable, state the same five items, and add which parts agents produce and who examines each part. Size each agent assignment to what its examiner can check.
 
 Read the division in both directions for agent work too. Each agent assignment traces to a deliverable with an accountable home, and each agent-produced part of a deliverable has an examiner.
+
+Try one more reading. Start with the changeover that operations needs to define. Which parts of the installation have to act together? Now name the contributions that will define, supply and examine that behavior. A controls description can cover both pumps, while one pump can be the subject of work by several disciplines. Check that the whole function has an examination and someone responsible for bringing it together.
 
 Each boundary for agent assignments gains something and costs something:
 
@@ -279,7 +281,7 @@ The classical method assumes that dependent work moves at the pace of the people
 
 Cheap exploration lets a team run more bounded studies on assumed values while open matters stay open. But an assumed value can now spread through many documents quickly, so the rule that an assumed value cannot silently become a procurement requirement needs active checking.
 
-Readiness still needs decisions. An agent can report that an input exists; it cannot establish that the input meets its condition, and it cannot decide that an activity is ready. The people with authority for the act still decide that the project is ready for equipment order release. Readiness is a question for evidence and judgment, not for whether a file is present.
+An agent can check whether an input meets a stated condition. For example, it can compare the voltage in a submission with the observation in A04. A match would leave capacity and protection unresolved. The people with authority over technical release and expenditure still have to establish readiness for an equipment order.
 
 External requirements and exclusions carry over unchanged. A06's open inquiry still limits the dependent technical choices, and no agent can settle legal applicability by inference.
 
@@ -358,6 +360,48 @@ A plant wants better fault diagnosis. A team proposes new sensors but has not de
 The project basis must establish those intended uses and operating conditions; sensor selection and acceptance then have a common purpose and examination basis.
 
 An agent can propose a complete sensor list in minutes. Without the defined events, the list has no purpose to be examined against, and the speed of the proposal can make that gap easier to miss.
+
+## Alder Creek. What the tool must do
+
+This is the first part of a separate, fictional exercise in developing software with agents. Use it as guided practice. The [series guide](../index.html#follow-one-piece-of-software-from-proposal-to-use) explains how the parts fit together.
+
+A proposal lead writes to the estimating team.
+
+> Yesterday we issued an offer. This morning the engineering rate changed. I want to try an earlier finish, see what it costs us in fee, and still be able to explain exactly what we offered yesterday. Can you give me a tool for that?
+
+The proposal covers front-end engineering design for an engineering, procurement and construction project. Process is the discipline responsible for the suction conditions. These are engineering fees in dollars. For this exercise, a single hourly rate covers all the hours in a plan.
+
+| Plan | Hours | Rate per hour | Process must confirm suction conditions by | Forecast finish |
+| --- | ---: | ---: | --- | --- |
+| Issued offer R0 | 100 | $150 | End of Week 3 | End of Week 6 |
+| Working plan | 100 | $160 | End of Week 3 | End of Week 6 |
+| Earlier finish | 112 | $160 | End of Week 2 | End of Week 5 |
+
+A rate change applies to working plans. Process has made no commitment to Week 2. The lead will consider an alternative up to $18,000. Show alternatives over the limit as well, so the lead can see why they were set aside. The lead alone may authorize issue. The dates above are planning assumptions, supplied with the hours. You have no model for calculating a new finish from hours alone.
+
+### Decide the direction
+
+Ask your agent for two readings of the lead's question about the additional fee. What question does each comparison answer? Decide with the lead which comparisons to show. If you are practising alone, explain your proposal before the instructor plays the lead. Keep the decision with the revision it covers.
+
+Try a second starting point. Suppose an earlier workbook recalculated every column at the current rate. Ask the agent what to recover from the workbook, what to try on a copy and what the lead must settle. Compare the behavior with the request. An earlier design can help you discover a requirement even when you decide to leave that design behind.
+
+### Examine the proposed requirements
+
+Have your agent draft a short product requirements document (PRD) for the tool. Work through issuing, changing a rate and reopening an offer. What must be preserved? What must be recalculated? What must a reader see before relying on the earlier finish? Leave the choice of software open.
+
+Give the complete draft and the lead's words to a reader who did not draft it. Ask the reader to find two different results the draft would allow for the same question. Repair any ambiguity. Have the lead identify the exact revision and the parts accepted for dividing the work, with exclusions and open questions. This is a second decision. The initial agreement to write the PRD could not have settled what the finished text says.
+
+### Divide the work and the product
+
+Use the three decisions in the Library's [software decomposition method](../references.html#the-methods-behind-alder-creek).
+
+1. Agree what the accepted requirements cover, what they exclude, which decisions remain open and how you will recognize a useful result.
+2. Propose deliverables and who answers for them. Separately, show which parts of the product keep the offer, calculate a fee and present a comparison. Which parts does each deliverable change? Which does it only use? Name one place that defines each exchange. If two assignments change the same part, say how the changes will fit together.
+3. Have a reader who did not prepare the proposal audit it against the accepted PRD. Follow one rate change through the whole proposal, including any workbook you intend to retain. Try the changes you propose to existing checks where you can. Resolve the findings and put the revised division to the lead for a decision.
+
+Before the second decision, ask whether you can actually examine each deliverable when it is due. Then follow the fee rule through every route that uses it. If the screen and the export both calculate fees, what would keep them together when the rule changes? If a proposed tool has to preserve an old rate when a sheet recalculates, try that behavior on a small example before relying on it.
+
+Carry the agreed scope of one contribution into [Course 08](08-project-execution.html#alder-creek-set-up-the-work). A sketch is enough for the exercise if the lead can identify the decisions and the reader can follow them.
 
 ## Practice: Repair a weak assignment
 

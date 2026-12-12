@@ -23,7 +23,7 @@ This is the first course in the series, so it introduces the way every course is
 
 Each course teaches established project methods and examines the conditions under which they help. Earlier practice already included tools, automation, divided responsibilities and fallible review. Producing an output has never guaranteed competence or understanding. Agents can further change the relationship between production effort and the attention needed to examine it. An agent can often draft, compare, calculate, and search quickly, and many agents can work at once. It cannot hold an appointment, and the attention of the people who examine and decide does not grow with the number of agents.
 
-In professional practice, agents shift where responsibility falls. An agent can contribute to almost any part of an assignment's information work, and a person can authorize it to act. But responsibility for relying on the result comes back to a person. A junior colleague carries professional duties of their own, even when a supervisor answers for their work; an agent carries none. So as agents do more of the work, more of the accountability for the result rests on the accountable people who direct and accept the work, and it grows with the work agents do.
+If a project engineer asks an agent to prepare an equipment comparison, who answers for using it? The engineer can direct the comparison and examine how the parts fit. A discipline engineer may still need to establish whether a proposed motor is suitable. The appointment and the decision being made tell you who must do which, however many agents contributed.
 
 The series uses an engineering analogy. Euler-Bernoulli beam theory neglects shear deformation, which is right for a slender beam; Timoshenko theory adds shear for a short, thick beam and gives the classical result as the beam becomes slender. This illustrates how a neglected effect can become important. It does not prove that these practices formally reduce to every classical method. Test the proposed arrangement against the actual work; some improvements also help human-only teams. These are claims about how the costs of work are changing, not measurements of productivity.
 
@@ -140,7 +140,7 @@ Agents can act, not only advise. Depending on the system, an agent can edit file
 
 A person can authorize an agent in advance to perform a defined act, such as preparing a draft or updating an index within stated limits. That authorization is useful, and it can save many interruptions. But it does not move responsibility. A01 appoints people, and the agents hold no appointment. When someone relies on the agent's act, the person who authorized it, and the person who accepted the result, answer for it.
 
-A supervisor in a human team already answers for a junior colleague's work, so answering for others is not new. What changes is that the junior also carries professional duties: they must raise concerns, work within their competence, and make truthful statements, whoever supervises them. An agent carries none of these duties. A project engineer who directs five agents answers for five contributions, and no one else carries a professional duty for those contributions. So as agents do more of the work, more of the accountability for the result rests on the accountable people who direct and accept the work, and it grows with the work agents do. This does not assume that agents replace any person on the team; it concerns where the duties for agent contributions fall.
+A junior colleague has professional duties of their own, including the duty to raise concerns. An agent holds no such appointment under A01. Suppose the project engineer asks an agent to obtain a comparison from another agent. The first can coordinate the work and have the second correct it. The project engineer still has to examine the combined result and obtain the electrical engineer's determination where the work needs it. Adding a second agent changes neither engineer's duties.
 
 ### The extended method
 
@@ -149,13 +149,13 @@ Extend the decision map with two steps:
 7. Identify any act delegated to an agent, the person who authorized it, and the limits of that authorization.
 8. Name the person who answers for reliance on the result.
 
-Delegate acts, not reserved decisions. An agent can prepare the impact assessment that the sponsor requested under A05; it cannot decide the proposal, and it cannot give the sponsor's approval by recording it.
+Make each grant precise. An agent can prepare the impact assessment that the sponsor requested under A05; it cannot decide the proposal, and it cannot give the sponsor's approval by recording it.
 
 Size what you delegate to what you can answer for. Each delegated act is one you may have to explain, so the attention of the person who answers limits how much agency is sound. Course 08 develops this as a [design of the working arrangement](08-project-execution.html#lesson-6-engineer-the-arrangement-that-does-the-work).
 
 | Choice | Gain | Cost |
 | --- | --- | --- |
-| Broad authority for an agent to act | Fewer interruptions and faster work | More acts reach reliance unexamined; the authorizing person answers for all of them |
+| Broad authority for an agent to act | Fewer interruptions and faster work | An unclear limit can affect several outputs before anyone examines them |
 | Narrow authority with stopping points | Each consequential act is visible before it takes effect | More decisions reach the person, and each uses their attention |
 | Agent prepares, person performs the act | The act stays with an appointed person | Slower, and the person must still examine what was prepared |
 
@@ -192,7 +192,7 @@ The competence check assumes that the person doing the work can feel where their
 
 ### What changes with agents
 
-Agents' competence is broad but uneven. An agent can be strong in one part of a task and weak in an adjacent part, and it does not reliably recognize where its competence ends. Its return in an area it handles poorly can read as fluently and confidently as its return in an area it handles well. Difficulty no longer signals the gap, because the agent does not slow down.
+Agents' competence is broad but uneven. An agent can be strong in one part of a task and weak in an adjacent part, and it does not reliably recognize where its competence ends. Its return in an area it handles poorly can read as fluently and confidently as its return in an area it handles well. The time an agent takes gives you no dependable indication of where its competence ends.
 
 The agent's breadth can also hide your own gap. With an agent's help, you can produce work that looks competent in a method you could not judge yourself. The classical warning about the brochure and the confident colleague applies with more force: a fluent agent explanation can feel like knowledge.
 
@@ -267,7 +267,7 @@ Then examine that section yourself, decide which concerns to raise, and prepare 
 
 ### The classical method
 
-In a human team, a signature, a checker's initials, or a name on a calculation shows who produced the work and who examined it. The person who signs has done the work or supervised it closely. A colleague can ask the author how a conclusion was reached, and the author can explain it from memory of doing the work.
+In a human team, a signature, a checker's initials, or a name on a calculation shows who produced the work and who examined it. The appointment and the purpose of the signature determine what the person attests to. A colleague can ask the author to explain how a conclusion was reached and to show the work behind it.
 
 ### What it assumes
 
@@ -376,7 +376,7 @@ Then complete three further exercises:
 7. An agent can perform an act in your project's systems. What else must be established before it performs the act, and who answers for reliance on the result?
 8. A supervisor already answers for a junior colleague's work. What is different when the contribution comes from an agent, and what does that mean for where accountability for the result rests?
 9. Why is an agent's fluent, confident return weak evidence that the work lies within its competence?
-10. The classical competence check relies on a signal that agents do not give. What is that signal, and what replaces it when an agent contributes?
+10. The classical competence check relies on a signal that agents may not give. What is that signal, and what replaces it when an agent contributes?
 11. How do you arrange for an agent to raise a concern that it would otherwise pass over?
 
 ## Assessed assignment: Establish your working responsibility

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="render_manual.py; markdown-it-py 4.2.0">
-<meta name="source-sha256" content="9a8ce5250817a55e27d0657f1c1a228024ca8436ec6e2a2168fff6a451e6097c">
-<meta name="source-basis-date" content="2026-11-07">
-<meta name="source-basis-revision" content="8ddef49559769cfb57e7bae649b09afa56d02292">
+<meta name="source-sha256" content="bf6661b2d593d810be55a926ec542a19df77a2cd486f6d08d8324b3d780bb39c">
+<meta name="source-basis-date" content="2026-12-12">
+<meta name="source-basis-revision" content="c48142fe8b32be2100dc142a01ae8b29601aba13">
 <title>Course 07: Defining an Engineering Project · Chirality</title>
 <style>
 :root {
@@ -198,7 +198,7 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
   <div class="masthead-inner"><span class="brand">CHIRALITY</span><span class="masthead-label">Human-agent team courses · offline reading edition</span></div>
 </header>
 <details class="mobile-toc">
-  <summary>Contents · 13 sections</summary>
+  <summary>Contents · 14 sections</summary>
   <nav aria-label="Sections on small screens"><ol class="contents"><li><a href="#prerequisites-and-outcomes">Prerequisites and outcomes</a></li>
 <li><a href="#lesson-1-establish-purpose-before-selecting-the-solution">Lesson 1: Establish purpose before selecting the solution</a></li>
 <li><a href="#lesson-2-assemble-the-project-basis">Lesson 2: Assemble the project basis</a></li>
@@ -208,6 +208,7 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
 <li><a href="#lesson-6-design-the-division-of-work-between-people-and-agents">Lesson 6: Design the division of work between people and agents</a></li>
 <li><a href="#worked-example-define-northbanks-purchase-preparation">Worked example: Define Northbank&#x27;s purchase preparation</a></li>
 <li><a href="#transfer-example-a-data-acquisition-upgrade">Transfer example: A data acquisition upgrade</a></li>
+<li><a href="#alder-creek-what-the-tool-must-do">Alder Creek. What the tool must do</a></li>
 <li><a href="#practice-repair-a-weak-assignment">Practice: Repair a weak assignment</a></li>
 <li><a href="#knowledge-check">Knowledge check</a></li>
 <li><a href="#assessed-assignment-prepare-a-coherent-project-definition">Assessed assignment: Prepare a coherent project definition</a></li>
@@ -226,6 +227,7 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
 <li><a href="#lesson-6-design-the-division-of-work-between-people-and-agents">Lesson 6: Design the division of work between people and agents</a></li>
 <li><a href="#worked-example-define-northbanks-purchase-preparation">Worked example: Define Northbank&#x27;s purchase preparation</a></li>
 <li><a href="#transfer-example-a-data-acquisition-upgrade">Transfer example: A data acquisition upgrade</a></li>
+<li><a href="#alder-creek-what-the-tool-must-do">Alder Creek. What the tool must do</a></li>
 <li><a href="#practice-repair-a-weak-assignment">Practice: Repair a weak assignment</a></li>
 <li><a href="#knowledge-check">Knowledge check</a></li>
 <li><a href="#assessed-assignment-prepare-a-coherent-project-definition">Assessed assignment: Prepare a coherent project definition</a></li>
@@ -247,7 +249,7 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
 <h2 id="prerequisites-and-outcomes">Prerequisites and outcomes</h2>
 <p>Complete Courses 01 to 06 and bring your source index, interpretation, decision memorandum, and meeting record.</p>
 <h3 id="how-this-course-is-built">How this course is built</h3>
-<p>The series index explains <a href="../index.html#how-the-series-is-built">how the series is built</a>. In this course the shifted constraint is the size of a contribution: both production capacity and the capacity to examine and integrate constrain it, and agents can change their relative costs, as Lesson 4 explains. Agents also read the basis they are given literally, so Lesson 2 assembles it for them, and Lesson 6 treats the division of work between people and agents as a design problem.</p>
+<p>The series index explains <a href="../index.html#how-the-series-is-built">how the series is built</a>. In this course the shifted constraint is the size of a contribution: both production capacity and the capacity to examine and integrate constrain it, and agents can change their relative costs, as Lesson 4 explains. Lesson 2 examines which basis reaches the agents, and Lesson 6 treats the division of work between people and agents as a design problem.</p>
 <h3 id="the-teaching-arrangement">The teaching arrangement</h3>
 <p>Use the case's <a href="../case-study.html#working-with-agents-in-the-case">arrangement for working with agents</a>; in this course, any description of what an agent might produce or which work agents might do in the case is a teaching assumption, and so is any examiner availability you assume.</p>
 <h3 id="outcomes">Outcomes</h3>
@@ -334,9 +336,9 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
 <h3 id="what-it-assumes-1">What it assumes</h3>
 <p>The classical method assumes that the people who use the basis can tell which records govern. A07 shows how a shared folder can mislead: it holds A02 Rev 0 and Rev 1 under similar filenames, the library index omits the electrical survey, and a design note cites the legacy schedule without its source note. An experienced team member can resolve such problems through knowledge of the project and by asking a colleague.</p>
 <h3 id="what-changes-with-agents-1">What changes with agents</h3>
-<p>Agents read the basis they are given, quickly and literally, and they do not ask a colleague. An agent given the shared folder may use A02 Rev 0's 15 litres per second as readily as Rev 1's 18, or the 480 V that A03 lists. An agent given A05 without its status may treat 22 litres per second as the requirement. Every output the agent produces then carries that basis, and it can produce many outputs quickly.</p>
+<p>An agent given the shared folder may use A02 Rev 0's 15 litres per second as readily as Rev 1's 18, or the 480 V that A03 lists. An agent given A05 without its status may treat 22 litres per second as the requirement. Several agents can then make the same mistake in separate contributions.</p>
 <p>So the basis must be assembled so that agents read the identified basis, with revisions and status, and proposals such as A05 stay proposals. The classical instruction to explain whether a newer record supplements, replaces, or proposes to change the basis becomes an instruction you give the agents explicitly.</p>
-<p>Agents can also help check the assembled basis. They can cross-read it for incompatible assumptions, unclear terms, and missing boundaries faster than a person reading it whole. They cannot decide how a conflict is resolved, and a clean cross-reading does not establish that the basis expresses the intended result.</p>
+<p>Agents can compare sections, follow references and take a proposed activity through the assembled basis. Give them room to resolve ordinary drafting inconsistencies. Refer a conflict that would change the intended result or a reserved decision to the person with the authority to settle it.</p>
 <h3 id="the-extended-method-1">The extended method</h3>
 <p>Give agents a basis index: each governing source with its identity, revision, status, and relationship to the basis, such as governs, supplements, proposes a change, or archived reference. Exclude superseded records, or label them as superseded. Check each agent output for the basis it actually used.</p>
 <p>Use agents to cross-read the assembled basis, then read their findings yourself, and resolve each conflict at its subject with the applicable authority.</p>
@@ -442,12 +444,13 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
 <h3 id="what-it-assumes-3">What it assumes</h3>
 <p>The classical method assumes that the division of work follows what one person or team can carry. The producer's capacity sets the size of a contribution, and the producer's understanding holds its interior together. The cost of coordination lies mainly in communication between the people on either side of a boundary.</p>
 <h3 id="what-changes-with-agents-3">What changes with agents</h3>
-<p>With agents, production capacity stops setting the size of a contribution, because an agent can draft a large contribution quickly. The division then follows what a person can examine and integrate. A contribution that no competent person can examine in the time available does not make a usable boundary, however quickly an agent can produce it.</p>
+<p>An agent may be able to draft more than the intended examiner can check. Other work still needs specialist investigations, supplier input or time on site. Size each contribution so that the producer can complete it and someone can examine it in the conditions available.</p>
 <p>Accountability does not move to agents. Each obligation still needs one accountable home, and that home is a person or organization with an assigned responsibility. An agent holds no appointment under A01, so it cannot be an accountable home or a reviewer under A01. Discipline engineers keep responsibility for their technical contributions, including the parts that agents draft.</p>
 <p>Agent assignments create boundaries of their own. Each assignment boundary is an interface at which context passes through a brief and can be lost. An agent assignment that spans mechanical and electrical work can produce a coherent draft but blur the line between two discipline responsibilities, so both engineers must examine it.</p>
 <h3 id="the-extended-method-3">The extended method</h3>
 <p>For each deliverable, state the same five items, and add which parts agents produce and who examines each part. Size each agent assignment to what its examiner can check.</p>
 <p>Read the division in both directions for agent work too. Each agent assignment traces to a deliverable with an accountable home, and each agent-produced part of a deliverable has an examiner.</p>
+<p>Try one more reading. Start with the changeover that operations needs to define. Which parts of the installation have to act together? Now name the contributions that will define, supply and examine that behavior. A controls description can cover both pumps, while one pump can be the subject of work by several disciplines. Check that the whole function has an examination and someone responsible for bringing it together.</p>
 <p>Each boundary for agent assignments gains something and costs something:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table 4; scroll horizontally if needed">
 <table>
@@ -498,7 +501,7 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
 <p>The classical method assumes that dependent work moves at the pace of the people producing it. An assumed value spreads slowly through documents, so people have time to notice it before it becomes a requirement. Bounded studies on assumed values cost effort, so a team runs only those it needs.</p>
 <h3 id="what-changes-with-agents-4">What changes with agents</h3>
 <p>Cheap exploration lets a team run more bounded studies on assumed values while open matters stay open. But an assumed value can now spread through many documents quickly, so the rule that an assumed value cannot silently become a procurement requirement needs active checking.</p>
-<p>Readiness still needs decisions. An agent can report that an input exists; it cannot establish that the input meets its condition, and it cannot decide that an activity is ready. The people with authority for the act still decide that the project is ready for equipment order release. Readiness is a question for evidence and judgment, not for whether a file is present.</p>
+<p>An agent can check whether an input meets a stated condition. For example, it can compare the voltage in a submission with the observation in A04. A match would leave capacity and protection unresolved. The people with authority over technical release and expenditure still have to establish readiness for an equipment order.</p>
 <p>External requirements and exclusions carry over unchanged. A06's open inquiry still limits the dependent technical choices, and no agent can settle legal applicability by inference.</p>
 <h3 id="the-extended-method-4">The extended method</h3>
 <p>Give each open matter a person as its owner. In every brief that touches the matter, state that the input is open, give any authorized interim assumption with its limits, and tell the agent not to fill it. Check agent outputs for assumed values that appear as requirements or design values.</p>
@@ -587,6 +590,65 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
 <p>A plant wants better fault diagnosis. A team proposes new sensors but has not defined the events operators need to recognize.</p>
 <p>The project basis must establish those intended uses and operating conditions; sensor selection and acceptance then have a common purpose and examination basis.</p>
 <p>An agent can propose a complete sensor list in minutes. Without the defined events, the list has no purpose to be examined against, and the speed of the proposal can make that gap easier to miss.</p>
+<h2 id="alder-creek-what-the-tool-must-do">Alder Creek. What the tool must do</h2>
+<p>This is the first part of a separate, fictional exercise in developing software with agents. Use it as guided practice. The <a href="../index.html#follow-one-piece-of-software-from-proposal-to-use">series guide</a> explains how the parts fit together.</p>
+<p>A proposal lead writes to the estimating team.</p>
+<blockquote>
+<p>Yesterday we issued an offer. This morning the engineering rate changed. I want to try an earlier finish, see what it costs us in fee, and still be able to explain exactly what we offered yesterday. Can you give me a tool for that?</p>
+</blockquote>
+<p>The proposal covers front-end engineering design for an engineering, procurement and construction project. Process is the discipline responsible for the suction conditions. These are engineering fees in dollars. For this exercise, a single hourly rate covers all the hours in a plan.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Table 6; scroll horizontally if needed">
+<table>
+<thead>
+<tr>
+<th>Plan</th>
+<th style="text-align:right">Hours</th>
+<th style="text-align:right">Rate per hour</th>
+<th>Process must confirm suction conditions by</th>
+<th>Forecast finish</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Issued offer R0</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">$150</td>
+<td>End of Week 3</td>
+<td>End of Week 6</td>
+</tr>
+<tr>
+<td>Working plan</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">$160</td>
+<td>End of Week 3</td>
+<td>End of Week 6</td>
+</tr>
+<tr>
+<td>Earlier finish</td>
+<td style="text-align:right">112</td>
+<td style="text-align:right">$160</td>
+<td>End of Week 2</td>
+<td>End of Week 5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A rate change applies to working plans. Process has made no commitment to Week 2. The lead will consider an alternative up to $18,000. Show alternatives over the limit as well, so the lead can see why they were set aside. The lead alone may authorize issue. The dates above are planning assumptions, supplied with the hours. You have no model for calculating a new finish from hours alone.</p>
+<h3 id="decide-the-direction">Decide the direction</h3>
+<p>Ask your agent for two readings of the lead's question about the additional fee. What question does each comparison answer? Decide with the lead which comparisons to show. If you are practising alone, explain your proposal before the instructor plays the lead. Keep the decision with the revision it covers.</p>
+<p>Try a second starting point. Suppose an earlier workbook recalculated every column at the current rate. Ask the agent what to recover from the workbook, what to try on a copy and what the lead must settle. Compare the behavior with the request. An earlier design can help you discover a requirement even when you decide to leave that design behind.</p>
+<h3 id="examine-the-proposed-requirements">Examine the proposed requirements</h3>
+<p>Have your agent draft a short product requirements document (PRD) for the tool. Work through issuing, changing a rate and reopening an offer. What must be preserved? What must be recalculated? What must a reader see before relying on the earlier finish? Leave the choice of software open.</p>
+<p>Give the complete draft and the lead's words to a reader who did not draft it. Ask the reader to find two different results the draft would allow for the same question. Repair any ambiguity. Have the lead identify the exact revision and the parts accepted for dividing the work, with exclusions and open questions. This is a second decision. The initial agreement to write the PRD could not have settled what the finished text says.</p>
+<h3 id="divide-the-work-and-the-product">Divide the work and the product</h3>
+<p>Use the three decisions in the Library's <a href="../references.html#the-methods-behind-alder-creek">software decomposition method</a>.</p>
+<ol>
+<li>Agree what the accepted requirements cover, what they exclude, which decisions remain open and how you will recognize a useful result.</li>
+<li>Propose deliverables and who answers for them. Separately, show which parts of the product keep the offer, calculate a fee and present a comparison. Which parts does each deliverable change? Which does it only use? Name one place that defines each exchange. If two assignments change the same part, say how the changes will fit together.</li>
+<li>Have a reader who did not prepare the proposal audit it against the accepted PRD. Follow one rate change through the whole proposal, including any workbook you intend to retain. Try the changes you propose to existing checks where you can. Resolve the findings and put the revised division to the lead for a decision.</li>
+</ol>
+<p>Before the second decision, ask whether you can actually examine each deliverable when it is due. Then follow the fee rule through every route that uses it. If the screen and the export both calculate fees, what would keep them together when the rule changes? If a proposed tool has to preserve an old rate when a sheet recalculates, try that behavior on a small example before relying on it.</p>
+<p>Carry the agreed scope of one contribution into <a href="08-project-execution.html#alder-creek-set-up-the-work">Course 08</a>. A sketch is enough for the exercise if the lead can identify the decisions and the reader can follow them.</p>
 <h2 id="practice-repair-a-weak-assignment">Practice: Repair a weak assignment</h2>
 <p>Treat this sentence as an exercise draft:</p>
 <blockquote>
@@ -642,9 +704,9 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
   </div>
   <footer class="document-footer">
   <dl class="document-meta">
-    <div><dt>Source basis dated</dt><dd>7 November 2026</dd></div>
-    <div><dt>Repository basis</dt><dd><code>8ddef49559769cfb57e7bae649b09afa56d02292</code></dd></div>
-    <div class="fingerprint"><dt>Markdown source · SHA-256</dt><dd><a href="07-project-definition.md">07-project-definition.md</a><br><code>9a8ce5250817a55e27d0657f1c1a228024ca8436ec6e2a2168fff6a451e6097c</code></dd></div>
+    <div><dt>Source basis dated</dt><dd>12 December 2026</dd></div>
+    <div><dt>Repository basis</dt><dd><code>c48142fe8b32be2100dc142a01ae8b29601aba13</code></dd></div>
+    <div class="fingerprint"><dt>Markdown source · SHA-256</dt><dd><a href="07-project-definition.md">07-project-definition.md</a><br><code>bf6661b2d593d810be55a926ec542a19df77a2cd486f6d08d8324b3d780bb39c</code></dd></div>
   </dl>
     <p>Complete rendering of the linked Markdown source. Document content and source links are preserved. This file needs no network connection to read.</p>
     <p>Generated with markdown-it-py 4.2.0. The source basis above identifies this edition; consult current project records before acting.</p>

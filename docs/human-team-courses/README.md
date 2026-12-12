@@ -11,7 +11,7 @@ This series has twelve courses in project management and project engineering for
 
 Use the courses to prepare, carry out, examine, and coordinate professional work. Develop your discipline's technical knowledge alongside them.
 
-The courses are written for you, the person learning project practice. The [publication index](../alignment-manual/README.md) presents the reflective book for people and agents and retains the historical Project Management Manual v9 source. The courses' existing v9 references keep that basis. For work with an agent, select the applicable [roles and methods](../../workflows/README.md) under your project's instructions, and supply the actual problem and circumstances; sharing a book alone does not establish shared understanding.
+You are the learner. An agent can use the [teaching guide](instructor-guide.html) to teach you from your own questions and the work you produce. [Chirality in Practice](../alignment-manual/README.md#chirality-in-practice) explores why the methods take the forms they do. Where a course cites the Project Management Manual, the reference is to the retained Edition 9. For work on a project, select the relevant [roles and methods](../../workflows/README.md) under that project's instructions.
 
 Bring what you learn here into that work. Examine what the agent contributes, talk through the interpretations that matter, make the decisions that are yours, and have the agent carry the agreed work forward. You and your agent develop a shared way of working by producing, examining, and improving the result. When experience raises a question you need to understand, return to the lessons and the manuals.
 
@@ -63,6 +63,14 @@ Courses 01 to 04 establish professional and information foundations. Courses 05 
 
 The learning order is not a fixed sequence for running a project. Real projects develop their basis, plans, design, and assurance together.
 
+## Follow one piece of software from proposal to use
+
+In [Course 07](courses/07-project-definition.html#alder-creek-what-the-tool-must-do) a proposal lead asks for a small tool. The estimating rate has changed. The lead needs to price two ways of doing the work and still be able to explain yesterday's offer. What should happen when someone opens it tomorrow?
+
+The optional Alder Creek exercise continues through [setup](courses/08-project-execution.html#alder-creek-set-up-the-work), [integration](courses/09-technical-integration.html#alder-creek-where-the-figures-come-from), [assurance](courses/10-assurance-handover.html#alder-creek-try-to-pass-with-a-wrong-result), [improvement](courses/11-complex-projects.html#alder-creek-what-caused-the-discrepancy) and [a final change](courses/12-project-practicum.html#alder-creek-a-change-before-issue). Work with your agent on the same proposal throughout. You can use a sheet of paper or a spreadsheet to try the design. No programming knowledge is assumed.
+
+Alder Creek is a separate, invented engineering fee exercise. It supplies no Northbank records or decisions. You can take any part as practice with your instructor, outside the timed Northbank work. The assessments use Northbank throughout.
+
 ## Work with agents
 
 You work with real agents in the practice and assessed assignments. Use an agent system that your organization or instructor permits, and keep confidential information out of systems that are not approved for it.
@@ -111,6 +119,6 @@ The series provides training materials. It does not grant professional authority
 
 ## Sources and references
 
-[References](references.html) explains the role of each source and suggests further reading. This series adapts the project principles of the Chirality manuals for people who work with agents. The manuals keep their own editions; this series does not change their text or the repository's instructions.
+[References](references.html) explains the role of each source and suggests further reading. The series draws on the Library's working methods and the reasoning in its publications. Your instructor can use a passage from the book to question a choice you made and then return to your work to see what difference it makes.
 
 The instructor guides include answer guidance. Keep them separate from a learner's assessment when necessary.

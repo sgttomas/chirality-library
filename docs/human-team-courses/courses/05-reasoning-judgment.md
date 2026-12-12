@@ -315,6 +315,14 @@ Each arrangement for challenge gains something and costs something:
 | An agent given only the decision question and sources | A less anchored answer to compare with yours | More to reconcile; may not address your actual argument |
 | A competent person | Different preparation and competence; more likely to hold a finding under pushback | Uses scarce attention, so reserve it for the claims that matter most |
 
+### Put the proposed check in doubt
+
+Suppose an agent proposes a rule for technical review. “Accept the supplier's motor if its voltage matches the survey.” Give a second reader A04 and the proposed rule. Ask for an example that would satisfy the rule and still leave the decision unsupported. Let the reader try before you offer your own example.
+
+Now suppose the offered voltage did match but no one had examined spare capacity. The comparison would give the right answer to the voltage question. The error is in what the rule would let someone conclude from it. A sound repair keeps the comparison, limits its conclusion and identifies the remaining determinations and who makes them. This hypothetical offer changes no fact in B01.
+
+For one of your own proposed checks, ask a working agent to try the same challenge. If the return is only “the wording could be clearer,” ask what wrong result it would allow and which condition that result would miss. If the check holds, explain why you kept it.
+
 ## Worked example: Northbank supplier decision
 
 The earlier source and requirements work now supports a recommendation: what response to the supplier can the available evidence justify?
