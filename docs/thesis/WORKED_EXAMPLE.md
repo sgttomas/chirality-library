@@ -142,7 +142,9 @@ The lead may use the calculation for this proposal after appropriate
 examination. To make the facility available to other teams, the firm
 would also have to decide where the rates come from, who can change them,
 which comparison its reports promise and who will maintain the operation.
-The working example has supplied a substantial part of a software brief.
+The firm could commission a software team to adapt the tool for wider
+use and maintain it as its practice changes. The working example has
+already supplied a substantial part of the brief.
 It has also identified a question the brief would have missed if the
 agent had simply reproduced the first screen.
 

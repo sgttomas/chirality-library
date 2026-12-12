@@ -389,10 +389,11 @@ a new case it must handle and a case in which the available information
 is insufficient. The [pricing example](WORKED_EXAMPLE.md#developing-the-comparison-while-using-it)
 shows how the practitioner can supply all three.
 
-There are corresponding decisions. The team can permit a trial on a
-copy, adopt the resulting tool for a stated range of projects, and
-authorise issue of a particular result. Each decision concerns a
-different subject. A useful prototype may be discarded at the end of
+Authority to try a method on a working copy may already fall within the
+estimator's assignment. The firm decides whether to adopt the tool for
+a range of projects. In the example the proposal lead alone can
+authorise issue of the offer. Each decision concerns a different
+subject. A useful prototype may be discarded at the end of
 the inquiry. Where the practice is worth retaining, the same example
 can inform the requirements and the work of supporting it (§7.6.1).
 
