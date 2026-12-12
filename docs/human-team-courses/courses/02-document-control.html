@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="render_manual.py; markdown-it-py 4.2.0">
-<meta name="source-sha256" content="9410d03a5b357d7793770901f017382bd0e6bdc230b0cb105660cc8b35c95a09">
-<meta name="source-basis-date" content="2026-11-07">
-<meta name="source-basis-revision" content="8ddef49559769cfb57e7bae649b09afa56d02292">
+<meta name="source-sha256" content="88be0b2b6d14bccac4153f5efe9bae607ada9cfb73b323c797eb3a6d26ee6395">
+<meta name="source-basis-date" content="2026-12-12">
+<meta name="source-basis-revision" content="c48142fe8b32be2100dc142a01ae8b29601aba13">
 <title>Course 02: Document and Configuration Control · Chirality</title>
 <style>
 :root {
@@ -336,7 +336,7 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
 <h3 id="what-it-assumes-1">What it assumes</h3>
 <p>The classical method assumes that the people who receive an issue read its status and purpose, and that a person who uses the wrong revision does so in one piece of work at a time. Someone usually notices before the error has travelled far.</p>
 <h3 id="what-changes-with-agents-1">What changes with agents</h3>
-<p>An agent reads status only if the status is in the material it receives and the brief makes it matter. Without that, it can treat the newest-looking file as current, or a proposal as basis.</p>
+<p>An agent can retrieve the newest file and miss the restriction in the issue record. Even a brief that names the correct status leaves a question for the controller. Which version did the agent actually use?</p>
 <p>A superseded or draft revision used by an agent can spread faster. One designer who opened A02 Rev 0 affects the work that designer touched. An agent briefed with Rev 0 can carry 15 litres per second into every draft, calculation, and list it prepares, and other agents may then read those outputs as inputs.</p>
 <p>So the brief becomes an issue. Every agent assignment receives information for a purpose, which is exactly what the issue check governs.</p>
 <h3 id="the-extended-method-1">The extended method</h3>
@@ -391,7 +391,7 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
 <p>The classical method assumes that records are costly to make, so a small project keeps few of them and each one has a reason. It also assumes that whoever writes a configuration record has some knowledge of the product it describes.</p>
 <h3 id="what-changes-with-agents-3">What changes with agents</h3>
 <p>Agents can produce configuration records cheaply and in volume. They can also produce a plausible configuration description from what they have: given the Northbank brochure, an agent can write an equipment list with a motor, a curve, and materials that reads like a selection. The classical rule that the brochure cannot fill the gap becomes more important, because the filled gap now looks like a record.</p>
-<p>Agents work on records, not on the product. Step 3 identifies the actual configuration from suitable observations, and those observations still come from people and instruments on site. An agent can compare the records with observations that someone supplies, but it cannot supply the observation.</p>
+<p>In the Northbank exercise, an agent can compare a drawing with a supplied field observation. It has no independent view of the installed equipment. On a software project the same agent might be able to run the product. In either setting, ask what it actually observed, on which version or configuration, and how that bears on the claim.</p>
 <p>The classical rule about detail now does more work. Each record an agent adds has to be read, examined, and kept current by someone, and a stale record is one that a later agent may read as current.</p>
 <h3 id="the-extended-method-3">The extended method</h3>
 <p>Keep a record only when a concrete consumer needs it to decide, act, examine, or recover, or when an acceptance requirement calls for it. Prefer a link or a query to another maintained copy. Brief agents to mark any configuration entry that lacks a selection or an observation behind it, instead of filling it.</p>
@@ -429,7 +429,7 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
 <p><strong>Control what agents read.</strong> Give each agent the identified records with revision and status, and the unresolved conditions that affect its work. Where an agent has broader access, state which revisions govern and which items are drafts, proposals, or archived references, such as A02 Rev 0, A05 Rev 0, and A03 Rev 0.</p>
 <p><strong>Control what agents write.</strong> Agent outputs are working material until someone examines them. Keep them apart from the controlled set, identify them as agent work with the basis they used, and admit them to the controlled set only through the issue check. Arrange for agents to create revisions, not overwrite controlled items.</p>
 <p><strong>Check the basis each output used.</strong> Ask each return to list its sources by identity and revision, and compare that list with the brief. An output built on the wrong revision can be well formed and wrong throughout.</p>
-<p><strong>Practise restraint.</strong> Agents make records cheap, but the attention of the people who read them is not. Ask of each record: who will use it, and for what question? Remove or link any record without an answer.</p>
+<p><strong>Practise restraint.</strong> Agents make records cheap, but the attention of the people who read them is not. Ask of each record: who will use it, and for what question? Where retention requirements permit, replace unnecessary copies with references.</p>
 <p><strong>Design against the known failure modes:</strong></p>
 <ul>
 <li>A superseded or draft revision used as current, and its values carried into many outputs.</li>
@@ -497,8 +497,12 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
 <p>The revision number alone does not authorize manufacture to Rev 3, so the technician checks the purpose it was issued for and its approval. If a physical part already follows Rev 3, the team examines that discrepancy before describing the part as conforming.</p>
 <p>Preserve the draft and the identity of the manufactured part. The technical owner determines the consequence, and document control supports that determination through reliable records.</p>
 <p>An agent preparing machining instructions from the drawing folder meets the same choice as the technician. If its brief names D17 Rev 2 as issued for manufacture, it can work from the right revision; if it does not, it may take Rev 3 because it is newer.</p>
+<h3 id="what-did-the-decision-cover">What did the decision cover?</h3>
+<p>Continue the drawing example. Suppose the reviewer accepted D17 Rev 3 for a clearance study, subject to one dimension remaining open. An agent corrects a spelling error in the working copy and fills the dimension from an earlier drawing. Both edits appear in a single change.</p>
+<p>Ask the agent to show those edits against the exact copy the reviewer saw. Which edit changes what the workshop might rely on? What still governs manufacture? Check the decision, its conditions and the actual copy the workshop holds.</p>
+<p>On a software project, Git can keep the examined revision and the pull request can carry the decision in the person's own words. Compare the files put into use with the ones the decision covered. A revision identifier lets you retrieve a document. The record of the decision tells you what you may do with it.</p>
 <h2 id="practice-recover-a-controlled-working-basis">Practice: Recover a controlled working basis</h2>
-<p>Use A02 to A07 and Portfolio 01. The supplied condition is the folder discrepancy reported in A07, and no additional approval or technical result is available.</p>
+<p>Use A01 to A07 and Portfolio 01. The supplied condition is the folder discrepancy reported in A07, and no additional approval or technical result is available.</p>
 <p>First prepare source-control entries for A01, A06, and A07 yourself, without an agent: identity, revision, status, permitted use, and limits. The worked example does not cover these records, so the entries are your own baseline for judging what an agent's list should contain. Work with an agent for the outputs that follow.</p>
 <p>Supply these outputs:</p>
 <ol>
@@ -592,9 +596,9 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
   </div>
   <footer class="document-footer">
   <dl class="document-meta">
-    <div><dt>Source basis dated</dt><dd>7 November 2026</dd></div>
-    <div><dt>Repository basis</dt><dd><code>8ddef49559769cfb57e7bae649b09afa56d02292</code></dd></div>
-    <div class="fingerprint"><dt>Markdown source · SHA-256</dt><dd><a href="02-document-control.md">02-document-control.md</a><br><code>9410d03a5b357d7793770901f017382bd0e6bdc230b0cb105660cc8b35c95a09</code></dd></div>
+    <div><dt>Source basis dated</dt><dd>12 December 2026</dd></div>
+    <div><dt>Repository basis</dt><dd><code>c48142fe8b32be2100dc142a01ae8b29601aba13</code></dd></div>
+    <div class="fingerprint"><dt>Markdown source · SHA-256</dt><dd><a href="02-document-control.md">02-document-control.md</a><br><code>88be0b2b6d14bccac4153f5efe9bae607ada9cfb73b323c797eb3a6d26ee6395</code></dd></div>
   </dl>
     <p>Complete rendering of the linked Markdown source. Document content and source links are preserved. This file needs no network connection to read.</p>
     <p>Generated with markdown-it-py 4.2.0. The source basis above identifies this edition; consult current project records before acting.</p>

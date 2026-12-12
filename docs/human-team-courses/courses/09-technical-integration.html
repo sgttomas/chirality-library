@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="render_manual.py; markdown-it-py 4.2.0">
-<meta name="source-sha256" content="36dc41cfeb6e98792a53fb8b570c8ae6d438ee78227b05cd8afc68015e1606c9">
-<meta name="source-basis-date" content="2026-11-07">
-<meta name="source-basis-revision" content="8ddef49559769cfb57e7bae649b09afa56d02292">
+<meta name="source-sha256" content="0b14280ab47a9aa3be5a422204ddd78e794163f10177812b194cdff8d651d64a">
+<meta name="source-basis-date" content="2026-12-12">
+<meta name="source-basis-revision" content="c48142fe8b32be2100dc142a01ae8b29601aba13">
 <title>Course 09: Project Engineering and Technical Integration · Chirality</title>
 <style>
 :root {
@@ -198,7 +198,7 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
   <div class="masthead-inner"><span class="brand">CHIRALITY</span><span class="masthead-label">Human-agent team courses · offline reading edition</span></div>
 </header>
 <details class="mobile-toc">
-  <summary>Contents · 12 sections</summary>
+  <summary>Contents · 13 sections</summary>
   <nav aria-label="Sections on small screens"><ol class="contents"><li><a href="#purpose-and-preparation">Purpose and preparation</a></li>
 <li><a href="#lesson-1-establish-the-technical-basis">Lesson 1: Establish the technical basis</a></li>
 <li><a href="#lesson-2-allocate-ownership-across-interfaces">Lesson 2: Allocate ownership across interfaces</a></li>
@@ -207,6 +207,7 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
 <li><a href="#lesson-5-examine-integration-and-repair-connected-work">Lesson 5: Examine integration and repair connected work</a></li>
 <li><a href="#worked-northbank-example">Worked Northbank example</a></li>
 <li><a href="#transfer-example-equipment-room-renovation">Transfer example: equipment-room renovation</a></li>
+<li><a href="#alder-creek-where-the-figures-come-from">Alder Creek. Where the figures come from</a></li>
 <li><a href="#practice">Practice</a></li>
 <li><a href="#knowledge-check">Knowledge check</a></li>
 <li><a href="#assessed-assignment">Assessed assignment</a></li>
@@ -224,6 +225,7 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
 <li><a href="#lesson-5-examine-integration-and-repair-connected-work">Lesson 5: Examine integration and repair connected work</a></li>
 <li><a href="#worked-northbank-example">Worked Northbank example</a></li>
 <li><a href="#transfer-example-equipment-room-renovation">Transfer example: equipment-room renovation</a></li>
+<li><a href="#alder-creek-where-the-figures-come-from">Alder Creek. Where the figures come from</a></li>
 <li><a href="#practice">Practice</a></li>
 <li><a href="#knowledge-check">Knowledge check</a></li>
 <li><a href="#assessed-assignment">Assessed assignment</a></li>
@@ -282,7 +284,7 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
 <p>The 'What it assumes' passages in this course describe working arrangements for comparison. They are not universal facts about human practice; examine whether they hold in the task at hand.</p>
 <p>The classical method assumes that the people who use a basis value have read, or can ask about, its source, so the value's limits travel with it in their understanding. It also assumes that tracing every value to its source and standing is laborious, so projects check provenance when something looks wrong rather than routinely. Northbank shows that the assumption already fails at times: A07 records a design note that cites the legacy schedule without its source note.</p>
 <h3 id="what-changes-with-agents">What changes with agents</h3>
-<p><strong>Agents use what they are given, as they are given it.</strong> An agent that receives 600 V in a table, without A04's statement that it does not establish spare capacity, protection coordination, or equipment compatibility, can treat the value as settling more than it does. An agent can only use the records it can reach: A07's library index lists the brochure but omits the electrical survey, so an agent that works from that index may not find A04 at all.</p>
+<p><strong>An extracted figure can lose the conditions on its use.</strong> An agent that receives 600 V in a table, without A04's statement that it does not establish spare capacity, protection coordination, or equipment compatibility, can treat the value as settling more than it does. An agent can only use the records it can reach: A07's library index lists the brochure but omits the electrical survey, so an agent that works from that index may not find A04 at all.</p>
 <p><strong>Agents can fill gaps with plausible values.</strong> Asked to proceed with a selection while A02's suction conditions, pressure, and water properties are unresolved, an agent may supply typical values from general knowledge. That is the classical error of copying an attractive value from an unrelated project, made quickly and presented with the same confidence as a sourced value.</p>
 <p><strong>Provenance tracing becomes cheap.</strong> An agent can trace each value in a document to its source and record that source's standing and limits, and it can repeat the trace at every issue. For example, it can trace B01's 480 V to A03, and A03's 480 V to an earlier planning estimate with no field survey reference. A team can therefore check provenance routinely, not only when a value looks wrong. The trace reports where a value came from; whether the source is adequate for the decision remains a judgment for the responsible engineer.</p>
 <p>What does not change: agents cannot resolve an open input. The suction conditions, required pressure, water properties, and operating cases that A02 lists still need investigation and the owners who establish them.</p>
@@ -476,7 +478,7 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
 <p>Use agents for frequent consistency tracing, and use the integrated review by people for what consistency cannot establish: whether the shared basis matches the sources and the site, whether the coupled decisions are sound, and whether the connected behavior, such as standby changeover, is defined and examined across the operating cases.</p>
 <p>Make every agent output identify the basis revision it used. When a change is decided, issue it as one identified revision, have agents propagate it, and check each affected output against that revision. Sending the instruction does not show that each output adopted it, as Course 08 Lesson 4 noted.</p>
 <p>Where agents drafted contributions on both sides of an interface, give the integration check a different basis from the production: brief the checking agent from the source records rather than the production brief, or have a discipline engineer examine the shared basis directly. Where the consequence warrants it, the examiner is a competent person.</p>
-<p>Treat the integration cross-checks as a monitoring system. Like an alarm system, it needs a stated purpose, a sensitivity set by consequence, and a person who acts on each alarm. Findings that arrive faster than owners can examine them become a queue, which Course 08 called verification debt, and the important finding can be lost in it.</p>
+<p>A useful cross-check identifies the consequence and who can respond. If two reports name the same missing determination, one repair at the source may answer both. Ask the integration owner to show the result in each affected use. A queue of unchecked findings can hide the one that would change the decision.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table 4; scroll horizontally if needed">
 <table>
 <thead>
@@ -504,7 +506,7 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
 </tr>
 <tr>
 <td>Agents propagate decided changes</td>
-<td>Fast, complete adoption of a decision</td>
+<td>Related drafts can be updated together</td>
 <td>A proposal or an error propagates just as fast unless the basis is identified first</td>
 </tr>
 </tbody>
@@ -610,6 +612,12 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
 <p>Assign those interfaces before purchase and construction. Examine the combined operating conditions, and trace a changed unit through every affected contribution.</p>
 <p>The specific calculations require competent discipline work, while project engineering makes their relationships and examination visible.</p>
 <p>Agents can cross-check the unit's data against the electrical, structural, and controls contributions each time one changes. The owners of those interfaces, the facility staff who will operate and maintain the room, and the judgment whether the combination works stay where they were.</p>
+<h2 id="alder-creek-where-the-figures-come-from">Alder Creek. Where the figures come from</h2>
+<p>Use the <a href="07-project-definition.html#alder-creek-what-the-tool-must-do">three plans</a> from Course 07. Suppose the lead wants both comparisons. In this exercise the draft screen says “Earlier finish adds $1,920.” The exported proposal says “Earlier finish adds $2,920.” Both show a finish at the end of Week 5.</p>
+<p>Reconstruct the two amounts yourself. Give your agent the source table and the question the lead wants answered. Ask it to work out each comparison independently of the two captions. Examine the inputs it chose. Could both numbers be arithmetically correct? Could either caption go to the client as written?</p>
+<p>Trace one figure from its inputs to the lead's screen and the proposal. Identify the part that decides which plans to compare, the one that calculates the amounts and the places that only present them. The same part can have more than one responsibility. Which fact about the comparison must each recipient receive, even if the calculation changes later?</p>
+<p>Now suppose that one contributor is changing the calculation while another adds the export. Both need to change the way a result identifies the two plans. Decide what they must settle together, what either can test on an example and who examines the assembled result. Check the actual export as well as the screen. A plan for how they should agree is only a starting point.</p>
+<p>Ask the lead what the earlier finish requires of Process. If neither output supports an answer, trace the missing condition back to the contribution that should supply it. Repair the exchange and examine every use that depends on it. Take one claim about the corrected result to <a href="10-assurance-handover.html#alder-creek-try-to-pass-with-a-wrong-result">Course 10</a>.</p>
 <h2 id="practice">Practice</h2>
 <p>Use A01 to A06, B01 to B03, and C03, in the exact revisions supplied in the case.</p>
 <p>First, without an agent, compare B01 with A02, A03, A04, and B03, and list each discrepancy and gap with the record it rests on. You then know what an agent's cross-check should return. Work with an agent for every output that follows.</p>
@@ -665,9 +673,9 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
   </div>
   <footer class="document-footer">
   <dl class="document-meta">
-    <div><dt>Source basis dated</dt><dd>7 November 2026</dd></div>
-    <div><dt>Repository basis</dt><dd><code>8ddef49559769cfb57e7bae649b09afa56d02292</code></dd></div>
-    <div class="fingerprint"><dt>Markdown source · SHA-256</dt><dd><a href="09-technical-integration.md">09-technical-integration.md</a><br><code>36dc41cfeb6e98792a53fb8b570c8ae6d438ee78227b05cd8afc68015e1606c9</code></dd></div>
+    <div><dt>Source basis dated</dt><dd>12 December 2026</dd></div>
+    <div><dt>Repository basis</dt><dd><code>c48142fe8b32be2100dc142a01ae8b29601aba13</code></dd></div>
+    <div class="fingerprint"><dt>Markdown source · SHA-256</dt><dd><a href="09-technical-integration.md">09-technical-integration.md</a><br><code>0b14280ab47a9aa3be5a422204ddd78e794163f10177812b194cdff8d651d64a</code></dd></div>
   </dl>
     <p>Complete rendering of the linked Markdown source. Document content and source links are preserved. This file needs no network connection to read.</p>
     <p>Generated with markdown-it-py 4.2.0. The source basis above identifies this edition; consult current project records before acting.</p>

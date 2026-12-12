@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="render_manual.py; markdown-it-py 4.2.0">
-<meta name="source-sha256" content="48a0fef4ac04e6d31e91a3fdc7850fa186312eea49ad4fed159b8e4a90ff269e">
-<meta name="source-basis-date" content="2026-11-07">
-<meta name="source-basis-revision" content="8ddef49559769cfb57e7bae649b09afa56d02292">
+<meta name="source-sha256" content="a09362975f2bdce31bdfb4c5579cd7de511acd674e3fd4143f152c2718906a52">
+<meta name="source-basis-date" content="2026-12-12">
+<meta name="source-basis-revision" content="c48142fe8b32be2100dc142a01ae8b29601aba13">
 <title>Course 06: Communication and Working Relationships · Chirality</title>
 <style>
 :root {
@@ -241,7 +241,7 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
 <h1 id="course-06-communication-and-working-relationships">Course 06: Communication and Working Relationships</h1>
 <p><a href="../index.html">Series</a> · <a href="../case-study.html">Northbank case</a> · <a href="../glossary.html">Glossary</a> · <a href="../references.html">References</a></p>
 <p>Project participants hold different knowledge, interests, and responsibilities, but their contributions must become a common understanding that supports coordinated action. Good communication makes evidence, disagreement, decisions, and obligations clear, and it also gives people a practical way to correct that understanding.</p>
-<p>This course teaches communication, persuasion, negotiation, and supervision within a team where people work with AI agents. Each participant remains responsible for the work and decisions assigned to them. The agents hold no such assignment, so the people who brief them remain responsible for what the agents contribute.</p>
+<p>This course teaches communication, persuasion, negotiation, and supervision within a team where people work with AI agents. Each participant remains responsible for the work and decisions assigned to them. Agents can carry assignments through repair. Northbank's appointments and their duties stay with the people who hold them.</p>
 <h2 id="prerequisites-and-outcomes">Prerequisites and outcomes</h2>
 <p>Complete Courses 01 to 05 and bring your decision memorandum from Course 05.</p>
 <h3 id="how-this-course-is-built">How this course is built</h3>
@@ -284,8 +284,8 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
 <p>An agent may or may not retain project history between sessions. Retained history can be stale, so establish the current basis either way. An agent also acknowledges a task readily, so its acknowledgment is weaker evidence of understanding than a person's.</p>
 <p>The ambiguous terms matter more. An agent that reads “approved” in the records can treat A02's “approved for project development” as if it covered expenditure or technical suitability, unless the brief says which act each approval covers.</p>
 <h3 id="the-extended-method">The extended method</h3>
-<p>Treat the brief as the agent's shared picture. Name the activity and the decision, define the terms that change the meaning, and give the sources with their revisions and status.</p>
-<p>The check through consequences works with agents too. For consequential work, ask the agent, before it produces anything, to state what it understands the task to be, which decision its output supports, and what it will return. Correct a misunderstanding there, where it costs least.</p>
+<p>Separate what belongs to the project from what belongs to this assignment. A standing instruction can say who may issue a document. The brief identifies the draft to prepare today, the decision it will support, which sources govern and where the draft may be changed.</p>
+<p>For a long or ambiguous assignment, ask the agent to explain the task through its consequences before starting. “If operations asks for automatic changeover, what would you change in the record, and what would you leave open?” The answer will tell you more than an acknowledgment.</p>
 <h2 id="lesson-2-understand-interests-and-authority">Lesson 2: Understand interests and authority</h2>
 <h3 id="the-classical-method-1">The classical method</h3>
 <p>A <strong>stakeholder</strong> affects the project or is affected by it. Stakeholders can hold legitimate but competing interests: operations may value reliability and access, procurement may need a complete purchase package, and a sponsor may need a credible investment and delivery outlook.</p>
@@ -472,7 +472,7 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
 <h3 id="the-extended-method-4">The extended method</h3>
 <p>Write the brief as the assignment the classical method describes, and add what an agent cannot supply for itself. The brief gives the purpose, the identified basis with revisions and status, the output wanted, its interfaces and limits, the checks to perform, the conditions that require a person's decision, and the return you need. It asks the agent to list missing inputs and the assumptions it made, instead of filling them silently.</p>
 <p>Specify the return. It reports the output, the scope completed, the checks performed and what each examined, the limits, and the open choices. It distinguishes what the agent prepared from what it actually changed.</p>
-<p>Keep ownership through repair. Return a finding to the same agent session where its context helps the repair, and keep the person who briefed the agent responsible for the result.</p>
+<p>Name the person or agent bringing the contributions together, the person who will examine the result and how an unresolved question reaches them. Keep a contributor responsible for an ordinary repair. If the brief itself caused the error, correct it and find the other returns that used it.</p>
 <p>Among people, the team's communication paths still grow with its size, and the people who examine and decide become the network through which agent work reaches the project.</p>
 <p>Each choice gains something and costs something:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table 4; scroll horizontally if needed">
@@ -532,6 +532,13 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
 </ul>
 <p>The participants still explain the next action in their own words. That check establishes the common understanding; the drafted record cannot.</p>
 <p>The engineer then briefs agents for bounded follow-up work, such as a draft list of operating questions for operations. Each brief identifies the sources with their status, asks the agent to list missing inputs instead of filling them, and names the person who will examine the return.</p>
+<h3 id="what-goes-in-the-next-brief">What goes in the next brief?</h3>
+<p>Suppose the project engineer will be away tomorrow. A colleague must finish the operating questions. Which directions should apply every time someone works on this project? Which belong only to tomorrow's assignment? Which answer can the colleague obtain by reading the current records?</p>
+<p>In a Chirality software project, a short opening prompt helps the agent locate the project and its standing instructions in <code>AGENTS.md</code>. Those instructions say where the agent can find the accepted scope, how assignments and reviews work, and which decisions are reserved. The assignment can then be quite short.</p>
+<blockquote>
+<p>Draft the questions for operations about the changeover function. Use A02 Rev 1, A05 Rev 0 and B03 Rev 0 under A01 Rev 0. Edit the question sheet only. Link the draft for the project engineer to check and include in the meeting package. Bring any conflict back to the project engineer. Leave the choice of function and any scope decision open.</p>
+</blockquote>
+<p>Give another reader the standing directions and the brief. Ask what they can change, who receives their work and what would send it back. Try shortening the brief. If the new wording lets the reader edit the approved basis, you have changed the assignment.</p>
 <h2 id="transfer-example-a-hospital-refurbishment">Transfer example: A hospital refurbishment</h2>
 <p>A contractor wants the ceiling closed immediately, but a facilities engineer needs access to inspect services. Both participants have a legitimate delivery concern.</p>
 <p>They identify the inspection requirement, the affected area, the evidence needed, and the closure authority. They can then examine a staged response without hiding the inspection condition.</p>
@@ -591,9 +598,9 @@ h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-co
   </div>
   <footer class="document-footer">
   <dl class="document-meta">
-    <div><dt>Source basis dated</dt><dd>7 November 2026</dd></div>
-    <div><dt>Repository basis</dt><dd><code>8ddef49559769cfb57e7bae649b09afa56d02292</code></dd></div>
-    <div class="fingerprint"><dt>Markdown source · SHA-256</dt><dd><a href="06-working-relationships.md">06-working-relationships.md</a><br><code>48a0fef4ac04e6d31e91a3fdc7850fa186312eea49ad4fed159b8e4a90ff269e</code></dd></div>
+    <div><dt>Source basis dated</dt><dd>12 December 2026</dd></div>
+    <div><dt>Repository basis</dt><dd><code>c48142fe8b32be2100dc142a01ae8b29601aba13</code></dd></div>
+    <div class="fingerprint"><dt>Markdown source · SHA-256</dt><dd><a href="06-working-relationships.md">06-working-relationships.md</a><br><code>a09362975f2bdce31bdfb4c5579cd7de511acd674e3fd4143f152c2718906a52</code></dd></div>
   </dl>
     <p>Complete rendering of the linked Markdown source. Document content and source links are preserved. This file needs no network connection to read.</p>
     <p>Generated with markdown-it-py 4.2.0. The source basis above identifies this edition; consult current project records before acting.</p>
