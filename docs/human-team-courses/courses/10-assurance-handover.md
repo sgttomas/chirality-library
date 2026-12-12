@@ -380,7 +380,7 @@ Agents can run the record-count check and many other comparisons repeatedly. If 
 
 ## Alder Creek. Try to pass with a wrong result
 
-The [proposal lead](07-project-definition.html#alder-creek-what-the-tool-must-do) needs an earlier finish priced at the current rate and a reliable copy of R0. Suppose a test opens R0 immediately after saving it, before any rate changes. The fee matches the screen. What mistake could survive that test?
+The [proposal lead](07-project-definition.html#alder-creek-what-the-tool-must-do) needs an earlier finish priced at the current rate and a reliable copy of R0. Suppose a test opens R0 immediately after saving it, before any rate changes. The fee matches the screen. What mistake could survive that test? For this trial, start both working plans at $150 per hour as well, then change their rate to $160. Use the hours in the original exercise.
 
 Design an examination with your agent. Distinguish three grounds for the result.
 
@@ -388,7 +388,7 @@ Design an examination with your agent. Distinguish three grounds for the result.
 - **Comparison with a named reference.** Have someone work out the fees separately from the three source rows. Compare each displayed and exported figure with that calculation. State whose calculation you used and which inputs it shares with the tool.
 - **Judgment by a named role.** Give the proposal lead the export alone. Ask which commitment would have to be secured before offering Week 5. Can the lead tell which alternative the additional fee buys?
 
-Choose a wrong result for each of the first two examinations. Try a copy that silently reprices the issued offer, then a copy that never updates either working plan. If both copies pass, repair the examination. A check that runs on every edit can still miss the distinction.
+First try a correct copy and confirm that it passes. Then try two faulty copies separately. One silently reprices the issued offer when the working rate changes. The other keeps both working plans at the old rate. Predict which observation should expose each error. If either faulty copy passes, or the correct one fails, repair the examination and try all three again. A check that runs on every edit can still miss the distinction.
 
 Now suppose the fee formula moves to a new sheet. How would you know that the check still examines it? Try a wrong value in the new location and verify that the intended check catches it. Keep the original reference intact. If you are working on paper, demonstrate the comparison by hand and identify what remains to be run.
 

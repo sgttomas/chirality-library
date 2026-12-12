@@ -469,7 +469,7 @@ So maintenance lets completion stay meaningful without making the result immune 
 
 <a id="library-case"></a>
 
-The following episodes concern the concentrated Root library undertaking from PRD acceptance on October 31 to the release record on November 1, 2026. That undertaking built on months of earlier development. This chapter is a documentary examination of identified source and review records. It does not execute the reported tests again, and its conclusions concern these cases. App and SWBPIPE appear through bounded consumer evidence, not as freshly qualified products. The source references at the end of this chapter identify the maintained accounts and the actual integrated revisions.
+The following episodes concern the concentrated Root library undertaking from PRD acceptance on October 31 to the release record on November 1, 2026. That undertaking built on months of earlier development. This chapter is a documentary examination of identified source and review records. It does not execute the reported tests again, and its conclusions concern these cases. App and SWBPIPE appear through bounded consumer evidence, not as freshly qualified products. The links at the end of this chapter lead to public accounts of the work. The earlier pull request numbers and integration revisions identify records in the original, now private repository. Readers can examine the accounts, although the underlying exchanges and runs are not all public.
 
 ### A draft interpretation challenged in review
 
@@ -490,9 +490,9 @@ The record supports those interpretations and their actual consequences. It give
 
 ### Reconsidering where instructions belong
 
-The owner questioned the value of the bundled change workflow given the agents' capability and actual use. The owner said: “It's seldom used in the right manner when agents are the ones invoking it. The task is easy for agents to do.”
+The owner questioned how agents were using the bundled change workflow. The [maintenance account](https://github.com/sgttomas/chirality-library/blob/1d536c58b787db14d544783667e0fbe4d8c44cbd/execution/PKG-02/DEL-02-01/Work/MaintenanceBasis.md#retirement-and-retained-means) gives the practical reason for retiring it. Agents could carry ordinary Git work from an authorized assignment and the conventions of the repository.
 
-The library undertaking removed the change workflow and the Root change skill. It moved the needed Git conventions and a recovery entry into the repository instructions that agents read every turn. Detailed recovery guidance stayed available on demand. The removal of two packages redistributed guidance. It did not by itself establish a reduction in attention, interruption or maintenance cost.
+The library undertaking removed the change workflow and the Root change skill. It moved the needed Git conventions and a recovery entry into the standing repository instructions. Detailed recovery guidance stayed available on demand. The removal of two packages redistributed guidance. It did not by itself establish a reduction in attention, interruption or maintenance cost.
 
 The retirement did not silently substitute an unrelated method. Explicit selections of the removed packages and of the historical CHANGE route failed, while historical identities and source pins stayed recoverable. Bounded inspections of consumers separated known present uses from uses that were not searched or that were selected dynamically.
 
@@ -516,18 +516,16 @@ So a useful library edition could be completed without proof of every imaginable
 
 ### After the edition
 
-The selected post-completion record is one improvement made on the same day. It is not a longitudinal study of maintenance. PR #1791 recorded the acceptance and the release pointer in current sources and kept the approved archive. PR #1792 then clarified how readers could select material, follow releases and inspect updates. Its owning records separated guidance in the source about subscription from a subscription that was actually configured and from a notification delivery that was tested.
+The [consumer account](https://github.com/sgttomas/chirality-library/blob/1d536c58b787db14d544783667e0fbe4d8c44cbd/execution/PKG-05/DEL-05-01/Work/ConsumerBasis.md#consumer-subscription-and-update-guidance) describes a small improvement after release. A returning reader needed to find out what had changed before deciding whether to take another edition. The README explained how to follow releases and compare the material in use. The team walked through that route. It configured no subscription for a user and tested no delivery of a notification.
 
-The change addressed a usability need that was newly stated. Its records did not present it as proof that the published edition had failed an accepted commitment. The owner authorized the concrete improvement and its integration. Publication of another edition remained a separate decision. The archive stayed at its original source, while the README on the development branch gained later guidance.
-
-This small case gives post-completion work an identifiable subject. An accepted edition, its maintained source, an authorized improvement and a future publication were related but not interchangeable. The case is evidence of that relationship. It is not evidence of how well readers used the guidance, or of the adoption of any later edition. The sources are PR #1791 and PR #1792, the latter integrated at `843824e10e0664a2cb5251280e863fd7b4f3e4f8`.
+The [account of the decision](https://github.com/sgttomas/chirality-library/blob/1d536c58b787db14d544783667e0fbe4d8c44cbd/execution/PKG-04/DEL-04-02/Work/ReflectiveBasis.md) describes a newly stated need. The earlier commitment could have been fulfilled and the reader could still have needed better guidance. The change reached the maintained README while the published archive kept its identity. How readers used the advice and whether they adopted another edition remained open.
 
 ### Sources for the case
 
 - [F-02 applicability and repair](https://github.com/sgttomas/chirality-library/blob/1d536c58b787db14d544783667e0fbe4d8c44cbd/execution/PKG-02/DEL-02-02/Work/Applicability.md), integrated in PR #1783 at `1357d706ea77497903976bf159f3880bea4d1360`.
 - [Reflective basis](https://github.com/sgttomas/chirality-library/blob/1d536c58b787db14d544783667e0fbe4d8c44cbd/execution/PKG-04/DEL-04-02/Work/ReflectiveBasis.md) and [maintenance basis](https://github.com/sgttomas/chirality-library/blob/1d536c58b787db14d544783667e0fbe4d8c44cbd/execution/PKG-02/DEL-02-01/Work/MaintenanceBasis.md), including PR #1785, integrated at `047da79894bc5631dca564a30113f2cd26ec7ae1`.
-- PR #1786, integrated at `547e7d7f833f9bec351f7a034bddd7c1a37db15a`, records the 60% standing and the bounded fresh-reader examination. PR #1788 carries the later factual reconciliation of needs. PR #1789 records the owner's 90% decision.
-- [Consumer basis](https://github.com/sgttomas/chirality-library/blob/1d536c58b787db14d544783667e0fbe4d8c44cbd/execution/PKG-05/DEL-05-01/Work/ConsumerBasis.md) keeps selected evidence about obtaining, readers, the archive and change inspection. Library 1.0.0 identifies the released source and artifact. PR #1791, integrated at `ceb2d9bd72bd8bdd6c8b959836d6fe83a60d802c`, records its acceptance and verified publication in current source.
+- The [publication notes](https://github.com/sgttomas/chirality-library/blob/1d536c58b787db14d544783667e0fbe4d8c44cbd/execution/PKG-05/DEL-05-01/Work/PublicationNotes.md) identify the work on discovery and the owner's decisions. PR #1786, integrated at `547e7d7f833f9bec351f7a034bddd7c1a37db15a`, records the 60% standing and the bounded fresh-reader examination. PR #1788 carries the later factual reconciliation of needs. PR #1789 records the owner's 90% decision.
+- [Consumer basis](https://github.com/sgttomas/chirality-library/blob/1d536c58b787db14d544783667e0fbe4d8c44cbd/execution/PKG-05/DEL-05-01/Work/ConsumerBasis.md) keeps selected evidence about obtaining, readers, the archive and change inspection. Library 1.0.0 identifies the released source and artifact. The earlier repository identifies the release record as PR #1791 at `ceb2d9bd72bd8bdd6c8b959836d6fe83a60d802c` and the guidance change as PR #1792 at `843824e10e0664a2cb5251280e863fd7b4f3e4f8`.
 
 ## 10. A constructed document-review undertaking
 

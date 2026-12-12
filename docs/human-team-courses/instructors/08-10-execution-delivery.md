@@ -371,6 +371,16 @@ Criterion 6 has two parts: assess the designed arrangement and the learner's own
 
 For the [test of the offer](../courses/10-assurance-handover.html#alder-creek-try-to-pass-with-a-wrong-result), a check before a rate change would pass a tool that saved only hours and looked up the latest rate on opening. After repricing, R0 must still show 100 hours at $150 and $15,000. At $160, the two working totals must be $16,000 and $17,920. Checking R0 alone would pass a tool that froze every plan.
 
+Let the learner predict all three outcomes. In this trial both working plans start at $150 per hour and change to $160. Keep the hours fixed.
+
+| Copy after the rate change | R0 | Working plan | Earlier finish | Expected result |
+| --- | ---: | ---: | ---: | --- |
+| Correct | $15,000 | $16,000 | $17,920 | Accept these figures |
+| Issued offer repriced | $16,000 | $16,000 | $17,920 | Reject the change to R0 |
+| Working plans frozen | $15,000 | $15,000 | $16,800 | Reject the unchanged working fees |
+
+A test that rejects everything also fails this trial. Require the right result for each copy and the reason for each rejection.
+
 Invite the learner to change one figure at a time in a disposable copy and predict which check will fail. Try an export with correct numbers but no comparison basis or no Week 2 condition. The arithmetic can still pass. The reader's ability to explain the choice is a separate examination.
 
 When the formula moves, try a wrong value on each sheet while both still have work. Verify what the check actually reads. A check that finds no cells can report no differences. Require a known comparison that succeeds as well as a known discrepancy it detects. If the learner proposes dropping a review, ask what obligation the review serves and who could authorize a change. Neither an agent's recommendation nor this exercise changes a required examination.
