@@ -1,5 +1,5 @@
 ---
-name: alignment-manual-chirality-in-practice-edition-2
+name: alignment-manual-chirality-in-practice-edition-3
 description: Chirality in Practice.
 metadata:
   kind: explanation
@@ -9,7 +9,7 @@ metadata:
 
 **Extending Human Capability with Agents**
 
-Second edition
+Third edition
 
 Ryan Tufts
 
@@ -29,11 +29,11 @@ The distinctions in this book are selective. A chapter can make one relationship
 
 ## This edition
 
-This revision of the second edition follows the work of forming a product, dividing the work and preparing the conditions under which people and agents can carry it out. Chapters 3 to 7 examine the Library's software methods through engineering examples. Chapter 12 considers what can be learned when the people and agents who use a method also take part in changing it. The account of current practice draws on [Chirality Library 3.8.0](https://github.com/sgttomas/chirality-library/releases/tag/library-v3.8.0). The dated cases keep their own sources.
+This third edition follows the work of forming a product, dividing the work and preparing the conditions under which people and agents can carry it out. Chapters 3 to 7 examine the Library's software methods through engineering examples. Chapter 12 considers what can be learned when the people and agents who use a method also take part in changing it. The account of current practice draws on [Chirality Library 3.8.0](https://github.com/sgttomas/chirality-library/releases/tag/library-v3.8.0). The dated cases keep their own sources.
 
 In the records of the undertaking before November 5, 2026, “Root” names the work now held by the Library. Chapter 9 and references to that case keep the period name. Today Root is the separate project that examines how agents contribute to work across projects.
 
-The first edition remains in this repository's history, for example at the published Library edition tagged `library-v3.5.2`, at `docs/alignment-manual/Chirality_in_Practice_Edition_1.md`. The [manual index](README.md#chirality-in-practice) says where the published first edition is retained.
+The [publication index](README.md#chirality-in-practice) identifies the sources for earlier editions.
 
 ## Contents
 

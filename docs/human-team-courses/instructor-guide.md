@@ -13,7 +13,7 @@ Your aim is to help the learner understand, perform, explain, and improve the pr
 
 ## Your contribution as an instructor
 
-When a learner has a question about the work in front of them, use [Chirality in Practice](../alignment-manual/Chirality_in_Practice_Edition_2.html) to explore it together. For a question about splitting up work, try chapter 4. Have the learner show where two contributions meet in their own example and what would expose a misunderstanding. Return to the example before you introduce another idea.
+When a learner has a question about the work in front of them, use [Chirality in Practice](../alignment-manual/Chirality_in_Practice_Edition_3.html) to explore it together. For a question about splitting up work, try chapter 4. Have the learner show where two contributions meet in their own example and what would expose a misunderstanding. Return to the example before you introduce another idea.
 
 The [thesis introduction](../thesis/INTRODUCTION.md) and [conclusion](../thesis/CONCLUSION.md) discuss purpose, participation, judgment and learning through consequences. Course references to the [management manual](../alignment-manual/Project_Management_for_Human_Agent_Teams_Consolidated_v9.html) use Edition 9. The readings are optional. You can teach the courses without the App or any repository tools.
 

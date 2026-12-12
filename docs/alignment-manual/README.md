@@ -20,19 +20,20 @@ silently changing the instructions governing an undertaking.
 
 ## Chirality in Practice
 
-**Maintained book, second edition.**
-[Read HTML](Chirality_in_Practice_Edition_2.html) · [Markdown source and contents](Chirality_in_Practice_Edition_2.md)
+**Maintained book, third edition.**
+[Read HTML](Chirality_in_Practice_Edition_3.html) · [Markdown source and contents](Chirality_in_Practice_Edition_3.md)
 
 *Chirality in Practice: Extending Human Capability with Agents*
 examines the relationship among the thesis, experience across projects and the shared
 library's means of working. It is also material that reflection can question
 and revise. Reading it is neither an execution prerequisite nor adoption of
-new project obligations. The second edition looks at how a product is defined,
+new project obligations. The third edition looks at how a product is defined,
 how work is divided and examined, and how the experience of one project can
 change a shared method. Its examples include a fee and schedule comparison,
 the Engine and the SWBPIPE rebuild.
 
-The earlier second-edition text is available at `library-v3.8.0`. The first
+The [second edition](https://github.com/sgttomas/chirality-library/blob/library-v3.8.0/docs/alignment-manual/Chirality_in_Practice_Edition_2.md)
+remains available at `library-v3.8.0`. The first
 edition remains in this repository at the tag `library-v3.5.2`, at
 `docs/alignment-manual/Chirality_in_Practice_Edition_1.md`. Library 1.0.1,
 in the private `sgttomas/chirality` repository, retains the published first edition at its identified source, with its download
@@ -85,7 +86,7 @@ python3 docs/alignment-manual/render_manual.py \
 ```
 
 For Chirality in Practice, select its own Markdown and HTML paths with the same renderer
-and use `--edition-label 'Chirality in Practice · Second edition'`. Commit the
+and use `--edition-label 'Chirality in Practice · Third edition'`. Commit the
 reviewed Markdown before rendering and identify that source commit with
 `--basis-revision`; its hash records actual source bytes. The source basis and
 rendered form do not establish author acceptance or publication.

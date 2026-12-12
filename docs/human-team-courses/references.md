@@ -13,7 +13,7 @@ Use a reference for the question it can answer. Identify its jurisdiction, purpo
 
 The course series adapts these project principles: establish the basis, allocate work, define dependencies, examine results, control change, integrate, and transfer responsibility.
 
-- [Chirality in Practice](../alignment-manual/Chirality_in_Practice_Edition_2.html), second edition. Chapters 3 to 6 follow a product decision into the work and its examination. Chapter 12 considers what a team can learn from the way it worked.
+- [Chirality in Practice](../alignment-manual/Chirality_in_Practice_Edition_3.html), third edition. Chapters 3 to 6 follow a product decision into the work and its examination. Chapter 12 considers what a team can learn from the way it worked.
 - [Project Management for Human Agent Teams](../alignment-manual/Project_Management_for_Human_Agent_Teams_Consolidated_v9.html), management manual, Edition 9.
 
 The courses teach people to direct and examine agent work within human professional and organizational responsibilities. They do not import the manuals' agent role hierarchy, repository commands, or fixed stage labels.
