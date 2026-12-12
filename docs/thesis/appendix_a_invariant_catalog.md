@@ -24,7 +24,7 @@ Current repository authority comes from [AGENTS.md](../../AGENTS.md), the
 conversation and applicable project commitments. Some historical identifiers
 remain in Product boundaries (`sgttomas/chirality:docs/PRODUCT_BOUNDARIES.md`, private archive) for adopted consumers;
 Compatibility formats (`sgttomas/chirality:docs/COMPATIBILITY_FORMATS.md`, private archive) preserves formats still
-read by tools. Those sources determine applicability. This appendix neither
+read by tools. The receiving project’s adopted contract determines applicability. This appendix neither
 widens nor retires their contracts.
 
 The distinction this analysis draws is between a commitment, a proposed
@@ -74,10 +74,15 @@ The role files, workflows and tool contracts are the operational sources.
 | I9 | Required ledger and coverage telemetry | Generate an accounting view when a real consumer needs it; a populated ledger does not prove requirement adequacy |
 | I10 | Required vocabulary map | Preserve meaningful distinctions and resolve ambiguity; use a separate map only when it helps its consumer |
 
-The old decomposition protocol made every family compulsory for every conforming
-run. The current interpretation preserves the questions while leaving their
-representation and examination to the work. Current accepted project
-commitments still govern any particular decomposition change.
+There is a consequential difference between retiring a general instruction
+and dropping a requirement of a selected method. For example, the
+[software decomposition contract](../../workflows/software-decomp/resources/contract.md)
+still calls for a scope ledger, coverage information and a vocabulary
+map. A separate file for each is a different question. The three human
+decisions, including the possible combined sitting, are described in
+[§7.6.1](07_se_design_analysis.md#761-decomposition-and-allocation).
+Whether an earlier project adopted those provisions depends on its own
+basis.
 
 ## A.3 System-Wide Invariants (K-*)
 
@@ -184,7 +189,9 @@ The [resolver](../../tools/workflow_runtime/resolve_workflow.py) reports policy
 and checks declared inputs, but it is not itself a sandbox. Applicable
 containment formats are still described in
 Compatibility formats (`sgttomas/chirality:docs/COMPATIBILITY_FORMATS.md#paths-and-containment`, private archive).
-Historical snapshot duties do not require new run folders. Evidence needed for a
+Historical snapshot duties alone do not require new run folders. A
+selected method such as [estimate-snapshot](../../workflows/estimate-snapshot/WORKFLOW.md)
+can still require a new immutable estimate for a specific purpose. Evidence needed for a
 particular consumer or recovery still requires appropriate preservation.
 
 ### A.3.11 Agent Index and Governance Surface

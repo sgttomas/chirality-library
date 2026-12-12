@@ -20,52 +20,44 @@ Chirality AI Ltd. (APEGA P17007)
 
 ## Abstract
 
-Agent capability becomes useful through a relationship to purpose, a body of
-work and a person who can answer for its use. The Chirality Library sustains that
-relationship through shared roles, methods, tools and artifacts, while keeping
-those means open to examination and improvement.
+A project team can inherit a calculation without understanding why an
+earlier engineer chose to make it. What can the team inherit of that
+engineer's good judgment? This thesis examines how people working with
+agents develop software, use it in projects and revise their means of
+working in light of the consequences.
 
-Ontology, epistemology, praxeology and axiology ask what the work consists of,
-what supports understanding, how intent becomes a result and what makes that
-result worth pursuing. Agents extend reckoning through inquiry and action.
-Human judgment shapes what matters and what the person will stand behind.
-Greater capability expands the work but does not itself settle what the work
-is for.
+The argument distinguishes an improvement in the work before a team
+from an increase in what another team can subsequently accomplish.
+The first may consist in recognising a better alternative in time to
+act. The second requires that later participants can recover why a
+distinction mattered, challenge it under changed conditions and act
+on what they find. Software can preserve a comparison, its grounds and
+the means to vary it. Judgment remains a situated commitment of the
+person who relies on the work.
 
-Roles make responsibilities understandable. Methods carry experience. Artifacts
-let work persist and remain open to examination. Tools make operations
-repeatable and relevant information accessible. Their value depends on serving
-the work; if they do not, maintaining them can take the place of the work they
-support.
+Ontology, epistemology, praxeology and axiology inform this inquiry.
+An ambiguity about which offer a fee refers to changes the evidence
+needed to justify it, the operations software must support and the
+consequences a proposal lead must consider. Conversely, asking who
+will rely on a figure can expose an omission in the definition of the
+product. These relationships guide the examination of requirements,
+the division of work, the development environment and the uses of a
+result.
 
-Iteration connects inquiry, action, evaluation and revision. A finding can repair
-an output, change its method or show that a purpose needs reconsideration.
-Learning is retained when the correction reaches the place where it matters.
-The longitudinal development case demonstrates this in a human-directed,
-agent-executed undertaking: useful App behavior was abstracted into a successor
-basis, allocated to deliverables and realized with functional extensions in a
-rebuilt application. Core distinctions and relationships persisted as the
-implementation changed. Human purpose, judgment and steering are foundational
-to that achievement.
+The evidence comes from one longitudinal development case under one
+developer's direction. An October App walkthrough documents behaviour
+preserved and extended through redevelopment. Selected SWBPIPE quantities
+agreed with an external solver within stated tolerances. A December
+source comparison examines authority in the Engine, the App's selection
+of a Library edition and the identity of results in the SWBPIPE rebuild.
+A small experiment with a setup checker shows how two reports with no
+findings can differ in whether the relevant relationship was examined
+at all. The proposal and design examples illustrate the argument.
 
-The App is the exemplar for workflow authoring. SWBPIPE tests the
-approach in an engineering domain through models, operations, calculations and
-handoff. Their development asks whether shared meanings can support different
-practices without prescribing a universal execution system. These are
-normative, operative and evaluative emphases within one iterative body of work.
-The [introduction](INTRODUCTION.md) and [conclusion](CONCLUSION.md)
-develop their relationship; Appendix E carries the development history.
-
-Recorded repair cycles show the method changing its own means, and selected
-SWBPIPE quantities agree with an external solver within declared comparison
-tolerances. These findings show what the method achieved in this one case.
-With a single developer, no comparison condition and partly private evidence,
-they do not establish its efficacy more generally.
-Comparative productivity, broader adoption and the adequacy of particular
-professional uses remain distinct questions. The argument keeps adopted
-commitments, design hypotheses and observed findings separate. Appendix D carries
-the shared philosophical kernel as an interpretation, not an empirical result
-established by the applications.
+The record shows changes to the products and to the methods used to
+develop them. It contains private evidence and no controlled comparison
+of teams. The benefit to other practitioners, the cost of adaptation
+and the adequacy of any particular professional use remain open.
 
 **Keywords:** human–agent work, purpose, meaning, roles, methods, artifacts,
 ontology, epistemology, praxeology, axiology, reckoning, judgment, application
@@ -95,7 +87,7 @@ The originating intuition behind Chirality was that meaning is not manufactured:
 **Appendices**
 
 - [A: Historical Controls and Current Interpretation](appendix_a_invariant_catalog.md)
-- B: Agent Index, maintained as the live registry `AGENTS.md` at the repository root and not reproduced as a static appendix
+- The former Appendix B is retired. See the [entry instructions](../../AGENTS.md) for current roles.
 - [C: APEGA Regulatory Mapping](appendix_c_apega_mapping.md)
 - [D: A Conjecture on the Nature of Being and Knowing](appendix_d_framework_s.md)
 - [E: Development History](appendix_e_development_history.md)

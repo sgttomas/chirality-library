@@ -13,11 +13,10 @@ Systems engineering offers methods for architecture, configuration management,
 verification, safety, requirements, control, formal analysis and human factors
 [CITE:INCOSE2023]. Their value depends on the problems they help resolve.
 
-The analysis uses repository instructions, the
-[deliverable CLI](../../tools/deliverables/README.md) and
-CI selection (`sgttomas/chirality:docs/CI_SELECTION.md`, private archive) at the stated source basis.
-[Appendix E](appendix_e_development_history.md) retains the developmental
-comparisons. A rule as specified needs evidence of its actual operation.
+The analysis compares the [Library's commitments](../PRD.md), its
+[operating instructions](../../AGENTS.md) and the methods discussed below
+at the [December basis](08_implementation.md#856-december-source-comparison).
+The earlier CI selection reference belongs to the October case (§8.4.2).
 
 Instructions are not formal verification. A completed checklist does not
 establish complete review coverage, and several controls may share the same
@@ -80,12 +79,13 @@ Machines can check them to different degrees: YAML syntax and path containment
 are checkable, but whether an input meets a condition can require
 interpretation.
 
-For products, the relevant interfaces are meaningful application operations and
-supplier protocols. [App v4's architecture](https://github.com/sgttomas/chirality-app/blob/main/docs/ARCHITECTURE.md)
-keeps native supplier capabilities and distinguishes common semantics from a
-shared service topology. [SWBPIPE's PRD](https://github.com/sgttomas/SWBPIPE/blob/main/docs/PRD.md)
-requires model changes to pass through the domain engine. These are concrete
-design choices whose implementation and usefulness must be examined separately.
+Compare the [October App architecture](https://github.com/sgttomas/chirality-app/blob/032725d32b67e117b8e1fb2b5fa9aa47b30de12e/docs/ARCHITECTURE.md)
+with the [Engine's product definition](https://github.com/sgttomas/chirality-engine/blob/09f698a5d86f69344c5dee1abe65bc0d89526905/docs/PRD.md).
+Both have to relate what a person can do in an application to the
+capabilities of an agent supplier. An application can delegate that
+connection to a shared library. It still has to determine what it means
+to apply an operation to its own objects. That decision belongs with the
+domain contract and must survive a change of supplier.
 
 ## 7.3 Configuration Management and Baseline Control
 
@@ -157,29 +157,18 @@ relationship iterative rather than a one-way derivation.
 
 ### 7.4.2 Checkpoints by Consequence
 
-The current verification rule is proportionate to consequences, judged by a
-change's effect rather than its file location: routine reversible work can be
-inspected or exercised; ordinary implementation receives a focused check; and
-high-consequence changes, among them those affecting numerical meaning,
-persistence and destructive file operations, permissions and standing
-authority, credential and leak scanners, consumer-read interfaces and schemas,
-and publication tooling, require targeted regression checks and an independent
-reviewer who runs the decisive comparison at the reviewed commit. Every pull
-request is independently reviewed before it merges, as deeply as its change
-calls for, and the author records the evidence of use at the head commit; the
-pull request is the record of the change rather than its quality gate
-(§4.7.2). Releases remain acts of the owner and need qualification of the
-actual release candidate.
+Section 4.7.2 describes how the Library distributes examination across
+a change, integration and release. A useful test of that arrangement is to
+ask when the team would first learn of a consequential failure. If the only
+test of a calculation runs after several consumers have adopted it, the
+team may discover the error correctly and still have to recall their work.
+Moving the test earlier helps only if the representative inputs and a
+credible comparison are available then.
 
-This is a principle for selecting checks, not an exemption from evidence. The
-repository's required `harness` result fails when any check in the short
-hosted route fails or does not report as required, while the full tool test
-suite is scheduled nightly on `main` and runs on dispatch. A scheduled run can
-skip the suite only when the most recently finished full run passed at `main`'s
-current head; a run that does not pass opens or updates an issue labelled
-`nightly`. Passing either still does not
-establish that every important behaviour was selected or adequately tested.
-Which checks run and how they behave are themselves implementation concerns.
+The same issue arises on a project. A team can review a proposed sequence
+while a supplier's date is uncertain. It cannot rely on that review to
+answer whether the supplier has undertaken to meet the date. Scheduling
+another examination of the sequence cannot settle the missing commitment.
 
 ### 7.4.3 Coverage and What It Measures
 
@@ -259,27 +248,64 @@ new routine ceremony to seal it.
 
 ### 7.6.1 Decomposition and Allocation
 
-Decomposition makes a large intention workable by identifying results, boundaries
-and connections. It is an interpretation of source requirements, not proof that
-the source was exhaustive or that every resulting partition is natural.
+Consider two instructions from the same proposal lead. *Prepare the
+estimate and schedule* names work on a project. *Give us a tool that keeps
+them consistent when a rate or scope changes* names work on the means of
+executing projects. Either can expose a mistake in the other. They call
+for different accounts of what will be delivered.
 
-Stable identifiers and a predictable folder layout help agents locate the work.
-Acceptance criteria belong to the current commitment; code paths identify
-relevant implementation. Neither a flat layout nor a one-to-one allocation rule
-is a universal requirement for every domain. A software decomposition that
-states a product structure also records, unless the product is a single Module,
-an Allocation of each deliverable to the Modules its work is planned to land in
-(§4.3.6). That Allocation exposes planned overlap between deliverables; it
-states nothing about what a deliverable must achieve, and it does not replace
-examining their actual needs and writes.
+The [project method](../../workflows/project-decomp/WORKFLOW.md) divides
+the authorised project scope into packages and deliverables. The estimate
+may need quantities from a discipline and a calendar from planning. Their
+suitability depends on the use. Quantities adequate for comparing options
+might be inadequate for procurement. The person deciding what to issue
+needs to know which use was examined.
+
+For new software the [requirements method](../../workflows/software-prd/WORKFLOW.md)
+first establishes direction with the human. The first decision can be
+present in the original instruction. The second concerns the complete,
+independently examined product requirements document (PRD), the portions
+accepted and any remaining exclusions or conditions. A person can agree
+that the tool should preserve issued offers and reject the proposed
+treatment of revised rates. An author who takes the initial request as
+acceptance of that treatment has decided something the person never saw.
+
+When an existing product supplies the starting point,
+[successor inquiry](../../workflows/reverse-engineer-software/WORKFLOW.md)
+also examines actual behaviour, failure and use. Recovering the earlier
+behaviour and agreeing to require it of a successor are different acts.
+The examined text, the person's words, the included paths and the revision
+that carries those texts into use let a later team establish which act
+occurred. A technical contract can specify how a boundary works without
+acquiring the authority to extend the intent.
+
+[Software decomposition](../../workflows/software-decomp/WORKFLOW.md)
+then asks the human to settle the basis, the proposed division with its
+findings and the audited whole for downstream use. The method permits a
+combined sitting for small reversible work under its stated conditions.
+Each decision still has a subject. A team can accept the requirements
+and find the proposed division unworkable because the first deliverable
+could only be tested after the last one. A trial with an outside tool
+can disprove a premise of the division before any code is written.
+Changes during integration matter if the files that would enter use differ
+from those examined. The [contract](../../workflows/software-decomp/resources/contract.md)
+requires that comparison and preserves partial acceptance and holds.
+
+The work breakdown assigns contributions. The product structure identifies
+what the parts of the software hide, where their contracts are defined
+and which contributions would change the same parts (§4.3.6). The
+estimate and schedule of the project need not be the names of two
+software modules. Both may depend on a single definition of a working
+calendar. Giving each discipline a separate implementation could introduce
+a disagreement that neither discipline's local test would expose.
 
 ### 7.6.2 Traceability Views
 
 A requirements-to-deliverables view can be generated when an actual review needs
 it. Its value lies in answering whether a commitment has an implementation and
-a suitable basis for examination. A maintained matrix is justified when its
-consumer requires it; otherwise direct references and queries can provide the
-same useful navigation with fewer things to keep synchronized.
+a suitable basis for examination. The Library scope method requires a
+matrix connecting outputs to expected evidence. In other settings a direct
+reference or a query may answer the question.
 
 Missing mappings remain visible. Tool output should not make a partial mapping
 look like a claim of completeness.
@@ -298,6 +324,34 @@ failures, its derivation from the PRD has not preserved enough of the work's
 knowledge. Changes to criteria remain the owner's attributable decisions;
 evidence from implementation can motivate those decisions without making them
 automatically.
+
+### 7.6.4 What setup has to make possible
+
+[Project setup](../../workflows/project-setup/resources/current-project.md)
+gives the accepted work local commitments, needs and means of examination.
+An informative way to challenge an examination is to describe a wrong
+implementation that it would pass. Consider a fee comparison that silently
+recalculates the issued offer at today's rate. A screen and a report that
+both use that calculation will agree. The requirement to recover the offer
+calls for comparison with the amount actually issued. If the proposed
+check examines agreement alone, the team has found a defect in the
+examination before implementing the comparison.
+
+The [development environment](../../workflows/project-setup/resources/software-activation.md)
+is part of this argument. Suppose a module moves and a check still lists
+the former build units. The old build may remain available in a cache.
+A passing run could concern a product nobody now proposes to deliver.
+The team needs to establish which units the check examines, how it deals
+with obsolete outputs and whether a change reaches the intended test.
+An enforced dependency boundary, a working route through the parts and
+a deliberate example of a forbidden change answer different questions.
+
+Enabling that work consumes resources. The software method provides for
+proposing it with the division of work and tracing it to accepted scope.
+A useful check can justify a proposal. It cannot authorise its own cost
+or add a product capability. Project instructions, training and the
+actual means of building and testing the product together determine what
+the next contributor can accomplish.
 
 ## 7.7 Control and Feedback
 
@@ -323,6 +377,32 @@ Completed work needs evidence tied to its actual purpose. The owner
 must be able to understand what was achieved, what remains uncertain and what
 reliance is being proposed. A dashboard can assist that understanding but cannot
 replace it.
+
+#### When an estimate becomes a plan
+
+The [integrated estimate and schedule method](../../workflows/integrated-engineering-estimate-schedule/WORKFLOW.md)
+asks for one account of the work from which different readers can examine
+hours, price, handoffs and resource use. A missing rate can leave an
+estimable number of hours unpriced. Dropping those hours from the schedule
+would convert an uncertainty about price into an unwarranted claim about
+capacity. Entering a zero rate instead would leave the hours visible but
+understate the fee.
+
+During execution a discipline may revise its remaining effort. The planner
+needs to know which earlier work is still usable, what must be repeated
+and which reviewer is available when the result is due. The estimator
+needs to know which hours attract which rates under the agreement.
+Revising the forecast need leave the issued offer unchanged. A change to
+the contractual scope goes to the parties authorised to decide it. An
+agent that finds a discrepancy can put these consequences before them
+without changing the agreement in order to balance the forecast.
+
+Here the separation between work definition and planning protects the
+question the team needs to ask. Is a date implausible because the
+schedule omitted a review, because the estimate omitted the reviewing
+effort, or because the promised scope itself has changed? A common
+identifier helps trace the work. Only a comparison with the discipline's
+actual obligation can distinguish those explanations.
 
 ### 7.7.3 Feedback Across Contributors and Sessions
 

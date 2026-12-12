@@ -246,7 +246,7 @@ These sources document the case. Historical instruments establish what an earlie
 [Chirality_DIRECTIVE] Chirality Project, "docs/DIRECTIVE.md — Founding Intent, Design Philosophy, and Four-Pillar Framework," Internal Document, Chirality Repository, 2024–2026.
 
 [Chirality_FRAMEWORK] Chirality Project, "docs/thesis/CHIRALITY_FRAMEWORK.md —
-The Chirality Framework," Internal Document, Chirality Repository, maintained explanatory revision, Oct. 2026 (Revision 3 candidate is preserved in the pre-revision Git basis; relocated from Root in Aug. 2026).
+The Chirality Framework," Internal Document, Chirality Repository, October 2026 explanatory revision (Revision 3 candidate is preserved in the pre-revision Git basis; relocated from Root in Aug. 2026).
 
 [Chirality_SPEC] Chirality Project, "docs/SPEC.md — Physical Structures, Schemas, and Folder Layouts," Internal Document, Chirality Repository, 2024–2026.
 
@@ -283,3 +283,35 @@ The Chirality Framework," Internal Document, Chirality Repository, maintained ex
 [Chirality_METHOD_CORRECTION] Chirality Project, “Owner decisions — APP-V4-GRAPH-CLOSURE-20261004,” October 4, 2026, preserved at `24e9117b9c2d9d10f57642da4eef0d13c90bb166`, `projects/chirality-app-v4/execution/_Coordination/AgentRuns/APP-V4-GRAPH-CLOSURE-20261004/OWNER_DECISIONS.md`, in the earlier Chirality repository, which is not public. Records human direction and the selected implementation approach; subsequent product evidence establishes what that work realized.
 
 [SWBPIPE_CORRELATION_EXTENSION] SWBPIPE Project, “CAEPIPE correlation pilot,” DEL-17-05 Work at `bc9f7961acee72441ec06c104ed97d4f1c77faa4`, and owner-held run/comparison records of October 26–29, examined October 30, 2026. [Public method](https://github.com/sgttomas/SWBPIPE/blob/bc9f7961acee72441ec06c104ed97d4f1c77faa4/execution/PKG-17/DEL-17-05/Work/caepipe-correlation-pilot.md). Chapter 8.5.4 reports the selected case findings, checks of stored bindings and classification arithmetic, and private evidence custody. Raw external-tool outputs are not reproduced here; no fresh solver run, complete benchmark equivalence or professional acceptance is claimed.
+
+## December 2026 source basis
+
+Chapter 8 identifies the application files examined on December 12.
+The following revisions let a reader recover the comparison independently
+of subsequent changes to a default branch. The repository links in the
+argument identify the relevant parts of these sources.
+
+- **Chirality Library.** [Edition 3.9.0](https://github.com/sgttomas/chirality-library/tree/fedfa7ad7015b5f52c34931611ed7cbb16c4989e).
+  The [product requirements](https://github.com/sgttomas/chirality-library/blob/fedfa7ad7015b5f52c34931611ed7cbb16c4989e/docs/PRD.md)
+  and [standing instructions](https://github.com/sgttomas/chirality-library/blob/fedfa7ad7015b5f52c34931611ed7cbb16c4989e/AGENTS.md)
+  supply the December basis for the account of maintenance and team
+  relationships. The [workflows](https://github.com/sgttomas/chirality-library/tree/fedfa7ad7015b5f52c34931611ed7cbb16c4989e/workflows)
+  specify the methods examined in Chapters 4 and 7. The
+  [setup checker](https://github.com/sgttomas/chirality-library/blob/fedfa7ad7015b5f52c34931611ed7cbb16c4989e/tools/validation/validate_setup_crosschecks.py)
+  and [fixture](https://github.com/sgttomas/chirality-library/blob/fedfa7ad7015b5f52c34931611ed7cbb16c4989e/tools/validation/test_validate_setup_crosschecks.py)
+  supply the experiment in §8.5.7.
+- **Project illustrations.** Ryan Tufts, [*Chirality in Practice*, third edition](https://github.com/sgttomas/chirality-library/blob/fedfa7ad7015b5f52c34931611ed7cbb16c4989e/docs/alignment-manual/Chirality_in_Practice_Edition_3.md),
+  chapters 1 and 12, and [Course 7, Alder Creek](https://github.com/sgttomas/chirality-library/blob/fedfa7ad7015b5f52c34931611ed7cbb16c4989e/docs/human-team-courses/courses/07-project-definition.md#alder-creek-what-the-tool-must-do).
+  The book and course draw on the same program as the thesis. Their
+  illustrations supply questions and premises. They provide no independent
+  replication of the case.
+- **Chirality Engine.** [Development revision 09f698a](https://github.com/sgttomas/chirality-engine/tree/09f698a5d86f69344c5dee1abe65bc0d89526905).
+  REQ-015, IF-06, DEL-02-04 and its dependencies, assignment contract
+  and substitute-adapter tests.
+- **Chirality App.** [Source for 4.1.0](https://github.com/sgttomas/chirality-app/tree/2560a6c6ebcb9596730c335125439587a71478ea)
+  and [development revision 2c3a89e](https://github.com/sgttomas/chirality-app/tree/2c3a89ed3373319a94e8a31075131a3c4d798b1a).
+  The comparison concerns selected dependencies and the identity of
+  the application, separate from the October evidence above.
+- **SWBPIPE.** [Development revision 80f7eb4](https://github.com/sgttomas/SWBPIPE/tree/80f7eb41296a35cfad4119d1792ecec674617917).
+  Product requirements, result interface IF-04 and the scope and
+  examination of DEL-07-01.

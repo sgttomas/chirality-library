@@ -1,20 +1,96 @@
 ---
 name: thesis-worked-example
-description: A support arrangement under reconsideration.
+description: A fee comparison and a support arrangement under reconsideration.
 metadata:
   kind: example
   surface: reference
 ---
-# A support arrangement under reconsideration
+# From a project decision to a software requirement and back
 
-**An illustrative case followed within this thesis**
+The first example follows a pricing question from a proposal into the
+requirements and examination of a tool, then back to the proposal. The
+second asks how far that reasoning carries into a physical design. Both are
+illustrations. Neither reports client work or a test of a released product.
 
-This example follows a proposed change to a piping support arrangement. It is a
-constructed illustration of the argument: it gives no numerical result and
-recommends no engineering arrangement, and it does not report a completed trial
-of the App working with SWBPIPE. The
-[engineering case](08_implementation.md#852-evaluative-perspective-piping) supplies
-the domain distinctions it draws on.
+## Two meanings of additional fee
+
+In the fictional [Alder Creek exercise](../human-team-courses/courses/07-project-definition.md#alder-creek-what-the-tool-must-do),
+the team issued an offer yesterday. The hourly rate changed this morning.
+The proposal lead asks an agent what it would cost to finish a week earlier.
+
+| Basis | Hours × hourly rate | Fee | Process input due | Forecast finish |
+|---|---:|---:|---|---|
+| Offer R0 as issued | 100 × $150 | $15,000 | End of Week 3 | End of Week 6 |
+| Same work at today's rate | 100 × $160 | $16,000 | End of Week 3 | End of Week 6 |
+| Earlier finish at today's rate | 112 × $160 | $17,920 | End of Week 2 | End of Week 5 |
+
+An estimator can defend **$1,920**. At today's rate the extra twelve hours
+cost that much. A proposal lead can defend **$2,920**. That is how much more
+the new plan costs than the offer the client received. The $1,000 difference
+between those answers is the effect of repricing the original hundred hours.
+Calling either number *the increase* without its basis loses information a
+reader needs. The dates are premises of this exercise. The hours alone
+cannot establish either date.
+
+### What the software team has to discover
+
+Suppose an agent finds that the existing workbook recalculates every
+column when the rate changes. It can reproduce that behaviour perfectly
+and lose the issued fee. The lead's wish to explain yesterday's offer
+justifies preserving the issued basis. The workbook supplies evidence of
+one way the team worked and of its limits. The lead must decide which
+comparisons to require. Assume here that the lead wants both.
+
+One contribution preserves and retrieves an issued offer. Another compares
+plans. A third carries the comparison into a report. The comparison needs
+the hours and rate as of issue, even if display and export are
+developed separately. A single fee calculation can serve all three.
+The software team can test the rule before the report exists. It cannot
+yet establish that the recipient will see what the figure means.
+
+### A test that could disappoint the team
+
+Issue R0, close it, change the working rate and reopen it. Compare the screen
+and the exported report with the issued offer and the independent arithmetic
+above. Suppose both views now give $1,920 for both questions. They agree
+exactly. Either could pass a check for agreement with the other. Both have
+lost the difference that motivated the tool. Trying the two plans at the
+same rate throughout would have concealed that error even from a reviewer
+who calculated both answers independently.
+
+Now give the report alone to someone who did not build the tool. Ask which
+amount the client has already seen and how much of the difference comes
+from the work sequence. If the values survive but the reader cannot
+distinguish them, the examination has located a different fault.
+Changing the arithmetic would leave it in place.
+
+### Back at the proposal meeting
+
+The earlier finish leaves $80 under the lead's $18,000 limit for considering
+alternatives. Process has yet to commit to confirming suction conditions
+by the end of Week 2. The lead can ask whether that input will be available
+and which work would have to be repeated if it changed. Until then the
+team can price the alternative and keep the original offer intact. Only
+the lead can authorise issue in this exercise.
+
+Suppose the price columns and their labels pass every check, yet the
+export drops that unresolved condition. The lead has discovered something
+about what a usable comparison is. If carrying the condition was already
+required, the software team has a defect to repair. If the accepted
+scope only covered fees, the lead can propose a change to the requirement.
+In either case the immediate project can correct its report before issue.
+Whether another project gains from the discovery depends on what its
+team actually receives, understands and uses.
+
+<a id="a-support-arrangement-under-reconsideration"></a>
+
+## Reconsidering a support arrangement
+
+The [piping case](08_implementation.md#852-evaluative-perspective-piping)
+supplies the distinctions for this second illustration. Here the parties
+could agree on a comparison and still have chosen an inadequate physical
+model. The example gives no numerical result or engineering recommendation
+and assumes no completed integration between the App and SWBPIPE.
 
 ## Establishing what the change is for
 

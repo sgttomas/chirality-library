@@ -9,37 +9,25 @@ metadata:
 
 **A conclusion to the Chirality thesis**
 
-This conclusion is the thesis's final chapter. It returns to the research
-question, states what the case supports and what it does not, and identifies the
-evidence that would strengthen, limit or revise the argument.
+Return to the proposal lead's question. At today's rate, finishing
+earlier would cost an additional $1,920. Compared with the offer the client
+received, the increase would be $2,920. In the [illustration](WORKED_EXAMPLE.md)
+the lead can now explain the difference. The decision turns on something
+neither sum can supply. Can the process engineers provide the necessary
+input a week sooner?
 
-The thesis examines a working relationship among purpose, participation,
-and judgment.
-Agents can enlarge what a person investigates and does. Applications can give
-that capability access to meaningful objects and operations. Evidence can show
-what a result supports and where its grounds end. How useful this arrangement is
-depends on how those contributions come together in work whose consequences
-matter.
+The team can act on that question. It can seek the commitment, change the
+sequence or keep the original offer. If the question becomes visible only
+after issue, the same accurate figures have served the team less well.
+When the team develops software to make future comparisons, that
+experience can change what the developers understand a comparison to be.
 
-The Library gives the relationship a normative account, of what should guide it. It
-names commitments to a purpose people can understand, reasons that can be
-inspected, appropriate authority, and a person who answers for the work. It
-proposes shared means through which those commitments can inform the work. The
-means stay open to revision, because their effects, costs, and suitability cannot
-be settled by their names or by what their authors intended.
-
-The App gives the relationship an operative subject. A person and an agent need
-objects they can identify, actions they can take within their authority, and
-outcomes they can understand. Authoring workflows makes the method of work itself
-available to inquiry. A method can be expressed, tried, criticized, and revised, and its recorded form can help later participants without deciding
-their situation for them in advance.
-
-Piping gives the relationship an evaluative subject. A proposed physical
-arrangement, an analytical model, a numerical result, and a professional
-commitment each need different grounds. SWBPIPE makes the question of adequacy
-concrete: does the arrangement keep the meaning that engineering inquiry needs,
-and can the result support the use proposed for it? That question tests both the
-application and the shared means it draws on.
+This gives a practical answer to the research question. Agents extend
+human capability when their contributions enlarge the alternatives people
+can examine and their ability to act responsibly on what they discover.
+Governance connects those contributions to a purpose, a basis that others
+can challenge and people who have the authority and opportunity to
+respond. Whether those conditions hold can be examined in the work.
 
 ## The unity of the account
 
@@ -119,6 +107,22 @@ failure and changing capability. A new application is a substantive advance when
 it preserves what matters while improving how that is realised, rather than
 merely reproducing a familiar structure.
 
+### Two consequences of a good decision
+
+The first consequence belongs to this undertaking. A person may avoid
+making a commitment on an untenable premise. The second is available
+only through later use. Another team may inherit the question that
+exposed the premise, the means of testing it and the freedom to change
+the method when circumstances differ. A firm can preserve some benefit
+of a person's judgment in this way without claiming to have captured
+the judgment itself.
+
+There is a corresponding danger. Each time software makes a familiar
+decision easier, the assumptions that once provoked discussion may
+become harder to notice. The strongest reason for keeping the means of
+work open to examination is that a successful method can carry an
+unexamined mistake farther than the original team could have done.
+
 ## What has been established
 
 The thesis offers a developed philosophical and architectural argument and
@@ -135,6 +139,18 @@ evidence extension examined on October 30. The extension includes the October
 14–16 App walkthrough and selected SWBPIPE comparisons with CAEPIPE under
 declared tolerances. It preserves failures and unresolved findings alongside
 successful observations.
+
+The [December comparison](08_implementation.md#856-december-source-comparison)
+adds evidence about how later projects express and examine their
+commitments. The Engine must sometimes decline an assignment to preserve
+a limit on access. The SWBPIPE result reader must distinguish separate
+solves of one state. The App's selected dependencies show why the date of
+a shared improvement does not establish when a user received it. These
+are findings about specified behaviour and selected sources. In the
+Library experiment, changing the notation of a dependency order eliminated
+a finding by taking both pairs outside the check. That observed effect
+also limits what can be claimed about an improving process from a decline
+in reported failures.
 
 These results show what the method achieved in one human–agent undertaking.
 They come from a single longitudinal case directed by one developer, with no
@@ -167,14 +183,7 @@ evidence, consequences, and other people's legitimate concerns. Placing
 responsibility with a person does not make that person's engagement sufficient by
 default.
 
-So the normative, operative, and evaluative perspectives are sustained through
-iteration. Purpose directs action; action exposes conditions; evaluation examines
-the result and its worth; and what is learned can revise the purpose, how it is
-represented, or the means of pursuing it. These movements need not happen in a
-fixed order or in separate roles. They belong to one piece of work as it
-develops.
-
-Chirality's proposal is to open the means of the work to the same inquiry as its
-products. Their grounds can be questioned, their effects examined, and their form
-improved. The aim is useful participation that keeps people able to understand,
-correct, and answer for the work.
+The question for the next team is whether it can discover where the
+earlier answer has ceased to be adequate and do something about it.
+Chirality makes the means of inquiry themselves available for that
+examination.

@@ -243,3 +243,25 @@ Comparative efficiency and reliability, the suitability of particular profession
 uses, and outcomes in further practitioners' settings remain distinct questions.
 Chapter 8 separates these from the demonstrated local results and from the
 remaining embedded-agent product integration.
+
+## E.8 What changed when the projects separated
+
+Two histories have to be followed. One concerns the shared methods that
+a project can select. The other concerns what a particular application
+actually includes. The name *Root* in older records can refer to the work
+now maintained in the Library. The [November amendment](../PRD.md#36-work-and-repository-change-evaluation--o2-o3-o4-o5)
+places the former undertaking evaluation tools outside the Library's
+current delivery obligations. The private project and the public methods
+have separate authority.
+
+The App adds another source of ambiguity. The October walkthrough concerns
+the earlier v4 effort. The later application uses a shared Engine. The
+[identified selections](08_implementation.md#856-december-source-comparison)
+explain why a reader cannot transfer an observation simply by matching
+the major version or the name of a workflow.
+
+A change can also travel in the other direction. The
+[Engine example](09_discussion.md#939-when-an-improvement-claim-turns-back-on-its-own-evidence)
+follows experience in one undertaking into a change in the Library's
+methods. The change gives a later team something to try. Establishing
+what that team learned still requires evidence from its own work.

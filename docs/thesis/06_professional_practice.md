@@ -44,8 +44,8 @@ The cited editions supply the section references below. Their
 applicability, and whether they are current, must be established for
 actual work.
 
-The firm's *Professional Engineering with Agentic AI in Regulated Practice*
-is maintained in its quality management system [CITE:Chirality_PE].
+The historical mapping also drew on the firm’s *Professional Engineering with
+Agentic AI in Regulated Practice* [CITE:Chirality_PE].
 
 ### 6.2.2 Professional Work Products and Reliance
 
@@ -203,6 +203,30 @@ The decision changes the artifact it governs. Its reason and scope are
 preserved where the work needs them, using the existing change record when
 that record is adequate. Removing an administrative ledger does not remove an
 actual professional documentation requirement.
+
+#### When several people answer for different decisions
+
+In a proposal, a discipline lead may be able to commit to providing an
+input. A planner can assess which activities depend on it. Someone else
+may be authorised to make the commercial offer. A professional considering
+a technical use must establish the grounds for that use. One person
+may occupy several of these positions. A decision made in one capacity
+does not automatically exercise the powers of the others.
+
+Consider the proposal carried into project execution. The client has
+accepted a date. The team now has to work out which design inputs can be
+used for preliminary work, which must be confirmed before issue and who
+will reconsider affected work if an input changes. Treating the award
+as confirmation of every engineering premise would erase precisely the
+uncertainty that requires supervision. Conversely, leaving all planning
+on hold until every input is final can prevent the early investigation
+that would reveal a problem.
+
+An agent can trace a changed input into affected calculations and identify
+who received the previous issue. A responsible participant still has to
+assess the effect on work already in use, communicate with those relying
+on it and arrange any necessary correction. A revised source file alone
+cannot reach someone who is working from an earlier issue.
 
 ### 6.4.4 Documentation of Due Diligence
 
@@ -483,10 +507,9 @@ extract, infer, plan, evaluate, criticize, propose, implement, check, repair and
 integrate. They can select ordinary implementation details and apply decisions
 already authorized. These activities may involve substantial initiative.
 
-Agents can make operational selections within their assignment and adopted
-policy. Their capability supports extensive initiative, but authority for
-reserved commitments and accountable professional reliance remains with the
-person.
+The scope of that authority can differ between projects using the same
+software. For example, being allowed to recalculate every option can leave
+the choice of which option to offer entirely with the proposal lead.
 
 ### 6.8.3 AI Agent Prohibitions
 

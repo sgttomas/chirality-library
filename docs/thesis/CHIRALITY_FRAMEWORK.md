@@ -7,7 +7,7 @@ metadata:
 ---
 # The Chirality Framework
 
-Chirality AI Ltd. (explanatory research, revised October 2026).
+Chirality AI Ltd. (explanatory research, revised December 2026).
 
 **An account of professional accountability in agent-assisted work.**
 
@@ -40,6 +40,22 @@ A coherent design is not evidence that it works. A successful check supports
 its tested claim, not every claim about the design.
 
 ---
+
+### Whose capability is extended?
+
+An agent may complete more calculations than any member of the team
+could check individually. The question for the team is what that enables
+someone to understand or do. An estimator who can vary one premise,
+follow its consequences into the schedule and challenge a proposal before
+it goes out has gained a practical capability. A recipient who has only
+a longer list of figures may have gained very little.
+
+When the team builds a tool to make that comparison, a decision about
+one project becomes a question about the means of doing future work.
+A useful method carries forward enough of the earlier experience for a
+new participant to recognise when the comparison applies and when to
+question it. The original person's judgment remains their own. The
+[worked example](WORKED_EXAMPLE.md) shows why this distinction matters.
 
 ## 2. The Nature of Knowledge in Professional Practice
 
@@ -136,30 +152,27 @@ Work requires continuity of purpose, ownership of integration and a way to
 coordinate dependencies, but it need not require several agents. Roles describe
 contributions; responsibilities do not prescribe a staffing chart.
 
-In the current repository, Agent 0 holds the perspective of the whole
-project; where the owner works with one agent and no other holds that
-perspective, that agent does. Managers, as Type 1 agents, each work in a thread
-of their own. Type 2 agents are delegated as children and start no other agent.
-The Type 2 roles are TASK, a bounded executor, and INTERLOCUTOR, a second
-opinion for Agent 0 in a session the owner opts in. Managers and executors are
-engaged when useful. An owner of work continues through ordinary repairs,
-within the assignment and the host's actual permissions.
+Governance concerns who may direct or change the work, what grounds
+another participant can examine and how a finding can affect a decision
+in time. Scope, supervision and the authority to issue a result have
+to be established for the particular undertaking. A working relationship
+can extend across several organisations and software systems.
 
-Current commitments and dependency conditions live with the deliverables; code
-and design live in the project's own locations.
-Tools derive relevant relationships and observed facts. The conversation supplies
-present intent; Git and PRs retain changes and reasons. A recorded dependency
-does not prove readiness, and a missing edge does not prove independence.
-Additional records are useful only where review, use, acceptance or recovery
-needs them.
+The Library's [operating arrangement](../../AGENTS.md#how-agents-are-organised)
+is one instance. Agent 0 keeps the whole project in view with the owner.
+A Type 1 agent carries an undertaking in a thread of its own. A Type 2
+agent takes a bounded assignment, reports to its caller and starts no
+agent. TASK executes a contribution. The optional INTERLOCUTOR offers
+Agent 0 a second opinion. A host may support several arrangements.
+The participants still have to decide which division serves the work.
 
-The normative, operative and evaluative perspectives concern the same work.
-Commitments guide action; operations make action possible; evaluation examines
-what occurred and what it supports. The relationship among them is iterative: a
-finding can revise an operation, a method or an adopted criterion through the
-appropriate authority. These are overlapping perspectives, not a prescribed
-hierarchy of agents or a fixed sequence of approval stops. The
-[introduction](INTRODUCTION.md) develops this relationship through the application cases.
+For example, a project team needs the estimator's current forecast and
+the client's issued offer to remain distinguishable. A software team
+needs a requirement that preserves that difference, an assignment to
+implement it and an examination capable of revealing its loss. Each
+team can discover a fault that the other cannot see from its own
+evidence. The [introduction](INTRODUCTION.md) develops this relationship
+among the normative, operative and evaluative perspectives.
 
 ### 2.7 What the Framework Does and Does Not Cover
 
@@ -355,6 +368,13 @@ and total effort. A coherent alternative or successful local correction cannot
 establish superiority in every application or professional setting.
 
 ---
+
+For an agent examining its own work, the third question has a practical
+consequence. If the team revises its test and the reported failure goes
+away, try the former failing case under both tests. Did the team correct
+the work, correct a mistaken expectation or lose the means to detect the
+error? The [setup comparison](08_implementation.md#857-an-experiment-with-the-means-of-examination)
+illustrates the last possibility.
 
 ## 7. The Closing Principle
 

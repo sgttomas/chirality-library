@@ -36,6 +36,14 @@ revision. [Appendix E](appendix_e_development_history.md) supplies the history.
 Unpinned repository links provide navigation; empirical sources below identify
 their examined revisions.
 
+Section 8.5.6 compares a later set of sources examined on December 12,
+2026. It separates observations of software development from an illustration
+of project execution. Section 8.5.7 reports a new, small experiment with
+the Library's setup checker. These later inquiries leave the October
+observations on their own basis. Throughout this chapter *the October App*
+means the development candidate examined then. Its name included v4.
+The released App with that major version has a different implementation.
+
 The Library's principal contribution is normative: purposes, responsibilities, distinctions
 and criteria guide work while remaining open to correction. Its tools also make
 some relationships operable. The App supplies the chiefly operative perspective;
@@ -52,7 +60,8 @@ human engagement need grounds appropriate to their own subjects.
 
 ### 8.2.1 Responsibility and Authorization
 
-The source basis contains four general role files:
+The October 10 source basis contains four general role files. The later
+Library adds the optional INTERLOCUTOR (§4.5.1).
 
 | Role | Contribution |
 |---|---|
@@ -76,7 +85,7 @@ symlink escapes. This supports the resolver behaviour under the examined conditi
 
 That result does not establish containment of every command, host or App entry
 point. An instruction, a tested path predicate and an operating-system sandbox
-have different coverage. App v4's role configuration remains a product contract.
+have different coverage. The October App's role configuration concerned that product revision.
 The [workflow resolver contract](../../tools/workflow_runtime/README.md) defines
 its own operations; a claim about broader containment requires evidence about
 broader paths.
@@ -405,7 +414,7 @@ material for the next engineering and software decision.
 |---|---|
 | Development method across products | The App and SWBPIPE use shared roles, methods and deliverable contracts to produce distinct applications. Their implementation and examination records demonstrate that use. |
 | Product meaning across time | The App trace in §8.5.3 demonstrates preserved distinctions and useful behavior through successor definition and redevelopment, with recorded extensions and repairs. |
-| Agent capability embedded in a domain product | The [current App–SWBPIPE integration account](https://github.com/sgttomas/chirality-app/blob/032725d32b67e117b8e1fb2b5fa9aa47b30de12e/execution/PKG-09/DEL-09-06/Work/SWBPIPE_CODEX_INTEGRATION.md) identifies implemented contributions and remaining connected evidence. A complete product journey remains to be established. |
+| Agent capability embedded in a domain product | The [October App–SWBPIPE integration account](https://github.com/sgttomas/chirality-app/blob/032725d32b67e117b8e1fb2b5fa9aa47b30de12e/execution/PKG-09/DEL-09-06/Work/SWBPIPE_CODEX_INTEGRATION.md) identifies implemented contributions and remaining connected evidence. That evidence did not establish a complete product journey. |
 | Use by additional practitioners and organizations | A further empirical setting, in which participants bring their own purpose, judgment and steering. Its outcomes and adaptation costs have not been examined here. |
 
 These transfers have different subjects. An unfinished embedded-agent journey
@@ -413,6 +422,138 @@ does not undo observed use of the development method or the App's temporal
 continuity. Conversely, those achievements do not establish the remaining
 runtime integration. The distinction makes both the attained results and the
 next questions explicit.
+
+### 8.5.6 December source comparison
+
+The comparison asks what remains identifiable when responsibility passes
+between contributors, software components and users. It uses the
+[Library at 3.9.0](https://github.com/sgttomas/chirality-library/tree/fedfa7ad7015b5f52c34931611ed7cbb16c4989e)
+and the revisions linked below. A requirement gives evidence of intent.
+A test read as text reveals what would count as a failure. Only §8.5.7
+reports new execution here.
+
+#### Engine. What may travel with an assignment?
+
+The [Engine PRD](https://github.com/sgttomas/chirality-engine/blob/09f698a5d86f69344c5dee1abe65bc0d89526905/docs/PRD.md)
+pairs two aims in REQ-015. A thread can assign work across agent harnesses.
+The receiving thread must start within the access available to its assigner.
+What happens when the destination offers no known mode within that limit?
+
+The [product structure](https://github.com/sgttomas/chirality-engine/blob/09f698a5d86f69344c5dee1abe65bc0d89526905/execution/PRODUCT_STRUCTURE.md)
+places the assignment interface IF-06 in the core. The
+[consumer's declaration](https://github.com/sgttomas/chirality-engine/blob/09f698a5d86f69344c5dee1abe65bc0d89526905/execution/PKG-02/DEL-02-04/deliverable.yaml)
+says what the core needs from the adapters through IF-13. The
+[interface contract](https://github.com/sgttomas/chirality-engine/blob/09f698a5d86f69344c5dee1abe65bc0d89526905/docs/assignment.md#access)
+requires refusal when no suitable mode is available. At that basis it
+identifies Antigravity as a destination for which a lower ceiling cannot
+be demonstrated. A [test with substitute adapters](https://github.com/sgttomas/chirality-engine/blob/09f698a5d86f69344c5dee1abe65bc0d89526905/crates/core/src/assignment/assignment_tests.rs)
+looks for both a refusal and the absence of a new worker in that case.
+A refusal message alone would admit an implementation that had already
+started the worker.
+
+The [scope for DEL-02-04](https://github.com/sgttomas/chirality-engine/blob/09f698a5d86f69344c5dee1abe65bc0d89526905/execution/PKG-02/DEL-02-04/ScopeOfWork.md)
+states its preferences directly. AX-001 favours consistent behaviour
+across harnesses without duplicating their conversations. AX-002 favours
+removing the old assignment path while preserving tested cases and the
+access limit. The priority given to access over successful delegation
+is also visible in the refusal case.
+
+A tally of successful assignments would penalise the intended result.
+Here a refusal can be evidence of a design working as intended. Its enforcement on a real supplier connection calls for a
+different examination. Even perfectly bounded access could be used for
+work outside the assignment.
+
+#### App. Which method would the user receive?
+
+The [App's development entry](https://github.com/sgttomas/chirality-app/blob/2c3a89ed3373319a94e8a31075131a3c4d798b1a/AGENTS.md)
+distinguishes the earlier unreleased v4 from the application rebuilt on
+the Engine. In the source for App 4.1.0, the
+[Library selection](https://github.com/sgttomas/chirality-app/blob/2560a6c6ebcb9596730c335125439587a71478ea/apps/desktop/library.json)
+names edition 3.6.1. The [desktop interface](https://github.com/sgttomas/chirality-app/blob/2560a6c6ebcb9596730c335125439587a71478ea/apps/desktop/package.json)
+and [native adapter](https://github.com/sgttomas/chirality-app/blob/2560a6c6ebcb9596730c335125439587a71478ea/apps/desktop/src-tauri/Cargo.toml)
+name the same Engine revision, `3c044f2bf11b642311bef577eda82c4abae3b5a7`.
+The later [App development selection](https://github.com/sgttomas/chirality-app/blob/2c3a89ed3373319a94e8a31075131a3c4d798b1a/apps/desktop/library.json)
+names Library 3.8.0. The Library examined here is already at 3.9.0.
+
+All three descriptions can be accurate at once. To explain a particular
+run one would still need to establish what was installed and which
+workflow the participant selected. Neither the October walkthrough
+nor the December Engine source establishes that behaviour for a user
+of App 4.1.0.
+
+#### SWBPIPE. Which result survived the edit?
+
+The [piping PRD](https://github.com/sgttomas/SWBPIPE/blob/80f7eb41296a35cfad4119d1792ecec674617917/docs/PRD.md)
+requires that an old result cease to appear current after a model change.
+The [product structure](https://github.com/sgttomas/SWBPIPE/blob/80f7eb41296a35cfad4119d1792ecec674617917/execution/PRODUCT_STRUCTURE.md)
+gives the result reader a related responsibility under IF-04. A reader
+must be able to recover a result in the state in which it was solved.
+
+The [scope for DEL-07-01](https://github.com/sgttomas/SWBPIPE/blob/80f7eb41296a35cfad4119d1792ecec674617917/execution/PKG-07/DEL-07-01/ScopeOfWork.md)
+makes the distinction testable. AC-005 and VER-005 call for two model
+states and three solves, two of them on the same state. They examine
+pages, arrays and exported rows. Change or delete an item in the later
+state and the older result must still refer to its own subject. Keeping
+only a model revision would fail to distinguish the two solves. Keeping
+only the latest result would defeat examination of the earlier one.
+The window's responsibility to present currency extends beyond the
+reader's assignment. AX-002 favours a bounded memory cost for reading one page while
+preserving the identity of its solve and state. Dropping those identifiers
+to reduce the size of a page would violate the very terms of the
+improvement. These are requirements and a specified examination.
+The numerical comparisons in §8.5.4 cannot verify them.
+
+#### Project execution. What can the team offer?
+
+The public [Project Init illustration in the third edition](https://github.com/sgttomas/chirality-library/blob/fedfa7ad7015b5f52c34931611ed7cbb16c4989e/docs/alignment-manual/Chirality_in_Practice_Edition_3.md)
+moves the forecast for front-end engineering design from Week 13.4 to
+Week 12 for an additional $4,800 in engineering fees. Process would have
+to confirm suction conditions by the end of Week 3 instead of Week 5.
+The proposal lead can price the alternative before that commitment exists.
+The team would still have to establish what work could proceed, what
+would need repeating if conditions changed and who can offer the date.
+
+Here the question crosses from software into project execution. A correct
+calculation could reach a decision-maker too late to change the offer, or
+without the condition that would prompt a call to Process. The loss would
+be in the conduct of the project even if every number survived. This is a
+synthetic illustration, separate from [Alder Creek](WORKED_EXAMPLE.md).
+It supplies no observation of a client decision, field performance or
+the effects of using a particular build.
+
+### 8.5.7 An experiment with the means of examination
+
+Can a reader tell the difference between an order that the checker examined
+and one it never read? At the Library revision in §8.5.6, the
+[setup fixture](../../tools/validation/test_validate_setup_crosschecks.py)
+orders three deliverables. The second needs the first, and the third needs
+the second. The [checker](../../tools/validation/validate_setup_crosschecks.py)
+looks for the corresponding needs. We held the three scopes and register
+constant, removed the last need and varied the written order.
+
+| Last need | Separator between successive IDs | Chains read | Pairs checked | Findings |
+|---|---|---:|---:|---|
+| Present | `>` | 1 | 2 | None |
+| Absent | `>` | 1 | 2 | XSU-005 on DEL-02-01 |
+| Absent | `→` | 0 | 0 | None |
+| Absent | `->` | 1 | 2 | XSU-005 on DEL-02-01 |
+
+To repeat the comparison, use the fixture's `build` in a fresh temporary
+directory for each row. Copy `NEEDS`, setting the value for `DEL-02-01`
+to an empty list for the last three rows. In `MAIN_DOCUMENT` replace
+each spaced ` > ` with the indicated separator surrounded by spaces.
+Pass those two arguments as `needs` and `main`. Apply `xsu.run` to the
+returned directory and compare `order_chains_read`, `order_pairs_checked`
+and the findings. The fixture's own tests already distinguish recognised
+notation from other expressions of order.
+
+The first and third runs agree on the absence of findings. Only the first
+examined the two pairs. The arrow in the third row lies outside the
+checker's stated notation. The point concerns what someone can infer from
+its report. Reliance on a finding count alone would conceal the loss of
+coverage. Even the first run leaves open whether the declared input will
+serve its actual consumer. That question requires evidence outside the
+fixture.
 
 ## 8.6 Assessment and Remaining Questions
 
@@ -427,9 +568,10 @@ next questions explicit.
 | Experience changes the product and the production method | Traced trial/guidance repairs and the October 4 development correction | Particular observed improvements; no isolated causal estimate for each mechanism |
 | Selected piping quantities agree with an external solver | Stored comparisons, analytical witnesses, identity checks and fault detection (§8.5.4) | Declared cases/tolerances; private raw evidence; broader findings remain |
 | The development method transfers useful means | App and SWBPIPE production/examination records (§8.5.5) | Wider settings, adaptation costs and embedded-agent product integration are distinct subjects |
+| A software decision can be followed into an examination | Engine access limits and SWBPIPE result identity (§8.5.6) | Source comparison, without fresh application runs |
+| Coverage changes the meaning of a clean report | The same omitted need under three order notations (§8.5.7) | Synthetic fixture, limited to the specified checker |
 
-The combined evidence demonstrates useful production, correction and retained
-meaning in this longitudinal case. Repository instructions, role files, selected
+The combined evidence demonstrates useful production, correction and retained meaning in this longitudinal case. Repository instructions, role files, selected
 methods, deliverable sources and the query CLI are in use; the relevant Git and
 CI paths have been exercised. More substantively, the App's selected meanings
 and behaviors reached a redeveloped implementation and were extended in use.

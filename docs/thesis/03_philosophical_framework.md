@@ -75,6 +75,31 @@ formal presence alone does not establish that the actor had authority,
 adequately examined the subject or engaged with its consequences. A recorded
 decision and a well-founded decision remain different claims.
 
+#### What persists when one undertaking supplies another
+
+A proposal lead asks for the cost of an earlier finish. The software team
+hears a request for a comparison. The lead may be deciding what to offer a
+client, while an estimator is trying to isolate the effect of resequencing.
+The two have different objects of comparison even if both say *the base
+case*. Until that difference is understood, a more precise calculation can
+make the ambiguity harder to see.
+
+There are at least two undertakings here. In one, the team develops a means
+of comparing proposals. In the other, a project team uses that means to
+prepare an offer. A fee rule belongs to the product definition. A particular
+rate belongs to a pricing basis. An issued offer belongs to a relationship
+between parties. An earlier offer remains the one made even after the rate
+has changed. Its identity depends in part on an event in the history of the
+project. No inspection of the current rate alone can recover it.
+
+This bears directly on what counts as a team. Several agents may operate on
+the same files without contributing to a common result. Conversely, the
+author of the comparison method and a later estimator can cooperate across
+time without ever sharing a session. The connection consists in what one
+can use from the other, on which conditions, and how a difficulty can be
+carried back to someone able to correct it. A participant can be a supplier
+in one relation and a consumer in another.
+
 ### 3.2.2 Epistemology — What Can Be Known, and How
 
 Fluent output does not certify itself. A numerical value and a plausible
@@ -145,7 +170,22 @@ investigation, production, examination, repair and integration. Responsibility
 must persist across these activities, but it need not be divided among agents
 at every boundary.
 
-The current roles describe contributions. Agent 0 holds purpose and continuity
+The unit of action matters. Sending a request is an action in a
+conversation. Changing a model is an action on the subject of work.
+Issuing a revised drawing is an action in a relationship with someone
+who may build from it. A team can successfully perform the first two
+and still leave the fabricator working to the old drawing. A defensible
+account of execution must follow the consequence as far as the purpose
+requires.
+
+There is also a difference between a plan for concerted action and the
+commitments by which people can carry it out. A planner can advance a
+date on a schedule. That move can reveal the need for an earlier decision
+by another discipline. It cannot make that decision for the discipline.
+The finding can nevertheless change the project immediately by directing
+the next inquiry to someone able to act.
+
+The Library roles describe contributions. Agent 0 holds purpose and continuity
 with the owner. HELPS_HUMANS contributes design. WORKING_ITEMS owns
 implementation work and integration. TASK executes a bounded assignment and
 does not delegate. INTERLOCUTOR, used only where the owner opts in, gives
@@ -211,6 +251,16 @@ Agents can expose consequences and compare practical alternatives. The person
 judges which purposes, constraints and tradeoffs they can stand behind, including
 when the question or available alternatives need revision.
 
+A positive aim also matters. What would an engineer now be able to
+examine that would otherwise go unexamined? An agent might make a
+second design option inexpensive to develop. If both options require the
+same scarce specialist and the second consumes the time needed to test
+a critical assumption in the first, the team may be worse off. If the
+alternative reveals that the original constraint can be avoided, the
+value may lie in reopening the brief. Counting alternatives would miss
+the difference. The practical good sought here is a better opportunity
+to exercise judgment where it matters.
+
 Values can be expressed in requirements, defaults, interfaces and prohibitions.
 Those expressions can guide action without becoming the person's commitment.
 The framework cannot mechanize the person's answerability by encoding a value
@@ -260,18 +310,44 @@ The four perspectives constrain one another:
   actual result.
 - Experience of control costs can require a different method of examination.
 
-Epistemology receives particular emphasis in this study, while adequacy depends
-on all four perspectives.
+An earlier formulation gave epistemology priority over the other three
+perspectives [CITE:Chirality_DIRECTIVE]. There is a sound reason to
+give grounds particular attention when fluent output can conceal a
+mistake. But consider a schedule which correctly states that a different
+sequence is possible. No further evidence of possibility by itself
+makes the supplier responsible for the date. A promise creates a
+relationship. It can change what others are entitled to expect while
+leaving the physical uncertainty unchanged. Evidence of the promise
+and evidence of feasibility can each be excellent while the decision to
+proceed still exposes someone to an unacceptable risk. The four
+perspectives are mutually corrective because each can disclose a
+different inadequacy in an account that is sound on the others.
 
-Warrant that can be inspected is valuable because of what people need to do and
-stand behind. It must be connected to a subject and a workable course of
-action. No single perspective establishes suitability for professional practice.
+Consider the question *What does an earlier finish cost?* In the
+[worked comparison](WORKED_EXAMPLE.md#two-meanings-of-additional-fee),
+both answers can be arithmetically correct. A concern for fair comparison
+draws attention to the rate change. That inquiry discloses a missing
+distinction between the issued offer and a working plan. The distinction
+changes what the software must preserve, which subtraction the estimator
+performs and what the proposal lead can reasonably infer. It also changes
+the test by which the software team would discover a mistake.
 
-Productivity and accountable reliance can support each other. Redundant records
-can impede both, and useful checks can improve both. The design question is
-which arrangement makes useful work possible with adequate evidence and
-appropriate authority, not how much administrative structure shows concern for
-accountability.
+The correction runs the other way too. A trial can show that a technically
+sound comparison hides the very condition on which a client would rely.
+The team must then ask whose understanding its original criterion of
+adequacy served. A person who will bear a consequence can have a legitimate
+interest in the work without being its author, purchaser or approving
+authority. Taking that interest seriously can alter the purpose of the
+inquiry.
+
+The program states some values directly, such as professional responsibility.
+Others can be inferred from choices among workable arrangements. For example,
+keeping the grounds of a comparison accessible to a later user costs effort
+today. Choosing to incur it can express a concern for that user's independence.
+That reading is defeasible. The same record might exist only to meet a
+retention rule. Whether the user can actually challenge the calculation
+helps distinguish a value realised in practice from one merely ascribed
+to the design.
 
 ---
 
@@ -325,7 +401,9 @@ organized, but knowledge is a situated achievement of a knower. Without a
 knower, information is not known as knowledge. The thesis does not impose the
 usual factive condition that only true belief can count as knowledge: a person
 may know wrongly, incompletely, or provisionally and later revise what they
-know. Professional evidence and review matter partly because knowing can be
+know. A mistaken understanding can explain a decision while the proposition
+relied on remains false. The grounds for correcting it can lie outside
+anything the participants have recorded. Professional evidence and review matter partly because knowing can be
 mistaken.
 
 This position separates two questions that are easily confused:

@@ -228,7 +228,45 @@ was authorized, or that the conclusion was right. A later edit does not
 rewrite the historical act; it raises the question of whether the earlier
 acceptance applies to the changed work.
 
----
+### 5.5.1 What a record of work can tell us
+
+A session can show that a person asked for a change. A tool result can
+show what an agent tried. The saved artifact can show what survived.
+The three observations may disagree without any of them being false.
+For example, a corrected calculation can coexist with a report made
+before the correction. What the reviewer actually received is yet
+another question.
+
+This matters when an agent investigates work in which it took part.
+Starting from the agent's explanation of the error selects some evidence
+and can exclude the very observation that would upset that explanation.
+Start instead with the consequence in dispute. Which report did the
+recipient see? Which revision supplied its figures? Which calculation
+would have produced them? A session record, where its examination is
+authorised, can help distinguish a misunderstood request from a failed
+operation. A gap in recording cannot establish that a person was silent.
+
+The [Library's assignment practice](../../AGENTS.md#how-agents-are-organised)
+has the assigner inspect the returned work and consult the assignee's
+session when the return is missing or conflicts with the artifacts. The
+purpose limits what needs to be recovered. An ability to read more of a
+conversation gives no general entitlement to collect it. It also gives
+no access to all the considerations that informed the person's decision.
+
+### 5.5.2 Independence with respect to an error
+
+Suppose a reviewer recalculates the two fees in the
+[worked comparison](WORKED_EXAMPLE.md#two-meanings-of-additional-fee)
+with a different program. If both calculations read the same overwritten
+rate, agreement is evidence about arithmetic while leaving the issued fee
+in doubt. A copy of the offer actually sent can challenge that premise.
+It cannot by itself establish that the original multiplication was right.
+
+Independence therefore has a subject. A different author can challenge
+an interpretation. A separately derived value can expose a shared formula
+error. A recipient trying to use the result can expose a condition lost
+in transmission. The useful question when selecting an examination is
+which error could still leave all the evidence in agreement.
 
 ## 5.6 Comparison to Alternative Approaches
 
