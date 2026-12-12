@@ -411,8 +411,8 @@ including competence, automation bias, checking, supervision and review [CITE:EG
 This study uses it to identify questions a useful system should help a
 professional address.
 
-A workflow may make relevant evidence available and prevent specified
-unauthorized actions, but it cannot ensure meaningful supervision merely by
+A workflow can direct a participant to evidence. A host may prevent
+specified unauthorized actions, but it cannot ensure meaningful supervision merely by
 requiring an approval click. Whether an arrangement supports professional
 practice depends on what the person can inspect and understand, and on how the
 work is actually done.
@@ -620,6 +620,33 @@ judgment. These limits are part of the design account, not defects to hide with
 additional metadata.
 
 ---
+
+### 2.5.9 What can a successor inherit?
+
+Naur's account of programming [CITE:Naur1985] raises a difficulty for a
+program that proposes to retain experience in software. The people who
+wrote a program may know which seemingly harmless change would defeat
+its purpose. A successor who receives all the files can still lack that
+understanding. Collins's account of learning through participation
+[CITE:Collins2010] gives reason to ask what further experience the
+recipient needs. Polanyi's account of attending from particulars to a
+whole [CITE:Polanyi1975] helps explain why adding particulars to the
+handover can sometimes make the purpose harder to grasp.
+
+The distinction between a program meeting its specification and that
+specification fitting the world [CITE:Smith1985] suggests a way to
+investigate the difficulty. Give the successor a change that preserves
+the examples in the specification but defeats a use on which someone
+depends. Can the successor recognise the loss, explain why it matters and
+alter either the design or the account of the requirement? A retained
+failure case can help a new participant build that understanding. Simply
+reproducing the previous output would give much weaker evidence of it.
+
+This is one reason to study software development and project execution
+together. The latter supplies criticism of the terms in which the former
+has understood its task. The argument is an application of these accounts
+to Chirality. Whether participants actually gain that ability remains
+an empirical question (§9.4.8).
 
 ## 2.6 Synthesis: A Bounded Contribution to Accountable Work
 

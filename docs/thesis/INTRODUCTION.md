@@ -9,34 +9,47 @@ metadata:
 
 **An introduction to the Chirality thesis**
 
-This introduction is the thesis's first chapter. It states the question, the
-perspectives used to examine it, the standing of its contributions, the
-organization of the chapters and the limits of the case.
+A proposal lead asks what it would cost to finish a week earlier.
+Two people return different figures. The estimator has priced the extra
+hours at today's rate. The other has compared the new fee with the offer
+the client received before the rate changed. Both have calculated
+correctly. Before the lead can use either answer, the team has to recover
+what each took the question to mean.
 
-Work begins with something that matters. A person meets a need, describes it
-for the first time, and tries to act. As the work reveals what was overlooked,
-the description changes. Other people contribute. Tools make some actions possible and some consequences
-visible. What counts as a useful result depends on the work and on the world in
-which the result will be used.
+Now the lead asks for software that can make this comparison on the next
+project. Which part of what the team has just learned can it put into the
+software? It can preserve the offer at issue, distinguish the two bases
+of comparison and show the consequence of changing a rate. The next
+proposal may require the team to reconsider the very distinction that
+made this one intelligible. Who will be in a position to notice?
 
-AI agents enlarge all of this. They can investigate a question, interpret
-sources, develop alternatives, operate software, and see repairs through over
-long stretches of work. Their contribution can change what a person has time to
-consider and what a small team can attempt. It also changes the demands on the
-environment around the work: more output can bring more useful inquiry, more
-unexamined assumptions, or both. The important question is how that added capacity becomes
-purposeful work whose reasons and consequences people can still understand and
-correct.
+The [worked example](WORKED_EXAMPLE.md) develops this fictional case.
+It illustrates the question of the thesis. **What turns the capability
+of agents into purposeful, accountable work, and how can doing that work
+improve the means available to the next team?**
 
-This thesis examines that question through the shared methods of Chirality and
-the development of two applications. The App supports workflow authoring;
-SWBPIPE supports piping design. Their cases test whether the methods preserve
-meaning, evidence and responsibility when used in software. Experience can
-change an operation, a method, or the understanding of what the work is for.
-The shared methods are held in the Chirality Library. Records written before
-November 5, 2026 use "Root" for what is now the Library, while Chirality Root
-today is the separate private project that measures and improves agent
-delivery across projects.
+Chirality is a program of software development and project execution
+with human–agent teams. Software is a result of the first activity and
+can become a means of the second. A difficulty encountered in use can
+give the developers grounds to reconsider what they thought they were
+building. The connection is particularly close when people and agents
+use the same methods to improve those methods.
+
+This thesis argues that the capability worth extending is people's ability
+to investigate alternatives, recognise consequences and act on a judgment
+they can defend. Agents can do substantial work in all of this. The
+arrangement succeeds to the extent that the people concerned can still
+understand, challenge and redirect what happens while their intervention
+can make a difference. A second achievement is possible when what they
+learn changes the conditions under which others work. It takes separate
+evidence to establish each achievement.
+
+The shared methods are maintained in the Chirality Library. In records
+before November 5, 2026, *Root* can refer to what became the Library.
+Chirality Root now has a separate undertaking concerned with evaluating
+and improving work across projects. The [evidence chapter](08_implementation.md)
+distinguishes the historical App and piping cases from the subsequent
+Engine, App and SWBPIPE sources and an illustration of EPC proposal work.
 
 ## One undertaking, three perspectives
 
@@ -64,8 +77,7 @@ must apply to the version that was examined, and a reported outcome must
 distinguish what happened from what was only intended. The person must be able
 to understand and direct that activity.
 
-This is the **operative** emphasis. The App, which is built for authoring
-workflows, makes a useful first example because its subject is the method of
+This is the **operative** emphasis. The October App, examined here in workflow authoring, makes a useful first example because its subject is the method of
 work itself. A person and an agent can develop a method through conversation,
 try it, examine the result, and make it available for other work. The
 application can help keep what was learned while leaving room for circumstances
@@ -130,6 +142,16 @@ justified when the possible failure is serious; an unnecessary control can
 divert attention from that same failure. No single perspective gives a complete
 account of the work.
 
+The [Library's requirement R11](../PRD.md#34-coherence-and-verification--o2-o3-o4)
+names all four perspectives. Other commitments are apparent in what
+participants choose to preserve when practical aims conflict. The
+[December comparison](08_implementation.md#856-december-source-comparison)
+examines an assignment that must be refused and an old result that must
+remain readable. Refusal and retention reveal priorities that a count of
+successful operations would miss. Reading a value from a choice is an
+interpretation. The chapters distinguish that inference from an express
+obligation and from evidence of its fulfilment.
+
 ## Iteration as learning
 
 Iteration gives these relationships continuity. An outcome may call for a repair
@@ -168,8 +190,7 @@ the work is framed, which evidence is chosen, how an unexpected result is handle
 and whether reliance is accepted. An approval can express that engagement without
 capturing all of it or proving it.
 
-The allocation of responsibility in this thesis applies to the professional and
-institutional setting they examine. More capable agents can change what
+The allocation of responsibility in this thesis applies to the professional and institutional setting examined here. More capable agents can change what
 delegation and supervision are suitable. Capability alone does not transfer the
 person's commitment or supply a new decision right. The
 [shared vocabulary](glossary.md) keeps these distinctions available throughout
@@ -263,6 +284,7 @@ records a deeper orientation; the practical claims do not require accepting it.
 
 The chapters develop the account of purpose, knowing, responsibility and
 revisable methods. Chapter 8 examines application cases and their evidence.
-The [worked example](WORKED_EXAMPLE.md) follows an illustrative design inquiry.
+The [worked example](WORKED_EXAMPLE.md) contrasts the proposal decision with
+a piping design inquiry.
 The [conclusion](CONCLUSION.md) returns to what the evidence supports and what
 further experience must test.

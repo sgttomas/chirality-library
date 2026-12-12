@@ -169,10 +169,15 @@ removals. Relocation and consumer repair were necessary even when generated
 product results were already committed. A passing product suite alone would not
 establish that the next generator invocation remained usable.
 
-PR #1224 removed App v3, Runtime
-and PEC from the working tree after accounting for active consumers. Their
-recovery references (`sgttomas/chirality:projects/FROZEN.md`, private archive) preserve access without creating
-current verification targets. App v2 and v3 included evolution and redesign;
+PR #1224 removed App v3 and Runtime from the working tree after
+accounting for active consumers. Their recovery references
+(`sgttomas/chirality:projects/FROZEN.md`, private archive) preserve access
+without creating current verification targets. The
+[clarification of the historical names](https://github.com/sgttomas/chirality-library/blob/1d536c58b787db14d544783667e0fbe4d8c44cbd/execution/PKG-02/DEL-02-02/Work/Applicability.md#L63-L70)
+distinguishes PEC-labelled identifiers in retained text from the two
+products. There is no PEC product.
+
+App v2 and v3 included evolution and redesign;
 v4 identifies reuse candidates. A new PRD and version do not prove retained
 learning: tests, native-use findings, interfaces and owner decisions need to be
 examined for their present relevance.
@@ -243,3 +248,25 @@ Comparative efficiency and reliability, the suitability of particular profession
 uses, and outcomes in further practitioners' settings remain distinct questions.
 Chapter 8 separates these from the demonstrated local results and from the
 remaining embedded-agent product integration.
+
+## E.8 What changed when the projects separated
+
+Two histories have to be followed. One concerns the shared methods that
+a project can select. The other concerns what a particular application
+actually includes. The name *Root* in older records can refer to the work
+now maintained in the Library. The [November amendment](../PRD.md#36-work-and-repository-change-evaluation--o2-o3-o4-o5)
+places the former undertaking evaluation tools outside the Library's
+current delivery obligations. The private project and the public methods
+have separate authority.
+
+The App adds another source of ambiguity. The October walkthrough concerns
+the earlier v4 effort. The later application uses a shared Engine. The
+[identified selections](08_implementation.md#856-december-source-comparison)
+explain why a reader cannot transfer an observation simply by matching
+the major version or the name of a workflow.
+
+A change can also travel in the other direction. The
+[Engine example](09_discussion.md#939-when-an-improvement-claim-turns-back-on-its-own-evidence)
+follows experience in one undertaking into a change in the Library's
+methods. The change gives a later team something to try. Establishing
+what that team learned still requires evidence from its own work.

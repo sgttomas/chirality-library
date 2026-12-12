@@ -372,7 +372,78 @@ adequate needs to be examined within the receiving practice. An independent
 comparison with project-delivery methods and a second practitioner's use would
 be more informative than the analogy's author elaborating it further.
 
----
+### 9.3.8 What the firm retains
+
+A firm can acquire an excellent result and remain unable to produce
+another one under slightly different conditions. Conversely, a project
+that declines an attractive proposal can leave the firm better able to
+recognise the same risk next time. The quality of today's decision and
+the capability available for tomorrow's work are distinct objects of
+evaluation.
+
+One objection to the second claim deserves weight. If judgment is
+situated and knowing cannot be copied, in what sense can a firm retain
+the benefit of one person's good judgment? Consider an estimator who
+discovers that a rate change silently rewrites an issued offer. Colleagues
+can inherit the original offer, the distinction between the two comparisons,
+an example that fails under the old rule and a means of trying another
+case. They still have to learn why the distinction matters and recognise
+the circumstances in which it ceases to suffice. The firm can change what
+its members have the opportunity to notice, try and correct.
+
+That opportunity can also diminish. A calculation hidden behind an
+inaccessible service, a licence that precludes adaptation or a method
+whose author alone can interpret it can leave the user dependent on its
+producer. Possession of source code, rights to modify it and practical
+ability to maintain it are three different conditions. The
+[Library's terms of use](../../LICENSE.md) address one of these.
+A more demanding test would have a different team reproduce a result,
+discover a consequential omission and revise the method without asking
+its author what the original result meant.
+
+### 9.3.9 When an improvement claim turns back on its own evidence
+
+The term *recursive improvement* is useful here in a limited sense.
+The participants can use their methods to examine how they work, then
+change the very methods by which the next inquiry will be made. An error
+can consequently become harder to see. If a team rewards fewer revisions
+after review, it can get that result by narrowing the review. Its improved
+measure and its deteriorating work would have a common cause.
+
+The [account in Chapter 12 of the book](../alignment-manual/Chirality_in_Practice_Edition_3.md#learning-across-projects)
+describes how experience with Engine decomposition and setup reached the
+Library. A [change to the methods](https://github.com/sgttomas/chirality-library/commit/7dbdf5118378cc64cc8df2b0acbb6d976b15c356)
+asks a reviewer to compare an existing product with the proposed division
+of work and try changes to existing checks. It also asks what wrong
+implementation could satisfy a proposed examination. The later
+[SWBPIPE selection](https://github.com/sgttomas/SWBPIPE/blob/80f7eb41296a35cfad4119d1792ecec674617917/AGENTS.md)
+identifies Library 3.8.0. The sequence establishes a revision and a later
+selection. It leaves open which actions changed because of that revision
+and what the team would otherwise have found.
+
+The [amendment to R18](../PRD.md#36-work-and-repository-change-evaluation--o2-o3-o4-o5)
+distinguishes the public Library from the separate evaluation work in
+Root. An authorised inquiry may relate a session record to a change in
+the work (§5.5.1). The unit of comparison matters. An agent session can
+end before a result is examined, and an issued result can depend on
+several sessions and an earlier project. Attributing all of the change to
+the last session would give an easy measure of the wrong thing.
+
+A comparison can begin with the failure the revision was meant to catch.
+Retain an example that exposes it and an example in which no change is
+needed. Have a fresh participant try both under the previous and revised
+methods without being told which answer to favour. Examine what reaches
+the recipient, the effort of finding and repairing errors, and any useful
+work the new method prevents. Where the revision also changes the test,
+try both tests on common material. Otherwise an apparent improvement
+may come entirely from moving the criterion. A changed purpose can be
+warranted, but then the earlier result must be interpreted in relation
+to its original purpose.
+
+The evidence can favour keeping a method, repairing its use, revising it
+or abandoning the comparison. This ability to discover that the proposed
+improvement was mistaken is essential to the claim that the program can
+learn from its own work.
 
 ## 9.4 Future Work
 
@@ -499,7 +570,15 @@ investigation or calculation package outside software would broaden the
 case. Success should not require the participant to reproduce the author's
 vocabulary or organization.
 
----
+A concrete trial would give a second team the
+[Alder Creek comparison](WORKED_EXAMPLE.md#two-meanings-of-additional-fee)
+and then change the situation. Suppose a revised rate now applies to one
+discipline only. The single-rate example no longer warrants a new total
+without the allocation of hours. Observe whether the team recognises the
+missing information, preserves the earlier issue, obtains the right input
+and explains the result to a proposal lead. A team that reproduces both
+original figures yet silently reprices all the work has failed the transfer
+in a way that a test of recall would miss.
 
 ## 9.5 Summary
 

@@ -43,15 +43,18 @@ record that states only that two objects are linked loses the condition that
 gives the link its practical meaning. Recording a global completion label can
 hide the fact that one consumer's need is met while another's is not.
 
-The convention going forward organizes work around
-deliverable localities. `ScopeOfWork.md` holds commitments and acceptance
-criteria, and `deliverable.yaml` identifies the deliverable and states its
-needs, with code paths and optional check references. The work itself is the
-code in the project's code locations; an earlier `Work/` folder is no longer
-part of the method. Historical `Design/` and `Work/` references retain their
-source-revision meaning. A consumer
-declares what it needs from a supplier, and tools derive the reverse links and
-graph views.
+In the Library's [current setup method](../../workflows/project-setup/WORKFLOW.md),
+a deliverable has a locality. `ScopeOfWork.md` states what it must achieve
+and how its adequacy will be examined. `deliverable.yaml` identifies the
+deliverable, its needs and relevant code paths, with optional check
+references. The consumer declares a need on its supplier. Tools derive
+reverse links and graph views.
+
+The products of the work live where they are made and used. They may be
+source code and tests, a calculation, a drawing or a publication such as
+this one. The earlier `Work/` folder is absent from this convention.
+Historical `Design/` and `Work/` references retain their source-revision
+meaning.
 
 The graph represents declared relationships; it is not the work itself. A need
 can name a deliverable, an external supplier, a document, a package or an
@@ -126,12 +129,21 @@ A shared edit begins from its purpose: the
 from that purpose, or from changes already committed, to the deliverables the
 edit bears on, rather than generating a new decomposition for each change.
 
-App and SWBPIPE maintain deliverables at their independent repository roots.
-Chirality Root, App v4 and SWBPIPE are separate projects, each with its own
-Agent 0; when work in one needs another, the first project's Agent 0 messages
-the other's, and the message carries no owner authority into the receiving
-repository ([AGENTS.md](../../AGENTS.md#coordination-between-projects)).
-The shared convention is:
+The [project entry convention](../../workflows/project-setup/resources/project-entry.md)
+gives the person starting an agent a way to establish which project and
+instructions it has entered. The initial prompt directs it to the checkout,
+its identity and the standing instructions. Those instructions name the
+applicable authority, selected Library and means of locating the work.
+That order matters when two copies of a workflow have the same name.
+A branch can contain a faithful copy of a method that the project has
+since changed.
+
+Each project determines what it adopts. A message between projects conveys
+a need or a finding. The receiving project determines its effect under
+its own authority. The Engine and SWBPIPE use the layout below. The
+[App entry](https://github.com/sgttomas/chirality-app/blob/2c3a89ed3373319a94e8a31075131a3c4d798b1a/AGENTS.md)
+makes its use conditional on a decomposition. A template in the instructions
+is weak evidence that the corresponding objects exist.
 
 ```text
 <project-root>/execution/
@@ -179,6 +191,21 @@ references remain where they help the work rather than in compulsory mirror
 files. A record is justified by a concrete consumer, acceptance requirement or
 recovery need.
 
+The [scope method](../../workflows/scope-of-work/WORKFLOW.md#what-a-scope-says)
+makes the four perspectives explicit. Purpose and traceability locate the
+contribution. Ontology defines its outputs and boundary. Epistemology
+states properties by which someone could recognise an adequate result.
+Praxeology identifies the actions and examinations that could establish
+those properties. Axiology says which improvement to prefer and what it
+must preserve. A matrix connects the commitments to expected evidence.
+
+These are promises about an examination still to be made. A scope can name
+a decisive check that nobody can run. It can also prescribe a check that
+passes a wrong implementation. In the first case the team needs a means
+of examination. In the second it needs to understand why the criterion
+admits the wrong answer. Neither difficulty warrants rewriting the scope
+to describe whatever the existing implementation happens to do.
+
 ### 4.3.4 Structural and Dependency Views
 
 A concrete traversal starts with an affected project deliverable and its
@@ -222,13 +249,12 @@ describes the product rather than the work (§4.3.6).
 
 ### 4.3.6 Product Structure Beside the Work Breakdown
 
-Packages and deliverables divide the work; they do not divide the product.
-Several deliverables that must write the same code cannot be worked together
-safely, and only the product's own structure shows where that will happen. The
-current software decomposition method therefore proposes a product structure
-beside the work breakdown and settles the two against each other
-([software-decomp](../../workflows/software-decomp/WORKFLOW.md);
-[the product structure](../../workflows/software-decomp/resources/product-structure.md)).
+A package groups deliverables. Two deliverables can require changes to
+the same code even when neither uses the other's output. The
+[software decomposition method](../../workflows/software-decomp/WORKFLOW.md)
+therefore examines the [parts of the product](../../workflows/software-decomp/resources/product-structure.md)
+alongside the division of work. Either proposal can expose a difficulty
+in the other.
 
 Its **Modules** name the parts of the product. A Module hides something that
 can change without the rest changing, such as how results are stored or how
@@ -369,8 +395,7 @@ someone must make intent concrete, and someone must connect contributions into
 a result. Naming those responsibilities makes the gap discussable, but it does
 not follow that each needs a separate person or process.
 
-The current role texts offer five contributions, each serving one of three
-relationships. Each agent loads its own role text once, at the start of its
+The Library describes five contributions within three working relationships. Each agent loads its own role text once, at the start of its
 session ([AGENTS.md](../../AGENTS.md#how-agents-are-organised)):
 
 | Role | Relationship | Contribution |
@@ -381,40 +406,29 @@ session ([AGENTS.md](../../AGENTS.md#how-agents-are-organised)):
 | TASK | Type 2 | Carry one bounded assignment through ordinary repairs; no delegation |
 | INTERLOCUTOR | Type 2 | A seldom-used second opinion for Agent 0 on a consequential decision |
 
-The relationships describe perspectives, not grades of agent. **Agent 0** has
-the perspective of the whole project: its purpose, the choices the owner has
-reserved, and how the undertakings in progress fit together. Where the owner
-works with one agent and no other holds that perspective, that agent does,
-whatever role it entered through. A **Type 1** agent has the perspective of
-the locality of its assignment: the deliverables it concerns, what they need
-and who relies on them. It works in a new thread of its own, at the same level
-as Agent 0's, so that the owner can start one or work with it directly; doing
-so does not change its type. Type 1 agents are peers: none owns another's work,
-and Agent 0 keeps them aligned. A **Type 2** agent has one bounded assignment
-and deliberately limited means. It is a child of the agent that delegated it,
-reports back to that agent and starts no other agent. The vocabulary keeps the
-difference visible: a Type 1 is *started in a new thread*, a Type 2 is
-*delegated* as a child, and if the host cannot start a new thread, Agent 0
-tells the owner rather than running a Type 1 as a child. Agent 0 may start a
-Type 1 or delegate to Type 2 agents; a Type 1 may delegate to Type 2 agents or
-start another Type 1 in a new thread; and the owner may start a Type 1
-directly.
+Agent 0 attends to the whole project with the owner. If the owner works
+with a single agent and no other holds that perspective, that agent does.
+A Type 1 agent carries an undertaking in a thread of its own, at the
+same level as Agent 0. The owner can work with it directly. A Type 2
+agent is a child of the agent that assigned it work. It reports back
+to that agent and cannot delegate. Where the host cannot start a new
+thread, a child assignment would change the relationship.
 
-How much of the work to give to other agents, and to how many, is the judgment
-of the agent holding it. A session can do substantial work without delegation;
-the relationships are not a required staffing chart. When work is given, two
-rules carry it across the boundary. An assignment travels whole: it gives the
-role to load, what is wanted and why, what it rests on, what may be read and
-written, who integrates the result, how it will be reviewed, which choices are
-not the assignee's and how to reach the assigner. A return leads with the
-result: it links the evidence, states its limits and names who acts next, and
-the assigner checks it against the artifacts rather than against the
-assignee's account. Any agent may message any other, but assignments and
-returns usually follow the line of assignment, which lets an assigner examine
-a result and Agent 0 keep the undertakings aligned. Whoever owns a result owns
-its repair. These rules answer the risk with which this section began: a
-responsibility is less likely to fall between assignments when each assignment
-says who integrates its result and each return says who acts next.
+These distinctions matter when the owner redirects one contribution.
+The agent working on it may understand the change before the person or
+agent integrating it does. Carrying the consequence back to the
+integrator and Agent 0 is part of the work. Adding another agent to the
+conversation would give no assurance that the revision reached the
+dependent work.
+
+Within the owner's direction, the agent carrying an undertaking chooses
+how to divide the work. The assignment identifies the role, objective,
+grounds, access and write limits, review, integrator, reserved decisions
+and route back. The contributor returns a result with evidence, limitations
+and any necessary next action. The assigner inspects the artifacts. A
+return can be delivered promptly and still fail to answer the question.
+The contributor remains responsible for ordinary repairs. A person's
+accountability for reliance is a different relation.
 
 The INTERLOCUTOR is opt-in. In a session the owner opts in, Agent 0 keeps one
 as its child for the life of the session and brings it consequential proposals
@@ -454,8 +468,7 @@ permissive role description cannot expand a read-only host.
 The repository resolver represents this distinction when it constructs policy.
 Its [implementation](../../tools/workflow_runtime/resolve_workflow.py) explicitly
 states that it reports policy rather than acting as a sandbox, so a host must
-actually enforce the relevant permissions. App v4's product settings have their
-own adopted basis; repository role changes do not silently amend them.
+actually enforce the relevant permissions. An App release has its own adopted settings; repository role changes do not silently amend them.
 
 ## 4.6 Write Scope and Containment
 
@@ -481,8 +494,7 @@ shared writes or resources are absent.
 
 Domain applications add stronger object-level restrictions. The adopted
 product boundaries (`sgttomas/chirality:docs/PRODUCT_BOUNDARIES.md`, private archive) reserve protected domain changes
-to the declared engine-controlled path. The engine owns the canonical model
-state, but this is authority over storage and operations, not a guarantee of
+to the declared engine-controlled path. The domain engine in that account owns the canonical model state, but this is authority over storage and operations, not a guarantee of
 engineering truth. Applicable proposal, validation and human-acceptance
 requirements remain product contracts, and removing repository record duties
 does not remove those contracts.
@@ -555,44 +567,21 @@ release tooling. A release is checked through qualification of the actual
 release candidate and remains an owner act
 ([AGENTS.md](../../AGENTS.md#verification-and-authority)).
 
-The pull request is the record of a change, not its quality gate. Three things
-apply before one merges. One short hosted check, `harness`, must pass on the
-exact head: it runs safety scans on every change (credentials, escaping links,
-conflict markers, the declarative execution boundary, and structural, metadata
-and instruction validators), adds lint and a syntax compile-check when code or
-CI workflows change, and runs no product or tool test suite
-([governance-harness.yml](../../.github/workflows/governance-harness.yml)). The
-author exercises what the change bears on at the head commit and records that
-commit, the commands and what they showed in a form safe to publish, keeping
-private evidence out of the pull request. And an agent that did not write the
-work reviews it, as deeply as the change calls for: no agent approves its own
-work, and the reviewer examines the artifacts and what governs them rather than
-the author's account. Review aims to resolve within two rounds and stops at
-three, when the initiator decides how to proceed; ending the rounds waives no
-required check or reserved choice.
+In the Library at the [December basis](08_implementation.md#856-december-source-comparison),
+the author exercises the change at the proposed revision. A fresh reviewer
+examines the candidate and its grounds independently. One round is usual.
+Blocking findings can lead to repair and one fresh check of the failures.
+The integrator then deals with remaining questions within authority.
+Ending the rounds waives no check or reserved decision.
 
-After a merge, `harness` runs again on `main`. The full suite, with the
-repository validators, is scheduled on `main` every night, skipped only when
-the most recently finished full run passed at `main`'s current head, and runs
-on Agent 0's dispatch after a batch of merges; a run of either that does not
-pass opens or updates an issue labelled `nightly`
-([nightly-full-suite.yml](../../.github/workflows/nightly-full-suite.yml);
-[report-main-ci-failure.yml](../../.github/workflows/report-main-ci-failure.yml)).
-Landing then follows the state of `main`, as the
-[standing Git grant](../../AGENTS.md#standing-git-grant) sets out. Before
-merging or arming auto-merge, Agent 0 reads the open `nightly` issues and the
-latest runs of `main`; if `main` is failing, it disarms pull requests already
-armed and has the failure repaired or its cause reverted before merging or
-arming anything else, though the repairing pull request may merge. Overlap
-alone does not send a cleanly merging pull request back to be updated and
-re-run. If a merge to `main` since its base touched the same high-consequence
-area, it takes `main` and the independent reviewer repeats the decisive
-comparison before Agent 0 merges it or arms auto-merge. The
-arrangement moves the
-broad regression evidence from each candidate to the integration branch and
-places the decisive comparison for consequential changes with an independent
-reviewer. Passing `harness` or the nightly suite remains bounded evidence for
-integration, not a certificate of product correctness.
+The [short hosted check](../../.github/workflows/governance-harness.yml)
+runs on pull requests and on the integration branch. The
+[full suite](../../.github/workflows/nightly-full-suite.yml) runs on that
+branch on dispatch and on a nightly schedule, subject to the rule for a
+previous pass at the same head. The [standing Git grant](../../AGENTS.md#standing-git-grant)
+governs failures on that branch and overlapping changes of high consequence.
+The timing matters. A successful short check on the candidate cannot
+supply the broader evidence expected later on the integrated revision.
 
 The cost of control belongs in this assessment. Repeated records and checks can
 consume the attention needed for substantive examination. Conversely, a cheap
@@ -691,9 +680,8 @@ affected action, while independent authorized work can continue.
 
 ### 4.8.4 App Exemplar and Domain Application
 
-The Library produces and revises reusable meanings and methods. The App expresses
-Chirality inside an application: workflow authoring lets people develop, try,
-inspect and improve methods through the human–agent relationship. It provides
+The Library produces and revises reusable meanings and methods. The October App exemplar made workflow authoring itself available for
+investigation. Its users could develop, try, inspect and improve methods. It provides
 a first exemplar whose subject is close to the Library's own work, but that does not
 make the Library the App's executable runtime or oblige every product to adopt the same
 process arrangement.
@@ -716,9 +704,16 @@ Successive App versions illustrate how an application is re-derived from a
 current PRD. Requirements constrain the result, while prior implementation,
 failures, useful interactions and supplier changes inform the design. The Library helps
 make those sources accessible, but it does not mechanically compile them into
-one correct application. Earlier
-Apps, Runtime and PEC remain recoverable through
-the frozen-project recovery note (`sgttomas/chirality:projects/FROZEN.md`, private archive), without current development duties.
+one correct application. The Library's [product boundaries](../PRD.md#23-boundaries)
+identify App v3 and Runtime as frozen. Recovering their earlier sources
+does not reactivate their development.
+
+The [December comparison](08_implementation.md#856-december-source-comparison)
+also requires care with the word *engine*. The Chirality Engine supplies
+agent interaction to an application. A piping solver implements a physical
+idealisation. A project application can define which rate applies to an
+offer. Access to the latter two through an agent tool would establish
+neither their domain rules nor authority to change them.
 
 ## 4.9 Assignment and Result Interfaces
 
