@@ -54,6 +54,12 @@ A small experiment with a setup checker shows how two reports with no
 findings can differ in whether the relevant relationship was examined
 at all. The proposal and design examples illustrate the argument.
 
+The thesis also proposes a scratchpad within a domain application.
+A practitioner and an agent could develop an interface while doing the
+work it supports. A worked comparison shows how two arrangements that
+give the same total can embody different answers to a project question.
+The proposal remains to be tested in use.
+
 The record shows changes to the products and to the methods used to
 develop them. It contains private evidence and no controlled comparison
 of teams. The benefit to other practitioners, the cost of adaptation

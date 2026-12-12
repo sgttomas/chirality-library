@@ -715,6 +715,88 @@ idealisation. A project application can define which rate applies to an
 offer. Access to the latter two through an agent tool would establish
 neither their domain rules nor authority to change them.
 
+### 4.8.5 A scratchpad within the application
+
+Consider a possible development of the applications examined here.
+A practitioner works with an agent in a familiar, flexible part of the
+application. It might be a spreadsheet, a drawing, a three-dimensional
+model or several linked views of the same work. Call this part the
+*scratchpad*. The proposal is to let the practitioner and agent develop
+a working interface there, try it on the work at hand and revise it in
+the same application while the question is still before them.
+
+The practitioner can point to a result, move a column, select two items
+in a model or show what should happen when one input changes. The agent
+can compose a view from the application's catalogue, connect it to the
+selected objects and offer another way to examine them. A change the
+practitioner can try immediately gives both participants much more to
+discuss than a description of a future screen. It also exposes the project
+to a risk if an exploratory action can alter work already in use.
+
+#### What gives the application its identity?
+
+Consider three arrangements for reading a piping result. A table orders
+the reactions by magnitude. A drawing shows their locations. A model
+shows their directions. A user should be able to move between them and
+still establish which support, load case, solve and model state a value
+belongs to. An older result can remain available without being presented
+as current. Section 8.5.6 describes the underlying requirement in SWBPIPE.
+The linked views proposed here are illustrative.
+
+An application has an identity for its practitioners partly through the
+distinctions they can depend on across changes of presentation. A
+*primitive* in this account is a part the application offers for
+composition under a specified contract. Reading a result for a particular
+solve, comparing two identified offers and making a working copy are
+examples. A primitive can have a visible control or operate behind several
+different controls. The word is relative to the person composing the tool.
+The implementation of a single primitive can be substantial.
+
+An *invariant* states what must remain true across specified operations.
+For example, repricing a working copy must leave the issued offer
+unchanged. The application can protect that property at the point where
+it records changes. Hiding an edit button in one view would leave the
+other routes to the same operation unexamined.
+
+#### Which part supplies which capability?
+
+| Participant or part | Contribution envisaged in this design |
+|---|---|
+| Practitioner and agent | Demonstrate the need, build and vary an example, propose alternatives and discover limits together. |
+| Application | Define domain objects, operations and their permitted effects. Supply components for examining and changing those objects. |
+| Chirality Engine | Connect the application's tools and the person's interactions to the selected agent harness within the capabilities of that version. |
+| Agent harness and interface renderer | Provide the means to generate and present an interface where supported. The application may supply some of these means itself. |
+
+The allocation can change. A supplier might eventually provide most of
+the machinery for composing views. The application would still need to
+give an issued offer its meaning and protect it across every route that
+can change a working price. One test of the proposed separation is
+whether a firm can replace the renderer and still recover its earlier
+comparisons and apply its own rules.
+
+#### Where the catalogue ends
+
+Sometimes a new arrangement of existing parts suffices. Sometimes the
+agent must write additional software. A table grouped by discipline may
+require only another view of existing data. Pricing by discipline when
+the product knows only a single rate changes the calculation and may
+require new stored inputs. An agent could develop and try the additional
+code against a copy of a case while the practitioner works. Admitting
+that operation to the shared application raises questions about the
+meaning of old records, permissions, failure and continued support that
+a successful demonstration cannot answer.
+
+The distinction follows the effect of the change. Even a layout change
+can remove the only visible qualification on a result. Conversely, a
+new rendering implementation may preserve every relevant property.
+[Section 7.6.5](07_se_design_analysis.md#765-examining-a-composition)
+examines what the team would have to establish.
+
+This is an architectural proposition. The application records in
+[Chapter 8](08_implementation.md) identify the capabilities and evidence
+available at particular revisions. They supply no demonstration of this
+complete activity or commitment to deliver it in any named release.
+
 ## 4.9 Assignment and Result Interfaces
 
 ### 4.9.1 The Assignment

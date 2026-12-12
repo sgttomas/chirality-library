@@ -284,6 +284,12 @@ The Chirality Framework," Internal Document, Chirality Repository, October 2026 
 
 [SWBPIPE_CORRELATION_EXTENSION] SWBPIPE Project, “CAEPIPE correlation pilot,” DEL-17-05 Work at `bc9f7961acee72441ec06c104ed97d4f1c77faa4`, and owner-held run/comparison records of October 26–29, examined October 30, 2026. [Public method](https://github.com/sgttomas/SWBPIPE/blob/bc9f7961acee72441ec06c104ed97d4f1c77faa4/execution/PKG-17/DEL-17-05/Work/caepipe-correlation-pilot.md). Chapter 8.5.4 reports the selected case findings, checks of stored bindings and classification arithmetic, and private evidence custody. Raw external-tool outputs are not reproduced here; no fresh solver run, complete benchmark equivalence or professional acceptance is claimed.
 
+## Development by practitioners and generated interfaces
+
+[Ko2011EUSE] A. J. Ko et al., “The state of the art in end-user software engineering,” *ACM Computing Surveys*, vol. 43, no. 3, pp. 1–44, 2011. [DOI](https://doi.org/10.1145/1922649.1922658).
+
+[A2UI2026] Google, [A2UI introduction and architecture](https://github.com/google/A2UI/blob/0ceb6de7831fef6e3028c7f6531ba9e9a7d0637e/README.md), examined December 12, 2026. Technical description of an interface protocol, component catalogues and renderers. Cited as a precedent for composition, without implying adoption by Chirality.
+
 ## December 2026 source basis
 
 Chapter 8 identifies the application files examined on December 12.

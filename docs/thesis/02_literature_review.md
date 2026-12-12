@@ -648,6 +648,36 @@ has understood its task. The argument is an application of these accounts
 to Chirality. Whether participants actually gain that ability remains
 an empirical question (§9.4.8).
 
+### 2.5.10 When the practitioner develops the tool
+
+An estimator who writes a spreadsheet formula to price tomorrow's work
+has made a small program in the course of doing another job. Ko and
+colleagues [CITE:Ko2011EUSE] survey the software engineering that people
+undertake in these circumstances, including requirements, design, reuse,
+integration, testing and debugging. The intention to produce a particular
+estimate gives the author a reason to check the figures in front of them.
+It may give them little reason to try a case that only a colleague on a
+later project will encounter.
+
+An agent introduces a further question of interpretation. A person can
+demonstrate a useful arrangement of cells. The agent can infer which
+relationships to preserve and propose a more general operation. Several
+different rules can reproduce the demonstration exactly. The disagreement
+may first become visible when the person changes an input the agent had
+treated as fixed.
+
+One technical precedent is A2UI [CITE:A2UI2026]. An agent describes an
+interface as data. A renderer uses a catalogue of components that the
+application makes available. This gives the application a way to limit
+the kinds of controls that can appear. To know whether a displayed fee
+belongs to the selected offer, one also needs the application's account
+of offers, revisions and calculations. A protocol for presenting a
+control cannot settle the meaning of the operation behind it.
+
+The [scratchpad proposal](04_architecture.md#485-a-scratchpad-within-the-application)
+brings these two problems together. Who can express a new way of working,
+and what would justify using it beyond the instance in which it arose?
+
 ## 2.6 Synthesis: A Bounded Contribution to Accountable Work
 
 The five domains supply complementary questions and methods, but they do not

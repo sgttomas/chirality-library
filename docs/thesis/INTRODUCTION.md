@@ -51,6 +51,15 @@ and improving work across projects. The [evidence chapter](08_implementation.md)
 distinguishes the historical App and piping cases from the subsequent
 Engine, App and SWBPIPE sources and an illustration of EPC proposal work.
 
+The [scratchpad proposal](04_architecture.md#485-a-scratchpad-within-the-application)
+asks what happens when these undertakings overlap. A practitioner
+could demonstrate the intended behaviour in a familiar working view.
+An agent could build a candidate tool in the same application, and the
+practitioner could try it before the discussion moved on. The interaction
+could disclose a requirement that neither participant had thought to
+state. The thesis examines the conditions under which a firm could
+reasonably carry that discovery into subsequent work.
+
 ## One undertaking, three perspectives
 
 The thesis asks what should guide

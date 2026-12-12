@@ -20,6 +20,13 @@ The [worked example](WORKED_EXAMPLE.md) follows a fee comparison into software d
 decision, then considers a piping support change. The [conclusion](CONCLUSION.md) (Chapter 10) brings the findings and
 open questions together. The [glossary](glossary.md) defines the terms.
 
+The [scratchpad proposal](04_architecture.md#485-a-scratchpad-within-the-application)
+considers how practitioners could develop software with agents while
+using it. Follow the [pricing example](WORKED_EXAMPLE.md#developing-the-comparison-while-using-it)
+and the [proposed trial](09_discussion.md#949-developing-software-during-project-execution)
+for the difference between a useful experiment and a capability a firm
+can adopt.
+
 ## Research question
 
 What turns the capability of agents into purposeful, accountable work,
