@@ -353,6 +353,49 @@ or add a product capability. Project instructions, training and the
 actual means of building and testing the product together determine what
 the next contributor can accomplish.
 
+### 7.6.5 Examining a composition
+
+Suppose the application offers a reader for an issued fee, a reader for
+a proposed fee and an operation that subtracts two amounts in the same
+currency. All three may meet their contracts. If the user selects a
+different project while the second read is outstanding, the screen could
+subtract the issued fee of one project from the proposed fee of another.
+Both numbers would be genuine. The difference could be quite plausible.
+
+The missing condition belongs to the relationship between the operands.
+The team has two distinct arguments to make.
+
+* **Preservation through a sequence.** If the issued offer is intact
+  initially and every operation available to the composition preserves
+  it, then a finite sequence of those operations preserves it. The
+  argument depends on covering all actual writes, including effects of
+  new code, shared references and concurrent writers.
+* **Validity of a comparison.** Each reader can return exactly the
+  requested record without knowing what the other reader returned.
+  Someone must establish that both results belong to the comparison the
+  person is looking at. A comparison between projects can itself be
+  useful, but it is a different request.
+
+For the second claim, try two projects with similar prices. Change the
+selection before the first response arrives and deliver the responses
+out of order. Examine what the user can copy, save or export during the
+change as well as what remains on screen at the end. A final screen that
+corrects itself can leave a wrong figure in a report already sent.
+
+When an agent supplies a new operation, the team has to revisit any
+argument that depended on the former set of operations being exhaustive.
+A credible examination includes an old case the extension must preserve,
+a new case it must handle and a case in which the available information
+is insufficient. The [pricing example](WORKED_EXAMPLE.md#developing-the-comparison-while-using-it)
+shows how the practitioner can supply all three.
+
+There are corresponding decisions. The team can permit a trial on a
+copy, adopt the resulting tool for a stated range of projects, and
+authorise issue of a particular result. Each decision concerns a
+different subject. A useful prototype may be discarded at the end of
+the inquiry. Where the practice is worth retaining, the same example
+can inform the requirements and the work of supporting it (§7.6.1).
+
 ## 7.7 Control and Feedback
 
 ### 7.7.1 The Working Loop

@@ -580,6 +580,43 @@ and explains the result to a proposal lead. A team that reproduces both
 original figures yet silently reprices all the work has failed the transfer
 in a way that a test of recall would miss.
 
+### 9.4.9 Developing software during project execution
+
+In the [scratchpad proposal](04_architecture.md#485-a-scratchpad-within-the-application)
+a practitioner can be producing an estimate, investigating a better way
+to prepare it, developing software with an agent and deciding what another
+team ought to inherit, all within one activity. A conventional account
+that waits for a finished statement of requirements before allowing any
+development would miss part of how the practitioner came to understand
+the requirement.
+
+There is a converse risk. Once the agent has made a useful tool, a firm
+can adopt the first arrangement simply because it is available. A
+convention chosen for one purpose can then govern the work of people who
+never made that choice. The [two pricing routes](WORKED_EXAMPLE.md#developing-the-comparison-while-using-it)
+give a concrete test. Could a second estimator discover which convention
+the tool uses, recover the alternative and tell when the distinction
+affects a decision?
+
+One way to examine the proposal would be to give comparable teams the
+same project decision, data, agent and authorised operations. Give one
+team the existing fixed views and the other the additional means to
+compose and revise a view during the work. Hold the calculation rules
+constant. Have a recipient who was absent from the conversation explain
+each fee from the issued comparison. Change the circumstances as in
+§9.4.8. Observe which team detects the missing input, which qualifications
+survive export and what effort the recipient spends reconstructing the
+basis. A separate trial could allow new code. Combining the trials would
+make it hard to tell whether a gain came from a better representation or
+a new calculation.
+
+The proposal would lose much of its force if the first team to use the
+scratchpad gained an advantage only by leaving later teams with private
+conventions they could neither discover nor maintain. Conversely, a
+discarded view could be a success if it exposed a mistaken premise in
+time. The appropriate outcome depends on whether the undertaking was
+to resolve a question, to deliver a reusable capability, or both.
+
 ## 9.5 Summary
 
 The Library supplies a coherent, revisable environment for human–agent production. Its

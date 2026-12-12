@@ -82,6 +82,70 @@ In either case the immediate project can correct its report before issue.
 Whether another project gains from the discovery depends on what its
 team actually receives, understands and uses.
 
+## Developing the comparison while using it
+
+Suppose the proposal lead can work with an agent in a spreadsheet inside
+the application. The lead places the issued and proposed fees side by
+side. The agent adds a third column, pricing yesterday's work at today's
+rate. The lead drags it between the other two. Now each step across the
+sheet changes one thing. The lead asks to keep that arrangement.
+
+What did the team just agree to keep? It might be the three columns, the
+ability to distinguish two effects, or a particular convention for
+attributing money to each effect. To find out, the agent offers to reverse
+the order of the changes.
+
+| Route from $15,000 to $17,920 | Effect of changing the rate | Effect of adding hours |
+|---|---:|---:|
+| Change the rate first, then add the hours | 100 × $10 = $1,000 | 12 × $160 = $1,920 |
+| Add the hours first, then change the rate | 112 × $10 = $1,120 | 12 × $150 = $1,800 |
+
+The total increase is $2,920 either way. The extra twelve hours also
+attract the extra $10 per hour. The $120 appears under whichever change
+comes second. The order of the columns has exposed a decision about
+the meaning of the comparison. The lead wants to price the extra work
+at current rates, so the first route serves this inquiry. A report that
+silently switched routes could balance to the cent and still mislead.
+
+### The first case the new tool cannot price
+
+Now vary the exercise as proposed in [§9.4.8](09_discussion.md#948-a-second-accountable-professional-outside-software).
+Only Piping's rate changes. With only the two totals of hours, the
+practitioner and agent cannot calculate the revised fee. The application
+could still display the issued offer. It could also show exactly which
+inputs the comparison now needs.
+
+Suppose the estimator supplies the following **invented allocation** for
+this variation. Process stays at $150 per hour. Piping rises from $150
+to $160. The original work includes 60 hours of Piping and 40 of Process.
+The earlier finish adds eight hours of Piping and four of Process.
+
+| Work | Piping | Process | Fee |
+|---|---:|---:|---:|
+| As issued | 60 × $150 | 40 × $150 | $15,000 |
+| Original hours at current rates | 60 × $160 | 40 × $150 | $15,600 |
+| Earlier finish at current rates | 68 × $160 | 44 × $150 | $17,480 |
+
+The lead can now explain $600 of repricing and $1,880 of additional work.
+The new increase over issue is $2,480. The earlier date still depends on
+Process. Changing the fee has done nothing to obtain that commitment.
+
+An agent could construct the first comparison from an issued offer,
+a working copy and an existing pricing operation. A product with only
+one rate would need a new way to associate hours and rates with
+disciplines. A useful trial of the extension would reopen the original
+single-rate case, calculate this variation and withhold the allocation
+in a third case. A tool that fills in the missing split from the previous
+project would fail the third case.
+
+The lead may use the calculation for this proposal after appropriate
+examination. To make the facility available to other teams, the firm
+would also have to decide where the rates come from, who can change them,
+which comparison its reports promise and who will maintain the operation.
+The working example has supplied a substantial part of a software brief.
+It has also identified a question the brief would have missed if the
+agent had simply reproduced the first screen.
+
 <a id="a-support-arrangement-under-reconsideration"></a>
 
 ## Reconsidering a support arrangement

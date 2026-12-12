@@ -617,6 +617,46 @@ application can change what participants understand or value, as well as how
 they act. The four questions make those revisions understandable while
 preserving the person's answerability for the purpose and reliance at issue.
 
+### 3.6.9 Discovering a requirement in use
+
+A practitioner may recognise what is missing from a representation before
+being able to say what a better one would contain. Imagine a piping
+engineer selecting a support in a model, placing two sets of reactions
+beside it and asking why the loads appear to have changed direction.
+An agent could put both sets in the same coordinate system and show the
+axes on the model. Seeing them together, the engineer might realise that
+the structural designer needs to know which body each force acts on.
+A change of coordinates alone would leave that question open.
+
+Here the means of inquiry becomes its subject. For a time the engineer
+attends to the representation itself. What did the arrow mean? What
+would a colleague take it to mean? Once the difficulty has been resolved
+the engineer can again attend from the representation to the arrangement
+under consideration. Polanyi's distinction (§3.6.5) helps explain why
+directing attention to an interface can sometimes be essential to good
+work and at other times displace it.
+
+The agent can contribute something the practitioner had yet to imagine.
+It might propose showing the two bodies together and letting the reader
+select the one of interest. The proposal gives the engineer an occasion
+to discover and criticise a possible requirement. Treating every detail
+of the first demonstration as the person's intent would exclude just
+this kind of contribution.
+
+The distinction between the bodies concerns what exists in the model.
+The basis for relating a reported force to one of them concerns what the
+reader can establish. The means of selecting, transforming and passing
+the result to another discipline determines what the team can do. The
+consequences of a mistaken interpretation for that discipline give the
+distinction its importance. Any one of these inquiries can change the
+design of the others.
+
+The [author's conjecture](appendix_d_framework_s.md#d8-origin) concerns
+the encounter with something *as* significant. This example illustrates
+why that question interests a designer. It supplies no test of the
+existential conjecture. The practical claim is open to examination.
+Can the recipient of the revised view tell which load to use and why?
+
 ## 3.7 Summary
 
 The four perspectives provide enduring, mutually corrective questions about work.

@@ -174,6 +174,23 @@ transferred method keep something useful at a defensible cost? The answers could
 strengthen the argument, define the limits of its application, or require its
 revision.
 
+## When the work changes the application
+
+The [proposal lead](WORKED_EXAMPLE.md#developing-the-comparison-while-using-it)
+can move a column and discover that the order in which two changes are
+priced determines where $120 appears in the explanation. That small act
+can alter the design of the tool and the question a reviewer will ask of
+the next estimate. In this sense a practitioner can take part in software
+development by exercising the very competence the software is meant to
+extend.
+
+The scratchpad is one possible setting for this encounter. Its value
+would depend on what practitioners can discover, what the application
+continues to protect as they change it and what their colleagues can
+subsequently understand and use. Delivering software could then include
+giving a firm the means to participate in its continuing development.
+The proposed comparison in §9.4.9 leaves that claim open to challenge.
+
 ## The continuing commitment
 
 Information and tools can support knowing without capturing everything the
