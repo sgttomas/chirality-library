@@ -158,7 +158,7 @@ The classical method assumes that the slow part of an applicability enquiry is g
 
 Once the instruments and verified facts are supplied, an agent can compare their conditions quickly in Step 5, and it can keep the candidate-requirement table current as inputs arrive.
 
-Agents cannot establish the facts that applicability depends on. They cannot identify Northbank's jurisdiction, classify the facility, or fix the asset boundary; those come from the actual assignment and competent participants. An agent can, however, infer them from cues. Told that the water is non-potable, an agent may proceed as if that settled a classification, which is the error this lesson warns against. The method does not make an agent a legal authority any more than it makes you one.
+An agent can retrieve a stated jurisdiction or boundary from a supplied record and show you the passage. A06 leaves those matters open for Northbank. Inferring the facility classification from the words “non-potable water” would invent a premise on which the rest of the enquiry depends.
 
 ### The extended method
 
@@ -214,12 +214,12 @@ Then make Step 5, the supported interpretation, and Step 6, the clarification or
 
 | Choice | Gain | Cost |
 | --- | --- | --- |
-| Agent works from supplied sources only | No invented or superseded instrument enters the basis | It may miss a candidate obligation that already governs the work |
+| Agent is asked to use supplied sources only | You can check each citation against a known set | It may miss a candidate obligation that already governs the work |
 | Agent may draw on wider knowledge of codes | It can suggest candidate obligations quickly | Every instrument it names must be obtained and checked, or an invented one may enter the basis |
 | Agent lists readings; person decides | The ambiguity and its consequences stay visible | The person must do the comparison the agent declined to settle |
 | Agent proposes one interpretation | A short return | A plausible reading can pass as the only one |
 
-The second row matters because an applicable obligation can govern before the team recognizes it. Restricting agents to supplied sources protects the basis, but it does not find what nobody supplied. Where the consequence warrants it, let an agent suggest candidates, label them as candidates, and have a competent person obtain and examine each one.
+The second row matters because an applicable obligation can govern before the team recognizes it. A limit in a brief cannot guarantee that each citation exists or that the supplied set is complete. Where the consequence warrants it, let an agent suggest candidates, label them as candidates, and have a competent person obtain and examine each one.
 
 ## Northbank worked example: Flow and changeover
 
@@ -260,6 +260,12 @@ S1 requires the report but leaves the measurement method for agreement, and S2 p
 These are fictional assignment statements, not legislation, code clauses, or legal opinions.
 
 An agent asked to draft the S1 report could choose a common measurement method and present it as the method, or treat S2 as part of the scope. The analyst's brief states that the method is still to be agreed and that S2 is a request.
+
+### Which parts carry over?
+
+Suppose an earlier version of the service omitted scheduled maintenance from its availability calculation. Have an agent show what an old report can establish about that treatment. Ask separately what would establish the customer's agreement to use it now.
+
+A team developing a successor can preserve an example of the old calculation, run it against the proposed method and bring the difference to the customer. A working precedent can reveal a decision that the new product requirements document must address. S1 still leaves that decision open. S2 still needs its own disposition.
 
 ## Practice: Interpret and enquire
 

@@ -73,7 +73,7 @@ The classical method assumes that the people who use a basis value have read, or
 
 ### What changes with agents
 
-**Agents use what they are given, as they are given it.** An agent that receives 600 V in a table, without A04's statement that it does not establish spare capacity, protection coordination, or equipment compatibility, can treat the value as settling more than it does. An agent can only use the records it can reach: A07's library index lists the brochure but omits the electrical survey, so an agent that works from that index may not find A04 at all.
+**An extracted figure can lose the conditions on its use.** An agent that receives 600 V in a table, without A04's statement that it does not establish spare capacity, protection coordination, or equipment compatibility, can treat the value as settling more than it does. An agent can only use the records it can reach: A07's library index lists the brochure but omits the electrical survey, so an agent that works from that index may not find A04 at all.
 
 **Agents can fill gaps with plausible values.** Asked to proceed with a selection while A02's suction conditions, pressure, and water properties are unresolved, an agent may supply typical values from general knowledge. That is the classical error of copying an attractive value from an unrelated project, made quickly and presented with the same confidence as a sourced value.
 
@@ -284,14 +284,14 @@ Make every agent output identify the basis revision it used. When a change is de
 
 Where agents drafted contributions on both sides of an interface, give the integration check a different basis from the production: brief the checking agent from the source records rather than the production brief, or have a discipline engineer examine the shared basis directly. Where the consequence warrants it, the examiner is a competent person.
 
-Treat the integration cross-checks as a monitoring system. Like an alarm system, it needs a stated purpose, a sensitivity set by consequence, and a person who acts on each alarm. Findings that arrive faster than owners can examine them become a queue, which Course 08 called verification debt, and the important finding can be lost in it.
+A useful cross-check identifies the consequence and who can respond. If two reports name the same missing determination, one repair at the source may answer both. Ask the integration owner to show the result in each affected use. A queue of unchecked findings can hide the one that would change the decision.
 
 | Arrangement choice | Gain | Cost |
 | --- | --- | --- |
 | Frequent agent consistency tracing | Inconsistencies found before dependent work uses them | Findings queue for owners, and consistency can be mistaken for correctness |
 | Integrated reviews by people at planned points | Examination of basis, coupling, and behavior with full competence | Errors can spread between reviews when agents change work quickly |
 | Checks briefed from source records, not the production brief | Can find an error that the production shares | A second assignment to brief, examine, and reconcile |
-| Agents propagate decided changes | Fast, complete adoption of a decision | A proposal or an error propagates just as fast unless the basis is identified first |
+| Agents propagate decided changes | Related drafts can be updated together | A proposal or an error propagates just as fast unless the basis is identified first |
 
 Choose the combination that keeps examined integration in step with the rate of change, not the one that runs the most checks.
 
@@ -346,6 +346,18 @@ Assign those interfaces before purchase and construction. Examine the combined o
 The specific calculations require competent discipline work, while project engineering makes their relationships and examination visible.
 
 Agents can cross-check the unit's data against the electrical, structural, and controls contributions each time one changes. The owners of those interfaces, the facility staff who will operate and maintain the room, and the judgment whether the combination works stay where they were.
+
+## Alder Creek. Where the figures come from
+
+Use the [three plans](07-project-definition.html#alder-creek-what-the-tool-must-do) from Course 07. Suppose the lead wants both comparisons. In this exercise the draft screen says “Earlier finish adds $1,920.” The exported proposal says “Earlier finish adds $2,920.” Both show a finish at the end of Week 5.
+
+Reconstruct the two amounts yourself. Give your agent the source table and the question the lead wants answered. Ask it to work out each comparison independently of the two captions. Examine the inputs it chose. Could both numbers be arithmetically correct? Could either caption go to the client as written?
+
+Trace one figure from its inputs to the lead's screen and the proposal. Identify the part that decides which plans to compare, the one that calculates the amounts and the places that only present them. The same part can have more than one responsibility. Which fact about the comparison must each recipient receive, even if the calculation changes later?
+
+Now suppose that one contributor is changing the calculation while another adds the export. Both need to change the way a result identifies the two plans. Decide what they must settle together, what either can test on an example and who examines the assembled result. Check the actual export as well as the screen. A plan for how they should agree is only a starting point.
+
+Ask the lead what the earlier finish requires of Process. If neither output supports an answer, trace the missing condition back to the contribution that should supply it. Repair the exchange and examine every use that depends on it. Take one claim about the corrected result to [Course 10](10-assurance-handover.html#alder-creek-try-to-pass-with-a-wrong-result).
 
 ## Practice
 

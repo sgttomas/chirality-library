@@ -17,6 +17,7 @@ Use these meanings within the courses. A governing law, contract, or standard ca
 | Accountability | The obligation to explain and answer for a responsibility or decision. |
 | Actual expenditure | Cost recorded as incurred. It is distinct from a commitment or forecast. |
 | Agent | An AI system that drafts, compares, calculates, searches, or checks work under a person's direction, directly or through another agent's brief. It can carry assigned execution and make choices within authority. In Northbank it holds no project appointment and cannot perform the reserved approval or acceptance acts or carry the person's accountability for reliance. |
+| Allocation | In the software exercise, a description of which parts each deliverable adds, changes or removes, and which interfaces it defines. Using an existing part need not change it. |
 | Applicability | The relationship that makes a requirement govern the work under its stated conditions. |
 | Approved basis | The identified requirements, decisions, and limits approved as a reference for stated work. Applicable external obligations retain their standing. |
 | Assumption | A proposition used in reasoning while its truth remains unconfirmed. |
@@ -49,8 +50,10 @@ Use these meanings within the courses. A governing law, contract, or standard ca
 | Interface | A boundary through which parts, disciplines, people, or organizations exchange a contribution or interact. |
 | Issue | A present condition that requires attention or a decision. |
 | Judgment | A person's consideration of purpose, evidence, uncertainty, consequences, and the responsibility they will carry. |
+| Module | A part of a software product that keeps a design decision in one place or carries an exchange across a boundary. A single deliverable can change several Modules. |
 | Operating envelope | The range of conditions under which the product must perform. |
 | Professional responsibility | The obligations that attach to the person's professional practice. An internal assignment does not erase them. |
+| Product requirements document (PRD) | The intended uses, behavior, constraints and limits of a software product, in a form the person directing the work can examine and accept. |
 | Project basis | The identified purpose, requirements, scope, constraints, and decisions used to develop and execute the project. |
 | Project engineering | Coordination of the technical basis, design contributions, interfaces, and technical grounds for the combined result. |
 | Project management | Organization and control of the undertaking's commitments, work, resources, decisions, and delivery. |
@@ -65,9 +68,11 @@ Use these meanings within the courses. A governing law, contract, or standard ca
 | Risk | The relationship between uncertainty and its possible effects on objectives or affected parties. |
 | Scope | The work and results included in an assignment, with its boundaries and exclusions. |
 | Stakeholder | A person or organization that affects the undertaking or is affected by it. |
+| Standing instructions | The directions that continue across assignments in a project, including authority, boundaries, where to find the current basis and how work is examined. |
 | Status | The declared condition of an item under the relevant process, such as draft, approved, or superseded. |
 | Validation | Examination of whether the result is fit for its intended use under the relevant conditions. |
 | Verification | Examination of conformity to specified requirements. |
+| Verification entry | How a stated criterion will be examined. Its grounds can be an executable check, comparison with a named reference, judgment by a named role, or a combination. |
 | Verification debt | Work produced but not yet examined against its requirements or for its intended use. It grows when work reaches examiners faster than they can examine it, and each item may carry an error into dependent work. |
 | Warrant | The grounds that justify a claim for the proposed reliance. |
 

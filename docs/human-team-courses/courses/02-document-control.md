@@ -124,7 +124,7 @@ The classical method assumes that the people who receive an issue read its statu
 
 ### What changes with agents
 
-An agent reads status only if the status is in the material it receives and the brief makes it matter. Without that, it can treat the newest-looking file as current, or a proposal as basis.
+An agent can retrieve the newest file and miss the restriction in the issue record. Even a brief that names the correct status leaves a question for the controller. Which version did the agent actually use?
 
 A superseded or draft revision used by an agent can spread faster. One designer who opened A02 Rev 0 affects the work that designer touched. An agent briefed with Rev 0 can carry 15 litres per second into every draft, calculation, and list it prepares, and other agents may then read those outputs as inputs.
 
@@ -214,7 +214,7 @@ The classical method assumes that records are costly to make, so a small project
 
 Agents can produce configuration records cheaply and in volume. They can also produce a plausible configuration description from what they have: given the Northbank brochure, an agent can write an equipment list with a motor, a curve, and materials that reads like a selection. The classical rule that the brochure cannot fill the gap becomes more important, because the filled gap now looks like a record.
 
-Agents work on records, not on the product. Step 3 identifies the actual configuration from suitable observations, and those observations still come from people and instruments on site. An agent can compare the records with observations that someone supplies, but it cannot supply the observation.
+In the Northbank exercise, an agent can compare a drawing with a supplied field observation. It has no independent view of the installed equipment. On a software project the same agent might be able to run the product. In either setting, ask what it actually observed, on which version or configuration, and how that bears on the claim.
 
 The classical rule about detail now does more work. Each record an agent adds has to be read, examined, and kept current by someone, and a stale record is one that a later agent may read as current.
 
@@ -240,7 +240,7 @@ Design the arrangement from its required function: every agent works from an ide
 
 **Check the basis each output used.** Ask each return to list its sources by identity and revision, and compare that list with the brief. An output built on the wrong revision can be well formed and wrong throughout.
 
-**Practise restraint.** Agents make records cheap, but the attention of the people who read them is not. Ask of each record: who will use it, and for what question? Remove or link any record without an answer.
+**Practise restraint.** Agents make records cheap, but the attention of the people who read them is not. Ask of each record: who will use it, and for what question? Where retention requirements permit, replace unnecessary copies with references.
 
 **Design against the known failure modes:**
 
@@ -299,9 +299,17 @@ Preserve the draft and the identity of the manufactured part. The technical owne
 
 An agent preparing machining instructions from the drawing folder meets the same choice as the technician. If its brief names D17 Rev 2 as issued for manufacture, it can work from the right revision; if it does not, it may take Rev 3 because it is newer.
 
+### What did the decision cover?
+
+Continue the drawing example. Suppose the reviewer accepted D17 Rev 3 for a clearance study, subject to one dimension remaining open. An agent corrects a spelling error in the working copy and fills the dimension from an earlier drawing. Both edits appear in a single change.
+
+Ask the agent to show those edits against the exact copy the reviewer saw. Which edit changes what the workshop might rely on? What still governs manufacture? Check the decision, its conditions and the actual copy the workshop holds.
+
+On a software project, Git can keep the examined revision and the pull request can carry the decision in the person's own words. Compare the files put into use with the ones the decision covered. A revision identifier lets you retrieve a document. The record of the decision tells you what you may do with it.
+
 ## Practice: Recover a controlled working basis
 
-Use A02 to A07 and Portfolio 01. The supplied condition is the folder discrepancy reported in A07, and no additional approval or technical result is available.
+Use A01 to A07 and Portfolio 01. The supplied condition is the folder discrepancy reported in A07, and no additional approval or technical result is available.
 
 First prepare source-control entries for A01, A06, and A07 yourself, without an agent: identity, revision, status, permitted use, and limits. The worked example does not cover these records, so the entries are your own baseline for judging what an agent's list should contain. Work with an agent for the outputs that follow.
 

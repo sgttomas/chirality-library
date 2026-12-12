@@ -378,6 +378,22 @@ Transfer responsibility for support and administration together with usable inst
 
 Agents can run the record-count check and many other comparisons repeatedly. If the agent that wrote the migration also writes the checks, the checks can share its assumptions, so brief at least the consequential checks from the source system and the users' activities. The users' acceptance and the support team's receipt of responsibility stay with people.
 
+## Alder Creek. Try to pass with a wrong result
+
+The [proposal lead](07-project-definition.html#alder-creek-what-the-tool-must-do) needs an earlier finish priced at the current rate and a reliable copy of R0. Suppose a test opens R0 immediately after saving it, before any rate changes. The fee matches the screen. What mistake could survive that test?
+
+Design an examination with your agent. Distinguish three grounds for the result.
+
+- **Executable check.** Change the working rate. Observe both the working figures and the reopened offer. What should change and what should remain the same?
+- **Comparison with a named reference.** Have someone work out the fees separately from the three source rows. Compare each displayed and exported figure with that calculation. State whose calculation you used and which inputs it shares with the tool.
+- **Judgment by a named role.** Give the proposal lead the export alone. Ask which commitment would have to be secured before offering Week 5. Can the lead tell which alternative the additional fee buys?
+
+Choose a wrong result for each of the first two examinations. Try a copy that silently reprices the issued offer, then a copy that never updates either working plan. If both copies pass, repair the examination. A check that runs on every edit can still miss the distinction.
+
+Now suppose the fee formula moves to a new sheet. How would you know that the check still examines it? Try a wrong value in the new location and verify that the intended check catches it. Keep the original reference intact. If you are working on paper, demonstrate the comparison by hand and identify what remains to be run.
+
+Take a discrepancy to [Course 11](11-complex-projects.html#alder-creek-what-caused-the-discrepancy). This practice concerns the proposal tool. Northbank's physical examinations remain separate.
+
 ## Practice
 
 Use A01, A02, A06, B03, C04, and C05 with their supplied revisions.

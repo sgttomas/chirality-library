@@ -56,9 +56,21 @@ Criterion 6 has two parts: assess the designed arrangement and the learner's own
 
 ### Coordinated-agent comparison
 
-Course 08's added worked arrangement is an optional way to prepare the same C01/C03 comparison. It does not change totals, duration or A01 authority. Ask who supplies the inclusive-cost condition to the child agents and who examines the combined return. If both helpers use a mistaken brief, agreement gives no independent support. Accept one-agent work where it serves the learning purpose better.
+Course 08's worked arrangement is an optional way to compare the C01 cost plan and C02 sequence with C03. It does not change totals, duration or A01 authority. Ask who supplies the inclusive-cost condition to the child agents and who examines the combined return. If both helpers use a mistaken brief, agreement gives no independent support. Accept one-agent work where it serves the learning purpose better.
 
 Look for the learner's direction, consequential child briefs or recoverable references, the returns relied on and the learner's actual examination. Do not grade a longer message archive as stronger evidence. Apply the existing criteria to those contributions.
+
+### Course 08 guidance for Alder Creek
+
+Begin with the [accepted uses in the exercise](../courses/08-project-execution.html#alder-creek-set-up-the-work). Ask for a concrete result a second contributor could use. A reasonable scope promises a comparison that names the two plans, the rate used for each, the difference in fee, and the condition on the finish. Its consumer needs the identified inputs together at calculation and the same identification in the export. The organization of the files is a design choice.
+
+Try a change of contributor. Give the new reader the standing directions and the assignment without the author's explanation. One possible set of standing directions for this exercise reads as follows.
+
+> Use the lead's accepted PRD and the identified issue of the offer. Start with the scope for your contribution and check its inputs and users. Work on copies of working plans. Keep issued figures intact. Give the proposal lead the comparison, its inputs, and what you tested. Refer a change in what the comparison means to the lead. Only the lead can authorize issue.
+
+Ask what still needs to be in today's brief. Look for the exact revision, task, permitted edits, person integrating the work, review and return route. If two agents would edit the same formula, ask the learner to settle the order or arrange one owner for the edit. A second contributor can prepare an independent comparison meanwhile.
+
+Ask the learner to demonstrate the controls. A brief can limit what the agent may change. Only an actual trial on disposable copies can show what the chosen system prevents. If the learner relies on a test of a saved offer, ask when the team will have an offer it can actually open. Move the work or provide an example for the part of the examination that an example can support.
 
 ### Nine keyed knowledge-check answers
 
@@ -206,6 +218,20 @@ Criterion 6 has two parts: assess the designed arrangement and the learner's own
 9. **Configuration control at agent speed.** If propagation is fast and control is slow, outputs on different revisions of the basis exist side by side, a proposal can be adopted before anyone decides it, and adoption goes unconfirmed. Issue each decided change as one identified revision, have each output record the basis revision it used, and check adoption against that revision.
 10. **A complete-looking submission.** Completeness shows that the fields are filled, not that the values are sourced or checked; B01's 480 V was copied from A03. An agent comparison adds a full list of disagreements with the records it was given and a provenance trace. It leaves open the suitability of the configuration, the electrical engineer's determinations that A04 leaves open, and whether the operating cases are established. A competent person issues the disposition.
 
+### Course 09 guidance for Alder Creek
+
+Let the learner explain the [two captions](../courses/09-technical-integration.html#alder-creek-where-the-figures-come-from) before showing the calculation.
+
+| Question | Calculation | Additional fee |
+| --- | --- | ---: |
+| What changed on the original 100 hours when the rate changed? | 100 × ($160 − $150) | $1,000 |
+| What do the extra hours cost at today's rate? | (112 − 100) × $160 | $1,920 |
+| How much higher is the fee for the earlier finish than the fee in R0? | 112 × $160 − 100 × $150 | $2,920 |
+
+The last difference contains the first two. It is misleading to charge all $2,920 to the decision to finish earlier. An equally serious error would be to tell the client the revised offer exceeds yesterday's by only $1,920. The $17,920 alternative is within the stated limit. It depends on Process confirming suction conditions by the end of Week 2. No commitment or new issue follows.
+
+Ask the learner to point to the plan identities and the Week 2 condition in each output. If the calculation carries only a bare difference, changing the caption alone may leave the next export exposed to the same mistake. If the calculation supplies everything and the export drops the basis, repair the export. Keep both comparisons available.
+
 ### Sample basis and interface reasoning
 
 An acceptable basis table states A02's 18 litres per second requirement and its unresolved conditions, and it preserves A05 as a 22 litres per second proposal.
@@ -340,6 +366,14 @@ Criterion 6 has two parts: assess the designed arrangement and the learner's own
 8. **Consequence and detectability.** Cheap checks lower the cost of looking, but they do not remove shared errors, and the competent examiner's attention remains scarce. Consequence and detectability show where an error would cause serious harm without surfacing in time, which is where independent human examination buys the most confidence. Required professional, contractual, and project examinations still apply.
 9. **A complete-looking package.** It establishes that documents have been gathered and are available. It does not identify the delivered result: C05 records no complete approved record of the installed configuration. Before the package can identify the result, the approved configuration record must exist, instructions must be checked against it (C04's 480 V instruction), evidence must be stated within its scope, and the receiving people must confirm that they can use it.
 10. **What agents leave unchanged.** The physical tests that C04 did not exercise (standby changeover, power interruption, alarm response, and maintenance isolation), the commissioning prerequisites on the installation, operations' training and the maintenance spare-parts arrangements that C05 records as incomplete, the decisions of the sponsor, technical authority, and operations lead, and A06's open applicability. These are physical processes, people's learning, and authorities under A01, so faster paperwork does not move them.
+
+### Course 10 guidance for Alder Creek
+
+For the [test of the offer](../courses/10-assurance-handover.html#alder-creek-try-to-pass-with-a-wrong-result), a check before a rate change would pass a tool that saved only hours and looked up the latest rate on opening. After repricing, R0 must still show 100 hours at $150 and $15,000. At $160, the two working totals must be $16,000 and $17,920. Checking R0 alone would pass a tool that froze every plan.
+
+Invite the learner to change one figure at a time in a disposable copy and predict which check will fail. Try an export with correct numbers but no comparison basis or no Week 2 condition. The arithmetic can still pass. The reader's ability to explain the choice is a separate examination.
+
+When the formula moves, try a wrong value on each sheet while both still have work. Verify what the check actually reads. A check that finds no cells can report no differences. Require a known comparison that succeeds as well as a known discrepancy it detects. If the learner proposes dropping a review, ask what obligation the review serves and who could authorize a change. Neither an agent's recommendation nor this exercise changes a required examination.
 
 ### Sample findings and coverage
 

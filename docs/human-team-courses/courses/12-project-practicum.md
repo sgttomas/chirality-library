@@ -15,7 +15,7 @@ The project changes during the exercise: new information will challenge the scop
 
 Your work product is an examined project decision package, and its conclusions must fit the evidence and authority available at each event.
 
-You work as a human-agent team. Each participant directs and examines real agents in their role. Agents make every output look finished, so assessing whose judgment the package contains is difficult, and that difficulty is part of what the practicum teaches.
+You work as a human-agent team. Each participant directs and examines real agents in their role. An agent can make a draft look finished. Your team will have to show which judgments it made and what grounds it had for them.
 
 ## Prerequisites and working arrangements
 
@@ -140,7 +140,7 @@ Name the participant who owns integration in each phase. That person checks the 
 
 When you arrange a review, record whether the reviewer's agents share a model, brief, or source set with the producer's, and whether the reviewer supplied production direction or wrote or revised a production brief the output descends from. Arrange the review so that its basis differs where the consequence warrants it.
 
-The producer repairs the work, with agents where useful, and keeps the same brief and contribution owner through ordinary repairs so that context is not lost. The reviewer confirms the affected repair personally.
+Keep the contribution with its producer through ordinary repairs. When a brief supplied a mistaken premise, correct it and trace the affected work. Preserve the earlier direction with the work it explains. The reviewer confirms the affected repair personally.
 
 The arrangement involves tradeoffs:
 
@@ -407,6 +407,18 @@ A transport project receives a bridge inspection report, which covers visible su
 The receiving team identifies what the inspection establishes and which proposed uses need other evidence. It preserves those distinctions in its recommendation.
 
 The same practice applies to software tests, factory inspections, training records, and supplier certificates. It also applies when an agent summarizes such a record: the summary inherits the record's limits and can lose them.
+
+## Alder Creek. A change before issue
+
+This optional rehearsal is separate from the timed Northbank practicum. Use the [Alder Creek plans](07-project-definition.html#alder-creek-what-the-tool-must-do). Keep R0 available. The lead wants the difference from the offer and the extra fee for an earlier finish at the same working rate.
+
+Before a new offer is issued, the lead directs that both working plans use $165 per hour. All other inputs and the $18,000 limit on what the lead will consider stay as given. Process has still made no commitment to the earlier date.
+
+Give your working agent the change. Have it follow the effect from the revised input through the calculation, comparison and draft for the lead. Ask for one recommendation, the evidence it rests on and the decisions left open. Make your own check from the source rows. Which earlier results can you still use, and for what purpose?
+
+Have another participant open the saved comparison and the draft you would hand to the lead. Ask them to identify the two plans behind each difference and explain what the change means for offering Week 5. If their account differs from yours, locate the first disagreement in the work. Repair it where it arose and show the corresponding change in the other affected uses.
+
+Finally, put one question to the person who will maintain the tool. When another rate comes in, what keeps the issued figure intact, and how could the team find out if that protection stopped working?
 
 ## Practice: Rehearse an event response
 

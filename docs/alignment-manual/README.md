@@ -27,11 +27,13 @@ silently changing the instructions governing an undertaking.
 examines the relationship among the thesis, experience across projects and the shared
 library's means of working. It is also material that reflection can question
 and revise. Reading it is neither an execution prerequisite nor adoption of
-new project obligations. The second edition corrects the first where the
-Library's governing text has changed and adds short passages on agent
-relationships, pull requests and product structure; its front section gives the
-account. The first edition, with the later editorial revision that removed
-predecessor framing, remains in this repository at the tag `library-v3.5.2`, at
+new project obligations. The second edition looks at how a product is defined,
+how work is divided and examined, and how the experience of one project can
+change a shared method. Its examples include a fee and schedule comparison,
+the Engine and the SWBPIPE rebuild.
+
+The earlier second-edition text is available at `library-v3.8.0`. The first
+edition remains in this repository at the tag `library-v3.5.2`, at
 `docs/alignment-manual/Chirality_in_Practice_Edition_1.md`. Library 1.0.1,
 in the private `sgttomas/chirality` repository, retains the published first edition at its identified source, with its download
 and change account.

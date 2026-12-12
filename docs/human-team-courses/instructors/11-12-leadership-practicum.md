@@ -48,7 +48,7 @@ Use a seven-hour session plan, divided across sessions if needed. Most of the ti
 | Independent examination | 0.5 hour | Examine authority, ethical effects, and conditions for proceeding. |
 | Repair and defense | 1 hour | Confirm affected repairs, hear the revised recommendation, and pose changed premises. |
 
-Select the independent reader before writing begins: another person or a reviewer not involved in producing the memorandum. If you coach the learner, you cannot also be that reader.
+Select the independent reader before writing begins. Use a person who did not help produce the memorandum. If you coach the learner, you cannot also be that reader.
 
 Ask each learner which claim remains unestablished, and use that answer to separate further necessary work from optional improvements.
 
@@ -147,6 +147,17 @@ More agents help only where production limits the result. Elsewhere they lengthe
 Accept any set argued from the cost each practice answered. Practices that lose much of their reason include estimating information work from production hours, batching changes to save drafting effort, and counting produced documents as progress. Practices that keep their reason include the separation of budget from forecast, the separation of technical review from expenditure approval, and the physical sequence of supply, installation, and commissioning.
 
 Practices that become more important include matching evidence to claims, independent review, acceptance of an identified result, and the protection of adverse evidence, because work can now reach the point where someone relies on it without anyone having attended to it while it was produced. Independent review gains a further reason: agreement among agent outputs no longer carries the separate understanding that individual people supplied. Credit a learner who argues that a practice keeps part of its reason in a new form, such as batching decisions to save the sponsor's attention or levelling the workload of site crews and examiners. A weak answer names practices without the cost, or presents the argument as a measured result.
+
+### Course 11 guidance for Alder Creek
+
+Give just the [four records](../courses/11-complex-projects.html#alder-creek-what-caused-the-discrepancy). Ask what the saved working totals establish and what is still unknown about the export. The supplied evidence supports the rate update in those calculations. It does not identify the requested output, its source revision or the cause of the discrepancy.
+
+Once the learner asks what the page was meant to show, choose one of these invented replies from the proposal lead. Give the other as a separate trial, never as a later event that changes the first.
+
+- “I asked for a copy of R0 for the client file.” The fee agrees with R0. The missing identification still matters. Repricing the copy would introduce a defect.
+- “I asked for the 100-hour working plan at the new rate.” The page is $1,000 below the required $16,000. A stale export, a wrong plan selection and a misplaced copy are still possible. Ask what the learner would inspect before changing the method.
+
+A good next inquiry follows the selected plan and revision into the exported file. A learner may keep the brief and change the export to show its basis, or withhold a method change until the cause is known. Try both uses with someone who has not seen the earlier conclusion. A reminder that forces every page to today's rate fails the first use. A report of fewer exchanges tells you little about whether either recipient got the right offer.
 
 ### Course 11 defensible reasoning
 
@@ -263,6 +274,14 @@ Use the standard decision scripts below for a common track. Record the chosen sc
 Each decision record needs an identity, authority, question, exact disposition, conditions, and affected outputs. Use identifiers such as DEC-P01.
 
 Do not imply a decision through silence: an unanswered request remains open.
+
+### Course 12 guidance for Alder Creek
+
+Use [the change before issue](../courses/12-project-practicum.html#alder-creek-a-change-before-issue) outside the timed phases. Let the learner make the comparison before giving the check figures. R0 remains $15,000. At $165 the working plan is $16,500 and the earlier finish is $18,480. The extra 12 hours cost $1,980. The difference from R0 is $3,480, of which $1,500 comes from repricing the original 100 hours.
+
+The earlier finish now exceeds the lead's limit by $480. An earlier working comparison that showed it within the limit remains accurate for its own rate. It cannot support the same advice today. Week 5 still rests on the unconfirmed Week 2 input. The exercise supplies no permission to issue, relax the limit or infer a new schedule.
+
+Have a second reader use only the proposed handoff. Ask what changed their recommendation, which saved result should remain untouched and which checks would expose an old rate still in use. Look for the repair in the working comparison and the actual draft. The lead may choose to investigate a different plan. Do not reward a made-up date or a cheaper plan with no supporting inputs.
 
 ## Phase 0 direction script
 
@@ -485,7 +504,7 @@ The assigned work product is an examined decision package, which can establish a
 
 **12.7: Why can an agent neither hold a role card nor receive a facilitator's decision?**
 
-The role cards assign exercise responsibilities to people, and the decision rights behind them come from A01, under which the agents hold no appointment. An agent cannot answer for an output, carry a decision's conditions, or be accountable for reliance. The facilitator's decisions are simulated case events addressed to the participant who submitted the request, who carries them into the briefs and affected outputs.
+The role cards assign exercise responsibilities to people, and the decision rights behind them come from A01, under which the agents hold no appointment. An agent can propagate the conditions of a decision into a draft. The participant answers for carrying out the decision and for relying on the result. The facilitator's decisions are simulated case events addressed to the participant who submitted the request, who carries them into the briefs and affected outputs.
 
 **12.8: A reviewer's agent was briefed with the producer's brief and uses the same model. What does the review establish?**
 
@@ -497,7 +516,7 @@ A summary is a description of the work, not the work. It can omit or misstate a 
 
 **12.10: Why are Phases 6 and 7 the main evidence of each person's understanding, and what does a changed premise test that a prepared answer does not?**
 
-Agents make every output look finished, and a coherent package can come from agents directed by a few participants. The package therefore cannot show who understood it. In the defense and examination, each person must reason in their own words. A prepared answer can be recalled or drafted by an agent; a changed premise tests whether the person understands the relationships well enough to trace a new consequence through connected outputs.
+A coherent package can come from agents directed by just a few participants. The package therefore cannot show who understood it. In the defense and examination, each person must reason in their own words. A prepared answer can be recalled or drafted by an agent; a changed premise tests whether the person understands the relationships well enough to trace a new consequence through connected outputs.
 
 **12.11: What can the individual-study adaptation not establish?**
 

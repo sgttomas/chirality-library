@@ -324,7 +324,7 @@ The classical method assumes that adverse evidence comes from people, as the jun
 
 **An agent system is an information route.** Giving a record to an agent discloses it to that system. Handle confidential information under its access conditions, and use only systems approved for it.
 
-**Changed practice takes effect quickly.** A changed brief, examination rule, or report format applies at the next agent assignment, without retraining. Practice therefore becomes cheap to change, and easy to change without checking whether the change helped.
+**A change can miss its users.** A revised brief may reach the next agent while another continues from a saved copy. A check may still use the old rule. Trace a change to the actual work before you judge its effect.
 
 ### The extended method
 
@@ -332,7 +332,7 @@ Escalate a specific question with its evidence, as before, and state how that ev
 
 Brief agents to surface adverse evidence: contradictions between records, unexercised conditions, and claims without cited support. Route each item to a competent owner. An agent's flag starts an examination; it is not the result of one.
 
-For Northbank, readiness reporting could include unresolved acceptance conditions, as the classical method suggests, and could also state who examined each readiness claim and for what use. Build the improvement into the agents' standing briefs and the report format, name its owner, and check whether the next readiness decision improves. One case still cannot prove universal effectiveness.
+For Northbank, ask the agent to follow the changeover concern from D02 to the evidence in C04. Could a report still declare readiness with that examination missing? Decide whether the correction belongs in the report, the way evidence is selected, or the decision the team is asking someone to make. Identify who can change it. Try the repair on another claim before recommending it for general use.
 
 ## Lesson 6: Lead the arrangement of people and agents
 
@@ -452,6 +452,27 @@ The manager examines the combined service and its readiness conditions. Module c
 A staged launch may be an option, but its boundaries, examination, support arrangements, and decision authority must be established before reliance.
 
 If the supplier generated much of its code with agents, a module count says even less. The manager asks what each module's tests examined, who examined the results, and which of the hospital's own conditions they cover.
+
+## Alder Creek. What caused the discrepancy?
+
+The proposal lead asks whether every agent needs a reminder to refresh fees before export. The [original exercise](07-project-definition.html#alder-creek-what-the-tool-must-do) uses a $150 issued rate and a $160 working rate. Use these invented records for this discussion.
+
+| Record | What it shows |
+| --- | --- |
+| Assignment | “Update both working plans to $160. Keep the issued offer available.” |
+| Returned message | “Both plans are updated.” |
+| Saved calculation | Working plan, $16,000. Earlier finish, $17,920. Both at $160. |
+| Export found in the proposal folder | $15,000. The page supplied for review shows no plan, revision or issue status. |
+
+Start with a question that would change your advice. Was the $15,000 page supposed to reproduce the issued offer or show the working plan? Give the agent the table. Ask it to separate what it can establish, what it would have to retrieve and what would distinguish two plausible explanations. No one has supplied the rest of the conversation.
+
+Once you have explained why the missing fact matters, ask the instructor what the lead requested. If you have no instructor, consider both uses separately. Decide what to repair in the work already in front of you. Then decide whether to change a brief, an interface, a check or nothing in the method.
+
+Try the proposed improvement with a fresh reader on a second example. Give the reader the revised material and the task without explaining the mistake you expect. Choose a case where yesterday's figure is the right answer and one where it would mislead. What did the reader actually do? What result would make you withdraw the change?
+
+The same reasoning applies when an agent studies its own work. Use an authorized exchange to investigate a particular claim when the work leaves it open. Check any explanation against the actual inputs, result and decision. Missing conversation leaves a limit on the account. You can complete this exercise from the supplied records alone.
+
+In [Course 12](12-project-practicum.html#alder-creek-a-change-before-issue) the lead changes a condition again.
 
 ## Practice: Examine the reporting system
 

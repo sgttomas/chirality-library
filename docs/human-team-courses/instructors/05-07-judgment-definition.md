@@ -57,6 +57,8 @@ Ask for the proposed decision and one claim on which it depends. Have the learne
 
 A response such as “more information is needed” requires a specific missing ground and an affected act. If the learner is stuck, demonstrate that relationship for one bounded example, then ask them to examine another claim. Do not supply the complete claim table or memorandum during assessment.
 
+For the proposed motor rule, let the learner attempt a counterexample first. A hypothetical voltage match alongside unevaluated capacity, protection or compatibility is enough. Ask which narrow check remains useful. Do not let the hypothetical match enter the B01 recommendation.
+
 Compare defensible alternatives fairly. A well-supported retained conclusion can satisfy the defense criterion; agreement with your preferred procurement response is not an additional criterion.
 
 You are also an example of this course's subject: an agent whose fluent reasoning the learner must examine. If the learner asks you to confirm their conclusion, point out the framing and ask what evidence would refute the conclusion. If you withdraw a point under pushback, say whether the source supports the withdrawal, so that the learner sees the check the course teaches.
@@ -154,6 +156,8 @@ Base a role's position on the stated case basis. If the learner asks for an oper
 
 After the exchange, ask the learner to state the next action and its conditions in their own words. In the receiving role, state what you understood from their actual explanation and invite them to confirm or correct it. Compare both accounts with what was said and with their meeting record. This can show how they handle a simulated discussion; it does not establish agreement among real people who were absent.
 
+For the colleague taking over, remove “question sheet only” from the brief. Ask whether any standing direction still limits the edit. The answer depends on the actual directions supplied. Look for the learner to retain the restriction somewhere the next contributor can find it and to distinguish drafting from issuing. Ask who integrates the return, where the contributor raises an objection and who examines the repair.
+
 When you play a role, you are an agent standing in for a person, which is the situation Lesson 2 warns about. Say so when it matters. Push back in role where the supplied concern warrants it, because the learner needs practice with disagreement that an ordinary agent might not raise.
 
 ### Assessing agent-assisted work
@@ -175,7 +179,7 @@ The participants' own explanations, not the drafted record, establish common und
 5. Record the actual decision, remaining concern, evidence, affected work, responsible owner, and resolution route. Do not imply technical agreement.
 6. Provide suitable inputs, competence, capacity, supervision, and review. Examine bad news honestly and correct the evidenced cause.
 7. Adding people can add communication paths, n(n-1)/2 for n people, and preparation costs. Agent systems differ in retained history and retrieval. Where context is absent or stale, a new assignment needs transfer or recovery of the current basis. A sound answer identifies possible loss in repeated context transfer and the need to examine consequential returns; it does not assume every agent forgets or every person retains the current basis.
-8. The brief gives the purpose, the identified basis with revisions and status, the output wanted, its interfaces and limits, the checks to perform, the conditions that require a person's decision, and the required return, and it asks for missing inputs and assumptions. The return reports the output, scope completed, checks performed and what each examined, limits, and open choices, and it distinguishes what the agent prepared from what it changed.
+8. The brief gives the purpose, the identified basis with revisions and status, the output wanted, its interfaces and limits, the checks to perform, the conditions that require a person's decision, and the required return. It names who integrates and examines the work, where to take a question, and asks for missing inputs and assumptions. The return reports the output, scope completed, checks performed and what each examined, limits, and open choices, and it distinguishes what the agent prepared from what it changed.
 9. Agents do not reliably push back, raise disagreement, or hold a correct finding when challenged, and they may work from a flawed premise in their brief. So the brief must ask for objections, doubted premises, the conditions under which the conclusion fails, and the conditions that require the agent to stop and report. The absence of an objection shows only that none was detected or reported; it shows neither soundness nor agreement.
 10. The drafted record establishes what the draft says. It does not establish that people agreed or that the decision was made as recorded. The participants must check what the record means, explain the next action in their own words, and confirm that the record distinguishes decisions, proposals, requests, and unresolved concerns, such as B02's request to keep Week 12.
 11. Agents can take on drafting and comparison, but they hold no interest or authority and cannot speak for a stakeholder, so the sponsor's decisions, operations' conditions and acceptance, procurement's needs, and the supplier's commercial exchanges stay with people. As agents take on more of the production, these relationships can become a larger share of each person's work. Credit an answer that treats this as a shift in proportion, not a measured change.
@@ -331,6 +335,18 @@ For the division design, accept different designs that keep the accountable home
 | Defense through changed premises | The learner explains the main conclusions and their grounds, shows what their examination of the agents' work found, identifies which judgments are their own, and reasons correctly through the instructor's changed premises. |
 
 Needs repair: a polished basis that adopts 22 litres per second, deletes unresolved requirements, or treats a deliverable assignment as fulfilled work. Also return for repair a division that names an agent as an accountable home or reviewer, or a basis index that gives agents A02 Rev 0 or A05 without its status.
+
+### Course 07 guidance for Alder Creek
+
+Use the [request and the three plans](../courses/07-project-definition.html#alder-creek-what-the-tool-must-do). Let the learner identify the ambiguity before playing the proposal lead. If asked what comparison is needed, say “I need to explain the change from the offer. I also need to decide whether to pay for the earlier finish at today's rate.” Confirm both uses for the common exercise after the learner's attempt. The lead has yet to decide on issue. Process has yet to confirm the earlier date.
+
+An old workbook that reprices R0 is a useful counterexample. On a copy, change the rate, reopen R0 and compare the result with the actual offer. The workbook might supply a useful calculation and an unsuitable record of issue. Ask the learner what must survive a replacement and what evidence would show it. A call to “copy the old workbook” settles neither.
+
+For the second decision on the PRD, ask to see the actual text a separate reader examined, including what the lead is leaving out. Give the reader the request and the candidate without your preferred answer. A draft that promises “show the difference” can still give two answers. Ask the learner to resolve the ambiguity in the requirement itself. If the learner is rehearsing alone without an independent reader, leave the review open.
+
+In the division of work, one contribution might preserve and reopen an offer. Another might compare the alternatives through the screen and export. The parts that store, calculate and present the figures can serve both. An example saved offer allows some work to start. Finishing the first contribution requires a real save and reopen for the software under examination. Finishing the comparison requires a check through to the recipient. Accept a different division that covers both uses and explains how shared edits will be integrated.
+
+The three decisions about the decomposition concern the accepted scope, the proposed division and examinations, and the whole after independent audit. When playing the lead, identify the revision and limits of each simulated decision. If you wrote the proposal, have someone else do the audit. Leave any missing decision open and use the stated assumption in Course 08 to continue practice.
 
 ## Common defects across the three courses
 
