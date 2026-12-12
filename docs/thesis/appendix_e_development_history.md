@@ -169,10 +169,15 @@ removals. Relocation and consumer repair were necessary even when generated
 product results were already committed. A passing product suite alone would not
 establish that the next generator invocation remained usable.
 
-PR #1224 removed App v3, Runtime
-and PEC from the working tree after accounting for active consumers. Their
-recovery references (`sgttomas/chirality:projects/FROZEN.md`, private archive) preserve access without creating
-current verification targets. App v2 and v3 included evolution and redesign;
+PR #1224 removed App v3 and Runtime from the working tree after
+accounting for active consumers. Their recovery references
+(`sgttomas/chirality:projects/FROZEN.md`, private archive) preserve access
+without creating current verification targets. The
+[clarification of the historical names](https://github.com/sgttomas/chirality-library/blob/1d536c58b787db14d544783667e0fbe4d8c44cbd/execution/PKG-02/DEL-02-02/Work/Applicability.md#L63-L70)
+distinguishes PEC-labelled identifiers in retained text from the two
+products. There is no PEC product.
+
+App v2 and v3 included evolution and redesign;
 v4 identifies reuse candidates. A new PRD and version do not prove retained
 learning: tests, native-use findings, interfaces and owner decisions need to be
 examined for their present relevance.

@@ -32,6 +32,10 @@ nonbinding and does not establish regulatory endorsement, professional
 acceptance or a controlled productivity result. The conversation, repository
 instructions and adopted product commitments still govern development.
 
+The Markdown files can be read directly. For a citation, identify the
+revision and section used. Copies or substantial portions must retain the
+copyright and permission notices in the [MIT licence](../../LICENSE.md).
+
 ## Reading the thesis
 
 | Chapter | Subject |

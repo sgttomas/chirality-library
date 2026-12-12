@@ -704,9 +704,9 @@ Successive App versions illustrate how an application is re-derived from a
 current PRD. Requirements constrain the result, while prior implementation,
 failures, useful interactions and supplier changes inform the design. The Library helps
 make those sources accessible, but it does not mechanically compile them into
-one correct application. Earlier
-Apps, Runtime and PEC remain recoverable through
-the frozen-project recovery note (`sgttomas/chirality:projects/FROZEN.md`, private archive), without current development duties.
+one correct application. The Library's [product boundaries](../PRD.md#23-boundaries)
+identify App v3 and Runtime as frozen. Recovering their earlier sources
+does not reactivate their development.
 
 The [December comparison](08_implementation.md#856-december-source-comparison)
 also requires care with the word *engine*. The Chirality Engine supplies
