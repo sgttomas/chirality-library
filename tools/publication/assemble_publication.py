@@ -62,8 +62,8 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from build_section_map import parse_manifest, parse_markdown_tables, parse_schema, read_csv_rows  # type: ignore
-from build_section_context_packets import (  # type: ignore
+from build_section_map import parse_manifest, parse_markdown_tables, parse_schema, read_csv_rows  # type: ignore[import-not-found]
+from build_section_context_packets import (  # type: ignore[import-not-found]
     build_kty_objective_index,
     classify_manifest_paths,
     objective_id,

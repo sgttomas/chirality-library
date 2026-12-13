@@ -860,7 +860,7 @@ def test_default_xrg_output_is_unchanged_by_the_str_family(tmp_path: Path) -> No
 
 # --------------------------------------------------------------------------
 # A Deliverable is named by an entry of its own, and a landing is read only
-# inside such an entry (independent review of pull request 72, findings 1 and 2).
+# inside such an entry (regression cases for STR-001 and STR-003).
 
 OWN_ROW = "| DEL-01-01 | MOD-01 changes (schema) |\n"
 EXAMINATION_ROW = "| DEL-01-01 + DEL-02-01 | Shared check | yes |\n"

@@ -34,7 +34,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from build_section_map import parse_list_cell, parse_manifest, read_csv_rows, require_within, write_csv  # type: ignore
+from build_section_map import parse_list_cell, parse_manifest, read_csv_rows, require_within, write_csv  # type: ignore[import-not-found]
 
 FINDING_COLUMNS = [
     "FindingID",

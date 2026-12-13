@@ -119,3 +119,29 @@ The document contract tests validate maintained entry, role, documentation,
 tool-guide, workflow and skill headers, including rejection of status, date and
 revision fields. Preserve `CLAUDE.md`, execution declarations and retained
 historical editions in their established forms.
+
+## CI step warrants
+
+`validate_ci_warrants.py` checks that every `run:` step in the governed GitHub
+Actions workflows names the rule or criterion it holds (`# Warrant: <reason>`)
+or explicitly marks pure runner/dependency plumbing (`# Setup: <reason>`).
+
+- **Invocation.** `python3 tools/validation/validate_ci_warrants.py [workflow ...] [--repo <dir>] [--json]`. With no positional arguments it checks `.github/workflows/governance-harness.yml`, `.github/workflows/nightly-full-suite.yml` and `.github/workflows/report-main-ci-failure.yml` under `--repo` (default: repository root).
+- **Dependencies.** Python 3 and PyYAML. Needs no Git and no `HEAD`.
+- **Outputs and write effects.** Prints a text summary (or JSON with `--json`) on standard output and writes nothing.
+- **Failure behaviour.** Exit `0` on pass, `1` when any `run:` step lacks a contiguous preceding `# Warrant:` or `# Setup:` comment, has an empty or ambiguous annotation, has an empty `run:` body, or uses `# Setup:` on a step invoking repository tools, linters or checks; exit `2` on missing, unreadable, malformed, duplicate-key or zero-`run`-step workflow YAML.
+- **Limits.** Verifies that a contiguous `# Warrant:` annotation exists and that check invocations are not labelled `# Setup:`. It does not verify that the cited rule is enforced adequately by the command.
+
+## Python comment hygiene
+
+`validate_python_comments.py` scans Python `#` comments (`tokenize.COMMENT`
+tokens only) for bare deferral/workaround markers (`TODO`, `FIXME`, `HACK`,
+`XXX`, `WORKAROUND`, `DEPRECATED`, case-insensitive) and pull-request or
+review-round narration (`PR #<n>`, `pull request #<n>`, `pull request <n>`,
+`review round`, `round <n>`, case-insensitive).
+
+- **Invocation.** `python3 tools/validation/validate_python_comments.py --base <ref> [--head <ref>] [--repo <dir>] [--json]` to scan regular `.py`/`.pyi` files added, modified or retyped between `<base>` and `<head>` from Git blobs (use empty tree `4b825dc642cb6eb9a060e54bf8d69288fbee4904` for a full-tree scan), or `python3 tools/validation/validate_python_comments.py --paths <file>... [--json]` to scan explicit files from disk.
+- **Dependencies.** Python 3 only in `--paths` mode; Python 3 and Git in `--base` mode (disables Git replacement objects).
+- **Outputs and write effects.** Prints per-finding lines and a summary (or JSON with `--json`) on standard output and writes nothing.
+- **Failure behaviour.** Exit `0` on pass, `1` on hygiene findings or unparseable Python syntax/encoding (fails closed), and `2` on invalid arguments or unreadable Git refs/files.
+- **Limits.** Inspects `#` comments only; string literals, docstrings and Chirality domain identifiers (`DEL-xx-yy`, `SOW-nnn`) are intentionally excluded. Bare `# type: ignore` and `# noqa` suppressions are enforced separately by `ruff` (`PGH003`, `PGH004`) via `pyproject.toml`.

@@ -39,6 +39,7 @@ code_paths:
 - .github/workflows/governance-harness.yml
 - .github/workflows/nightly-full-suite.yml
 - .github/workflows/report-main-ci-failure.yml
+- pyproject.toml
 - tools/run_affected_tests.py
 - tools/tools-test-routing.json
 - tools/software_workflow/**
@@ -67,6 +68,10 @@ code_paths:
 - tools/validation/README.md
 - tools/validation/validate_id_format.sh
 - tools/validation/test_validate_id_format.py
+- tools/validation/validate_ci_warrants.py
+- tools/validation/test_validate_ci_warrants.py
+- tools/validation/validate_python_comments.py
+- tools/validation/test_validate_python_comments.py
 # Shared with DEL-04-01. Here: the statements of the preparation, checking and query commands and of
 # what they create and require. The reconciliation steps are DEL-04-01's.
 - workflows/project-setup/resources/current-project.md
@@ -78,5 +83,7 @@ code_paths:
 checks:
 - tools/software_workflow/test_tools_test_routing.py
 - tools/software_workflow/test_hosted_ci_workflows.py
+- tools/validation/test_validate_ci_warrants.py
+- tools/validation/test_validate_python_comments.py
 - tools/scaffolding/test_current_locality.py
 - tools/scope_of_work/test_scope_of_work_tools.py

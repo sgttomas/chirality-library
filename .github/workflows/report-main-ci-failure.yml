@@ -43,6 +43,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      # Warrant: AGENTS.md Standing Git grant ("A failing main comes first") — open or update a nightly issue on non-passing main runs.
       - name: Open or update nightly failure issue
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

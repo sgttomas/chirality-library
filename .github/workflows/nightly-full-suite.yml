@@ -30,6 +30,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      # Warrant: AGENTS.md Verification and authority — skip scheduled full suite only when latest finished run passed at main's head.
       - name: Decide whether full suite is needed
         id: decide
         shell: bash
@@ -69,10 +70,12 @@ jobs:
           python-version: "3.13"
           cache: pip
           cache-dependency-path: pyproject.toml
+      # Setup: install all Python tool, test, and manual-renderer dependencies for the full suite.
       - name: Install full suite dependencies
         run: |
           python3 -m pip install --quiet ".[all]"
           python3 -m pip install --quiet -r docs/alignment-manual/requirements.txt
+      # Setup: configure canonical Ubuntu apt sources before optional zsh install.
       - name: Configure canonical Ubuntu package sources
         shell: bash
         run: |
@@ -93,6 +96,7 @@ jobs:
           Components: main restricted universe multiverse
           Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
           EOF
+      # Setup: record Ubuntu codename for the zsh deb cache key.
       - name: Resolve Ubuntu release
         id: ubuntu
         run: echo "codename=$(. /etc/os-release && echo "${VERSION_CODENAME}")" >> "${GITHUB_OUTPUT}"
@@ -101,6 +105,7 @@ jobs:
         with:
           path: ~/zsh-debs
           key: zsh-debs-${{ runner.arch }}-${{ steps.ubuntu.outputs.codename }}-v1
+      # Setup: ensure zsh is installed for the write_status.sh guard test.
       - name: Install zsh (write_status.sh guard is a zsh script)
         timeout-minutes: 3
         shell: bash
@@ -116,18 +121,30 @@ jobs:
           sudo apt-get install -y -qq zsh
           rm -rf "${HOME}/zsh-debs" && mkdir -p "${HOME}/zsh-debs"
           (cd "${HOME}/zsh-debs" && apt-get download zsh zsh-common) || rm -rf "${HOME}/zsh-debs"
+      # Warrant: AGENTS.md How the work is organised & DEL-03-01 REQ-005 — enforce declarative execution boundary.
       - name: Declarative execution boundary
         run: python3 tools/validation/check_execution_boundary.py
+      # Warrant: DEL-01-01 & DEL-03-01 REQ-005 — validate consumed role instruction and workflow package contracts.
       - name: Consumed role and workflow package contracts
         run: |
           python3 tools/validation/validate_agent_instructions.py --json
           python3 tools/validation/validate_workflow_metadata.py --json
+      # Warrant: DEL-03-01 REQ-002 — validate deliverable.yaml declarations and dependency structure.
       - name: Deliverable dependency structure
         run: python3 -m tools.deliverables --project . check
-      - name: Python lint (pyflakes rules)
+      # Warrant: AGENTS.md Verification and authority — verify every governed CI check step names the rule it holds.
+      - name: CI step warrants
+        run: python3 tools/validation/validate_ci_warrants.py
+      # Warrant: AGENTS.md Verification and authority — verify all tracked Python files are free of banned comment markers and PR/review graffiti.
+      - name: Python comment hygiene (full tree)
+        run: python3 tools/validation/validate_python_comments.py --base 4b825dc642cb6eb9a060e54bf8d69288fbee4904 --head HEAD
+      # Warrant: AGENTS.md Verification and authority — check Python pyflakes and bare suppression rules (F, PGH003, PGH004).
+      - name: Python lint (pyflakes and suppression rules)
         run: ruff check .
+      # Warrant: AGENTS.md Verification and authority — verify Python syntax compilation across maintained tools and renderer.
       - name: Python syntax compile check
         run: python3 -m compileall -q tools docs/alignment-manual/render_manual.py
+      # Warrant: AGENTS.md Verification and authority & DEL-03-01 AC-005 — run the complete tool test suite on main.
       - name: Full tool test suite
         env:
           CHIRALITY_REQUIRE_LIVE_TESTS: "1"
