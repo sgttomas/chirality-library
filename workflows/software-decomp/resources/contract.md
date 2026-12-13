@@ -514,7 +514,8 @@ product of one Module. Minimum content:
   the word `order` and a colon ahead of whole DeliverableIDs joined by `>` or
   `->` (`MOD-03 order: DEL-04-03 > DEL-02-04`); the setup cross-check reads
   an order declared so against the needs setup authors, and warns where a
-  declared element is not a whole DeliverableID. An order stated otherwise,
+  declared element is not a whole DeliverableID or an arrow such as `→`
+  joins them. An order stated otherwise,
   or inside a blockquote, fenced code or a heading, is checked by reading.
 
 Allocation says where work lands. It is not a dependency record: what a

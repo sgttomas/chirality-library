@@ -247,7 +247,6 @@ def test_order_notation_forms_that_are_read(tmp_path: Path, order: str, chains: 
 @pytest.mark.parametrize("order", [
     "DEL-02-01, then DEL-01-02, then DEL-01-01",
     "DEL-02-01 before DEL-01-01",
-    "DEL-02-01 → DEL-01-01",
 ])
 def test_an_order_stated_otherwise_is_not_read_and_zero_chains_is_visible(tmp_path: Path, order: str) -> None:
     main = MAIN_DOCUMENT.replace("DEL-01-01 > DEL-01-02 > DEL-02-01", order)
@@ -477,9 +476,81 @@ def test_xsu_007_a_declared_order_with_a_malformed_element_is_a_warning_and_is_n
     assert report["summary"]["order_pairs_checked"] == 0
     cli = subprocess.run([sys.executable, str(TOOL), str(execution_root)], text=True, capture_output=True)
     assert cli.returncode == 0
-    assert "  Order declarations not read (an element is not a whole DeliverableID): 1\n" in cli.stdout
+    assert "  Order declarations not read (an element is not a whole DeliverableID, or an arrow joins them): 1\n" in cli.stdout
     strict = subprocess.run([sys.executable, str(TOOL), str(execution_root), "--strict"], capture_output=True)
     assert strict.returncode == 1
+
+
+# An order joined by an arrow instead of > or -> was passed over as prose, so a
+# neighbouring order kept the check clean (issue 78). It is now an XSU-007.
+
+def test_xsu_007_an_arrow_order_beside_a_read_order_is_warned_and_not_checked(tmp_path: Path) -> None:
+    """The issue's reproduction: without the warning the arrow order went unread with a clean check."""
+    main = MAIN_DOCUMENT.replace(
+        "- **MOD-01 order:** DEL-01-01 > DEL-01-02 > DEL-02-01",
+        "- MOD-01 order: DEL-01-01 > DEL-01-02.\n- MOD-02 order: DEL-01-02 \u2192 DEL-02-01.")
+    execution_root = build(tmp_path, needs={**NEEDS, "DEL-02-01": []}, main=main)
+
+    report = xsu.run(execution_root)
+
+    assert found(report) == [("XSU-007", "WARNING", None)]
+    assert report["findings"][0]["line"] == 12        # the MOD-02 item
+    assert report["findings"][0]["detail"] == (
+        "declared order could not be read and was not checked: "
+        "'order: DEL-01-02 \u2192 DEL-02-01.'; '\u2192' is not a joiner: write > or ->")
+    assert report["summary"]["order_chains_read"] == 1
+    assert report["summary"]["order_declarations_not_read"] == 1
+    assert report["summary"]["order_pairs_checked"] == 1
+    normal = subprocess.run([sys.executable, str(TOOL), str(execution_root)], capture_output=True)
+    strict = subprocess.run([sys.executable, str(TOOL), str(execution_root), "--strict"], capture_output=True)
+    assert (normal.returncode, strict.returncode) == (0, 1)
+
+
+@pytest.mark.parametrize("body,arrow", [
+    ("- MOD-01 order: DEL-01-01 \u2192 DEL-01-02", "\u2192"),
+    ("- MOD-01 order: DEL-01-01\u2192DEL-01-02 \u2192 DEL-02-01", "\u2192"),
+    ("- **`MOD-01` order:** `DEL-01-01` \u27f6 `DEL-01-02`. Examined against IF-01.", "\u27f6"),
+    ("- MOD-01 order: DEL-01-01 \u21d2 DEL-01-02", "\u21d2"),
+    ("| MOD-01 | order: DEL-01-01 \u2192 DEL-01-02 |", "\u2192"),
+    ("- MOD-01 order: DEL-01-01 >\n  DEL-01-02 \u2192 DEL-02-01", "\u2192"),       # mixed joiners
+    ("- MOD-01 order: DEL-01-01 \u2192 DEL-01-02 > DEL-02-01", "\u2192"),
+])
+def test_xsu_007_an_order_joined_by_an_arrow_is_a_warning_that_names_the_arrow(tmp_path, body, arrow) -> None:
+    report = xsu.run(build(tmp_path, needs=NO_NEEDS, main=allocation_of(body)))
+
+    assert found(report) == [("XSU-007", "WARNING", None)]
+    assert report["findings"][0]["line"] == 5
+    assert report["findings"][0]["detail"].endswith(f"; {arrow!r} is not a joiner: write > or ->")
+    assert report["summary"]["order_chains_read"] == 0
+    assert report["summary"]["order_declarations_not_read"] == 1
+
+
+@pytest.mark.parametrize("body", [
+    "- Data flow, for illustration: DEL-01-01 \u2192 DEL-01-02 \u2192 DEL-02-01",   # not declared as an order
+    "- MOD-01 order: the pump package \u2192 the controls",                       # no DeliverableID
+    "- MOD-01 order: DEL-01-01 \u2192 IF-01 \u2192 DEL-01-02",                      # not whole DeliverableIDs throughout
+    "- MOD-01 order: DEL-01-01, then DEL-01-02. Data flows DEL-01-01 \u2192 DEL-01-02.",  # arrow in a later sentence
+    "> - MOD-01 order: DEL-01-01 \u2192 DEL-01-02",
+    "```\n- MOD-01 order: DEL-01-01 \u2192 DEL-01-02\n```",
+    "### MOD-01 order: DEL-01-01 \u2192 DEL-01-02",
+    "MOD-01 order: DEL-01-01 \u2192 DEL-01-02",                                     # prose, not a list item or a cell
+])
+def test_an_arrow_outside_a_declared_order_of_whole_deliverable_ids_is_not_warned(tmp_path, body) -> None:
+    report = xsu.run(build(tmp_path, needs=NO_NEEDS, main=allocation_of(body)))
+
+    assert report["findings"] == []
+    assert report["summary"]["order_chains_read"] == 0
+    assert report["summary"]["order_declarations_not_read"] == 0
+
+
+def test_an_arrow_in_a_later_sentence_leaves_the_declared_order_read(tmp_path: Path) -> None:
+    body = "- MOD-01 order: DEL-01-01 > DEL-01-02. Data flows DEL-01-01 \u2192 DEL-02-01."
+
+    report = xsu.run(build(tmp_path, needs=NO_NEEDS, main=allocation_of(body)))
+
+    assert found(report) == [("XSU-005", "ERROR", "DEL-01-02")]
+    assert report["summary"]["order_chains_read"] == 1
+    assert report["summary"]["order_declarations_not_read"] == 0
 
 
 def test_xsu_005_a_direct_need_is_read_from_the_later_deliverables_own_file(tmp_path: Path) -> None:

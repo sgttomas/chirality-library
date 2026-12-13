@@ -7,7 +7,8 @@ EXECUTION_ROOT/PKG-*/DEL-*, and the Allocation section of the main
 decomposition document. Checks that each scope's identity and references agree
 with the register, that no need runs against the phase hints, and that an
 order Allocation declares ("MOD-03 order: DEL-04-03 > DEL-02-04") is carried
-by needs. An order stated otherwise is not read. No input is modified; needs
+by needs. An order joined by an arrow such as → is warned of and not read; an
+order stated otherwise is not read. No input is modified; needs
 are parsed with the tools.deliverables reader, whose queries are unchanged.
 The usage contract is in tools/validation/README.md.
 
@@ -62,6 +63,9 @@ DELIVERABLE = r"DEL-\d+-\d+(?!\d)"
 # An order is declared by the word "order" and a colon ahead of the chain.
 ORDER_RE = re.compile(r"\border\b[`*_]*\s*:[`*_\s]*", re.IGNORECASE)
 JOINER_RE = re.compile(r"\s*-?>\s*")
+# Rightward arrows a writer may use for > or ->. They are not joiners: an order
+# joined by one is reported as not read rather than passed over as prose.
+ARROW_RE = re.compile(r"\s*([→⇒➔➜⟶])\s*")
 WRAP_RE = re.compile(r"[`*_\s]*")
 SENTENCE_END_RE = re.compile(r"\.(?:\s|[`*_]*$)")
 PHASE_RE = re.compile(r"\s*(\d+)")
@@ -213,7 +217,24 @@ def check_phases(documents: dict[str, dict], register: dict[str, dict[str, str]]
     return {"deliverable_needs_compared": compared, "deliverable_needs_not_compared": not_compared}
 
 
-def read_orders(section: list[tuple[int, str]]) -> tuple[list[tuple[int, list[str]]], list[tuple[int, str]]]:
+def read_chain(parts: list[str]) -> list[str]:
+    """The whole DeliverableIDs the joined parts name, or [] if any part is not one.
+
+    Only the last element may be followed by words, and those may name no
+    further Deliverable.
+    """
+    chain: list[str] = []
+    for index, part in enumerate(parts):
+        element = whole_identifier(DELIVERABLE_ID_RE, part, WRAP_RE.match(part).end())
+        rest = part[CLOSE_RE.match(part, element[1]).end():] if element else ""
+        if element is None or (DELIVERABLE_ID_RE.search(rest) if index == len(parts) - 1
+                               else rest.strip()):
+            return []
+        chain.append(element[0])
+    return chain
+
+
+def read_orders(section: list[tuple[int, str]]) -> tuple[list[tuple[int, list[str]]], list[tuple[int, str, str | None]]]:
     """The orders the section declares: chains read, and declarations not read.
 
     An order is read where a list item or a table cell declares it with the
@@ -221,36 +242,34 @@ def read_orders(section: list[tuple[int, str]]) -> tuple[list[tuple[int, list[st
     ("MOD-03 order: DEL-04-03 > DEL-02-04"); the chain may wrap within the
     item. Every element must be a whole DeliverableID: a declaration that uses
     a joiner and has any other element, or none that is one, is returned as
-    not read, never as a shorter chain. Headings, fenced code, blockquotes and prose outside a list
-    item or cell are not read, and neither is a declared order that uses no
-    joiner at all.
+    not read, never as a shorter chain. A declaration that joins whole
+    DeliverableIDs with an arrow such as → instead is also returned as not
+    read, with the arrow, so that the declaration is not passed over. Headings,
+    fenced code, blockquotes and prose outside a list item or cell are not
+    read, and neither is a declared order that uses no joiner or arrow at all.
     """
     rows, items = read_blocks(section)
     texts = [(item["line"], item["text"]) for item in items]
     texts += [(row["line"], cell) for row in rows for cell in row["cells"]]
     chains: list[tuple[int, list[str]]] = []
-    unread: list[tuple[int, str]] = []
+    unread: list[tuple[int, str, str | None]] = []
     for line, text in sorted(texts):
         for declaration in ORDER_RE.finditer(text):
             clause = SENTENCE_END_RE.split(text[declaration.end():], maxsplit=1)[0]
+            declared = " ".join(text[declaration.start():].split())[:120]
+            arrow = ARROW_RE.search(clause)
             parts = JOINER_RE.split(clause)
             if len(parts) < 2:
-                continue  # no joiner: an order stated in prose
-            chain: list[str] = []
-            for index, part in enumerate(parts):
-                element = whole_identifier(DELIVERABLE_ID_RE, part, WRAP_RE.match(part).end())
-                rest = part[CLOSE_RE.match(part, element[1]).end():] if element else ""
-                # Only the last element may be followed by words, and those
-                # may name no further Deliverable.
-                if element is None or (DELIVERABLE_ID_RE.search(rest) if index == len(parts) - 1
-                                       else rest.strip()):
-                    chain = []
-                    break
-                chain.append(element[0])
+                # No joiner. Whole DeliverableIDs joined only by arrows are an
+                # order in an unsupported notation; anything else is prose.
+                if arrow and read_chain([part for part in ARROW_RE.split(clause)[::2]]):
+                    unread.append((line, declared, arrow.group(1)))
+                continue
+            chain = read_chain(parts)
             if chain:
                 chains.append((line, chain))
             else:
-                unread.append((line, " ".join(text[declaration.start():].split())[:120]))
+                unread.append((line, declared, arrow.group(1) if arrow else None))
     return chains, unread
 
 
@@ -331,10 +350,11 @@ def run(execution_root: Path, registers_dir: Path | None = None,
             relative = os.path.relpath(document_path, execution_root)
             summary["order_chains_read"] = len(chains)
             summary["order_declarations_not_read"] = len(unread)
-            for line, text in unread:
+            for line, text, arrow in unread:
+                hint = f"; {arrow!r} is not a joiner: write > or ->" if arrow else ""
                 findings.append(finding(
                     "XSU-007", relative,
-                    f"declared order could not be read and was not checked: {text!r}", line=line))
+                    f"declared order could not be read and was not checked: {text!r}{hint}", line=line))
             summary.update(check_orders(chains, documents, graph, relative, findings))
 
     by_code: dict[str, int] = {}
@@ -361,7 +381,7 @@ SUMMARY_LABELS = (
     ("deliverable_needs_compared", "Needs of a Deliverable compared by phase"),
     ("deliverable_needs_not_compared", "Needs of a Deliverable not compared (a PhaseHint without a leading integer, or no register row)"),
     ("order_chains_read", "Order chains read in Allocation (declared with \"order:\", joined by > or ->)"),
-    ("order_declarations_not_read", "Order declarations not read (an element is not a whole DeliverableID)"),
+    ("order_declarations_not_read", "Order declarations not read (an element is not a whole DeliverableID, or an arrow joins them)"),
     ("order_pairs_checked", "Order pairs checked"),
     ("order_pairs_without_deliverable_yaml", "Order pairs not checked (the later Deliverable has no deliverable.yaml)"),
 )
