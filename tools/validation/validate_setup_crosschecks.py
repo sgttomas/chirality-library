@@ -67,8 +67,6 @@ JOINER_RE = re.compile(r"\s*-?>\s*")
 # not read (issue 78) rather than passed over as prose.
 ARROW = "\u2192"
 SEPARATOR_RE = re.compile(r"(\s*(?:-?>|\u2192)\s*)")
-# An inline code span; a declaration that opens inside one is an example.
-CODE_SPAN_RE = re.compile(r"(`+)(?!`).+?(?<!`)\1(?!`)", re.DOTALL)
 WRAP_RE = re.compile(r"[`*_\s]*")
 SENTENCE_END_RE = re.compile(r"\.(?:\s|[`*_]*$)")
 PHASE_RE = re.compile(r"\s*(\d+)")
@@ -264,30 +262,33 @@ def read_orders(section: list[tuple[int, str]]) -> tuple[list[tuple[int, list[st
     An order is read where a list item or a table cell declares it with the
     word "order" and a colon ahead of DeliverableIDs joined by > or ->
     ("MOD-03 order: DEL-04-03 > DEL-02-04"); the chain may wrap within the
-    item, and ends at the end of its sentence or where the next declaration
-    begins. Every element must be a whole DeliverableID: a declaration that
-    uses a joiner and has any other element, or none that is one, is returned
-    as not read, never as a shorter chain. A declaration whose chain of whole
-    DeliverableIDs uses → between two of them is also returned as not read,
-    with the arrow. Headings, fenced code, blockquotes, a declaration that
-    opens inside an inline code span, and prose outside a list item or cell are
-    not read, and neither is a declared order that uses no joiner at all. Each
-    result carries the line on which its declaration opens.
+    item, and ends at the end of its sentence. Where another declaration
+    follows in the same item or cell, it ends before that one: at the last
+    semicolon between them, or else where the next declaration begins. Every
+    element must be a whole DeliverableID: a declaration that uses a joiner and
+    has any other element, or none that is one, is returned as not read, never
+    as a shorter chain. A declaration whose chain opens with whole
+    DeliverableIDs that → joins is also returned as not read, with the arrow.
+    Headings, fenced code, blockquotes and prose outside a list item or cell
+    are not read, and neither is a declared order that uses no joiner at all.
     """
     rows, items = read_blocks(section)
     texts = [(item["line"], item["text"]) for item in items]
     texts += [(row["line"], cell) for row in rows for cell in row["cells"]]
     chains: list[tuple[int, list[str]]] = []
     unread: list[tuple[int, str, str | None]] = []
-    for first_line, text in sorted(texts):
-        spans = [match.span() for match in CODE_SPAN_RE.finditer(text)]
-        declarations = [match for match in ORDER_RE.finditer(text)
-                        if not any(start < match.start() < end for start, end in spans)]
+    for line, text in sorted(texts):
+        declarations = list(ORDER_RE.finditer(text))
         for index, declaration in enumerate(declarations):
-            end = declarations[index + 1].start() if index + 1 < len(declarations) else len(text)
+            end = len(text)
+            if index + 1 < len(declarations):
+                # Stop before the next declaration, and before its label where
+                # a semicolon separates the two.
+                end = declarations[index + 1].start()
+                semicolon = text.rfind(";", declaration.end(), end)
+                end = semicolon if semicolon != -1 else end
             clause = SENTENCE_END_RE.split(text[declaration.end():end], maxsplit=1)[0]
             declared = " ".join(text[declaration.start():end].split())[:120]
-            line = first_line + text.count("\n", 0, declaration.start())
             if arrow_order(clause):
                 unread.append((line, declared, ARROW))
                 continue

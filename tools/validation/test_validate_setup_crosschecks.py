@@ -514,6 +514,7 @@ def test_xsu_007_an_arrow_order_beside_a_read_order_is_warned_and_not_checked(tm
     ("| MOD-01 | order: DEL-01-01 \u2192 DEL-01-02 |", "\u2192"),
     ("- MOD-01 order: DEL-01-01 >\n  DEL-01-02 \u2192 DEL-02-01", "\u2192"),       # mixed joiners
     ("- MOD-01 order: DEL-01-01 \u2192 DEL-01-02 > DEL-02-01", "\u2192"),
+    ("- MOD-01 order: DEL-01-01 \u2192 DEL-01-02 \u2192 IF-01.", "\u2192"),          # second review: like its > form, not read
 ])
 def test_xsu_007_an_order_joined_by_an_arrow_is_a_warning_that_names_the_arrow(tmp_path, body, arrow) -> None:
     report = xsu.run(build(tmp_path, needs=NO_NEEDS, main=allocation_of(body)))
@@ -529,8 +530,6 @@ def test_xsu_007_an_order_joined_by_an_arrow_is_a_warning_that_names_the_arrow(t
     "- Data flow, for illustration: DEL-01-01 \u2192 DEL-01-02 \u2192 DEL-02-01",   # not declared as an order
     "- MOD-01 order: the pump package \u2192 the controls",                       # no DeliverableID
     "- MOD-01 order: DEL-01-01 \u2192 IF-01 \u2192 DEL-01-02",                      # not whole DeliverableIDs throughout
-    "- Example syntax: `order: DEL-01-01 \u2192 DEL-01-02`",                        # an example in inline code (review, item 1)
-    "- Write `MOD-01 order: DEL-01-01 > DEL-01-02`, never with an arrow.",            # the same, with a supported joiner
     "- MOD-01 order: DEL-01-01, then DEL-01-02. Data flows DEL-01-01 \u2192 DEL-01-02.",  # arrow in a later sentence
     "> - MOD-01 order: DEL-01-01 \u2192 DEL-01-02",
     "```\n- MOD-01 order: DEL-01-01 \u2192 DEL-01-02\n```",
@@ -558,7 +557,7 @@ def test_an_arrow_after_a_malformed_chain_does_not_change_its_warning(tmp_path: 
 @pytest.mark.parametrize("body,expected,chains", [
     # Review, item 2: each declaration in one item is read on its own.
     ("- MOD-01 order: DEL-01-01 \u2192 DEL-01-02; MOD-02 order: DEL-01-02 \u2192 DEL-02-01.",
-     ["'order: DEL-01-01 \u2192 DEL-01-02; MOD-02'", "'order: DEL-01-02 \u2192 DEL-02-01.'"], 0),
+     ["'order: DEL-01-01 \u2192 DEL-01-02'", "'order: DEL-01-02 \u2192 DEL-02-01.'"], 0),
     ("- MOD-01 order: DEL-01-01 > DEL-01-02; MOD-02 order: DEL-01-02 \u2192 DEL-02-01.",
      ["'order: DEL-01-02 \u2192 DEL-02-01.'"], 1),
 ])
@@ -572,25 +571,45 @@ def test_two_declarations_in_one_item_are_read_separately(tmp_path, body, expect
     assert report["summary"]["order_pairs_checked"] == chains
 
 
-def test_a_declaration_on_a_continuation_line_is_reported_at_that_line(tmp_path: Path) -> None:
-    body = "- MOD-01 is shared by both Packages.\n  MOD-01 order: DEL-01-01 \u2192 DEL-01-02"
-
+@pytest.mark.parametrize("body", [
+    "- MOD-01 is shared by both Packages.\n  MOD-01 order: DEL-01-01 \u2192 DEL-01-02",
+    "- MOD-01 is shared by both Packages.\n\n  MOD-01 order: DEL-01-01 \u2192 DEL-01-02.",   # second review
+])
+def test_a_finding_gives_the_line_on_which_its_item_starts(tmp_path, body) -> None:
     report = xsu.run(build(tmp_path, needs=NO_NEEDS, main=allocation_of(body)))
 
     assert found(report) == [("XSU-007", "WARNING", None)]
-    assert report["findings"][0]["line"] == 6
+    assert report["findings"][0]["line"] == 5
+
+
+@pytest.mark.parametrize("body,chains", [
+    # Second review: a label naming a Deliverable after the semicolon does not spoil the first order.
+    ("- MOD-01 order: DEL-01-01 > DEL-01-02; MOD-02 (DEL-02-01) order: DEL-01-02 > DEL-02-01.", 2),
+    # Second review: an escaped backtick is ordinary text, and the order is read as before.
+    ("- A literal \\` marker. MOD-01 order: DEL-01-01 > DEL-01-02. See `status`.", 1),
+    # The unlabelled second chain still spoils its declaration.
+    ("- MOD-01 order: DEL-01-01 > DEL-01-02; DEL-01-02 > DEL-02-01", 0),
+])
+def test_supported_orders_around_other_text_are_read_as_before(tmp_path, body, chains) -> None:
+    report = xsu.run(build(tmp_path, needs=NO_NEEDS, main=allocation_of(body)))
+
+    assert report["summary"]["order_chains_read"] == chains
+    assert set(f["code"] for f in report["findings"]) == ({"XSU-005"} if chains else {"XSU-007"})
 
 
 def test_a_list_item_that_declares_an_order_is_read_even_when_called_an_illustration(tmp_path: Path) -> None:
     """Review, item 1, kept: a declaration in a list item is read as the contract defines it.
 
-    With > the same item is read and checked, so with \u2192 it is warned of; an
-    illustration is written without "order:" or in code.
+    With > the same item is read and checked, so with \u2192 it is warned of. The
+    same holds for a declaration in inline code, which only fenced code excludes;
+    an illustration is written without "order:" or in a fenced block.
     """
-    for joiner, code in (("\u2192", "XSU-007"), (">", "XSU-005")):
-        body = f"- For illustration only, a possible order: DEL-01-01 {joiner} DEL-01-02."
-        report = xsu.run(build(tmp_path / code, needs=NO_NEEDS, main=allocation_of(body)))
-        assert [f["code"] for f in report["findings"]] == [code]
+    for template in ("- For illustration only, a possible order: DEL-01-01 {} DEL-01-02.",
+                     "- Example syntax: `order: DEL-01-01 {} DEL-01-02`"):
+        for joiner, code in (("\u2192", "XSU-007"), (">", "XSU-005")):
+            folder = tmp_path / f"{len(template)}-{code}"
+            report = xsu.run(build(folder, needs=NO_NEEDS, main=allocation_of(template.format(joiner))))
+            assert [f["code"] for f in report["findings"]] == [code]
 
 
 def test_an_arrow_in_a_later_sentence_leaves_the_declared_order_read(tmp_path: Path) -> None:
