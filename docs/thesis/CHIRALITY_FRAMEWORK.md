@@ -9,7 +9,7 @@ metadata:
 
 Chirality AI Ltd. (explanatory research, revised December 2026).
 
-**An account of professional accountability in agent-assisted work.**
+**An account of human capability and professional accountability in agent-assisted work.**
 
 This compact account can be read on its own. The
 [Chirality thesis](README.md#reading-the-thesis) develops its sources,
@@ -56,6 +56,18 @@ A useful method carries forward enough of the earlier experience for a
 new participant to recognise when the comparison applies and when to
 question it. The original person's judgment remains their own. The
 [worked example](WORKED_EXAMPLE.md) shows why this distinction matters.
+
+This development can run in both directions. Building and exercising an
+instrument, representation, method or working relationship can change what
+a practitioner perceives, becomes able to do or can conceive as worth
+pursuing, including possibilities that earlier formulations could not yet
+express. Their changed judgment can reshape those means in turn. That
+reciprocal influence is symbiotic in effect without making the participants
+symmetrical: information remains distinct from situated knowing, reckoning
+from judgment, and delegated authority from professional responsibility. A
+practitioner can also acquire a capability that the shared arrangement has
+not yet made available to others. Whether a new arrangement enlarges
+practical judgment or deepens dependency remains open to examination in use.
 
 ## 2. The Nature of Knowledge in Professional Practice
 
@@ -230,6 +242,17 @@ different verification. Experience can show that a supposed requirement was an
 implementation habit. The four questions need no fixed document set, review
 sequence or permanent process topology.
 
+The questions generate possibilities as well as correct one another. Value
+clarified in use can disclose an undertaking worth originating; a new
+distinction can make a different division of work conceivable; a practical
+experiment can reshape what counts as adequate grounds. An enduring purpose
+may therefore be served by rethinking an undertaking from the beginning,
+repeating decomposition or redrawing where one project's responsibilities
+end and another's begin, while keeping those four questions coherent across
+the change. Reconstituting work in this way is a design move, not proof of
+improvement; whether the revised division actually serves the work still
+depends on evidence in use.
+
 Control costs belong inside the evaluation. Attention, delay, maintainability
 and user agency matter alongside reliability. A control earns its place when
 its contribution justifies those costs. Applicable obligations and adopted
@@ -361,6 +384,27 @@ The first clause directs attention to the subject of knowing, and the second
 asks for its grounds. The third opens the framework's own grounds and
 commitments to examination. It invites reflexive inquiry, not an infinite chain
 of required records.
+
+The framework participates in the development it describes. Its distinctions
+guide what practitioners attend to, what they attempt and how they judge the
+consequences. Experience in that work may disclose possibilities or
+inadequacies that call those very distinctions into question, including what
+the work was taken to require. Because a coherent philosophical account can
+make its own assumptions harder to see, reflexive inquiry requires the
+continuing possibility of discovering that the account itself is mistaken.
+
+When participants turn that inquiry onto the methods, instruments and
+criteria by which they discover, examine and correct their work, improvement
+can become **recursive** ([§9.3.9](09_discussion.md#939-when-an-improvement-claim-turns-back-on-its-own-evidence);
+[glossary](glossary.md)). That possibility is a design hypothesis, not a
+guarantee. Revising the means of inquiry or examination is distinct from
+establishing that subsequent work improved: self-referential change can
+confirm its own assumptions, shift burdens or conceal error by narrowing
+what gets checked. One question therefore links capability to recursion:
+who has become better able to recognise when the revised method itself needs
+changing? A method can perform better on every case examined while
+concentrating the ability to question it in fewer people and leaving others
+more dependent on its author.
 
 So Chirality must distinguish its own commitments, hypotheses and findings.
 Its arrangements must answer to evidence about usable results, failures, recovery
