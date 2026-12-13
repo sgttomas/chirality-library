@@ -62,10 +62,14 @@ def test_ignores_strings_docstrings_and_domain_id_comments():
 
 
 def test_fails_closed_on_unparseable_python():
-    src = b"def broken(:\n    x = 'unterminated\n"
-    findings = scan_python_bytes("broken.py", src)
-    assert len(findings) == 1
-    assert findings[0]["rule"] == "unparseable-python"
+    for bad_src in (
+        b"def broken(:\n    x = 'unterminated\n",
+        b"x =\n",
+        b"if True print(1)\n",
+    ):
+        findings = scan_python_bytes("broken.py", bad_src)
+        assert len(findings) == 1, f"expected failure for {bad_src!r}"
+        assert findings[0]["rule"] == "unparseable-python"
 
 
 def test_git_diff_mode_and_bad_ref_fail_closed(tmp_path: Path):
@@ -97,6 +101,14 @@ def test_git_diff_mode_and_bad_ref_fail_closed(tmp_path: Path):
         text=True,
     )
     assert bad.returncode == 2
+
+    absent_repo = subprocess.run(
+        [sys.executable, str(SCRIPT), "--repo", str(tmp_path / "absent"), "--base", "HEAD"],
+        capture_output=True,
+        text=True,
+    )
+    assert absent_repo.returncode == 2
+    assert "ERROR:" in absent_repo.stderr
 
 
 def test_paths_mode_and_missing_file(tmp_path: Path):

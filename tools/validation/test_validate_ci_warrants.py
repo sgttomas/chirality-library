@@ -112,20 +112,137 @@ def test_rejects_empty_warrant_or_setup(tmp_path: Path):
 
 
 def test_rejects_setup_disguising_a_check_step(tmp_path: Path):
-    wf = _write(tmp_path, "disguised.yml", """\
-name: example
-on: [push]
-jobs:
-  checks:
-    runs-on: ubuntu-latest
-    steps:
-      # Setup: pretending ruff is setup.
-      - name: Install and lint
-        run: ruff check .
-""")
+    disguised_cmds = (
+        "ruff check .",
+        "python3 -I -m unittest",
+        "python3.13 -m unittest",
+        "/usr/bin/python3 -B -c 'assert 1'",
+        "git diff --check",
+        "mypy .",
+        "shellcheck script.sh",
+        "env FOO=1 ruff check .",
+        "bash -c 'mypy .'",
+        "echo $(python3 -c 'print(1)')",
+    )
+    for idx, cmd in enumerate(disguised_cmds):
+        wf = _write(
+            tmp_path,
+            f"disguised-{idx}.yml",
+            "name: example\n"
+            "on: [push]\n"
+            "jobs:\n"
+            "  checks:\n"
+            "    runs-on: ubuntu-latest\n"
+            "    steps:\n"
+            "      # Setup: install dependencies\n"
+            f"      - name: Case {idx}\n"
+            f"        run: {cmd}\n",
+        )
+        rep = check_workflow_file(wf)
+        assert [f["code"] for f in rep["findings"]] == ["SETUP_ON_CHECK_STEP"], f"failed to reject: {cmd}"
+
+
+def test_accepts_pip_installing_check_packages_and_shell_comments_under_setup(tmp_path: Path):
+    wf = _write(
+        tmp_path,
+        "setup-ok.yml",
+        "name: example\n"
+        "on: [push]\n"
+        "jobs:\n"
+        "  checks:\n"
+        "    runs-on: ubuntu-latest\n"
+        "    steps:\n"
+        "      # Setup: install linter and test packages\n"
+        "      - name: Install tools\n"
+        "        run: |\n"
+        "          # Installed for later ruff check . and pytest steps.\n"
+        "          python3 -m pip install ruff pytest\n",
+    )
     rep = check_workflow_file(wf)
-    assert len(rep["findings"]) == 1
-    assert rep["findings"][0]["code"] == "SETUP_ON_CHECK_STEP"
+    assert rep["findings"] == []
+    assert rep["setup"] == 1
+
+
+def test_rejects_block_scalar_comment_bleed_onto_next_step(tmp_path: Path):
+    wf = _write(
+        tmp_path,
+        "bleed.yml",
+        "name: example\n"
+        "on: [push]\n"
+        "jobs:\n"
+        "  checks:\n"
+        "    runs-on: ubuntu-latest\n"
+        "    steps:\n"
+        "      # Warrant: tests\n"
+        "      - run: |\n"
+        "          echo ok\n"
+        "          # Warrant: lint\n"
+        "      - run: ruff check .\n",
+    )
+    rep = check_workflow_file(wf)
+    assert rep["warranted"] == 1
+    assert [f["code"] for f in rep["findings"]] == ["MISSING_WARRANT"]
+    assert rep["findings"][0]["line"] == 11
+
+
+def test_evaluates_yaml_alias_step_at_alias_position(tmp_path: Path):
+    unwarranted_alias = _write(
+        tmp_path,
+        "alias-missing.yml",
+        "name: example\n"
+        "on: [push]\n"
+        "jobs:\n"
+        "  checks:\n"
+        "    runs-on: ubuntu-latest\n"
+        "    steps:\n"
+        "      # Warrant: lint\n"
+        "      - &lint\n"
+        "        run: ruff check .\n"
+        "      - *lint\n",
+    )
+    rep = check_workflow_file(unwarranted_alias)
+    assert rep["warranted"] == 1
+    assert [f["code"] for f in rep["findings"]] == ["MISSING_WARRANT"]
+    assert rep["findings"][0]["line"] == 10
+
+    setup_alias = _write(
+        tmp_path,
+        "alias-setup.yml",
+        "name: example\n"
+        "on: [push]\n"
+        "jobs:\n"
+        "  checks:\n"
+        "    runs-on: ubuntu-latest\n"
+        "    steps:\n"
+        "      # Warrant: lint\n"
+        "      - &lint\n"
+        "        run: ruff check .\n"
+        "      # Setup: pretend alias is setup\n"
+        "      - *lint\n",
+    )
+    rep2 = check_workflow_file(setup_alias)
+    assert rep2["warranted"] == 1
+    assert [f["code"] for f in rep2["findings"]] == ["SETUP_ON_CHECK_STEP"]
+    assert rep2["findings"][0]["line"] == 11
+
+
+def test_rejects_nested_duplicate_yaml_keys(tmp_path: Path):
+    wf = _write(
+        tmp_path,
+        "nested-dup.yml",
+        "name: example\n"
+        "on: [push]\n"
+        "jobs:\n"
+        "  checks:\n"
+        "    runs-on: ubuntu-latest\n"
+        "    steps:\n"
+        "      # Warrant: lint\n"
+        "      - run: ruff check .\n"
+        "        env:\n"
+        "          A: 1\n"
+        "          A: 2\n",
+    )
+    assert main([str(wf)]) == 2
 
 
 def test_rejects_both_warrant_and_setup(tmp_path: Path):

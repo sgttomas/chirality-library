@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Scan Python `#` comments in changed or specified files for prohibited markers and PR graffiti.
 
-Uses Python's `tokenize` module (`tokenize.COMMENT` tokens only) so string literals
-and docstrings are never falsely flagged. Enforces two comment-hygiene rules:
+Uses Python's `tokenize` module (`tokenize.COMMENT` tokens only) and validates
+Python syntax via `ast.parse` so string literals and docstrings are never
+falsely flagged while syntactically invalid Python fails closed. Enforces two
+comment-hygiene rules:
 
 1. No bare deferral or workaround markers: `TODO`, `FIXME`, `HACK`, `XXX`,
    `WORKAROUND`, `DEPRECATED` (case-insensitive whole words).
@@ -18,6 +20,7 @@ Exit codes: 0 on pass, 1 on hygiene findings or unparseable Python, 2 on invalid
 from __future__ import annotations
 
 import argparse
+import ast
 import io
 import json
 import re
@@ -49,11 +52,16 @@ class InputError(RuntimeError):
 
 
 def _git(repo: Path, *args: str) -> bytes:
-    proc = subprocess.run(
-        ["git", "--no-replace-objects", *args],
-        cwd=repo,
-        capture_output=True,
-    )
+    if not repo.exists() or not repo.is_dir():
+        raise InputError(f"{repo}: repository directory not found")
+    try:
+        proc = subprocess.run(
+            ["git", "--no-replace-objects", *args],
+            cwd=repo,
+            capture_output=True,
+        )
+    except OSError as exc:
+        raise InputError(f"{repo}: {exc}") from exc
     if proc.returncode != 0:
         err = proc.stderr.decode("utf-8", errors="replace").strip()
         raise InputError(err or f"git {' '.join(args)} failed with exit {proc.returncode}")
@@ -90,14 +98,16 @@ def changed_python_files(repo: Path, base: str, head: str) -> list[str]:
 
 
 def scan_python_bytes(path: str, data: bytes) -> list[dict[str, Any]]:
-    """Inspect only `tokenize.COMMENT` tokens in one Python file's raw bytes."""
+    """Validate Python syntax and inspect `tokenize.COMMENT` tokens in raw file bytes."""
     findings: list[dict[str, Any]] = []
     try:
+        ast.parse(data, filename=path)
         tokens = list(tokenize.tokenize(io.BytesIO(data).readline))
-    except (tokenize.TokenError, IndentationError, SyntaxError, UnicodeDecodeError) as exc:
+    except (tokenize.TokenError, IndentationError, SyntaxError, ValueError, UnicodeDecodeError) as exc:
+        line = getattr(exc, "lineno", None) or 1
         return [{
             "path": path,
-            "line": 1,
+            "line": line,
             "rule": "unparseable-python",
             "match": type(exc).__name__,
             "comment": str(exc),
