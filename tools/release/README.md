@@ -7,15 +7,19 @@ metadata:
 ---
 # Release tools
 
-Run from a Git checkout with Python 3 and Git (no third-party packages are
-required). Neither tool creates tags, publishes a GitHub release, or pushes to
-a remote; release remains an owner act.
+Neither tool creates tags, publishes a GitHub release, or pushes to a remote;
+release remains an owner act.
 
 ## `build_release_archive.py`
 
-Builds a release `.tar.gz` archive from one exact committed Git revision using
-`git -c tar.umask=0022 archive` and verifies it against that revision's tracked
-Git objects (`DEL-05-01` AC-003 / VER-003).
+Builds a Chirality Library release `.tar.gz` archive from one exact committed
+Git revision using `git --no-replace-objects -c tar.umask=0022 archive` and
+verifies it against that revision's full tracked Git tree (`DEL-05-01` AC-003 /
+VER-003).
+
+**Dependencies:** Python 3 and Git only (no third-party packages). Any `--repo`
+path inside a Git checkout (or default `cwd`) is resolved to the repository's
+top-level root so the archive always covers the complete tracked tree.
 
 Build and verify an archive (writing an optional SHA-256 checksum file):
 
@@ -38,22 +42,29 @@ python3 tools/release/build_release_archive.py \
 
 Checks enforced:
 
-- Embedded commit ID (`git get-tar-commit-id`) equals the resolved commit SHA.
-- Every archived path lies under the expected prefix, with no absolute paths,
-  `..` segments, duplicates, missing tracked files, extra files, or stray empty
-  directories.
+- Complete gzip stream integrity (deflate stream, CRC32, and trailer).
+- Embedded commit ID (`git --no-replace-objects get-tar-commit-id`) equals the
+  resolved commit SHA, with Git object replacements disabled throughout.
+- Exact tracked-tree path and directory coverage under the expected prefix: no
+  absolute paths, `..` segments, duplicates, trailing `/` on non-directory
+  members, missing tracked files, extra files, missing required directory
+  headers, or stray empty directories, and `LICENSE.md` present.
 - Every archived regular file matches its Git blob's exact byte length and
-  SHA-256 (`git cat-file --batch`) and exact permission mode (`0644` for Git
-  `100644`, `0755` for Git `100755`), every directory carries mode `0755`, and
-  every symlink matches its Git `120000` target bytes.
-- Optional archive SHA-256 verification against `--expected-sha256` or
-  `--checksum-file`.
+  SHA-256 (`git --no-replace-objects cat-file --batch`) and exact permission
+  mode (`0644` for Git `100644`, `0755` for Git `100755`), every directory
+  carries mode `0755`, and every symlink matches its Git `120000` target bytes.
+- Optional archive SHA-256 verification against `--expected-sha256` or an
+  unambiguous UTF-8 `--checksum-file` entry.
 
 Exit codes: `0` on pass, `1` on verification failure, `2` on invalid usage,
-missing Git revision, or refused overwrite (pass `--force` to overwrite).
+missing Git revision, colliding/invalid output paths, or refused overwrite
+(pass `--force` to overwrite an existing file or symlink; existing directories
+are never overwritten).
 
 ## `check_release_readiness.py`
 
-Plans or runs provider-neutral local release document and test checks for a
-repository root (`python3 tools/release/check_release_readiness.py --repo-root <path>`).
-It assesses no dependency conditions and issues no release verdict.
+A separate provider-neutral local helper retained for repositories carrying the
+six `docs/BUILD_AND_RELEASE.md` through `docs/PROFESSIONAL_BOUNDARY.md`
+release documents (not the Chirality Library repository itself). Running its
+non-dry-run profiles requires `pytest`, and Rust profiles additionally require
+`cargo`. It assesses no dependency conditions and issues no release verdict.
