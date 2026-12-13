@@ -70,7 +70,10 @@ code_paths:
 - docs/alignment-manual/README.md
 - docs/alignment-manual/render_manual.py
 - docs/alignment-manual/requirements.txt
+- tools/release/build_release_archive.py
+- tools/release/README.md
 - workflows/compare-library-derivations/**
 checks:
 - tools/validation/validate_run_record_leaks.py
 - tools/publication/test_render_manual_metadata.py
+- tools/release/test_build_release_archive.py
