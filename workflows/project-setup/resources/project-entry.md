@@ -58,22 +58,33 @@ A short, reusable prompt the owner sends to start an Agent 0 session. It:
    Report any difference or failed check before relying on local instructions.
    A deliberately older task branch can be right; a silently stale checkout is
    not;
-3. uses the fetched `origin/<default>` as the accepted startup basis — reading
-   `AGENTS.md` and the project's startup documents (and `init-prompt.md`
-   itself if it differs locally) with `git -C "{REPO_ROOT}" show <revision>:<path>`.
-   If the fetch fails, uses local `HEAD` and reports that its currency is
-   unverified;
-4. resolves the selected Library from that accepted revision's `AGENTS.md` (or
-   this repository's own accepted revision when maintaining the Library) and
-   reads the entry role (`agents/AGENT_HELP_HUMAN.md`) at that exact revision,
-   never a different revision from a local checkout. Loads other role and
-   workflow instructions from that same revision on demand;
+3. reads the project's startup documents at its accepted project revision —
+   for a consumer project, typically the fetched `origin/<default>` via
+   `git -C "{REPO_ROOT}" show <revision>:<path>` (including `init-prompt.md`
+   when it differs locally), or local `HEAD` with currency reported as
+   unverified if the fetch fails; when maintaining the Library itself, the
+   checked-out revision remains the selected Library and any startup document
+   that differs from `origin/main` is inspected with
+   `git -C "{REPO_ROOT}" show origin/main:<path>` and reported before relying
+   on the local copy;
+4. resolves the selected Library source and revision named in that project's
+   `AGENTS.md` (whether a pinned published edition or commit, a tracked line,
+   or this repository's own checked-out revision when maintaining the Library),
+   locates and verifies that selected source as `AGENTS.md` specifies (such as
+   an extracted release archive or checkout at that exact revision — never
+   silently substituting a different revision; if the selected source is
+   unavailable offline, report it unavailable rather than substituting another
+   edition), and reads the entry role (`agents/AGENT_HELP_HUMAN.md`) there,
+   loading other role and workflow instructions from that same Library source
+   on demand;
 5. names the role and capacity (`HELP_HUMAN` as Agent 0 for this project);
-6. ends: “Orient. Briefly report the revision you used, your understanding of
-   the current basis and boundaries, any open pull requests and issues
-   (especially those labelled `nightly`), and the latest default-branch check
-   and nightly results with the commit each covered. Await the owner's
-   steering.”
+6. ends: “Orient. Briefly report the project revision used (and the resolved
+   Library source and revision, or any unavailable verification), your
+   understanding of the current basis and boundaries, and — where hosting
+   queries are available — any open pull requests and issues (especially those
+   labelled `nightly`) and the latest default-branch check and nightly results
+   with the commit each covered (reporting unavailable queries as unavailable,
+   not empty). Await the owner's steering.”
 
 A project may add its own report subject, such as the Library's consumers or
 what is shipped versus proposed where a forward-looking PRD exists. A project

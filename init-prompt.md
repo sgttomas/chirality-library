@@ -24,21 +24,27 @@ git -C "{REPO_ROOT}" fetch origin refs/heads/main:refs/remotes/origin/main &&
 Counts are ahead and behind, in that order. After a successful fetch, if this
 checkout is off `main` and local `main` exists, also compare it using
 `git -C "{REPO_ROOT}" rev-list --left-right --count main...origin/main`.
-Report any difference or failed check before relying on local instructions. A
-deliberately older task branch can be right; a silently stale checkout is not.
+Report any difference or failed fetch before relying on local instructions. A
+deliberately older or newer task branch can be right; a silently stale checkout
+is not.
 
-Use the fetched `origin/main` as the accepted startup basis. If the fetch
-fails, use local `HEAD` and report that its currency is unverified. Read
-`AGENTS.md`, `docs/PRD.md`, `README.md` and `agents/AGENT_HELP_HUMAN.md` with
-`git -C "{REPO_ROOT}" show <revision>:<path>`. Check `init-prompt.md` at that
-revision too if it differs locally.
+The checked-out revision is the selected Library (`AGENTS.md` — "Roles and
+workflows"). When the fetch succeeds and any startup document differs between
+`HEAD` and `origin/main`, inspect `origin/main`'s copy with
+`git -C "{REPO_ROOT}" show origin/main:<path>` and report what differs before
+relying on the local copy. If the fetch fails, report that checkout currency
+against `origin/main` is unverified.
 
+Read `{REPO_ROOT}/AGENTS.md`, `{REPO_ROOT}/docs/PRD.md`,
+`{REPO_ROOT}/README.md` and `{REPO_ROOT}/agents/AGENT_HELP_HUMAN.md`.
 Act as `HELP_HUMAN` and Agent 0 for `{REPO_ROOT}`.
-Load other role and workflow instructions from that same revision when the
+Load other role and workflow instructions from `{REPO_ROOT}` when the
 undertaking needs them.
 
-Orient. Briefly report the revision you used, your understanding of the current
-basis, consumers and boundaries, any open pull requests and issues (especially
-those labelled `nightly`), and the latest `main` check and nightly results with
-the commit each covered. Await the owner's steering.
+Orient. Briefly report the checked-out revision (and `origin/main` when
+fetched, or that currency is unverified), your understanding of the current
+basis, consumers and boundaries, and — where hosting queries are available —
+any open pull requests and issues (especially those labelled `nightly`) and the
+latest `main` check and nightly results with the commit each covered (reporting
+unavailable queries as unavailable, not empty). Await the owner's steering.
 </init-prompt>
