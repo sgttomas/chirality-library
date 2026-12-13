@@ -195,8 +195,8 @@ def test_every_tracked_path_has_a_deliberate_classification():
 
 
 def test_pr15_documentation_replay_keeps_consumers_without_code_suites():
-    # Changed paths of PR #15, head 60ae6f6900f7ff8298c78f9ddbe4f98f74442500, less its
-    # loop/LOOP_INIT.md, whose content AGENTS.md now holds.
+    # Historical documentation-only change fixture (replays a multi-file doc/workflow
+    # diff whose former loop/LOOP_INIT.md content AGENTS.md now holds).
     selection = _dry_run('--paths',
         'AGENTS.md', 'README.md', 'agents/AGENT_INTERLOCUTOR.md',
         'tools/deliverables/README.md', 'tools/evaluation/README.md',

@@ -89,6 +89,7 @@ def test_governance_harness_is_narrow_and_excludes_product_tests():
         ("Consumed role and workflow package contracts", "validate_agent_instructions.py"),
         ("Consumed role and workflow package contracts", "validate_workflow_metadata.py"),
         ("Deliverable dependency structure", "python3 -m tools.deliverables --project . check"),
+        ("CI step warrants", "python3 tools/validation/validate_ci_warrants.py"),
     ]:
         step = step_by_name(steps, name)
         assert "if" not in step, f"{name} must run unconditionally"
@@ -104,7 +105,11 @@ def test_governance_harness_is_narrow_and_excludes_product_tests():
     assert doc_deps["run"].strip() == "python3 -m pip install --quiet ."
 
     # Code-only static checks.
-    lint_step = step_by_name(steps, "Python lint (pyflakes rules)")
+    comments_step = step_by_name(steps, "Python comment hygiene")
+    assert comments_step["if"] == "steps.route.outputs.has_code == 'true'"
+    assert "validate_python_comments.py" in comments_step["run"]
+
+    lint_step = step_by_name(steps, "Python lint (pyflakes and suppression rules)")
     assert lint_step["if"] == "steps.route.outputs.has_code == 'true'"
     assert "ruff check ." in lint_step["run"]
 
@@ -158,6 +163,8 @@ def test_nightly_full_suite_jobs_and_contracts():
         "validate_agent_instructions.py --json",
         "validate_workflow_metadata.py --json",
         "python3 -m tools.deliverables --project . check",
+        "python3 tools/validation/validate_ci_warrants.py",
+        "python3 tools/validation/validate_python_comments.py --base 4b825dc642cb6eb9a060e54bf8d69288fbee4904 --head HEAD",
         "ruff check .",
         "python3 -m compileall -q tools docs/alignment-manual/render_manual.py",
         "python3 tools/run_affected_tests.py --all",
