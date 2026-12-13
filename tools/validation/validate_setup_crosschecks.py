@@ -7,7 +7,7 @@ EXECUTION_ROOT/PKG-*/DEL-*, and the Allocation section of the main
 decomposition document. Checks that each scope's identity and references agree
 with the register, that no need runs against the phase hints, and that an
 order Allocation declares ("MOD-03 order: DEL-04-03 > DEL-02-04") is carried
-by needs. An order joined by an arrow such as → is warned of and not read; an
+by needs. An order whose elements → joins is warned of and not read; an
 order stated otherwise is not read. No input is modified; needs
 are parsed with the tools.deliverables reader, whose queries are unchanged.
 The usage contract is in tools/validation/README.md.
@@ -63,9 +63,12 @@ DELIVERABLE = r"DEL-\d+-\d+(?!\d)"
 # An order is declared by the word "order" and a colon ahead of the chain.
 ORDER_RE = re.compile(r"\border\b[`*_]*\s*:[`*_\s]*", re.IGNORECASE)
 JOINER_RE = re.compile(r"\s*-?>\s*")
-# Rightward arrows a writer may use for > or ->. They are not joiners: an order
-# joined by one is reported as not read rather than passed over as prose.
-ARROW_RE = re.compile(r"\s*([→⇒➔➜⟶])\s*")
+# The arrow → is not a joiner. An order whose elements it joins is reported as
+# not read (issue 78) rather than passed over as prose.
+ARROW = "\u2192"
+SEPARATOR_RE = re.compile(r"(\s*(?:-?>|\u2192)\s*)")
+# An inline code span; a declaration that opens inside one is an example.
+CODE_SPAN_RE = re.compile(r"(`+)(?!`).+?(?<!`)\1(?!`)", re.DOTALL)
 WRAP_RE = re.compile(r"[`*_\s]*")
 SENTENCE_END_RE = re.compile(r"\.(?:\s|[`*_]*$)")
 PHASE_RE = re.compile(r"\s*(\d+)")
@@ -234,42 +237,68 @@ def read_chain(parts: list[str]) -> list[str]:
     return chain
 
 
+def arrow_order(clause: str) -> bool:
+    """Whether the clause opens with whole DeliverableIDs that → joins.
+
+    The chain is followed from the start of the clause while each separator
+    (>, -> or →) is followed by a whole DeliverableID; an element followed by
+    other words ends it. Only a separator inside that chain counts, so an arrow
+    in words after the chain does not.
+    """
+    parts = SEPARATOR_RE.split(clause)
+    elements, separators = parts[::2], parts[1::2]
+    length = 0
+    for element in elements:
+        found = whole_identifier(DELIVERABLE_ID_RE, element, WRAP_RE.match(element).end())
+        if found is None:
+            break
+        length += 1
+        if element[CLOSE_RE.match(element, found[1]).end():].strip():
+            break
+    return length >= 2 and any(separator.strip() == ARROW for separator in separators[:length - 1])
+
+
 def read_orders(section: list[tuple[int, str]]) -> tuple[list[tuple[int, list[str]]], list[tuple[int, str, str | None]]]:
     """The orders the section declares: chains read, and declarations not read.
 
     An order is read where a list item or a table cell declares it with the
     word "order" and a colon ahead of DeliverableIDs joined by > or ->
     ("MOD-03 order: DEL-04-03 > DEL-02-04"); the chain may wrap within the
-    item. Every element must be a whole DeliverableID: a declaration that uses
-    a joiner and has any other element, or none that is one, is returned as
-    not read, never as a shorter chain. A declaration that joins whole
-    DeliverableIDs with an arrow such as → instead is also returned as not
-    read, with the arrow, so that the declaration is not passed over. Headings,
-    fenced code, blockquotes and prose outside a list item or cell are not
-    read, and neither is a declared order that uses no joiner or arrow at all.
+    item, and ends at the end of its sentence or where the next declaration
+    begins. Every element must be a whole DeliverableID: a declaration that
+    uses a joiner and has any other element, or none that is one, is returned
+    as not read, never as a shorter chain. A declaration whose chain of whole
+    DeliverableIDs uses → between two of them is also returned as not read,
+    with the arrow. Headings, fenced code, blockquotes, a declaration that
+    opens inside an inline code span, and prose outside a list item or cell are
+    not read, and neither is a declared order that uses no joiner at all. Each
+    result carries the line on which its declaration opens.
     """
     rows, items = read_blocks(section)
     texts = [(item["line"], item["text"]) for item in items]
     texts += [(row["line"], cell) for row in rows for cell in row["cells"]]
     chains: list[tuple[int, list[str]]] = []
     unread: list[tuple[int, str, str | None]] = []
-    for line, text in sorted(texts):
-        for declaration in ORDER_RE.finditer(text):
-            clause = SENTENCE_END_RE.split(text[declaration.end():], maxsplit=1)[0]
-            declared = " ".join(text[declaration.start():].split())[:120]
-            arrow = ARROW_RE.search(clause)
+    for first_line, text in sorted(texts):
+        spans = [match.span() for match in CODE_SPAN_RE.finditer(text)]
+        declarations = [match for match in ORDER_RE.finditer(text)
+                        if not any(start < match.start() < end for start, end in spans)]
+        for index, declaration in enumerate(declarations):
+            end = declarations[index + 1].start() if index + 1 < len(declarations) else len(text)
+            clause = SENTENCE_END_RE.split(text[declaration.end():end], maxsplit=1)[0]
+            declared = " ".join(text[declaration.start():end].split())[:120]
+            line = first_line + text.count("\n", 0, declaration.start())
+            if arrow_order(clause):
+                unread.append((line, declared, ARROW))
+                continue
             parts = JOINER_RE.split(clause)
             if len(parts) < 2:
-                # No joiner. Whole DeliverableIDs joined only by arrows are an
-                # order in an unsupported notation; anything else is prose.
-                if arrow and read_chain([part for part in ARROW_RE.split(clause)[::2]]):
-                    unread.append((line, declared, arrow.group(1)))
-                continue
+                continue  # no joiner: an order stated in prose
             chain = read_chain(parts)
             if chain:
                 chains.append((line, chain))
             else:
-                unread.append((line, declared, arrow.group(1) if arrow else None))
+                unread.append((line, declared, None))
     return chains, unread
 
 
@@ -381,7 +410,7 @@ SUMMARY_LABELS = (
     ("deliverable_needs_compared", "Needs of a Deliverable compared by phase"),
     ("deliverable_needs_not_compared", "Needs of a Deliverable not compared (a PhaseHint without a leading integer, or no register row)"),
     ("order_chains_read", "Order chains read in Allocation (declared with \"order:\", joined by > or ->)"),
-    ("order_declarations_not_read", "Order declarations not read (an element is not a whole DeliverableID, or an arrow joins them)"),
+    ("order_declarations_not_read", "Order declarations not read (an element is not a whole DeliverableID, or → joins them)"),
     ("order_pairs_checked", "Order pairs checked"),
     ("order_pairs_without_deliverable_yaml", "Order pairs not checked (the later Deliverable has no deliverable.yaml)"),
 )
