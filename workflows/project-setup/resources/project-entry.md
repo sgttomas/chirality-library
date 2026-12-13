@@ -34,23 +34,52 @@ format.
 
 A short, reusable prompt the owner sends to start an Agent 0 session. It:
 
-1. resolves `REPO_ROOT` and verifies the checkout's identity (`owner/repo`);
-2. confirms that the checkout's `AGENTS.md` is the one on the repository's
-   default branch, and reports any difference before relying on it. A
-   deliberately older task branch can be right; a silently stale checkout is
-   not;
-3. reads `AGENTS.md`;
-4. resolves the selected Library from `AGENTS.md` (or this repository's own
-   source when maintaining the Library) and reads the entry role
-   (`agents/AGENT_HELP_HUMAN.md`);
-5. names the role and capacity (`HELP_HUMAN` as Agent 0 for this project);
-6. ends: “Orient. Briefly report your understanding of the current basis and
-   boundaries. Await the owner's steering.”
+1. resolves `REPO_ROOT` (`git rev-parse --show-toplevel`) and verifies the
+   checkout's identity (`owner/repo`);
+2. checks local state and refreshes the default branch without disturbing the
+   current branch or local work, using an explicit refspec so single-branch
+   clones still update `origin/<default>` and gating comparisons on a
+   successful fetch so an offline checkout never compares against a stale
+   cached ref:
 
-A project may add its own report subject, such as the Library's consumers. A
-project working toward a release target also asks the first report for the path
-from the current state to that target, any independent lanes it would open, and
-what it needs from the owner to keep the work moving: decisions, credentials and
+   ```sh
+   git -C "{REPO_ROOT}" status --short --branch
+   git -C "{REPO_ROOT}" rev-parse HEAD
+   git -C "{REPO_ROOT}" fetch origin refs/heads/main:refs/remotes/origin/main &&
+     git -C "{REPO_ROOT}" rev-parse origin/main &&
+     git -C "{REPO_ROOT}" rev-list --left-right --count HEAD...origin/main &&
+     git -C "{REPO_ROOT}" diff --stat HEAD origin/main -- init-prompt.md AGENTS.md docs/PRD.md README.md
+   ```
+
+   (Adapt `main` and the startup document list to the project.) Counts are
+   ahead and behind, in that order. After a successful fetch, when the
+   checkout is off the default branch and a local default branch exists, also
+   compare it with `git -C "{REPO_ROOT}" rev-list --left-right --count main...origin/main`.
+   Report any difference or failed check before relying on local instructions.
+   A deliberately older task branch can be right; a silently stale checkout is
+   not;
+3. uses the fetched `origin/<default>` as the accepted startup basis — reading
+   `AGENTS.md` and the project's startup documents (and `init-prompt.md`
+   itself if it differs locally) with `git -C "{REPO_ROOT}" show <revision>:<path>`.
+   If the fetch fails, uses local `HEAD` and reports that its currency is
+   unverified;
+4. resolves the selected Library from that accepted revision's `AGENTS.md` (or
+   this repository's own accepted revision when maintaining the Library) and
+   reads the entry role (`agents/AGENT_HELP_HUMAN.md`) at that exact revision,
+   never a different revision from a local checkout. Loads other role and
+   workflow instructions from that same revision on demand;
+5. names the role and capacity (`HELP_HUMAN` as Agent 0 for this project);
+6. ends: “Orient. Briefly report the revision you used, your understanding of
+   the current basis and boundaries, any open pull requests and issues
+   (especially those labelled `nightly`), and the latest default-branch check
+   and nightly results with the commit each covered. Await the owner's
+   steering.”
+
+A project may add its own report subject, such as the Library's consumers or
+what is shipped versus proposed where a forward-looking PRD exists. A project
+working toward a release target also asks the first report for the path from
+the current state to that target, any independent lanes it would open, and what
+it needs from the owner to keep the work moving: decisions, credentials and
 host conditions.
 
 Keep the prompt free of current status. The owner sends the prompt, then sends
@@ -67,7 +96,10 @@ and existing links:
 
 1. **Identity and course.** "This repository owns *X*", the accepted PRD and
    decomposition, and the current standing in a sentence, such as a release
-   target linked to where it is defined. *(Local.)*
+   target linked to where it is defined. Where a product has a forward-looking
+   PRD, distinguish shipped behaviour from proposed direction, check the
+   decomposition's PRD revision before planning new work, and never infer
+   delivery or authorisation from intentions or experiments. *(Local.)*
 2. **Where things are.** A short map of local surfaces when the layout is not
    self-evident. *(Local, optional.)*
 3. **Posture for this phase.** *(A selected [posture](#posture-for-the-phase),
@@ -482,7 +514,10 @@ boundaries. Owner delegations that extend authority (for example a standing
 delegation to decide wording or scope within limits) are standing authority and
 belong in `AGENTS.md`, stated as [Rules and grants](#rules-and-grants) says.
 When relocating an existing delegation, preserve its scope, conditions and
-reservations, and the owner's words where they are the grant itself.
+reservations, and the owner's words where they are the grant itself. Keep local
+sections to the decisions, boundaries and commands agents need; leave detailed
+CI route and workflow mechanics in the workflow and script files that enforce
+them rather than duplicating them in `AGENTS.md`.
 
 ## Checking a project
 
