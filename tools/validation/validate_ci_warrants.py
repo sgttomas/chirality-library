@@ -6,9 +6,11 @@ CI workflows must state in a contiguous `# Warrant: <reason>` YAML comment
 directly above that step what standing rule, acceptance criterion, or invariant
 it holds.
 
-Pure runner/dependency plumbing steps may use `# Setup: <reason>`, provided the
-step's `run:` script does not invoke repository tools, linters, typecheckers,
-test runners, non-pip Python invocations, or Git check/diff commands.
+Pure runner/dependency plumbing steps may use `# Setup: <reason>`, restricted to
+an explicit allowlist of installation and runner-setup commands (`pip` install/
+download/wheel/cache, `apt-get`/`dpkg`/`brew` install/update/download, basic
+shell plumbing, `/etc/os-release` sourcing, `command -v`, and `--version`
+probes). Any other command must carry `# Warrant:`.
 
 Dependencies: Python 3 and PyYAML.
 Exit codes: 0 on pass, 1 on warrant findings, 2 on invalid usage or unreadable/malformed YAML.
@@ -37,60 +39,51 @@ WARRANT_RE = re.compile(r"^#\s*Warrant\s*:(.*)$")
 SETUP_RE = re.compile(r"^#\s*Setup\s*:(.*)$")
 ENV_ASSIGN_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=.*$")
 PYTHON_EXE_RE = re.compile(r"^python(?:\d+(?:\.\d+)*)?$")
-HEREDOC_START_RE = re.compile(r"<<-?\s*(?:'([^']+)'|\"([^\"]+)\"|([A-Za-z0-9_.-]+))")
+PIP_EXE_RE = re.compile(r"^pip(?:\d+(?:\.\d+)*)?$")
+HEREDOC_DELIM_RE = re.compile(r"^-?\s*(?:'([^']+)'|\"([^\"]+)\"|([A-Za-z0-9_.-]+))")
 
 SHELL_CONTROL_PREFIXES = frozenset({
-    "if", "then", "elif", "else", "do", "!", "time", "nohup", "exec",
+    "if", "then", "elif", "else", "do", "while", "until", "!",
 })
-SHELL_WRAPPERS = frozenset({"sh", "bash", "zsh", "dash", "ksh"})
+SHELL_BLOCK_CLOSERS = frozenset({"fi", "done", "esac"})
 SHELL_SEPARATORS = frozenset({";", "&&", "||", "|", "&", "\n", "(", ")"})
 
-PROHIBITED_SETUP_EXECUTABLES = frozenset({
-    "ruff",
-    "pytest",
-    "py.test",
-    "mypy",
-    "pyright",
-    "basedpyright",
-    "flake8",
-    "pylint",
-    "bandit",
-    "shellcheck",
-    "shfmt",
-    "yamllint",
-    "hadolint",
-    "eslint",
-    "tsc",
-    "biome",
-    "cargo",
-    "rustc",
-    "go",
-    "golangci-lint",
-    "make",
-    "just",
-    "ctest",
-    "tox",
-    "nox",
-    "pre-commit",
+# Explicit allowlist of pure runner/dependency plumbing commands under `# Setup:`.
+ALLOWED_SHELL_PLUMBING = frozenset({
+    "set",
+    "exit",
+    "true",
+    "false",
+    "echo",
+    "printf",
+    "test",
+    "[",
+    "[[",
+    "cd",
+    "mkdir",
+    "rm",
+    "compgen",
+    "export",
+    "unset",
+    "pwd",
+    "ln",
+    "cp",
+    "mv",
+    "chmod",
+    "touch",
+    "cat",
+    "tee",
 })
-
-PROHIBITED_GIT_SUBCOMMANDS = frozenset({
-    "diff",
-    "diff-tree",
-    "diff-index",
-    "status",
-    "grep",
-    "ls-files",
-    "ls-tree",
-    "fsck",
-    "verify-commit",
-    "verify-tag",
-    "get-tar-commit-id",
-})
-
 ALLOWED_PIP_SUBCOMMANDS = frozenset({"install", "download", "wheel", "cache", "--version", "-V"})
+ALLOWED_APT_GET_SUBCOMMANDS = frozenset({"update", "install", "download"})
+ALLOWED_BREW_SUBCOMMANDS = frozenset({"update", "install", "--version"})
+ALLOWED_SOURCE_PATHS = frozenset({"/etc/os-release"})
+
 PYTHON_VALUE_FLAGS = frozenset({"-W", "-X", "--check-hash-based-pycs"})
-GIT_VALUE_FLAGS = frozenset({"-C", "-c", "--git-dir", "--work-tree", "--namespace", "--super-prefix", "--config-env"})
+PIP_VALUE_FLAGS = frozenset({
+    "--python", "--proxy", "--retries", "--timeout", "--exists-action",
+    "--trusted-host", "--cert", "--client-cert", "--cache-dir", "--log",
+})
 SUDO_VALUE_FLAGS = frozenset({"-u", "-g", "-p", "-C", "-h", "-r", "-t", "-U"})
 
 
@@ -146,7 +139,7 @@ def _parse_yaml_tree(text: str, label: str) -> _Node:
                 items.append(parse_node())
             if pos >= len(events):
                 raise WorkflowFormatError(f"{label}: unterminated YAML sequence")
-            pos += 1  # consume SequenceEndEvent
+            pos += 1
             return node
 
         if isinstance(ev, yaml.MappingStartEvent):
@@ -169,14 +162,13 @@ def _parse_yaml_tree(text: str, label: str) -> _Node:
                 mapping[key] = val_node
             if pos >= len(events):
                 raise WorkflowFormatError(f"{label}: unterminated YAML mapping")
-            pos += 1  # consume MappingEndEvent
+            pos += 1
             return node
 
         raise WorkflowFormatError(
             f"{label}: unexpected YAML event {type(ev).__name__} at line {ev.start_mark.line + 1}"
         )
 
-    # Consume StreamStartEvent and optional DocumentStartEvent.
     if not events or not isinstance(events[pos], yaml.StreamStartEvent):
         raise WorkflowFormatError(f"{label}: empty YAML file")
     pos += 1
@@ -184,8 +176,7 @@ def _parse_yaml_tree(text: str, label: str) -> _Node:
         raise WorkflowFormatError(f"{label}: empty YAML file")
     if isinstance(events[pos], yaml.DocumentStartEvent):
         pos += 1
-    root = parse_node()
-    return root
+    return parse_node()
 
 
 def _occupied_token_lines(text: str, label: str) -> tuple[set[int], set[int]]:
@@ -226,7 +217,6 @@ def _contiguous_preceding_comments(
 ) -> list[str]:
     """Return contiguous standalone YAML `# ...` comment lines immediately above a step."""
     anchor = step_start_line
-    # If the step mapping starts on the line after a bare `-` (or `- &anchor`), anchor at `-`.
     if anchor > 0 and (anchor - 1) in entry_lines:
         prev_stripped = lines[anchor - 1].strip()
         if prev_stripped == "-" or prev_stripped.startswith("- &"):
@@ -249,70 +239,183 @@ def _contiguous_preceding_comments(
     return comments
 
 
+def _find_line_heredocs(line: str) -> list[tuple[str, bool]]:
+    """Find genuine unquoted `<<` / `<<-` heredoc openers on one shell line.
+
+    Ignores `<<` inside single/double quotes, shell comments, `$((...))` arithmetic,
+    and `<<<` here-strings.
+    """
+    delims: list[tuple[str, bool]] = []
+    i = 0
+    n = len(line)
+    in_single = False
+    in_double = False
+    arith_depth = 0
+
+    while i < n:
+        ch = line[i]
+        if ch == "\\" and not in_single and i + 1 < n:
+            i += 2
+            continue
+        if ch == "'" and not in_double:
+            in_single = not in_single
+            i += 1
+            continue
+        if ch == '"' and not in_single:
+            in_double = not in_double
+            i += 1
+            continue
+        if not in_single:
+            if line[i : i + 3] == "$((":
+                arith_depth += 1
+                i += 3
+                continue
+            if arith_depth > 0 and line[i : i + 2] == "))":
+                arith_depth -= 1
+                i += 2
+                continue
+        if not in_single and not in_double and arith_depth == 0:
+            if ch == "#" and (i == 0 or line[i - 1] in " \t;|&("):
+                break
+            if line[i : i + 3] == "<<<":
+                i += 3
+                continue
+            if line[i : i + 2] == "<<":
+                rest = line[i + 2 :]
+                m = HEREDOC_DELIM_RE.match(rest)
+                if m:
+                    delim = m.group(1) or m.group(2) or m.group(3)
+                    strip_tabs = rest.startswith("-")
+                    delims.append((delim, strip_tabs))
+                    i += 2 + m.end()
+                    continue
+                i += 2
+                continue
+        i += 1
+    return delims
+
+
 def _strip_heredocs(script: str) -> str:
-    """Remove heredoc body lines while preserving the command line that opened each heredoc."""
+    """Remove genuine heredoc body lines and fail closed on unclosed heredocs."""
     out: list[str] = []
-    active_delims: list[str] = []
+    active: list[tuple[str, bool]] = []
     for line in script.splitlines():
-        if active_delims:
-            if line.strip() == active_delims[0]:
-                active_delims.pop(0)
+        if active:
+            delim, strip_tabs = active[0]
+            candidate = line.lstrip("\t") if strip_tabs else line
+            if candidate == delim:
+                active.pop(0)
             continue
         out.append(line)
-        # Skip full-line comments when looking for heredoc openers.
-        if line.lstrip().startswith("#"):
-            continue
-        for m in HEREDOC_START_RE.finditer(line):
-            delim = m.group(1) or m.group(2) or m.group(3)
-            if delim:
-                active_delims.append(delim)
+        active.extend(_find_line_heredocs(line))
+    if active:
+        raise ValueError(f"unclosed heredoc delimiter {active[0][0]!r}")
     return "\n".join(out)
 
 
-def _extract_command_substitutions(text: str) -> list[str]:
-    """Extract inner text of top-level `$(...)` command substitutions outside single quotes."""
+def _extract_and_strip_substitutions(text: str) -> tuple[str, list[str]]:
+    """Strip unquoted `#` comments and replace `$(...)` / backticks with `SUB`.
+
+    Handles nested quotes inside `$(...)` (such as `"codename=$(. /etc/os-release && echo "${X}")"`)
+    that `shlex` cannot parse on its own.
+    """
+    out: list[str] = []
     subs: list[str] = []
     i = 0
     n = len(text)
     in_single = False
+    in_double = False
+
     while i < n:
         ch = text[i]
         if ch == "\\" and not in_single and i + 1 < n:
+            if text[i + 1] == "\n":
+                i += 2
+                continue
+            out.append(text[i : i + 2])
             i += 2
             continue
-        if ch == "'":
+        if ch == "'" and not in_double:
             in_single = not in_single
+            out.append(ch)
             i += 1
             continue
+        if ch == '"' and not in_single:
+            in_double = not in_double
+            out.append(ch)
+            i += 1
+            continue
+        if not in_single and not in_double and ch == "#" and (i == 0 or text[i - 1] in " \t\n;|&("):
+            while i < n and text[i] != "\n":
+                i += 1
+            continue
         if not in_single and ch == "$" and i + 1 < n and text[i + 1] == "(":
+            # Keep arithmetic `$((...))` inline as a single placeholder word.
+            if i + 2 < n and text[i + 2] == "(":
+                depth = 2
+                j = i + 3
+                while j < n and depth > 0:
+                    if text[j] == "(":
+                        depth += 1
+                    elif text[j] == ")":
+                        depth -= 1
+                    j += 1
+                if depth != 0:
+                    raise ValueError("unclosed arithmetic expansion")
+                out.append("ARITH")
+                i = j
+                continue
+            # Command substitution `$(...)` creates its own shell quoting scope.
             depth = 1
             j = i + 2
             sub_single = False
+            sub_double = False
             while j < n and depth > 0:
                 c = text[j]
                 if c == "\\" and not sub_single and j + 1 < n:
                     j += 2
                     continue
-                if c == "'":
+                if c == "'" and not sub_double:
                     sub_single = not sub_single
-                elif not sub_single:
+                elif c == '"' and not sub_single:
+                    sub_double = not sub_double
+                elif not sub_single and not sub_double:
                     if c == "(":
                         depth += 1
                     elif c == ")":
                         depth -= 1
                 j += 1
-            if depth == 0:
-                subs.append(text[i + 2 : j - 1])
-                i = j
-                continue
+            if depth != 0:
+                raise ValueError("unclosed command substitution")
+            subs.append(text[i + 2 : j - 1])
+            out.append("SUB")
+            i = j
+            continue
+        if not in_single and ch == "`":
+            j = i + 1
+            while j < n:
+                if text[j] == "\\" and j + 1 < n:
+                    j += 2
+                    continue
+                if text[j] == "`":
+                    break
+                j += 1
+            if j >= n:
+                raise ValueError("unclosed backtick command substitution")
+            subs.append(text[i + 1 : j])
+            out.append("SUB")
+            i = j + 1
+            continue
+        out.append(ch)
         i += 1
-    return subs
+    return "".join(out), subs
 
 
-def _split_shell_commands(script: str) -> list[list[str]]:
-    """Tokenize a shell script into simple command word lists, stripping comments."""
-    cleaned = _strip_heredocs(script)
-    lexer = shlex.shlex(cleaned, posix=True, punctuation_chars=";|&()\n")
+def _split_shell_commands(script: str) -> tuple[list[list[str]], list[str]]:
+    """Tokenize a shell script into simple command word lists plus extracted substitutions."""
+    no_heredocs = _strip_heredocs(script)
+    stripped, subs = _extract_and_strip_substitutions(no_heredocs)
+    lexer = shlex.shlex(stripped, posix=True, punctuation_chars=";|&()\n")
     lexer.whitespace = " \t\r"
     lexer.commenters = "#"
     lexer.whitespace_split = False
@@ -328,7 +431,7 @@ def _split_shell_commands(script: str) -> list[list[str]]:
             current.append(tok)
     if current:
         commands.append(current)
-    return commands
+    return commands, subs
 
 
 def _strip_redirections(words: list[str]) -> list[str]:
@@ -339,7 +442,7 @@ def _strip_redirections(words: list[str]) -> list[str]:
         if skip_next:
             skip_next = False
             continue
-        if re.fullmatch(r"(?:\d*>>?|\d*<<?|&>>?|\d*>&\d*)", w):
+        if re.fullmatch(r"(?:\d*>>?|\d*<<<?|\d*<<-?|&>>?|\d*>&\d*)", w):
             if not re.search(r"&\d+$", w):
                 skip_next = True
             continue
@@ -349,39 +452,35 @@ def _strip_redirections(words: list[str]) -> list[str]:
     return out
 
 
-def _is_disallowed_python_invocation(args: list[str]) -> str | None:
-    """Return a reason if a python invocation is not a pure `pip` package-management command."""
+def _is_allowed_pip_args(args: list[str]) -> bool:
+    j = 0
+    n = len(args)
+    while j < n and args[j].startswith("-"):
+        if args[j] in ("-V", "--version"):
+            return True
+        if args[j] in PIP_VALUE_FLAGS:
+            j += 2
+        else:
+            j += 1
+    return j < n and args[j] in ALLOWED_PIP_SUBCOMMANDS
+
+
+def _is_allowed_python_invocation(args: list[str]) -> bool:
+    """Allow only `python* --version` or `python* [flags] -m pip <install|download|wheel|cache>`."""
     i = 0
     n = len(args)
     while i < n:
         tok = args[i]
         if tok == "--":
-            i += 1
-            break
+            return False
         if tok in ("-V", "--version"):
-            return None
+            return True
         if tok == "-m":
-            if i + 1 >= n:
-                return "python -m without module"
-            module = args[i + 1]
-            if module != "pip":
-                return f"python -m {module}"
-            # Verify the pip subcommand is pure package installation/download.
-            j = i + 2
-            while j < n and args[j].startswith("-"):
-                if args[j] in ("-V", "--version"):
-                    return None
-                if args[j] in ("--python", "--proxy", "--retries", "--timeout", "--exists-action", "--trusted-host", "--cert", "--client-cert", "--cache-dir", "--log"):
-                    j += 2
-                else:
-                    j += 1
-            if j < n and args[j] in ALLOWED_PIP_SUBCOMMANDS:
-                return None
-            return f"python -m pip {args[j] if j < n else ''}".strip()
-        if tok == "-c":
-            return "python -c inline script"
-        if tok == "-":
-            return "python stdin script"
+            if i + 1 >= n or args[i + 1] != "pip":
+                return False
+            return _is_allowed_pip_args(args[i + 2 :])
+        if tok in ("-c", "-"):
+            return False
         if tok in PYTHON_VALUE_FLAGS:
             i += 2
             continue
@@ -389,146 +488,104 @@ def _is_disallowed_python_invocation(args: list[str]) -> str | None:
             i += 1
             continue
         if tok.startswith("-") and len(tok) > 1 and not tok.startswith("--"):
-            # Combined short flags such as -IB or -Bc or -Im.
             flags = tok[1:]
             for idx_f, ch in enumerate(flags):
                 if ch == "c":
-                    return "python -c inline script"
+                    return False
                 if ch == "m":
                     rest = flags[idx_f + 1 :]
                     module = rest if rest else (args[i + 1] if i + 1 < n else "")
                     if module != "pip":
-                        return f"python -m {module}".strip()
-                    j = (i + 1) if rest else (i + 2)
-                    while j < n and args[j].startswith("-"):
-                        j += 1
-                    if j < n and args[j] in ALLOWED_PIP_SUBCOMMANDS:
-                        return None
-                    return f"python -m pip {args[j] if j < n else ''}".strip()
+                        return False
+                    next_idx = (i + 1) if rest else (i + 2)
+                    return _is_allowed_pip_args(args[next_idx:])
             i += 1
             continue
         if tok.startswith("--"):
             i += 1
             continue
-        # Positional script path.
-        return f"python script {tok}"
-    if i < n:
-        return f"python script {args[i]}"
-    return "bare python invocation"
+        return False
+    return False
+
+
+def _is_allowed_setup_command(words: list[str]) -> bool:
+    """Return True iff `words` is a pure runner/dependency installation command."""
+    exe = words[0]
+    base = PurePosixPath(exe).name.lower()
+    rest = words[1:]
+
+    if "tools/" in exe:
+        return False
+
+    if base in ALLOWED_SHELL_PLUMBING:
+        return True
+
+    if exe == "." or base == "source":
+        return len(rest) == 1 and rest[0] in ALLOWED_SOURCE_PATHS
+
+    if base == "command":
+        return bool(rest) and rest[0] in ("-v", "-V")
+
+    if PYTHON_EXE_RE.fullmatch(base):
+        return _is_allowed_python_invocation(rest)
+
+    if PIP_EXE_RE.fullmatch(base):
+        return _is_allowed_pip_args(rest)
+
+    if base == "apt-get":
+        sub = next((a for a in rest if not a.startswith("-")), None)
+        return sub in ALLOWED_APT_GET_SUBCOMMANDS
+
+    if base == "dpkg":
+        return any(a in ("-i", "--install") for a in rest)
+
+    if base == "brew":
+        sub = next((a for a in rest if not a.startswith("-")), None)
+        return sub in ALLOWED_BREW_SUBCOMMANDS
+
+    # Allow pure version probes such as `zsh --version`.
+    if rest in (["--version"], ["-V"]):
+        return True
+
+    return False
 
 
 def _find_disallowed_setup_command(script: str, depth: int = 0) -> str | None:
-    """Return a description if a `# Setup:` shell script invokes a check, tool, or linter."""
+    """Return a description if a `# Setup:` shell script executes any non-allowlisted command."""
     if depth > 4:
-        return "excessively nested shell wrapper"
+        return "excessively nested command substitution"
     try:
-        commands = _split_shell_commands(script)
+        commands, subs = _split_shell_commands(script)
     except ValueError as exc:
         return f"unparseable shell script ({exc})"
 
-    # Also inspect any command substitutions `$(...)` outside comments and single quotes.
-    for cmd_words in commands:
-        for word in cmd_words:
-            for sub in _extract_command_substitutions(word):
-                hit = _find_disallowed_setup_command(sub, depth=depth + 1)
-                if hit:
-                    return hit
+    for sub in subs:
+        hit = _find_disallowed_setup_command(sub, depth=depth + 1)
+        if hit:
+            return f"command substitution ({hit})"
 
     for raw_words in commands:
         words = _strip_redirections(raw_words)
         while words and (words[0] in SHELL_CONTROL_PREFIXES or ENV_ASSIGN_RE.match(words[0])):
             words.pop(0)
-        if not words:
+        if not words or words[0] in SHELL_BLOCK_CLOSERS:
             continue
 
-        # Unwrap env / sudo / command wrappers.
-        while words:
-            base = PurePosixPath(words[0]).name.lower()
-            if base == "env":
-                words.pop(0)
-                while words and (words[0].startswith("-") or ENV_ASSIGN_RE.match(words[0])):
-                    if words[0] in ("-u", "-C", "-S"):
-                        words = words[2:]
-                    else:
-                        words.pop(0)
-                continue
-            if base == "sudo":
-                words.pop(0)
-                while words and words[0].startswith("-"):
-                    flag = words.pop(0)
-                    if flag in SUDO_VALUE_FLAGS and words:
-                        words.pop(0)
-                while words and ENV_ASSIGN_RE.match(words[0]):
+        # Allow `sudo` only as a wrapper around an allowlisted setup command.
+        if PurePosixPath(words[0]).name.lower() == "sudo":
+            words.pop(0)
+            while words and words[0].startswith("-"):
+                flag = words.pop(0)
+                if flag in SUDO_VALUE_FLAGS and words:
                     words.pop(0)
-                continue
-            if base == "command":
+            while words and ENV_ASSIGN_RE.match(words[0]):
                 words.pop(0)
-                inspect_only = False
-                while words and words[0].startswith("-"):
-                    flag = words.pop(0)
-                    if "v" in flag or "V" in flag:
-                        inspect_only = True
-                if inspect_only:
-                    words = []
-                continue
-            break
+            if not words:
+                return "bare sudo"
 
-        if not words:
-            continue
-
-        exe = words[0]
-        base = PurePosixPath(exe).name.lower()
-        rest = words[1:]
-
-        # Repo tool or validator script invoked directly.
-        if (
-            "tools/" in exe
-            or base.startswith(("validate_", "check_"))
-            or base in ("run_affected_tests.py", "select_pr_route.py", "nightly_ci.py")
-        ):
-            return f"repository check/tool invocation ({exe})"
-
-        # Python interpreter invocations.
-        if PYTHON_EXE_RE.fullmatch(base):
-            reason = _is_disallowed_python_invocation(rest)
-            if reason is not None:
-                return reason
-            continue
-
-        # Known linters, typecheckers, test runners, build/check tools.
-        if base in PROHIBITED_SETUP_EXECUTABLES:
-            return f"check/lint/build tool invocation ({exe})"
-
-        # Git check / diff / verification subcommands.
-        if base == "git":
-            j = 0
-            while j < len(rest) and rest[j].startswith("-"):
-                if rest[j] in GIT_VALUE_FLAGS:
-                    j += 2
-                else:
-                    j += 1
-            if j < len(rest) and rest[j] in PROHIBITED_GIT_SUBCOMMANDS:
-                return f"git {rest[j]}"
-            continue
-
-        # Shell wrappers (`bash -c ...`, `sh script.sh`, etc.).
-        if base in SHELL_WRAPPERS:
-            j = 0
-            while j < len(rest):
-                tok = rest[j]
-                if tok in ("--version", "-V"):
-                    break
-                if tok == "-c" or (tok.startswith("-") and not tok.startswith("--") and "c" in tok[1:]):
-                    if j + 1 < len(rest):
-                        hit = _find_disallowed_setup_command(rest[j + 1], depth=depth + 1)
-                        if hit:
-                            return f"{base} -c ({hit})"
-                    break
-                if tok.startswith("-"):
-                    j += 1
-                    continue
-                # Executing a shell script file under # Setup:
-                return f"shell script invocation ({exe} {tok})"
+        if not _is_allowed_setup_command(words):
+            summary = " ".join(words[:3])
+            return f"non-setup command ({summary})"
 
     return None
 
@@ -642,7 +699,7 @@ def check_workflow_file(path: Path, display_path: str | None = None) -> dict[str
                             "step": step_name,
                             "code": "SETUP_ON_CHECK_STEP",
                             "detail": (
-                                f"# Setup: is not allowed on a step invoking checks/tools/code "
+                                f"# Setup: permits only allowlisted setup commands "
                                 f"({disallowed}); use # Warrant:"
                             ),
                         })

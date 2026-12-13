@@ -121,8 +121,27 @@ def test_rejects_setup_disguising_a_check_step(tmp_path: Path):
         "mypy .",
         "shellcheck script.sh",
         "env FOO=1 ruff check .",
+        "env -S 'ruff check .'",
         "bash -c 'mypy .'",
         "echo $(python3 -c 'print(1)')",
+        "echo `mypy .`",
+        "out=`git diff --check`",
+        "while ruff check .; do break; done",
+        "until mypy .; do break; done",
+        "timeout 600 pytest",
+        "nice -n 5 pytest",
+        "stdbuf -oL pytest",
+        "xargs ruff check < files.txt",
+        "eval 'ruff check .'",
+        "find . -exec ruff check {} +",
+        "uv run pytest",
+        "pipx run ruff check .",
+        "coverage run -m pytest",
+        "npm test",
+        "pip check",
+        "./scripts/check.sh",
+        "source ./scripts/check.sh",
+        ". ./scripts/check.sh",
     )
     for idx, cmd in enumerate(disguised_cmds):
         wf = _write(
@@ -136,10 +155,38 @@ def test_rejects_setup_disguising_a_check_step(tmp_path: Path):
             "    steps:\n"
             "      # Setup: install dependencies\n"
             f"      - name: Case {idx}\n"
-            f"        run: {cmd}\n",
+            "        run: |\n"
+            f"          {cmd}\n",
         )
         rep = check_workflow_file(wf)
         assert [f["code"] for f in rep["findings"]] == ["SETUP_ON_CHECK_STEP"], f"failed to reject: {cmd}"
+
+
+def test_heredoc_parsing_ignores_arithmetic_quotes_and_herestrings(tmp_path: Path):
+    multiline_cases = (
+        "echo $((1<<2))\npytest -q",
+        'echo "use a <<END here"\nruff check .',
+        "pip install ruff && echo hi <<< x\nmypy .",
+        "cat <<UNCLOSED\necho hi",
+    )
+    for idx, body in enumerate(multiline_cases):
+        indented = "\n".join(f"          {ln}" for ln in body.splitlines())
+        wf = _write(
+            tmp_path,
+            f"heredoc-{idx}.yml",
+            "name: example\n"
+            "on: [push]\n"
+            "jobs:\n"
+            "  checks:\n"
+            "    runs-on: ubuntu-latest\n"
+            "    steps:\n"
+            "      # Setup: install dependencies\n"
+            f"      - name: Case {idx}\n"
+            "        run: |\n"
+            f"{indented}\n",
+        )
+        rep = check_workflow_file(wf)
+        assert [f["code"] for f in rep["findings"]] == ["SETUP_ON_CHECK_STEP"], f"failed on: {body!r}"
 
 
 def test_accepts_pip_installing_check_packages_and_shell_comments_under_setup(tmp_path: Path):
@@ -156,7 +203,9 @@ def test_accepts_pip_installing_check_packages_and_shell_comments_under_setup(tm
         "      - name: Install tools\n"
         "        run: |\n"
         "          # Installed for later ruff check . and pytest steps.\n"
-        "          python3 -m pip install ruff pytest\n",
+        "          # Also ignore $(ruff check .) inside comments.\n"
+        "          python3 -m pip install \\\n"
+        "            ruff pytest\n",
     )
     rep = check_workflow_file(wf)
     assert rep["findings"] == []
