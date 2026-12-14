@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 """Drift guards for the tools/ test-routing profile.
 
-PRs run selected checks; manual dispatch runs the full estate. A stale
-profile could let a PR skip a suite it should have run. These tests pin it to
-reality: every test-bearing tools/ directory must be routed, every rule
-must reference real checks, and the selector + runner must agree with
-the profile.
+The local runner selects affected suites. Nightly and dispatched runs use
+all of them. Every test-bearing tools/ directory must be routed, every rule
+must reference real checks, and the selector and runner must agree.
 """
 from __future__ import annotations
 
@@ -115,10 +113,10 @@ def _dry_run(*args: str) -> dict:
 
 
 def test_runner_isolated_change_selects_owner():
-    selection = _dry_run("--paths", "tools/pdf2md/render_table_xlsx.py")
-    assert set(selection["checks"]) == {
-        "pdf2md",
-    }
+    path = "tools/release/build_release_archive.py"
+    selection = _dry_run("--paths", path)
+    assert selection["checks"] == ["release"]
+    assert selection["reasons"] == {"release": [path]}
 
 
 def test_document_headers_select_validation():
@@ -132,15 +130,18 @@ def test_runner_routing_infrastructure_change_selects_everything():
                     "tools/run_affected_tests.py",
                     ".github/workflows/governance-harness.yml",
                     ".github/workflows/nightly-full-suite.yml",
+                    ".github/workflows/report-main-ci-failure.yml",
                     "pyproject.toml",
                     "tools/validation/conftest.py"):
         selection = _dry_run("--paths", trigger)
         assert set(selection["checks"]) == set(profile["checks"]), trigger
+        assert not selection["unmatched_paths"], trigger
 
 
 def test_runner_all_flag_covers_the_full_estate():
     selection = _dry_run("--all")
     assert set(selection["checks"]) == set(load_profile()["checks"])
+    assert set(load_runner().pytest_dirs(selection["checks"])) == _test_bearing_dirs()
 
 
 def test_runner_streams_path_sets_larger_than_linux_argmax():
@@ -163,6 +164,8 @@ def test_no_selected_suites_does_not_invoke_pytest(monkeypatch):
     'tools/new-tool/implementation.py', 'new-code/implementation.py',
     '.github/workflows/new-workflow.yml', 'new-prose/unknown.md',
     'docs/new-contract.json',
+    'preserved/workflows/new-tool.py',
+    'tools/pdf2md/new-tool.py',
     'execution/new-input.bin',
     'execution/_Decomposition/successor/unrecognized.csv',
     'execution/_Decomposition/successor/checkpoint_snapshots/example/unrecognized.csv',
@@ -219,7 +222,12 @@ def test_pr15_documentation_replay_keeps_consumers_without_code_suites():
     ('.agents/skills/researcher/execution.json', {'validation', 'workflow_runtime'}, {'instructions'}),
     ('docs/alignment-manual/render_manual.py', {'publication'}, set()),
     ('docs/alignment-manual/requirements.txt', {'publication'}, set()),
-    ('tools/evaluation/audit_dependencies.py', {'evaluation'}, set()),
+    ('tools/publication/test_render_manual_metadata.py', {'publication'}, set()),
+    ('tools/scaffolding/create_snapshot_folder.sh', {'scaffolding'}, set()),
+    ('tools/scaffolding/update_latest_pointer.sh', {'scaffolding'}, set()),
+    ('tools/validation/check_four_documents.sh', {'validation', 'scaffolding'}, {'instructions'}),
+    ('tools/validation/validate_semantic_matrix.py', {'validation'}, {'instructions'}),
+    ('tools/pdf2md/PILOT_ORCHESTRATOR_BRIEF.md', set(), set()),
     ('README.md', set(), set()),
 ])
 def test_isolated_consumed_inputs_select_their_checks(path, checks, contracts):
@@ -229,6 +237,22 @@ def test_isolated_consumed_inputs_select_their_checks(path, checks, contracts):
     assert selection['unmatched_paths'] == []
 
 
+@pytest.mark.parametrize('path', [
+    'workflows/README.md',
+    'workflows/project-setup/WORKFLOW.md',
+    'workflows/data-app-spec/tools/test_check_design.py',
+    'preserved/workflows/README.md',
+    'preserved/workflows/lens-register/execution.json',
+    'preserved/workflows/semantic-lensing/resources/checks.md',
+    'preserved/workflows/semantic-matrix-build/WORKFLOW.md',
+])
+def test_active_and_preserved_inputs_select_discovery_and_resolution(path):
+    selection = _dry_run('--paths', path)
+    assert selection['checks'] == ['validation', 'workflow_runtime']
+    assert selection['repository_checks'] == ['instructions']
+    assert selection['reasons'] == {'validation': [path], 'workflow_runtime': [path]}
+
+
 def test_guide_exception_does_not_swallow_code_in_a_mixed_change():
     selection = _dry_run('--paths', 'tools/software_workflow/README.md',
                          'tools/software_workflow/select_affected_checks.py')
@@ -236,7 +260,7 @@ def test_guide_exception_does_not_swallow_code_in_a_mixed_change():
     assert set(selection['repository_checks']) == {'instructions', 'deliverables'}
 
 
-def test_unavailable_diff_and_manual_dispatch_select_all_standalone_checks():
+def test_unavailable_diff_and_manual_dispatch_select_all_tool_suites():
     for args in [('--base', 'missing-ci-base-ref'), ('--all',)]:
         selection = _dry_run(*args)
         assert set(selection['checks']) == set(load_profile()['checks'])
@@ -244,7 +268,7 @@ def test_unavailable_diff_and_manual_dispatch_select_all_standalone_checks():
 
 
 @pytest.mark.parametrize('path,needs_zsh,manual', [
-    ('tools/scaffolding/write_status.sh', True, False),
+    ('tools/scaffolding/scaffold_deliverable.sh', True, False),
     ('tools/validation/validate_id_format.sh', False, False),
     ('docs/alignment-manual/render_manual.py', False, True),
     ('tools/deliverables/README.md', False, False),
@@ -262,31 +286,33 @@ def test_emitted_workflow_outputs_include_unknown_path_safeguards(tmp_path, monk
     assert dict(line.split('=') for line in output.read_text().splitlines()) == {
         'has_tests': 'true', 'instructions': 'true', 'deliverables': 'true',
         'needs_zsh': 'true', 'manual': 'true',
-        'pdf': 'true',
     }
 
 
 @pytest.mark.parametrize('path,checks', [
-    ('tools/scope_of_work/common.py', {'scope_of_work', 'validation', 'reporting', 'evaluation', 'scaffolding'}),
-    ('tools/scope_of_work/id_catalog.json', {'scope_of_work', 'validation', 'reporting', 'evaluation', 'scaffolding'}),
+    ('tools/scope_of_work/common.py', {'scope_of_work', 'validation', 'scaffolding'}),
+    ('tools/scope_of_work/id_catalog.json', {'scope_of_work', 'validation', 'scaffolding'}),
     ('tools/scope_of_work/validate_scope_of_work.py', {'scope_of_work', 'scaffolding'}),
     ('tools/validation/check_min_viable_fileset.sh', {'validation', 'scaffolding'}),
-    ('tools/source_catalog/research_packet.py', {'source_catalog', 'retrieval'}),
-    ('tools/source_catalog/source_database.py', {'source_catalog', 'retrieval'}),
-    ('tools/deliverables/cli.py', {'deliverables', 'scaffolding', 'evaluation', 'validation'}),
-    ('tools/deliverables/graph.py', {'deliverables', 'scaffolding', 'evaluation', 'validation'}),
-    ('workflows/dbm-concordance-verify/CONTRACT.md', {'validation', 'workflow_runtime', 'publication'}),
-    ('workflows/dbm-section-publish/CONTRACT.md', {'validation', 'workflow_runtime', 'publication'}),
-    ('workflows/dbm-publish/CONTRACT.md', {'validation', 'workflow_runtime', 'publication'}),
+    ('tools/deliverables/cli.py', {'deliverables', 'scaffolding', 'validation'}),
+    ('tools/deliverables/graph.py', {'deliverables', 'scaffolding', 'validation'}),
+    ('tools/validation/method_eligibility.py', {'validation', 'workflow_runtime'}),
+    ('tools/workflow_runtime/resolve_workflow.py', {'validation', 'workflow_runtime'}),
 ])
 def test_shared_inputs_include_their_actual_consumer_suites(path, checks):
     assert set(_dry_run('--paths', path)['checks']) == checks
 
 
-def test_pdf_dependencies_selected_only_when_pdf_tests_run():
-    runner = load_runner()
-    assert runner.workflow_outputs(_dry_run('--paths', 'tools/pdf2md/render_table_xlsx.py'))['pdf']
-    assert not runner.workflow_outputs(_dry_run('--paths', 'docs/document-metadata.md'))['pdf']
+@pytest.mark.parametrize('args', [
+    ('--all',),
+    ('--paths', 'unknown.py'),
+    ('--paths', 'workflows/data-app-spec/tools/check_design.py'),
+])
+def test_runner_identifies_the_separate_design_check(args):
+    output = subprocess.check_output(
+        [sys.executable, str(RUNNER), '--dry-run', *args], cwd=REPO_ROOT, text=True)
+    assert 'separately with python3 -I workflows/data-app-spec/tools/test_check_design.py' in output
+    assert 'dry run, no suites executed' in output
 
 
 def test_specification_cleanup_selects_structure_without_behavior_suites():

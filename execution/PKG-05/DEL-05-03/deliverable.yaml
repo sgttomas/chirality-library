@@ -59,9 +59,10 @@ code_paths:
 - agents/registry.json
 - workflows/catalog.yaml
 - workflows/index.json
-- workflows/lens-register/**
-- workflows/semantic-lensing/**
-- workflows/semantic-matrix-build/**
+- preserved/workflows/lens-register/**
+- preserved/workflows/semantic-lensing/**
+- preserved/workflows/semantic-matrix-build/**
+- preserved/workflows/README.md
 checks:
 - tools/validation/build_workflow_index.py
 - tools/validation/test_workflow_catalog.py

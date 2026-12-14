@@ -40,7 +40,9 @@ code_paths:
 - workflows/project-decomp/**
 # DEL-03-01 owns the command descriptions in the software contract.
 - workflows/software-decomp/**
+- tools/validation/test_document_metadata.py
 checks:
+- tools/validation/test_document_metadata.py
 - tools/validation/validate_workflow_metadata.py
 - tools/validation/build_workflow_index.py
 - tools/workflow_runtime/resolve_workflow.py

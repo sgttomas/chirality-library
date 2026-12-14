@@ -127,7 +127,14 @@ def test_whole_library_tree_passes():
         for p in (REPO_ROOT / root).rglob("*.py")
         if "__pycache__" not in p.parts
     )
-    assert len(py_files) >= 260
+    assert {
+        "docs/alignment-manual/render_manual.py",
+        "tools/validation/validate_python_comments.py",
+        "workflows/data-app-spec/tools/check_spec.py",
+    } <= set(py_files)
+    if (REPO_ROOT / ".git").exists():
+        tracked = _git(REPO_ROOT, "ls-files", "-z", "--", "*.py").rstrip("\0").split("\0")
+        assert set(tracked) <= set(py_files)
     proc = subprocess.run(
         [sys.executable, str(SCRIPT), "--paths", *py_files, "--json"],
         cwd=REPO_ROOT,

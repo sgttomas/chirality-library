@@ -12,28 +12,47 @@ is an optional, generated view, not an authored progress record or a prerequisit
 to ordinary work. The human's steering supplies the objective; deliverable files
 supply current commitments, design and dependency conditions.
 
-Read the affected scopes, then query the relevant upstream and
-downstream needs with the project's deliverable tool when available. Until that
-tool is available, inspect the relevant dependency sources directly. Follow only
-connections needed to understand this undertaking. Preserve non-gating links and
-report cycles; a mutual design relationship need not be an impossible execution
-order. A missing input or unclear mapping stays unknown.
+Read the affected scopes and the consumer's `deliverable.yaml`. Identify
+expected inputs, uses and ordering from the accepted work independently
+of the declarations found. If a setup comparison is available, compare
+[the exact pairs examined](../project-setup/resources/current-project.md#check-the-selection-and-orders)
+with those intended. A missing receiver, an unread order and an examined
+pair with no need require different follow-up. Equal counts can hide a
+different omitted pair.
 
-Compare those needs with code, artifacts, checks and in-flight PRs at the actual
-revision. Existence or a merged PR does not establish fulfilment. Evaluate a
-condition automatically only where a reliable executable check establishes it;
-otherwise assess suitability from the evidence. Identify the specific unresolved
-condition before blocking dependent work.
+Use the [query guide](../dependency-extract/resources/tools.md) within the
+read boundary. `neighborhood` separates inputs, outward obligations and direct
+consumers. `impact` follows native consumers, including non-gating links.
+Check the revision, errors and actual coverage first. On unavailable or
+partial results, read the permitted sources directly and state the limits.
+Distinguish a missing declaration from an unexamined source or an unknown
+binding. An empty list only says that no needs were declared.
+
+Follow each relevant case back to its source and use. Inspect the actual
+input, code, checks and in-flight changes at the revision in question.
+Evaluate a condition automatically only where a reliable check establishes
+it. A query, matching path or merged change cannot settle suitability.
+Keep reciprocal needs, triggers and holds visible. Report cycles, which can describe
+iteration. `gating: false` never waives a technical condition.
+
+For example, a checked preliminary range of dimensions may support comparing
+layouts. The supplier may in turn need the chosen layout to confirm
+dimensions. Compare layouts within the range and continue unrelated work.
+Hold issue of the design until the dimensions are confirmed. If the
+confirmed value falls outside the range, revisit the comparison too.
 
 Plan the smallest useful route to the intended result. Name outcomes, relevant
 deliverables, required inputs, write boundaries and meaningful checks in the
-assignment. Use one integration owner and disjoint concurrent writes.
+assignment. Identify the evidence supporting each permitted use, what still
+waits and what would resolve it. Use one integration owner and disjoint concurrent writes.
 Verification and independent scrutiny follow the consequences under the
 Library's `AGENTS.md`.
 
 Update scope or dependency conditions in their source files when the
 work changes them, obtaining owner decisions for reserved commitments or
-criteria. Regenerate a graph when needed; do not commit the generated view or
+criteria. Reassess the route when inputs change and recheck affected uses at
+integration. Regenerate the [optional view](resources/work-graph-template.md)
+when needed. Do not commit the generated view or
 maintain a second status table. Code-path matches identify relevance, not
 exclusive ownership or completion. PRs hold the change and verification account.
 

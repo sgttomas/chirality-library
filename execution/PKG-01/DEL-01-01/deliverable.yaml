@@ -94,6 +94,7 @@ code_paths:
   # Shared with DEL-05-01. Here: how a method is selected, loaded and identified, and how the catalog
   # and index relate to package metadata. Package copying and private-archive citations are DEL-05-01's.
   - workflows/README.md
+  - preserved/workflows/README.md
   - workflows/catalog.yaml
   # Navigation relies on this generated output. DEL-03-03 regenerates it.
   - workflows/index.json

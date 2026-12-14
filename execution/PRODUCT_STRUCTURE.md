@@ -20,12 +20,12 @@ repositories. The table covers executable parts. Where a method or
 teaching example supplies an input, distinguish its content from the
 software that reads it.
 
-The continuing rows describe accepted boundaries over existing tools.
-`accepted` records the design decision. The existing operations still
-need examination against the intended contracts.
-`retiring` means only the operations dedicated to retiring uses, subject
-to [Q2](../docs/PRD.md#questions-to-carry-into-the-work). Check the
-remaining uses of each operation before withdrawing it.
+The rows describe the maintained tools. The standing `accepted` identifies
+the design baseline. Verify the actual operation before relying on it.
+The [earlier structure](https://github.com/sgttomas/chirality-library/blob/ec3f0bdf8d03fee36f35c3d85dd65eb1d8c4448f/execution/PRODUCT_STRUCTURE.md)
+records MOD-15 through MOD-21 and IF-23 through IF-29. Those identifiers
+remain reserved. Their recovery and custody conditions continue to
+apply to historical material.
 
 Locations are relative to the repository root. Several decisions
 share a directory. Use the responsibility and the locality's code paths
@@ -39,7 +39,7 @@ checks select paths and suites, with consequence judged by effect.
 | MOD-03 | Localities. Prepare and inspect selected paths. | Identity checks, safe writes and refusal | PKG-03 | MOD-01, MOD-02 | zsh, Python | tools/scaffolding, tools/validation | accepted |
 | MOD-04 | Coverage. Compare decomposition, scope and declarations. | Markdown order recognition, coverage and exception reporting | PKG-03 | MOD-01, MOD-02 | Python | tools/validation | accepted |
 | MOD-05 | Semantic checks. Read preserved material and examine consistency. | Matrix and register interpretation against the selected format | PKG-03 | MOD-02 | Python, Git | tools/validation | accepted |
-| MOD-06 | Method descriptions. Validate roles and packages and produce the index. | Metadata parsing, eligibility, containment and navigation rules | PKG-03 | | Python | tools/validation, workflows, .agents/skills, agents | accepted |
+| MOD-06 | Method descriptions. Validate roles and packages and produce the index. | Metadata parsing, eligibility, containment and navigation rules | PKG-03 | | Python | tools/validation, workflows, agents | accepted |
 | MOD-07 | Selection. Resolve a declared origin, brief and resources. | Reference normalization and intersection of restrictions | PKG-03 | MOD-06 | Python | tools/workflow_runtime | accepted |
 | MOD-08 | Publication boundaries. Check proposed inputs and changed material. | Revision selection, disclosure and structural checks | PKG-03 | | Python, Git | tools/validation | accepted |
 | MOD-09 | Check selection. Choose and invoke applicable checks. | Profile matching, fallback and execution of selected commands | PKG-03 | | Python, Git | tools/software_workflow, tools | accepted |
@@ -48,101 +48,41 @@ checks select paths and suites, with consequence judged by effect.
 | MOD-12 | Reading editions. Render a committed text and check correspondence. | Rendering, source identity and embedded resources | PKG-05 | | Python | docs/alignment-manual | accepted |
 | MOD-13 | Archive. Build and examine a complete edition. | Git object selection, member comparison, modes and integrity | PKG-05 | | Python, Git | tools/release | accepted |
 | MOD-14 | Hosted verification. Run the short and full routes and report failure. | Event, run and failure handling across the hosting boundary | PKG-03 | MOD-01, MOD-06, MOD-08, MOD-09, MOD-12 | Actions, shell, Python | .github/workflows, tools/software_workflow | accepted |
-| MOD-15 | Extract pages, drawings and tables | Source geometry, assembly and asset manifests | PKG-03 | | Python, external converters | tools/pdf2md, tools/drawing_extract, tools/reporting | retiring |
-| MOD-16 | Examine source extracts and equations | Review displays, flags, human decisions and their links to extracts | PKG-03 | MOD-15 | Python, browser | tools/source_audit, tools/equation_audit | retiring |
-| MOD-18 | Derive DOMAIN and estimate material | Domain partition, aggregation, coverage and estimate exports | PKG-03 | MOD-02 | Python, shell | tools/aggregation, tools/decomp, tools/domain_extract, tools/diagnostics, tools/reporting, tools/validation | retiring |
-| MOD-17 | Index and retrieve source material | Source database, snapshots and research packets | PKG-03 | MOD-15, MOD-16, MOD-18 | Python | tools/source_catalog, tools/retrieval | retiring |
-| MOD-21 | Operate the earlier review lifecycle | Old control-file transitions and amendment procedures | PKG-03 | MOD-02 | zsh, Python | tools/scaffolding, tools/validation, tools/query, tools/review, tools/coordination | retiring |
-| MOD-19 | Produce DBM publications | Assembly, concordance and source supersession | PKG-03 | MOD-18, MOD-21 | Python | tools/publication | retiring |
-| MOD-20 | Evaluate a project under the former procedures | Historical inventory and scoring inputs | PKG-03 | MOD-01, MOD-02, MOD-21 | Python, shell | tools/evaluation | retiring |
 
 Within `tools/validation`, use MOD-02 for contract recognition,
 MOD-03 for locality checks, MOD-04 for decomposition and setup comparisons,
 MOD-05 for semantic artifacts, MOD-06 for package and role metadata,
-and MOD-08 for repository and disclosure checks. DOMAIN and old lifecycle
-controls remain with MOD-18 and MOD-21 through their last use.
-In `tools/scaffolding`, distinguish locality preparation and preservation
-(MOD-03) from historical lifecycle writes (MOD-21). Keep the snapshot
-helpers available to the project method while it uses them. In
-`tools/reporting`, MOD-15 covers extract cleanup and MOD-18 covers
-DOMAIN and estimate reports. Check other uses before withdrawal.
+and MOD-08 for repository and disclosure checks. In `tools/scaffolding`,
+MOD-03 covers current preparation, historical inspection and the retained
+snapshot helpers.
 
 In `tools/software_workflow`, MOD-14 handles hosted events and MOD-09 handles
 selection and command profiles, including the runner and profile at the
-top of `tools/`.
+top of `tools/`. DEL-03-04 also maintains the standalone JSON and
+generated-file comparisons here. Under IF-16 a completed JSON comparison
+can report differences, and manifest verification covers only listed paths.
 
 In `workflows/data-app-spec/`, MOD-10 projects schemas and MOD-11 checks
 instances. MOD-06 reads their package metadata only.
 
-`DependsOn` gives direct reliance on a decision or contract, including
-stored formats. Two current differences matter to this allocation.
+`DependsOn` includes reliance on shared input contracts. Keep the scope
+identity reading consistent across preparation and validation. Preserve
+the distinction between a prepared folder, a matching authored identity
+and a valid contract. A method source, its generated description, and
+the single-root resolver must agree on the selected identity. Exercise
+a combining reader separately to check precedence across origins.
 
-- **Local identity.** The [locality helper](../tools/scaffolding/current_locality.py)
-  uses the [declaration parser](../tools/deliverables/cli.py), as
-  do the setup checks. For scope identity it parses YAML separately.
-  An inline comment on the package ID passed the locality check but
-  failed [scope validation](../tools/scope_of_work/common.py).
-  MOD-03 should use MOD-02's interpretation of the common identity fields.
-  Keep preparation, authored identity and full contract checks distinct.
-- **Method identity.** MOD-06 validates a proposed package. MOD-07
-  reads the selected source under one declared root. The generator
-  rejects duplicate roles and an omitted role list in a companion.
-  The resolver can admit both for TASK. Preserve the documented
-  [legacy reading](../tools/workflow_runtime/README.md) for omission.
-  Give shared eligibility decisions one definition and compare the two
-  readers with explicit compatibility cases, including duplicates, before
-  changing either. A host combining origins still needs its own trial (I5).
-  Removing only the matrix builder from navigation while leaving the package
-  present fails generation yet allows direct resolution, even without an
-  index. Check both routes when placing the three lenses under
-  `preserved/workflows/` outside active discovery.
-
-An archive transports the tree as bytes. A test runner transports commands.
-Neither defines the contents it transports. The nightly route reaches the
-other tools through tests and the routing profile. Changing any such input
-requires exercising its caller. Before withdrawing suppliers, account for their
-remaining readers. The [source database](../tools/source_catalog/build_source_database.py)
-reads page text, audit sidecars and DOMAIN ledger fields. The
-[equation correction](../tools/equation_audit/process_flagged.py)
-calls PDF assembly and cleanup. The [structure audit](../tools/evaluation/audit_structure.py)
-reads lifecycle controls and the [dependency audit](../tools/evaluation/audit_dependencies.py)
-calls the native query. Withdraw callers first or together with their
-dedicated inputs. Preserve the native query, historical inspection and
-reviewed material. These are present dependencies until withdrawal.
-
-Hosted verification compiles the manual renderer and the nightly route
-installs its dependencies. Keep both checks when retiring publication
-tools. DBM publication reads DOMAIN inputs for the section map and the
-cumulative supersession map from coordination. Account for these inputs
-through the last publication use before withdrawing either supplier.
-
-**Present departure from dependency order (Q2).** The separate readiness
-helper under MOD-13 schedules tests at `tools/coordination` (MOD-21) in
-its `python` and `all` profiles. That path is relative to the repository
-being checked. The Library archive builder does not invoke it. Before
-retiring MOD-21, DEL-05-01 must establish where those profiles are used
-and verify a supported route for any surviving use. DEL-03-05 must keep
-the affected operation until its caller is reconciled or withdrawn.
-Exercise both the plan and the receiving repository's check where used.
-
-**Q2 also covers residual operations.** For example, test the
-[manual metadata check](../tools/publication/test_render_manual_metadata.py)
-under MOD-12 even if its neighbours in MOD-19 disappear. The separate
-[readiness helper](../tools/release/README.md#check_release_readinesspy),
-optional telemetry in `workflow_runtime`, profile helpers and tools with
-uses outside their apparent family retain their present standing pending
-a check of actual reliance. DEL-03-04 examines verification uses and
-DEL-05-01 publication uses. DEL-03-05 establishes the last use before
-removal. Bring a surviving use outside these boundaries to its owner
-and correct the structure before withdrawal. No dormant operation
-becomes an offering through this map.
+Hosted verification compiles the manual renderer. The nightly route
+installs its dependencies. Keep the [manual metadata test](../tools/publication/test_render_manual_metadata.py)
+with that use. The [readiness helper](../tools/release/README.md#check_release_readinesspy)
+runs the `python` and `all` profiles against a receiving repository and
+needs its coordination tests there. It does not supply the Library's
+archive verification.
 
 ## Interface Register
 
 All entries describe the intended treatment. A single definer answers for each contract where several implementations
-read it. Retiring rows name the defining sources at the reference revision.
-DEL-03-05 is responsible for withdrawal.
-`in step` binds to the named counterpart. `versioned` preserves earlier
+read it. `in step` binds to the named counterpart. `versioned` preserves earlier
 readings. `frozen` preserves the relied-on record. For a named consumer,
 LIB-10 applies independently of these rules. A check reports its subject,
 coverage, findings and limits. An unavailable input or zero comparisons
@@ -172,13 +112,6 @@ cannot supply a passing comparison.
 | IF-20 | MOD-12 | command line | Self-contained reading edition and comparison | Match committed Markdown, basis and resources. Preserve unaffected editions. | DEL-05-01 | in step with the renderer and edition sources | accepted |
 | IF-21 | MOD-13 | cross-repository | Named archive, notices and checksum | Complete committed paths, bytes, modes, links, licence and identity survive extraction | DEL-05-01 | frozen | accepted |
 | IF-22 | MOD-14 | network | Hosted events, check results and failure notification | Keep required checks and failure handling under standing authority | DEL-03-04 | in step with the configured host | accepted |
-| IF-23 | MOD-15 | stored format | Extracted pages, drawings and assets | Recover earlier manifests and the unchanged campaign brief | `workflows/pdf2md/CONTRACT.md` | frozen | retiring |
-| IF-24 | MOD-16 | stored format | Review pages, sidecars and decisions | Keep human judgments with their holder and identifiable inputs | `workflows/equation-audit/CONTRACT.md` | frozen | retiring |
-| IF-25 | MOD-17 | stored format | Source database, index and research material | Inspect readers and retention before withdrawing the producing route | `tools/retrieval/README.md` | frozen | retiring |
-| IF-26 | MOD-18 | stored format | DOMAIN records, coverage and estimate exports | Historical inspection survives the end of creation | `workflows/domain-decomp/resources/contract.md` | frozen | retiring |
-| IF-27 | MOD-19 | stored format | DBM sections and concordance material | Recover prior outputs without impairing working memorandum preparation | `workflows/dbm-publish/CONTRACT.md` | frozen | retiring |
-| IF-28 | MOD-20 | process | Project evaluation commands and reports | Reconcile Root references and preserve transfer evidence. No successor report is required. | `workflows/evaluation-protocol/resources/contract.md` | frozen | retiring |
-| IF-29 | MOD-21 | stored format | Earlier lifecycle controls and amendment inputs | Preserve committed decisions and live readers before ending old writes | `workflows/project-setup-retained/resources/contract.md` | frozen | retiring |
 
 ## Allocation
 
@@ -196,7 +129,7 @@ writing a method alone puts no code in a Module.
 | DEL-03-02 | none |
 | DEL-03-03 | MOD-06 defines, MOD-06 changes, MOD-07 defines, MOD-07 changes |
 | DEL-03-04 | MOD-08 defines, MOD-08 changes, MOD-09 defines, MOD-09 changes, MOD-14 defines, MOD-14 changes |
-| DEL-03-05 | MOD-09 removes (standalone repository discovery), MOD-15 removes, MOD-16 removes, MOD-17 removes, MOD-18 removes, MOD-19 removes, MOD-20 removes, MOD-21 removes |
+| DEL-03-05 | none remaining (withdrawal allocation in the earlier structure) |
 | DEL-04-01 | none |
 | DEL-04-02 | none |
 | DEL-04-03 | none |
@@ -215,7 +148,7 @@ writing a method alone puts no code in a Module.
 | ContendedModules | Contributors and treatment | What must survive |
 | --- | --- | --- |
 | MOD-06, two deliverables in two packages | order: DEL-03-03 > DEL-01-01 | First try the agreed representation through generator, resolver and affected readers. Only then change production navigation. Recheck both together with the selected packages. |
-| MOD-09, two deliverables in one package | order: DEL-03-04 > DEL-03-05 | Establish that the selector, its shared profile and registered commands work without repository discovery. Withdraw only the dedicated command with its references. Repeat the selection comparison. |
+| MOD-09, withdrawal comparison | order: DEL-03-04 > DEL-03-05 | Compare retained selection and registered commands before and after removing standalone discovery. Keep the shared profile and callers. |
 
 The orders concern the stated edits. An early experiment can use copies.
 Keep each removal and dependent edits together at integration. A tested
@@ -230,8 +163,8 @@ Hold an incompatible change for a supported path or adapter.
   supplies package content. DEL-03-05 removes selected packages and
   changes the corresponding tool registry entries. Agent 0 combines
   overlapping edits once, including the relevant guidance from
-  DEL-04-01, DEL-06-03 and DEL-05-01. Remove obsolete skill directions
-  from the historical table without erasing the recovery references.
+  DEL-04-01, DEL-06-03 and DEL-05-01. Preserve the recovery references
+  when a historical entry changes.
 - **Check selection.** DEL-03-04 alone integrates changes to
   `pyproject.toml`, `tools/tools-test-routing.json`, the runner and
   hosted workflows. Check inclusions, exclusions, unknown paths and the

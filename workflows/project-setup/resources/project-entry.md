@@ -1,3 +1,10 @@
+---
+name: project-entry
+description: Establish a project's bootstrap, standing instructions and operating entry.
+metadata:
+  kind: instruction
+  surface: reference
+---
 # Project entry and standing instructions
 
 A Chirality project repository gives its agents one predictable route in. The
@@ -374,8 +381,8 @@ owner. The text below covers the rest and repeats none of it.
   under these instructions, this project's checks and its Git grant, and tell
   this project's Agent 0. What Root writes in a public repository is cleared
   for publication first. Root may also open an issue for an owner-approved
-  finding cleared for publication. Routine adherence checks of this project's deliverables are
-  run by this project's Agent 0 through a Library workflow.
+  finding cleared for publication. This project's Agent 0 runs its routine
+  deliverable checks under the project's own verification rules.
 - **Verification and authority.** Verification is proportionate: routine
   reversible changes are inspected or exercised; ordinary implementation gets a
   focused check; high-consequence changes (judged by effect, not file location)

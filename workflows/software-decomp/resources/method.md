@@ -1,245 +1,222 @@
-# software-decomp — method
+---
+name: decomposition-method
+description: Take an undertaking from its purpose through three decisions to an independently audited division of work.
+metadata:
+  kind: instruction
+  surface: reference
+---
+<!-- Library maintenance only. The source is workflows/software-decomp/resources/method.md.
+     Refresh the ordinary copy in project-decomp in the same change and verify with
+     cmp workflows/software-decomp/resources/method.md workflows/project-decomp/resources/method.md
+     so either package can be used on its own. -->
+
+<a id="project-decomp--method"></a>
+<a id="software-decomp--method"></a>
+
+# Dividing an undertaking
 
 ## Method
 
 ### Operational — "How to do?"
 
-This section defines the grouped-checkpoint conversational procedure for software development decomposition.
+Start with the change someone wants to see. What will they be able to do,
+what would show an improvement, and who can judge it? Work back from that
+use to the contributions, inputs and examinations it needs. Keep proposals
+within the stated purpose and make gaps explicit. Never invent work,
+sources or decisions to fill them.
+
+Use the [contract in this package](contract.md) at each group. It supplies
+the particular sources, boundaries and examinations for the selected work.
+WORKING_ITEMS coordinates the proposal, integrates bounded contributions
+from TASK and brings the checked proposal to the human who can decide.
+Keep the project's authority, professional judgments and technical holds
+with those who have them.
 
 ### Output Target
 
-The agent maintains a **canonical working package** (living draft consisting of
-the main decomposition document and any companion registers) on a branch/pull
-request and revises it after human feedback until it passes the grouped
-checkpoints and the [Validity](contract.md#validity) requirements in the
-contract.
+Keep a concise main document and its companion registers together under
+`DECOMP_ROOT` (normally `<EXECUTION_ROOT>/_Decomposition/`). Identify the
+working document, authoritative registers and any derived renderings.
+Record significant choices and their grounds where they govern the work.
+Keep unresolved issues with their IDs, consequences and who can resolve
+them. Revise the working package after feedback and check
+[validity](contract.md#validity) against the actual candidate.
 
-Software projects live in Git repositories, so Git commits and pull requests
-hold the checkpoint records — do not create `checkpoint_snapshots/` folders or
-`_LATEST_GROUP1.md`, `_LATEST_GROUP2.md`, or `_LATEST_ACCEPTED.md` pointers.
-For each accepted group, record the owner's actual words and the reviewed
-commit SHA on the pull request; each later preparation stage (except in a
-combined review sitting; see below) builds on that accepted commit. After
-checkpoint group 3 acceptance, merge the pull request so `DECOMP_ROOT` on the
-integration branch (`main`) holds the accepted decomposition at that merge
-commit SHA. Reopened decisions create successor commits and pull requests;
-never transfer an earlier acceptance to changed bytes.
+For new work use a Git branch and pull request. In its description quote
+the owner's words for each accepted group and name the exact reviewed
+commit SHA. Build the next proposal on that accepted commit, except in a
+[combined review](#combined-review-for-a-small-reversible-undertaking).
+A review approval or a merge alone cannot supply the decision. Create no
+decomposition snapshot folders or latest pointers. Ordinary files suffice
+to read the method or develop a proposal. If Git, review or integration
+is unavailable, return what can be examined, the missing step and the
+last accepted basis.
 
 ### Combined review for a small, reversible undertaking
 
-For a small, reversible undertaking, the human may choose to decide all three
-checkpoint groups in one sitting (`sgttomas/chirality:docs/COMPATIBILITY_FORMATS.md#historical-decomposition-contract` (private archive), PROTOCOL,
-combined review sitting). Propose it where it fits; the human chooses it. Then:
+The human may choose to decide all three groups in one sitting for small,
+reversible work. Otherwise take the decisions separately.
 
-- Prepare group 2 on the proposed group-1 state and group 3 on the proposed
-  group-2 state, and complete the independent audit of the final package commit
-  before the human decides.
-- Present the three groups together against that audited pull request head SHA.
-  The human's decision records which groups it covers, and the pull request
-  description quotes the owner's words and names that exact audited commit SHA.
-- After acceptance, confirm that merging leaves the decomposition files under
-  `DECOMP_ROOT` byte-identical to the audited commit SHA (unrelated changes on
-  `main` do not block merging); if `main` changed any decomposition file
-  concurrently — even if Git merges cleanly — update on a new commit and
-  re-audit and re-confirm the affected groups before merging to the integration
-  branch (`main`).
-- A material change found during the sitting reopens the groups it affects
-  and every later group. Refresh their dependent preparation and audit on a new
-  commit before they are decided; only earlier, unaffected groups may still be
-  decided in the sitting.
-
-Otherwise, the groups below are decided in separate sittings.
+- Prepare group 2 on the proposed group 1 state and group 3 on the proposed
+  group 2 state. Complete the independent audit before the sitting.
+- Present all three groups against the same audited pull request head.
+  Record which groups the owner's words cover at that SHA.
+- A material change during the sitting reopens the affected group and
+  every later group. Refresh dependent preparation and audit on a new
+  commit before deciding them. Only earlier unaffected decisions can stand.
 
 ### Preparation and checkpoint groups
 
 #### Group 1 preparation — basis, normalized scope, vocabulary, objectives
 
-Record the accepted basis in the decomposition document before normalizing it:
-its path, commit SHA (or content hash where an upstream producer supplies one),
-acceptance decision record (the merged pull request quoting the owner's words,
-or decision file where an upstream producer supplies one), and the accepted
-portions and shared constraints that record names. For a partial or qualified
-acceptance (for example, a `reverse-engineer-software` handoff), normalize only
-the accepted portions as candidate `IN` scope. Record material outside them as
-`TBD` Scope Items with a `SourceRef` to its location in the basis, using `OUT`
-only where the decision record excludes it; do not treat it as accepted scope.
-Packages do not exist yet, so these items receive their Package home at group 2.
+Establish the [sources and decisions](contract.md#group-1-sources) before
+normalizing scope. Identify the source (path and revision or hash for a
+document), the acceptance decision and its authority, the portions covered,
+intended use and shared constraints. Distinguish that basis from proposals,
+supporting observations, assumptions and unanswered questions. Keep
+restricted evidence with its holder and say what cannot be verified.
 
-Collect requirements, tickets, notes, architecture, constraints, non-functional
-requirements, target platforms, rollout expectations, prior decompositions, and
-references. Normalize these into atomic Scope Items with stable IDs and explicit
-`IN | OUT | TBD` status. Identify source-grounded work-domain signals without
-planning implementation. Build the Vocabulary Map. Derive a small, testable
-objective set from stated intent and success conditions and map it to Scope
-Items on a best-effort basis.
+Turn the scope into a structured scope of work (SSOW). Give each atomic
+Scope Item a stable ID, statement, `SourceRef` and status. Propose `IN` only
+within the authorized basis, use `OUT` for explicit exclusions and `TBD`
+for unsettled portions. Preserve the decision boundary when an item needs
+splitting. Supporting observations alone generate no Scope Items. Package
+assignment comes in group 2.
 
-Record what the accepted intent says about the product's structure, as signals
-with a `SourceRef` and without designing: its runtimes and processes, its trust
-boundaries, its public contracts and stored formats, any stated architecture
-or constraint on which part may depend on which, the parts another project
-owns, and, where the product exists, its present parts. Where a supporting
-account of an existing product's observed structure at a named revision is
-supplied, record from it as signals with a `SourceRef` the present parts,
-observed dependencies running against a one-way order, places where past
-changes collided, and responsibilities implemented twice; it supplies structure
-signals only and creates no Scope Item of any status. Where the intent is
-silent on one of these, say so; group 2 proposes what is missing.
+Build the Vocabulary Map. Derive a small set of testable Objectives from
+the intended improvement and map them to Scope Items as far as the basis
+supports. Gather the signals for dividing the work, including what the
+sources leave open. Check identity, provenance, classification and internal
+consistency. Bring gaps, conflicts and proposed interpretations together.
 
-Before the checkpoint, prepare the complete draft basis and run available
-identity, provenance, classification, and internal-consistency checks. Record
-gaps, conflicts, and proposals rather than creating a prompt for each one.
+**Checkpoint group 1.** The human confirms or corrects the basis, normalized
+scope, vocabulary, objectives and signals for the structural proposal.
 
-**Checkpoint group 1:** Present the basis, normalized scope, vocabulary,
-objectives, and structure signals together. The human confirms or corrects this group as the basis for
-structural proposals.
+<a id="group-2-preparation--packages-deliverables-product-structure-coverage-exceptions"></a>
 
-After acceptance, record the owner's group-1 words and the accepted commit SHA
-on the pull request before preparing group 2.
+#### Group 2 preparation — Packages, Deliverables, coverage, exceptions
 
-#### Group 2 preparation — Packages, Deliverables, product structure, coverage, exceptions
+Propose flat Packages around cohesive responsibilities. Give **every**
+Scope Item, including `OUT` and `TBD`, exactly one accountable Package.
+Only `IN` items map to Deliverables. Keep the other items' sources and
+homes visible. Where responsibilities overlap, propose an evidenced split
+or take the boundary to the human.
 
-Build on the accepted group-1 commit before developing this proposal.
+Within each Package define bounded Deliverables. Give each a stable ID
+coupled to its Package, description, responsible party, type, anticipated
+artifacts, scope and objective links. Use the selected
+[entities and tables](contract.md#artifacts-and-schemas). Mark unsupported
+details `TBD` and list the gap. Preserve IDs across revisions unless the
+owner expressly requests renumbering.
 
-Propose flat Packages as cohesive work domains, supported by the accepted
-domain signals rather than a timeline. Assign every Scope Item, whether `IN`,
-`OUT` or `TBD`, to exactly one Package as its accountable home; this includes
-material recorded as `TBD` at group 1, before Packages existed. The home
-allocates responsibility for accounting for the item. Only IN Scope Items map
-to Deliverables; an OUT or TBD item keeps its home and `SourceRef` for
-traceability and needs no production mapping. Resolve overlap by proposing an
-evidenced split or presenting the boundary as a human decision.
+**What would show that it works?** For each Deliverable state the expected
+examination and what it would observe. Identify what is inexpensive enough
+to repeat during the work. Name the check for each Objective and the
+Deliverable or integration owner that carries it. Checks can be shared.
+List missing checks, unknown carriers and costly examinations for decision.
+The human can accept a cost, split off an examinable part or consider work
+to establish a means of examination.
 
-Within each Package, propose agent-executable Deliverables with stable coupled
-`DEL-XX-YY` IDs, descriptions, responsible parties, types, anticipated
-artifacts, objective links, Scope Item links, and a `ContextEnvelope`. Keep each
-Deliverable within one Package and one cohesive verification context. A member
-of a coupled core (below) stays within its Package and is examined through the
-core's shared check. Split `XL`
-items where possible; otherwise identify the precise exception and risk.
+Where the contributions combine, name the thinnest path through the result
+that exercises the intended use and who will try it. Distinguish what a
+component check could establish from what only that path could show. Where
+an unsettled shared interface makes separate examination impossible, propose
+a coupled core. Name its members, one integration owner, the shared check and
+why it is needed. Keep members' IDs, Packages and contracts. A settled input
+or a late prerequisite alone does not make a core.
 
-Propose the product's structure with the Packages and Deliverables: the
-Modules that divide the product, the Interfaces they publish, the Allocation
-of each Deliverable to the Modules its work lands in, and a treatment for each
-contended Module. Follow [the product structure](product-structure.md), in
-the proportionate form it allows. Packages and Deliverables divide the work;
-Modules divide the product; neither is derived from the other.
+**Can the examination be made when promised?** Identify the inputs to each
+contribution, shared check and first demonstration. For each use name the
+consuming Deliverable or integration owner, the condition the input must
+meet, when it matters and the source location or unresolved source. An
+input may support one use while another must wait. Compare the evidence
+with the proposed order. Ask what later change could invalidate an earlier
+result and who would repeat which comparison. Revise the order, split the
+work or expose the conflict. An integrated path gives no order of work
+by itself.
 
-State how the proposed work will be known to be done, in the main document's
-[Examination and Integrated Path](contract.md#9-examination-and-integrated-path)
-section:
+Apply the [specialist examinations](contract.md#group-2-examinations).
+Check coverage both ways. Follow each accepted item to its contribution,
+inputs and examination, then each proposed contribution back to its
+authority. Check IDs, homes, responsibilities, interfaces, artifact types
+and objective links. Prepare Coverage & Telemetry and exceptions. Identify
+what the checks read, omitted or could not compare. Repair and recheck the
+affected proposal.
 
-- **Each Deliverable:** the examination expected to show it is done, and what
-  that examination would observe. `TBD` is allowed; do not invent a check.
-  Where no examination is cheap enough to run repeatedly while the work is
-  under way, or the examination is `TBD`, list the Deliverable as an open issue
-  for group 2. The human may accept the cost, split out the part that can be
-  examined, or make the means of examination a Deliverable. Nothing here
-  requires a split.
-- **Each Objective:** its check, and the Deliverable or integration owner that
-  carries it. Objectives may share a check. `TBD` is allowed and is listed as
-  an open issue; do not invent a check.
-- **The thin end-to-end path**, where the undertaking has an integrated path:
-  the narrowest route through the proposed Deliverables that exercises the
-  combined result, and who carries it. It may serve as an Objective's check.
-  It may cross Packages and creates none, and it is named here, not built. An
-  undertaking with no integrated path says so in one line.
-- **Any coupled core:** Deliverables whose shared interfaces are still being
-  decided together, so that none can be examined with the others held still.
-  Record the members, one integration owner, the shared check, and why
-  separate checks would not serve. Members keep their own IDs, Packages and
-  contracts. A stable interface between Deliverables is an ordinary need and
-  does not make a coupled core.
-
-Run coverage, ID-coupling, Context Budget, interface, artifact, responsibility,
-objective-mapping, stewardship, dependency-order, definer and contended-Module
-checks, including the register validator in the
-contract's [Inputs and outputs](contract.md#inputs-and-outputs) and its
-identifier-format invariants. Prepare Coverage & Telemetry and the specific
-exception/open-issue list before asking for a decision.
-
-List each behaviour of an outside tool, a supplier's program or the operating
-system that a Module boundary, an Interface or the order of work rests on and
-that nobody has observed at the version in use, and try the ones that are
-cheap to try. Revise the proposal where a trial warrants it; an assumption
-left untried that would change the structure if it were false is an open issue
-for group 2.
-
-Before the checkpoint, have the proposal examined for its order and for the
-depth of its Modules, as
-[the product structure](product-structure.md#examine-the-proposal-before-the-checkpoint)
-describes. Revise the proposal, and run the checks above again on what
-changed.
-
-**Checkpoint group 2:** Present the proposed Packages and Deliverables together
-with the product structure and its contended Modules, coverage findings, the
-Examination and Integrated Path section, and exceptions. A coupled core is a treatment the human may choose beside a split
-or an accepted exception. Exceptions include what the examinations of order and
-depth left open. Where they changed when the human will first see something
-working and that bears on the decision, say so. The human
-confirms or revises the structure and the
-recorded treatment of exceptions.
-
-After acceptance, record the owner's group-2 words and the accepted commit SHA
-on the pull request before preparing the final audit.
+**Checkpoint group 2.** Present the division, examinations, coverage and
+findings together. Include what would change when the human can first see
+a working result. The human confirms or revises the structure and decides
+how to treat exceptions, including any proposed coupled core.
 
 #### Group 3 preparation — independent audit and final package
 
-Build on the accepted group-2 commit before assembling and auditing the final
-package.
+Incorporate the first two decisions. Recheck the main document and
+companions, including the SSOW, Scope Ledger, Vocabulary Map, Objectives,
+Packages, Deliverables, Artifacts, examinations, coverage, unresolved
+issues, decision history and companion inventory.
 
-Incorporate the first two decisions into the canonical working package. Ensure
-it contains the SSOW, Scope Ledger, Coverage & Telemetry, Vocabulary Map,
-Packages, Deliverables, Artifacts, Objectives, Context Budget QA, Examination
-and Integrated Path, the product structure in the form group 2 accepted
-(Product Structure, Interface Register and, unless the product is one Module,
-Allocation), companion inventory, and decision/change log. Dispatch a separate review instance that
-did not author the candidate to audit it against the accepted basis and group-2 decisions.
-The audit includes the product structure: each Module's steward, the
-dependency order, each Interface's one definer, that a named Deliverable
-builds every Module not yet built, the treatment of each contended Module and
-of each shared thing listed beside them, and that the Interface Register names
-no consuming Deliverable.
-Where the product exists, the audit also compares what the candidate says
-about existing code with that code, sampling by risk, and tries each change
-the decomposition plans to an existing check where it can be tried, saying
-which it could not; registers that agree with each other and a passing
-validator show none of this.
-Resolve mechanical defects and present remaining substantive findings without
-silently ruling them.
+Have a separate reviewer who did not author the candidate audit the exact
+commit against the sources and group decisions. Trace scope and contributions
+in both directions, check exclusions and unknowns, and apply the
+[specialist audit](contract.md#group-3-audit). Compare the proposed handoff
+with what its recipient can read. Repair defects and have affected work
+rechecked. Show the human outstanding findings and limits. Without the
+independent audit the candidate remains pending.
 
-**Checkpoint group 3:** Present the audited final decomposition. The human
-accepts it as the basis for downstream use or returns affected parts for repair.
-Write or render the accepted output around that accepted state; output writing
-does not add another checkpoint.
+**Checkpoint group 3.** The human accepts the audited decomposition for
+downstream use or returns the affected parts for repair. Rendering the
+accepted work adds no checkpoint. This decision accepts a division of work.
+It establishes no result of the planned examinations.
 
-After acceptance, quote the owner's group-3 acceptance and the audited commit
-SHA in the pull request description, confirm that merging leaves the
-decomposition files under `DECOMP_ROOT` byte-identical to that audited commit
-(if `main` changed any decomposition file concurrently — even if Git merges
-cleanly — update on a new commit and re-audit/re-confirm affected groups rather
-than transferring acceptance to unaudited bytes), and merge to the integration
-branch (`main`) before any downstream handoff. The merge commit SHA and pull
-request link are the accepted decomposition basis for `project-setup`; if
-integration is held after group-3 acceptance, report the decomposition as
-accepted at the audited commit SHA with integration pending. Carry actual source-grounded needed
-inputs with the responsible consuming Deliverable, intended use/condition,
-case/trigger and source location; retain unknown sources and technical holds.
-Setup authors the corresponding local needs after scope exists. Do not create
-producer commitments or a second authoritative dependency network during this
-handoff.
+### Integration and handoff
 
-Carry the Examination and Integrated Path entries with their carriers. Setup
-draws on each Deliverable's expected examination when it authors verification
-entries, and preserves Objective checks, the thin end-to-end path and coupled
-cores for the work that uses them. Within a coupled core each member still
-declares its actual needs, reciprocal ones included, in its own
-`deliverable.yaml` at setup. Do not reword, drop or sequence a need to remove
-a cycle; the integration owner settles order inside the core.
+Before merging, check that the decomposition files will be byte-identical
+to the audited commit. If the integration branch (normally `main`) changed
+any decomposition file concurrently, even on a clean merge, update on a
+new commit and repeat the affected audit and decisions. Unrelated changes
+alone need no repeat. If integration is held, report acceptance at the
+audited SHA with integration pending.
 
-Carry the Product Structure, the Interface Register and Allocation as
-structure the project keeps, as [the product structure](product-structure.md#handoff-to-setup)
-describes. They are not Deliverables, and they cannot be deferred as one.
+After the authorized merge, verify the actual merged files against the
+audited ones. Resolve any difference before handoff. Give `project-setup`
+the merge SHA and pull request, accepted portions and constraints, IDs,
+examinations and carriers, open conditions and the
+[inputs each consumer needs](contract.md#dependency-handoff-to-setup).
+Keep each use, condition, trigger and source distinct, including reciprocal
+needs, unknown sources and technical holds. A need commits no supplier
+and sets no automatic order. After scope exists, setup uses
+`dependency-extract` to author actual needs in each consumer's
+`deliverable.yaml`. A general interface alone implies no such pairs.
+Derive reverse links and views on demand. Keep no parallel dependency
+register.
 
-If accepted source material changes, identify which prior decisions depended on
-it, reopen only those decisions, and refresh their dependent checks before the
-next applicable checkpoint. Preserve unaffected IDs, mappings, and decisions.
+### Recovery
+
+After interruption inspect the actual branch, review and integration
+state before retrying an operation. Compare the working files with the last
+decided commit and identify work still usable, checks still due and who
+can resume. Preserve the last integrated basis. A changed source reopens
+the decisions it affects and their dependent checks. Preserve unaffected
+IDs, mappings and decisions. Use successor commits and, after integration,
+a new pull request. Acceptance never transfers to changed bytes.
+
+**Earlier snapshot runs.** Keep the adopted edition and its evidence.
+For the preceding project procedure read `workflows/project-decomp/` in
+the published `library-v3.11.0` files of `sgttomas/chirality-library`.
+For a software run that used snapshots, recover its selected edition
+(`library-v3.6.1` includes that procedure under `workflows/software-decomp/`).
+Use the complete package from that edition, including its contract and
+method. With the tag available locally, for example, read the earlier
+project procedure with
+`git show library-v3.11.0:workflows/project-decomp/resources/method.md`.
+
+Resolve the run's applicable `_LATEST_GROUP1.md`, `_LATEST_GROUP2.md` or
+`_LATEST_ACCEPTED.md` to the immutable `checkpoint_snapshots/<group>-<UTC>/`.
+Check `DECISION.md`, paths, roles and hashes in `ACCEPTED_MANIFEST.csv`,
+and `HANDOFF_STATE.md` for the upstream basis, derivatives, closure,
+reruns and blockers. Follow the accepted chain. A broken pointer or hash
+leaves the affected basis unverified. Recover the identified content
+before relying on it. Leave the originals intact. Only an authorized
+in-flight run may continue under its adopted procedure, with a fresh
+snapshot for each decision and a pointer update only after completion.
+Reading an earlier run authorizes neither resumption nor conversion.

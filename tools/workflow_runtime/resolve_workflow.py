@@ -7,23 +7,19 @@ import fnmatch
 import posixpath
 import json
 import re
+import sys
 from pathlib import Path
 
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from tools.validation.method_eligibility import (
+    LEGACY_DEFAULT_ROLES as LEGACY_DEFAULT_ROLES, SOURCE_ROOT_ID, SOURCES,
+    contained, eligible_roles, parse_command, parse_json, read_execution, resolve_tool,
+)
+
 NAME = re.compile(r'^(?=.{1,64}$)[a-z0-9]+(?:-[a-z0-9]+)*$')
-SOURCE_ROOT_ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$')
-SOURCES = {'project', 'user', 'bundled'}
 KINDS = {'skill', 'workflow'}
-# Roles advertised by the index when a method has no execution companion.
-# Legacy custom-role inheritance in the resolver remains unchanged;
-# INTERLOCUTOR alone requires explicit compatible_roles.
-LEGACY_DEFAULT_ROLES = ('HELP_HUMAN', 'HELPS_HUMANS', 'WORKING_ITEMS', 'TASK')
-
-
-def contained(root: Path, relative: str) -> Path:
-    path = (root / relative).resolve()
-    if not path.is_relative_to(root.resolve()) or not path.is_file():
-        raise ValueError(f'missing or escaping resource: {relative}')
-    return path
 
 
 def fingerprint(path: Path, root: Path, content: bool = False) -> dict:
@@ -42,16 +38,6 @@ def intersect(*policies):
     return sorted(set.intersection(*present)) if present else None
 
 
-def resolve_tool(tool_root: Path, tool: str) -> str:
-    if not tool.startswith('tools/'):
-        raise ValueError('repository commands must name tools/ paths')
-    resolved = contained(tool_root, tool)
-    allowed = (tool_root / 'tools').resolve()
-    if not allowed.is_relative_to(tool_root.resolve()) or not resolved.is_relative_to(allowed):
-        raise ValueError('command path escapes declared tools directory')
-    return str(resolved)
-
-
 def command_constraints(layers, root, bindings):
     groups = []
     resolved = []
@@ -67,13 +53,10 @@ def command_constraints(layers, root, bindings):
                 bound = expression.format_map(bindings)
             except (KeyError, ValueError) as exc:
                 raise ValueError(f'unbound command expression: {expression}') from exc
-            parts = bound.rsplit(':', 1)
-            if len(parts) != 2 or not parts[1] or len(parts[0].split()) != 2:
-                raise ValueError(f'invalid command expression: {expression}')
-            interpreter, tool = parts[0].split()
+            interpreter, tool, scope = parse_command(bound)
             absolute = resolve_tool(root, tool)
             group.append(bound)
-            resolved.append({'expression': bound, 'interpreter': interpreter, 'tool': absolute, 'scope': parts[1]})
+            resolved.append({'expression': bound, 'interpreter': interpreter, 'tool': absolute, 'scope': scope})
         groups.append(group)
     return {'all_of': groups}, resolved
 
@@ -122,11 +105,9 @@ def parse_method_reference(value):
 
 def load_catalog_identity(root: Path):
     path = contained(root, 'workflows/catalog.yaml')
-    # catalog.yaml is authored in JSON, the YAML 1.2 subset that
-    # tools/validation/build_workflow_index.py also reads with json.loads.
-    catalog = json.loads(path.read_text(encoding='utf-8'))
+    catalog = parse_json(path.read_text(encoding='utf-8'))
     library = catalog.get('library') if isinstance(catalog, dict) else None
-    if (catalog.get('schema') != 'chirality-workflow-catalog/v1' or not isinstance(library, dict)
+    if (not isinstance(catalog, dict) or catalog.get('schema') != 'chirality-workflow-catalog/v1' or not isinstance(library, dict)
             or set(library) != {'source', 'sourceRootId'} or library.get('source') not in SOURCES
             or not isinstance(library.get('sourceRootId'), str) or not SOURCE_ROOT_ID.fullmatch(library['sourceRootId'])):
         raise ValueError('unsupported workflow catalog')
@@ -193,14 +174,18 @@ def method_package(root: Path, reference: dict) -> tuple[Path, str]:
         entrypoint = 'SKILL.md'
     if not package.is_relative_to(directory) or not package.is_relative_to(root):
         raise ValueError(f"{reference['kind']} package escapes declared root")
+    if not package.is_dir():
+        raise ValueError(f"unknown {reference['kind']} {reference['name']} (missing or escaping resource: {entrypoint})")
     return package, entrypoint
 
 
 def resolve(root: Path, role: str, workflow=None, resources=(), policy=None, methods=()):
     root = root.resolve()
     registry_path = contained(root, 'agents/registry.json')
-    registry = json.loads(registry_path.read_text())
-    if not isinstance(registry, dict) or registry.get('schema_version') != 1 or not isinstance(registry.get('roles'), dict) or role not in registry['roles']:
+    registry = parse_json(registry_path.read_text())
+    if (not isinstance(registry, dict) or type(registry.get('schema_version')) is not int
+            or registry['schema_version'] != 1 or not isinstance(registry.get('roles'), dict)
+            or role not in registry['roles']):
         raise ValueError('unsupported registry or unknown role')
     selection = normalize_method_selection(root, workflow, methods)
     selected_methods = selection['resolved_methods']
@@ -219,29 +204,20 @@ def resolve(root: Path, role: str, workflow=None, resources=(), policy=None, met
         package, entrypoint = method_package(root, reference)
         packages.append(package)
         context.append(fingerprint(contained(package, entrypoint), root, True))
-        companion = package / 'execution.json'
-        method_execution = {}
-        if companion.exists():
-            method_execution = json.loads(contained(package, 'execution.json').read_text())
-            if method_execution.get('schema_version') != 1:
-                raise ValueError('unsupported execution schema')
-            basis.append(fingerprint(companion.resolve(), root))
-        compatible = method_execution.get('compatible_roles')
-        if role == 'INTERLOCUTOR' and compatible is None:
+        execution_metadata = read_execution(package, legacy_resolution=True)
+        if role not in eligible_roles(execution_metadata, registry['roles']):
             raise ValueError('method incompatible with role')
-        if compatible is not None:
-            if not isinstance(compatible, list) or any(not isinstance(x, str) for x in compatible):
-                raise ValueError('malformed compatible_roles')
-            if role not in compatible:
-                raise ValueError('method incompatible with role')
-        method_executions.append({'method': dict(reference), 'execution': method_execution})
+        if execution_metadata is not None:
+            basis.append(fingerprint((package / 'execution.json').resolve(), root))
+        method_executions.append({'method': dict(reference), 'execution': execution_metadata or {}})
     if resources:
         if len(packages) != 1:
             raise ValueError('resources require exactly one selected method')
         for resource in dict.fromkeys(resources):
             context.append(fingerprint(contained(packages[0], resource), root, True))
     execution = method_executions[0]['execution'] if len(method_executions) == 1 else {}
-    policy = policy or {}
+    if policy is None:
+        policy = {}
     if not isinstance(policy,dict):raise ValueError('policy must be a mapping')
     tool_policies = [policy.get('host', {}), {'capabilities': role_config['tools']}]
     tool_policies.extend(item['execution'].get('tools', {}) for item in method_executions)
@@ -291,7 +267,7 @@ def main():
     p.add_argument('--resource',action='append',default=[]); p.add_argument('--policy',type=Path)
     args=p.parse_args()
     try:
-        policy=json.loads(args.policy.read_text()) if args.policy else {}
+        policy=parse_json(args.policy.read_text()) if args.policy else {}
         brief=None
         if args.brief:
             if __package__:
@@ -299,22 +275,28 @@ def main():
             else:
                 from normalize_brief import load_brief
             if not args.repo_root:raise ValueError('--brief requires --repo-root')
-            brief=load_brief(json.loads(args.brief.read_text()),args.repo_root,args.root)
-            if brief.get('TaskSkill'):raise ValueError('TaskSkill is retired; select the method with Workflow or methods')
+            brief=load_brief(parse_json(args.brief.read_text()),args.repo_root,args.root)
+            if 'TaskSkill' in brief:raise ValueError('TaskSkill is retired; select the method with Workflow or methods')
             if args.workflow and brief.get('Workflow') and args.workflow!=brief['Workflow']:raise ValueError('CLI/brief disagree on Workflow')
             args.workflow=args.workflow or brief.get('Workflow')
-            policy.setdefault('bindings',{}).update({'scope_path':brief['ScopePath'],'WORKING_ROOT':brief['WorkingRoot'],'INSTRUCTION_ROOT':str(args.root.resolve()),'REPO_ROOT':str(args.repo_root.resolve())})
+            bindings = policy.setdefault('bindings', {})
+            for key, value in {
+                'scope_path': brief['ScopePath'], 'WORKING_ROOT': brief['WorkingRoot'],
+                'INSTRUCTION_ROOT': str(args.root.resolve()), 'REPO_ROOT': str(args.repo_root.resolve()),
+            }.items():
+                if bindings.setdefault(key, value) != value:
+                    raise ValueError(f'policy and brief disagree on binding: {key}')
             if 'AllowedTools' in brief:
                 inherited=policy.setdefault('brief',{})
                 if 'commands' in inherited and inherited['commands']!=brief['AllowedTools']:raise ValueError('brief command policy has conflicting sources')
                 inherited['commands']=brief['AllowedTools']
         methods=[]
         for value in args.method:
-            methods.append(json.loads(value) if value.lstrip().startswith('{') else value)
-        if brief and brief.get('methods'):
-            if methods:raise ValueError('methods supplied by both CLI and brief')
+            methods.append(parse_json(value) if value.lstrip().startswith('{') else value)
+        if brief and 'methods' in brief:
+            if methods and brief['methods']:raise ValueError('methods supplied by both CLI and brief')
             if not isinstance(brief['methods'],list):raise ValueError('brief methods must be a list')
-            methods=brief['methods']
+            methods=methods or brief['methods']
         result=resolve(args.root,args.role,args.workflow,args.resource,policy,methods)
         if args.policy:
             result['configuration_basis'].append(fingerprint(args.policy.resolve(),args.policy.resolve().parent))

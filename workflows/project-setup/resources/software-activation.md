@@ -1,18 +1,64 @@
+---
+name: project-setup-software-activation
+description: Orient read-only, then establish and exercise the authorized software development environment.
+metadata:
+  kind: instruction
+  surface: reference
+---
 # Software undertaking activation
 
-`WORKING_ITEMS` loads this resource alongside
-[package activation and production](package-activation.md) right after
-`project-setup` to stand up the software development environment and run
-software production; Agent 0 uses it to govern the project's verification gate
-and standing checks. Select `software-repository-reconnaissance` when working
-in an unfamiliar architecture.
+`WORKING_ITEMS` uses this guidance during setup and
+[package activation](package-activation.md). Agent 0 governs the project's
+verification gate and standing checks within its grants.
 
-Derive check commands and tool invocations from the repository's own build,
-compiler, lint, and test configuration. Load a `software-workflow.json` profile
-(validated by `tools/software_workflow/software_workflow_common.py`) only when
-the project explicitly adopts one.
+## Read-only orientation
+
+For unfamiliar software, start with the objective, accepted basis, project
+instructions and permitted read scope. A bounded TASK can return this
+orientation alone. Use targeted file listing, search and reading within
+that boundary. Do not execute discovered code or commands, install packages,
+contact services, generate files or modify the project.
+
+Trace the relevant manifests and entry points through the modules, interfaces
+and dependencies to the affected output. Locate its owners, generated and
+maintained sources, and the tests and build, lint, type and CI configuration
+that cover it. Inspect a project profile only where adopted. Cite observed
+paths and distinguish registered commands from examples. Return supported
+inferences separately, including likely effects and suggested work boundaries.
+Identify missing evidence, inaccessible sources and outstanding choices.
+An observed command confers no permission to run it.
+
+## Authorized check selection and execution
+
+Proceed only under authority covering the commands and their effects. Use
+the repository's own configuration and prerequisites. Where the project
+adopts `software-workflow.json`, the selected Library supplies these Python 3
+commands, run from its root with the project's actual profile and paths.
+
+```sh
+python3 tools/software_workflow/select_affected_checks.py <profile> <changed-path>
+python3 tools/software_workflow/run_registered_checks.py <profile> --check <id> --output <report>
+```
+
+Pass all changed paths as separate arguments to the first command. It
+prints a plan. Inspect unmatched paths, shared inputs and
+repository checks against the change. Use the project's conservative fallback
+when selection is uncertain. For an empty selection skip execution. The second
+command **runs** the registered commands and writes a report within the profile's
+workspace. Repeat `--check` for each authorized ID. Omitting it selects every
+registered check. Inspect commands, dependencies, working directories and
+the authorized report path first. Compare expected checks with actual
+results at the selected revision. Report skips, failures and unavailable
+checks separately. After an interruption establish what ran and what changed
+before retrying.
 
 ## Initiating the development environment
+
+Before dependent work, exercise a representative path and try a plausible
+wrong result in an authorized test case. For example, omit a required output
+while leaving all surviving rows correct. Which check would notice? Compare
+against the expected population, repair the gap in the design or check where
+practicable, and identify any judgment still required.
 
 Build the executable environment early — as enabling-foundation Deliverables
 (`CI_CD_CHANGE` / `TEST_SUITE`) proposed at `software-decomp` checkpoint group

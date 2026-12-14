@@ -476,7 +476,7 @@ def test_xsu_007_a_declared_order_with_a_malformed_element_is_a_warning_and_is_n
     assert report["summary"]["order_pairs_checked"] == 0
     cli = subprocess.run([sys.executable, str(TOOL), str(execution_root)], text=True, capture_output=True)
     assert cli.returncode == 0
-    assert "  Order declarations not read (an element is not a whole DeliverableID, or → joins them): 1\n" in cli.stdout
+    assert "  Order declarations not read (invalid element or unsupported separator): 1\n" in cli.stdout
     strict = subprocess.run([sys.executable, str(TOOL), str(execution_root), "--strict"], capture_output=True)
     assert strict.returncode == 1
 
@@ -710,3 +710,167 @@ def test_report_that_cannot_be_written_is_exit_2_with_one_line(tmp_path: Path) -
     nested = tmp_path / "new" / "folders" / "report.json"
     assert cli("--json", nested).returncode == 0
     assert json.loads(nested.read_text())["tool"] == "validate_setup_crosschecks.py"
+
+
+def cli_report(root: Path, *options: str, expected_exit: int = 0) -> tuple[str, dict]:
+    """Exercise both reports a caller can deliver to a recipient."""
+    output = root.parent / "setup.json"
+    result = subprocess.run([sys.executable, str(TOOL), str(root), "--json", str(output), *options],
+                            text=True, capture_output=True)
+    assert result.returncode == expected_exit, result.stdout + result.stderr
+    return result.stdout, json.loads(output.read_text())
+
+
+@pytest.mark.parametrize("unread", [0, 1])
+@pytest.mark.parametrize("withhold", [False, True])
+def test_v2_swap_the_unread_allocation_order_with_equal_totals(tmp_path, unread, withhold) -> None:
+    """The two Allocation pairs must remain identifiable even with findings suppressed."""
+    pairs = [("DEL-03-03", "DEL-01-01"), ("DEL-03-04", "DEL-03-05")]
+    root = tmp_path / "execution"
+    register = {}
+    lines = []
+    for i, (earlier, later) in enumerate(pairs):
+        for identifier in (earlier, later):
+            package = "PKG-" + identifier.split("-")[1]
+            register[identifier] = (package, "SOW-001", "OBJ-001", "TBD")
+            write_scope(root, identifier, package, "SOW-001", "OBJ-001")
+        write_needs(root, earlier, [])
+        write_needs(root, later, [] if withhold and i == unread else [earlier])
+        lines.append(f"| MOD-0{6 if i == 0 else 9} | order: {earlier} {'⇒' if i == unread else '>'} {later} |")
+    write_register(root, register)
+    main = root / "_Decomposition" / "DECOMPOSITION.md"
+    main.write_text(allocation_of("\n".join(lines)))
+
+    stdout, report = cli_report(root, "--max-per-code", "0")
+    assert report["findings_by_code"] == {"XSU-007": 1}
+    assert report["summary"]["order_pairs_checked"] == 1
+    assert report["summary"]["order_declarations_not_read"] == 1
+    orders = report["coverage"]["orders"]
+    assert "Order declarations not read (invalid element or unsupported separator): 1" in stdout
+    missed, checked = orders[unread], orders[1 - unread]
+    assert missed["status"] == "unread" and missed["ids"] == list(pairs[unread])
+    assert missed["pairs"] == [] and missed["separator"] == "⇒"
+    assert checked["status"] == "read"
+    earlier, later = pairs[1 - unread]
+    declaration = f"PKG-{later[4:6]}/{later}/deliverable.yaml"
+    assert checked["pairs"] == [{"earlier": earlier, "later": later, "compared": True,
+                                "result": "direct", "declaration": declaration, "need_indices": [0]}]
+    assert f"{earlier} > {later} — compared (direct) {declaration}#needs[0]" in stdout
+    assert f"SKIPPED (unread) _Decomposition/DECOMPOSITION.md:{5 + unread} — order: " + (
+        " ⇒ ".join(pairs[unread])) in stdout
+    assert " > ".join(pairs[unread]) + " — compared" not in stdout
+    assert bool(report["coverage"]["declarations"][pairs[unread][1]]["needs"]) == (not withhold)
+
+
+@pytest.mark.parametrize("separator", ["⇒", "⟹", "➜", "↦", "=>", "⇢"])
+@pytest.mark.parametrize("template", [
+    "- order: DEL-01-01{}DEL-01-02 > DEL-02-01",
+    "- **order:** `DEL-01-01` ->\n  `DEL-01-02` {} `DEL-02-01`.",
+    "- order: `DEL-01-01` `{}` `DEL-01-02` > DEL-02-01",
+])
+def test_an_unsupported_symbol_invalidates_the_entire_order(tmp_path, separator, template) -> None:
+    root = build(tmp_path, needs=NO_NEEDS, main=allocation_of(template.format(separator)))
+    report = xsu.run(root)
+    assert found(report) == [("XSU-007", "WARNING", None)]
+    assert f"{separator!r} is not a joiner: write > or ->" in report["findings"][0]["detail"]
+    assert report["summary"]["order_pairs_checked"] == 0
+    order, = report["coverage"]["orders"]
+    assert order["status"] == "unread" and order["pairs"] == []
+    assert order["ids"] == ["DEL-01-01", "DEL-01-02", "DEL-02-01"]
+
+
+def test_whole_ids_without_a_joiner_are_unread(tmp_path) -> None:
+    root = build(tmp_path, main=allocation_of("- order: DEL-01-01 DEL-01-02"))
+    report = xsu.run(root)
+    assert report["summary"]["order_pairs_checked"] == 0
+    assert found(report) == [("XSU-007", "WARNING", None)]
+    assert "missing joiner" in report["findings"][0]["detail"]
+
+
+def test_v2_no_order_prose_unread_and_unavailable_all_have_distinct_reports(tmp_path) -> None:
+    root = build(tmp_path, main=allocation_of("- Data flow: DEL-01-01 ⇒ DEL-01-02"))
+    stdout, report = cli_report(root)
+    assert report["coverage"]["orders"] == [] and "No order declared" in stdout
+
+    main = root / "_Decomposition" / "DECOMPOSITION.md"
+    main.write_text(allocation_of("- order: DEL-01-01 before DEL-01-02. Status red ⇒ green."))
+    stdout, report = cli_report(root, "--strict")
+    assert report["coverage"]["orders"][0]["status"] == "prose" and "SKIPPED (prose)" in stdout
+    assert report["findings"] == [] and report["summary"]["order_pairs_checked"] == 0
+
+    main.write_text(allocation_of("- order: DEL-01-01 ⇒ DEL-01-02."))
+    stdout, report = cli_report(root, "--strict", expected_exit=1)
+    assert report["coverage"]["orders"][0]["status"] == "unread" and "SKIPPED (unread)" in stdout
+    assert "WARNING XSU-007" in stdout and report["summary"]["order_pairs_checked"] == 0
+
+    main.unlink()
+    stdout, report = cli_report(root)
+    assert report["coverage"]["orders"] is None and "SKIPPED: XSU-005 to XSU-007" in stdout
+
+
+def test_v2_pair_provenance_and_missing_need_vs_missing_receiver(tmp_path) -> None:
+    root = build(tmp_path, needs={**NEEDS, "DEL-01-02": ["DEL-01-01", "unknown", "DEL-01-01"]})
+    stdout, report = cli_report(root)
+    order, = report["coverage"]["orders"]
+    assert order["line"] == 11 and order["path"] == "_Decomposition/DECOMPOSITION.md"
+    assert [pair["result"] for pair in order["pairs"]] == ["direct", "direct"]
+    assert order["pairs"][0]["need_indices"] == [0, 2]
+    assert "DEL-01-01 > DEL-01-02 — compared (direct)" in stdout
+    assert "DEL-01-02 > DEL-02-01 — compared (direct)" in stdout
+
+    receiver = write_needs(root, "DEL-02-01", [])
+    stdout, report = cli_report(root, expected_exit=1)
+    last = report["coverage"]["orders"][0]["pairs"][1]
+    assert last["compared"] and last["result"] == "missing_need"
+    assert "DEL-01-02 > DEL-02-01 — compared (missing need)" in stdout
+    assert "ERROR XSU-005" in stdout and "no needs declared" in stdout
+
+    receiver.unlink()
+    stdout, report = cli_report(root)
+    last = report["coverage"]["orders"][0]["pairs"][1]
+    assert not last["compared"] and last["result"] == "missing_declaration"
+    assert "DEL-01-02 > DEL-02-01 — SKIPPED (missing declaration)" in stdout
+    assert "No deliverable.yaml for DEL-02-01" in stdout and report["findings"] == []
+
+
+def test_repeated_and_self_pairs_are_distinct_from_indirect_and_unread_orders(tmp_path) -> None:
+    body = ("- order: DEL-01-01 > DEL-01-01 > DEL-02-01 (status red ⇒ green).\n"
+            "- order: DEL-01-01 -> DEL-02-01; order: DEL-01-01 ⇒ DEL-01-02.")
+    root = build(tmp_path, main=allocation_of(body))
+    stdout, report = cli_report(root)
+    assert report["summary"]["order_pairs_checked"] == 1
+    assert report["findings_by_code"] == {"XSU-006": 1, "XSU-007": 1}
+    orders = report["coverage"]["orders"]
+    assert [(pair["result"], pair["compared"]) for order in orders for pair in order["pairs"]] == [
+        ("self", False), ("indirect", True), ("duplicate", False)]
+    assert "compared (indirect)" in stdout and "SKIPPED (duplicate)" in stdout and "SKIPPED (self)" in stdout
+
+
+def test_phase_comparisons_and_exclusions_keep_sources_even_when_register_disappears(tmp_path) -> None:
+    register = {**REGISTER, "DEL-02-01": ("PKG-02", "SOW-004", "OBJ-002", "after approval")}
+    needs = {**NEEDS, "DEL-01-02": ["DEL-01-01", "DEL-02-01", "DEL-09-09", "unknown", "external:lab"]}
+    root = build(tmp_path, register=register, needs=needs)
+    stdout, report = cli_report(root)
+    coverage = report["coverage"]
+    assert coverage["register_ids"] == list(register)
+    assert [row["id"] for row in coverage["scopes"] if row["row_found"]] == list(register)
+    declaration = coverage["declarations"]["DEL-01-02"]
+    assert declaration["path"] == "PKG-01/DEL-01-02/deliverable.yaml"
+    entries = declaration["needs"]
+    assert [row["from"] for row in entries] == needs["DEL-01-02"]
+    assert [row["compared"] for row in entries] == [True, False, False, False, False]
+    assert [row["reason"] for row in entries[1:]] == [
+        "source has no numeric PhaseHint", "source has no register row", "unknown source", "non-deliverable source"]
+    assert "phases compared (consumer 2, source 1) — needs [0] DEL-01-01" in stdout
+    assert "phase SKIPPED (source has no numeric PhaseHint) — needs [1] DEL-02-01" in stdout
+    assert "phase SKIPPED (unknown source) — needs [3] unknown" in stdout
+
+    (root / "_Decomposition" / "Deliverables.csv").unlink()
+    stdout, report = cli_report(root)
+    coverage = report["coverage"]
+    assert coverage["register_ids"] is None and all(row["id"] is None for row in coverage["scopes"])
+    entries = coverage["declarations"]["DEL-01-02"]["needs"]
+    assert not any(row["compared"] for row in entries)
+    assert entries[0]["reason"] == "Deliverables.csv absent"
+    assert "SKIPPED (register absent)" in stdout and "phases compared" not in stdout
+    assert report["summary"]["order_pairs_checked"] == 2

@@ -189,9 +189,9 @@ The [resolver](../../tools/workflow_runtime/resolve_workflow.py) reports policy
 and checks declared inputs, but it is not itself a sandbox. Applicable
 containment formats are still described in
 Compatibility formats (`sgttomas/chirality:docs/COMPATIBILITY_FORMATS.md#paths-and-containment`, private archive).
-Historical snapshot duties alone do not require new run folders. A
-selected method such as [estimate-snapshot](../../workflows/estimate-snapshot/WORKFLOW.md)
-can still require a new immutable estimate for a specific purpose. Evidence needed for a
+Historical snapshot duties alone do not require new run folders.
+The [estimate-snapshot method in Library 3.11.0](https://github.com/sgttomas/chirality-library/blob/library-v3.11.0/workflows/estimate-snapshot/WORKFLOW.md)
+required an immutable estimate for its particular purpose. Evidence needed for a
 particular consumer or recovery still requires appropriate preservation.
 
 ### A.3.11 Agent Index and Governance Surface

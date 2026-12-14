@@ -533,6 +533,35 @@ def test_str_passes_a_document_naming_every_deliverable_and_building_every_modul
     assert report["findings"] == []
     assert report["main_document"] == str(main)  # discovered: the one file with these headings
     assert report["families"] == ["STR"]
+    assert report["coverage"] == {
+        "register_ids": ["DEL-01-01", "DEL-02-01"],
+        "allocation": {"DEL-01-01": [27], "DEL-02-01": [28]},
+        "examination": {"DEL-01-01": [34], "DEL-02-01": [34]},
+    }
+
+
+def test_combined_report_identifies_register_rows_and_missing_entries(tmp_path: Path) -> None:
+    """AC-008: a broken register link and an omitted Allocation entry are separate observations."""
+    root = build_workspace(tmp_path)
+    write_main(root, MAIN_DOCUMENT.replace("| DEL-01-01 | MOD-01 changes (schema) |\n", ""))
+    ledger = root / "_Decomposition" / "ScopeLedger.csv"
+    ledger.write_text(ledger.read_text().replace("DEL-01-01", "DEL-02-01"))
+    output = tmp_path / "report.json"
+    cli = subprocess.run([sys.executable, str(TOOL), str(root), "--families", "XRG,STR",
+                          "--json", str(output)], capture_output=True, text=True)
+
+    assert cli.returncode == 1
+    report = json.loads(output.read_text())
+    assert report["coverage"] == {
+        "register_ids": ["DEL-01-01", "DEL-02-01"], "scope_item_ids": ["SOW-001", "SOW-002"],
+        "allocation": {"DEL-01-01": [], "DEL-02-01": [27]},
+        "examination": {"DEL-01-01": [33], "DEL-02-01": [33]},
+    }
+    assert ids_for(report, "XRG-003") == ["SOW-001", "DEL-01-01"]
+    assert ids_for(report, "STR-001") == ["DEL-01-01"]
+    assert "ScopeLedger.csv — SOW-001, SOW-002" in cli.stdout
+    assert "Allocation (lines) — DEL-01-01 (missing), DEL-02-01 (27)" in cli.stdout
+    assert "Examination and Integrated Path (lines) — DEL-01-01 (33), DEL-02-01 (33)" in cli.stdout
 
 
 def test_str_001_deliverable_named_nowhere_in_allocation(tmp_path: Path) -> None:
@@ -683,6 +712,9 @@ def test_str_without_deliverables_register_reports_the_checks_not_made(tmp_path:
         "STR-002 was not made: Deliverables.csv is absent from the register folder",
     ]
     assert report["skipped"] == ["XRG family (Deliverables.csv and/or ScopeLedger.csv absent)"]
+    assert report["coverage"] == {
+        "register_ids": None, "scope_item_ids": None, "allocation": None, "examination": None,
+    }
 
 
 @pytest.mark.parametrize("heading", [

@@ -1,3 +1,10 @@
+---
+name: scope-of-work-checks
+description: Check the selected scope operation and its evidence.
+metadata:
+  kind: instruction
+  surface: reference
+---
 # QA CHECKS — scope-of-work
 
 Items 2, 5–7, 10–12, 14, and 17 apply to `CONVERT` only; under `INIT` and
@@ -76,14 +83,11 @@ boundaries; whether the text is honest is the workflow's independent review.
     forbidding partner acts required in the joint integration, and judge the
     joint diff against the union of the coupled members' scopes.
 
-22. For `REVISE`: the amendment is accepted at checkpoint group 3 and its
-    accepted action basis (register where adopted) names this deliverable with `MODIFY` or `RECLASSIFY`; the
-    selected legacy lifecycle state, when adopted, was `INITIALIZED`,
-    `SEMANTIC_READY` or `IN_PROGRESS` and is
-    unchanged; the diff from the prior contract hash stays within
-    `REVISION_SCOPE`; existing IDs keep their
-    meaning outside that scope and no ID is renumbered or reused; and the
-    closing `MODE=VERIFY` passes.
+22. For `REVISE`, group 3 accepted a deferred `MODIFY` or scope-changing
+    `RECLASSIFY` action naming this deliverable. The [brief's restrictions](brief.md#required-fields)
+    hold and the diff from the bound prior contract stays within
+    `REVISION_SCOPE`. Existing IDs keep their meaning outside that scope.
+    No ID is renumbered or reused. The closing `MODE=VERIFY` passes.
 
 Any failure produces a failed return and rerun requirements; it does not
 silently weaken the acceptance gate.

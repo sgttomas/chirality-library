@@ -6,14 +6,17 @@ import json
 from pathlib import Path
 from typing import Any
 
+from software_workflow_common import read_comparison_input
+
 
 def flatten(value: Any, prefix: str = "$") -> dict[str, Any]:
-    if isinstance(value, dict):
+    if isinstance(value, dict) and value:
         result: dict[str, Any] = {}
         for key in sorted(value):
-            result.update(flatten(value[key], f"{prefix}.{key}"))
+            suffix = f".{key}" if key.isidentifier() else f"[{json.dumps(key)}]"
+            result.update(flatten(value[key], prefix + suffix))
         return result
-    if isinstance(value, list):
+    if isinstance(value, list) and value:
         result = {}
         for index, item in enumerate(value):
             result.update(flatten(item, f"{prefix}[{index}]"))
@@ -26,15 +29,19 @@ def main() -> int:
     parser.add_argument("before")
     parser.add_argument("after")
     args = parser.parse_args()
-    before = flatten(json.loads(Path(args.before).read_text(encoding="utf-8")))
-    after = flatten(json.loads(Path(args.after).read_text(encoding="utf-8")))
+    try:
+        before = flatten(read_comparison_input(Path(args.before)))
+        after = flatten(read_comparison_input(Path(args.after)))
+    except (ValueError, OSError) as exc:
+        parser.error(str(exc))
     report = {
         "schema": "chirality-structured-comparison/v1",
         "added": sorted(set(after) - set(before)),
         "removed": sorted(set(before) - set(after)),
         "changed": [
             {"path": key, "before": before[key], "after": after[key]}
-            for key in sorted(set(before) & set(after)) if before[key] != after[key]
+            for key in sorted(set(before) & set(after))
+            if before[key] != after[key] or isinstance(before[key], bool) != isinstance(after[key], bool)
         ],
     }
     print(json.dumps(report, indent=2, sort_keys=True))

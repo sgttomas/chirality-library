@@ -32,6 +32,13 @@ def test_live_document_header(path):
     VALIDATOR.validate(header(path))
 
 
+def test_decomposition_packages_ship_the_same_method():
+    workflows = ROOT / "workflows"
+    source = workflows / "software-decomp/resources/method.md"
+    copy = workflows / "project-decomp/resources/method.md"
+    assert source.read_bytes() == copy.read_bytes()
+
+
 def test_metadata_schema_is_valid_and_extensions_survive():
     jsonschema.Draft202012Validator.check_schema(SCHEMA)
     data = header(ROOT / 'AGENTS.md')

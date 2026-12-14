@@ -5,6 +5,21 @@ relationships, artifacts, and recovery. It can branch, iterate, and coordinate
 several contributions. Agents bring the role; workflows bring the method; a brief
 binds both to the present work.
 
+## Choose a method
+
+Begin with the question you need to answer. A small job can start with a
+brief. A workflow can also be used on its own or with your project's tools.
+
+| Question | Active methods |
+| --- | --- |
+| What can we undertake with these inputs? | [Define work](define-work/WORKFLOW.md), [prepare a working design basis](prepare-sources-and-dbm/WORKFLOW.md), [state a need](dependency-extract/WORKFLOW.md), [choose what can proceed](construct-local-work-graph/WORKFLOW.md) |
+| What should the software do? | [Form product requirements](software-prd/WORKFLOW.md) or [examine an existing product](reverse-engineer-software/WORKFLOW.md) |
+| How should we divide the work? | [Project decomposition](project-decomp/WORKFLOW.md) and [software decomposition](software-decomp/WORKFLOW.md) |
+| How do we establish or change a project? | [Set up the work](project-setup/WORKFLOW.md), [author a scope](scope-of-work/WORKFLOW.md), [amend it](scope-change/WORKFLOW.md), [independently examine the consequences](audit-scope-closure/WORKFLOW.md) |
+| Can I build an instrument from my data? | [Establish the domain basis](domain-knowledge-intake/WORKFLOW.md), [bind calculations](analysis-binding/WORKFLOW.md), [design and specify](data-app-spec/WORKFLOW.md), [build from the accepted specification](data-app-build/WORKFLOW.md) |
+| Where do the work and its commitments disagree? | [Reconcile a change](bounded-reconciliation/WORKFLOW.md) or [examine an undertaking in both directions](reconciliation/WORKFLOW.md) |
+| What should we keep or change about the practice? | [Reflect on work](reflect-on-work/WORKFLOW.md), [compare local adaptations](compare-library-derivations/WORKFLOW.md), [create a reusable method](create-workflow/WORKFLOW.md) |
+
 ## Select and load
 
 Select explicitly with `Workflow: <name>`. The inventory is the immediate
@@ -17,7 +32,7 @@ Resolve a selected workflow from any working directory:
 python3 "$INSTRUCTION_ROOT/tools/workflow_runtime/resolve_workflow.py"   --root "$INSTRUCTION_ROOT" --role TASK --workflow dependency-extract
 ```
 
-Supply `--resource CONTRACT.md` or another package-relative resource only when the
+Supply `--resource resources/brief.md` for that example or another package-relative resource only when the
 current stage needs it. The resolver returns selected context and fingerprints.
 A workflow can be omitted for an assignment expressed entirely through its brief.
 
@@ -62,10 +77,54 @@ retired agent names) have been removed: `TaskSkill` is no longer accepted, and a
 retired or removed name fails as unknown rather than being redirected. Historical
 methods are never inferred from files or prose.
 
-The retained DOMAIN and legacy phase/control-file setup method is the separate
-`project-setup-retained` package. `project-setup` keeps `resources/method.md`
-and `resources/contract.md` as short pointers to it, so an existing reference
-to those paths resolves and says where the method went.
+### Moving from 3.11.0 to 4.0.0
+
+The [3.11.0 edition](https://github.com/sgttomas/chirality-library/releases/tag/library-v3.11.0)
+preserves the earlier [workflow packages](https://github.com/sgttomas/chirality-library/tree/library-v3.11.0/workflows),
+[skills](https://github.com/sgttomas/chirality-library/tree/library-v3.11.0/.agents/skills)
+and [tools](https://github.com/sgttomas/chirality-library/tree/library-v3.11.0/tools).
+Compare your selected revision with that source before changing a call.
+There is no automatic redirection. A project can retain an earlier edition.
+
+- **Preparation and review.** Use [current setup](project-setup/resources/current-project.md)
+  with explicit `--current` creation. Checking an existing historical kit
+  leaves it unchanged. Earlier phase and DOMAIN creation are unsupported.
+  Replace calls to the preparation skill with the setup step. A declaration
+  with no needs yet says nothing about readiness. For ordinary review use
+  your project's criteria and independent examination. Recover
+  [the former setup route](https://github.com/sgttomas/chirality-library/tree/library-v3.11.0/workflows/project-setup-retained)
+  and [lifecycle review](https://github.com/sgttomas/chirality-library/tree/library-v3.11.0/workflows/review)
+  from their edition when interpreting past work.
+- **Amendment and closure.** In both `scope-change` and
+  `audit-scope-closure`, change explicit requests for `resources/method.md`
+  or `resources/contract.md` to `resources/current-project.md` for current
+  localities. The removed resources governed historical procedures. Keep
+  the earlier package together on its own edition to recover that work.
+  The selector now labels `reconciliation` “Reconcile a whole undertaking”.
+  Its selection name is unchanged.
+- **Orientation and dependencies.** The [software environment guide](project-setup/resources/software-activation.md)
+  covers read-only orientation. Use the [declaration queries](../tools/deliverables/README.md)
+  with the work-definition methods above. A successful query alone cannot
+  establish the fitness of an input.
+- **Specialist work.** Earlier PDF, drawing, equation, DOMAIN, research,
+  estimating, scheduling, publication and project evaluation procedures
+  and their dedicated tools remain available in the earlier edition.
+  A working design basis memorandum remains a supported use. Its method
+  does not reproduce the former publication pipeline.
+- **Lenses.** Read the [three preserved packages](../preserved/workflows/README.md)
+  outside active discovery. Their algebra and examples remain available
+  for inquiry. Current setup supplies no `_CONTEXT.md`.
+- **Skills.** No skills are bundled. Local skills can still be validated,
+  indexed and selected in a declared source. A host decides which sources
+  it reads. If you maintain a featured list, remove retired names for
+  this edition and keep the old list with its own pin.
+
+To recover an exact source from a clone with the earlier tag, for example,
+run `git show library-v3.11.0:workflows/evaluation-protocol/WORKFLOW.md`
+at the repository root. A missing tag or path leaves recovery unverified.
+Use the whole earlier edition if you need the instructions and their tools.
+
+### Source selection
 
 The discovery contract in `workflows/index.json` allows method libraries at
 project, user, and bundled scope and gives that order as the precedence for
@@ -82,10 +141,7 @@ consumer may read fewer scopes, resolve names its own way, or list candidates
 with their sources and leave the choice to the person. Establish what the
 host in use reads and resolves before relying on a scope or a precedence.
 
-Existing package names and legacy status survive this migration;
-`scope-of-work` carries the current SOW_V1 method. The legacy
-`dbm-concordance-seed` package was restored for explicitly selected historical
-or resumed work; its own instructions identify it as legacy. The
+`scope-of-work` carries the current SOW_V1 method. The
 `four-documents` package was removed on 2026-11-04 and is recoverable from the
 private `sgttomas/chirality` Git history at or before `05d96f3e11`. Historical
 briefs, snapshots, and pinned evidence retain their original identifiers.
@@ -108,12 +164,12 @@ the skill path) there to read that historical basis. Existing consumer declarati
 their own source identities; a consumer owns any current pointer/wording repair.
 
 These workflow packages were retired on 2026-09-26 because a canonical skill of
-the same name replaced them under D-GOV-42. Select the skill by its own name;
-the legacy alias ledger that redirected the old workflow names was removed. The
+the same name replaced them under D-GOV-42. Those skills are now historical
+too. The alias ledger was removed. The
 last revisions below are in the private `sgttomas/chirality` Git history and hold
 each package's final bytes for historical replay.
 
-| Retired workflow | Canonical successor | Last revision |
+| Retired workflow | Historical successor | Last revision |
 |---|---|---|
 | `deliverable-consistency` | skill `deliverable-consistency` | `d1166698d433da2fefbb6e3caee68b7d7910f27d` |
 | `preparation` | skill `preparation` | `29decb9fee2901f044457296f214163838bebb0f` |

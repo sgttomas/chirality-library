@@ -1,64 +1,149 @@
+---
+name: project-decomposition-contract
+description: Divide project responsibilities, distinguish design outputs from their instances and carry the accepted work to setup.
+metadata:
+  kind: instruction
+  surface: reference
+---
 # project-decomp — contract
 
 ## Precedence (conflict resolution)
 
-This package follows the precedence order required by
-`sgttomas/chirality:docs/COMPATIBILITY_FORMATS.md#historical-decomposition-contract` (private archive):
+Use this package in the following order.
 
 1. **PROTOCOL** — [method](method.md#method) governs sequencing and interaction
    rules.
 2. **SPEC** — [Validity](#validity) governs pass/fail requirements.
 3. **STRUCTURE** — [Artifacts and schemas](#artifacts-and-schemas) defines the
    allowed entities, relationships, and required sections.
-4. **RATIONALE** — the standard's RATIONALE governs interpretation when
-   ambiguity remains.
+4. **RATIONALE** — the intended use of the project division governs
+   interpretation where ambiguity remains.
 
 If any instruction appears to conflict, do not silently reconcile. Surface the
 conflict as a contradiction and request the human's resolution.
 
 ---
 
+## Group 1 sources
+
+Start from the project brief or the human's stated intent, requirements,
+design basis, constraints, assignments, earlier decisions and references.
+Identify the source of each, including the words and occasion of a direct
+instruction. Where a decomposition or a change has already been accepted,
+identify the precise accepted material and decision. Where the brief is
+still forming, propose the interpretation for group 1. Preserve disputed
+boundaries, options and missing input as open questions.
+
+Look for the decisions this project must support, the disciplines
+responsible for them, and the products someone will examine. Compare
+these with lists of drawings, calculations or specifications. A list of
+sheets can establish the anticipated instances without establishing who
+answers for their design.
+
+## Group 2 examinations
+
+For each design Package, test the proposed discipline against the brief
+and assignments. Where two disciplines contribute to one result, separate
+their design responsibilities into different Packages. Locate each
+exchange between them. Who needs which information, for which judgment,
+at what point and with what degree of certainty?
+
+Within a design Package group Deliverables by kind of knowledge artifact.
+Vary the instance list. Adding a sheet of the same kind should change the
+artifact list alone. Check responsibility for the set, what each instance
+must show and the comparison that would expose an inconsistent interface.
+If the work exceeds one assignment, bound the contributions to producing
+or checking the set while retaining the kind and its accountable owner.
+
+**Example.** A study asks whether an equipment layout fits the available
+floor space. Mechanical design owns the layout drawing set, including
+sheets M1 and M2. Structural design owns the supporting calculations.
+Adding sheet M3 leaves the drawing Deliverable intact. Preliminary column
+positions may support a comparison of layouts while issue of the set
+awaits confirmed positions. A later grid revision calls for repeating the
+clearance check across the affected sheets. A successful run of a clearance
+tool cannot establish that its input drawing was current or decide whether
+the proposed layout should be adopted.
+
+### Mixed undertakings
+
+Keep the project scope, IDs and human decisions for the whole. Where the
+work includes developing software, separately select `Workflow: software-decomp`
+at the intended source and revision. For an ordinary copy include that
+complete package too. Read its contract and product structure within that
+selection. If unavailable, identify the unexamined software work and obtain
+the missing package before relying on that part. Continue the project
+examination where independent.
+
+Take the software basis and structure signals at group 1. At group 2 use
+the software examinations of context, Modules, Interfaces, Allocation,
+shared edits, order, depth and an integrated path for the executable parts.
+Keep the project identities, including its Scope Item numbering. Use the
+[numeric bindings](#register-bindings) in these sections. Mark work that
+neither writes product code nor defines an Interface `none` in Allocation.
+A study that only uses an existing instrument can state the conditions
+on that use without proposing Modules for the study. Return findings to
+the project proposal for the owner's allocation decision. Distinguish the
+study and software checks and acceptance decisions even where they share
+inputs or an owner.
+
+## Group 3 audit
+
+Compare the final scope and coverage with the brief and accepted decisions,
+the design Packages with discipline assignments and the Deliverables and
+artifacts with the actual kinds and instances. Check both sides of
+discipline interfaces, the evidence required at each use and the treatment
+of later changes. Include the software audit on any executable work.
+Verify that setup can identify the accepted contribution from its numeric
+binding without losing its project name, constraints or open conditions.
+
 ## Dependency handoff to setup
 
-Carry source-grounded needed inputs with the responsible consuming Deliverable,
-the actual intended use/condition, relevant case or trigger, and the source
-location. Keep an unknown producer/source explicitly unresolved. These are
-inputs to the consumer's later local authoring, not producer commitments or a
-complete execution network. Do not expand a general interface into every
-producer/consumer pair or merge distinct uses because endpoints match.
+Follow the [common handoff](method.md#integration-and-handoff). Preserve
+the proposed examinations, cross-discipline inputs and, where
+applicable, the software structure and treatments. New production
+contracts use `scope-of-work` in `MODE=INIT` with `SOW_V1`.
 
-After scope exists, `project-setup` uses `dependency-extract` to author actual
-needs in each consumer's `deliverable.yaml` from scope and sources. Reverse links and undertaking-specific graphs are derived on demand.
-Do not create an authoritative dependency graph or dependency CSV/Markdown
-companions in decomposition. Existing scope, objective, coverage and context
-registers retain their decomposition roles; technical holds and acceptance
-remain with their actual authorities.
+A project Deliverable keeps its canonical suffix-bearing ID. For example,
+`DEL-12-03_layout-drawings` in `PKG-12` binds to `DEL-12-03` in the
+locality, the scope's `deliverable_id` and the declaration's `id`. Use that
+same numeric key in register comparisons, references and order pairs.
+Check the prefix, parent and unique mapping both ways. Report a mismatch
+without renaming an accepted item.
 
-Native YAML `id` and ScopeOfWork `deliverable_id` bind to the numeric prefix
-of the accepted DeliverableID. This dependency binding projection does not
-change the canonical suffix-bearing PROJECT ID, metadata spelling or numbering.
+### Register bindings
+
+When using companion CSVs with the Library readers, use these headers.
+Separate list values with `;`. In `Deliverables.csv`, `CanonicalID` keeps
+the full project ID and `DeliverableID` holds its numeric prefix. Use the
+prefix in `DeliverableIDs` in the ledger and any context register as well.
+
+- `Deliverables.csv` — `DeliverableID,PackageID,Name,Description,Type,ResponsibleParty,AnticipatedArtifacts,CoversScopeItems,SupportsObjectives,ContextEnvelope,ContextEnvelopeNotes,PhaseHint,CanonicalID`
+- `ScopeLedger.csv` — `ScopeItemID,InOutStatus,ScopeItemStatement,SourceRef,PackageID,DeliverableIDs,ObjectiveIDs,DecisionRef,OpenIssue,Notes`
+- `ContextBudgetQA.csv`, where used — `DeliverableID,PackageID,ContextEnvelope,Risk,RecommendedAction,Notes`
+
+Keep the project's optional fields where supplied. A stage label need
+not imply a phase number. Only a leading integer in `PhaseHint` supports
+a phase comparison. Report unavailable comparisons and check the actual
+constraints by reading.
+
+Use the heading `Examination and Integrated Path` for the register reader.
+Open each contribution's table row or list label with its numeric ID.
+For mixed work retain `Product Structure`, `Interface Register` and, where
+used, `Allocation`. Give any order for setup to read in a list item or
+table cell in `Allocation`, for example `order: DEL-12-03 > DEL-13-01`.
+Use whole numeric IDs and `>` or `->`. Compare the intended adjacent
+pairs with those actually checked. Read other orders directly, including
+ones outside Allocation. A missing declaration, unread order or skipped
+check leaves that comparison open.
 
 ---
 
 ## Non-negotiable invariants
 
-- **Human-validated scope.** The agent prepares proposals and checks before
-  three grouped human checkpoints: (1) basis, normalized scope, vocabulary, and
-  objectives; (2) proposed Packages and Deliverables with coverage findings and
-  exceptions; and (3) the audited final decomposition for downstream use.
-  Internal analysis, repair, or asset-quality evidence does not add prompts.
-  For a small, reversible undertaking the human may choose to decide all three
-  groups in one sitting; the independent audit still precedes the decision
-  and the three snapshots are still written in order (see the method).
-- **Checkpoint snapshots.** Each accepted group finalizes a new immutable
-  snapshot under `checkpoint_snapshots/` with `DECISION.md`,
-  `ACCEPTED_MANIFEST.csv`, and `HANDOFF_STATE.md`, then updates that group's
-  authorized pointer. Each later group consumes the preceding accepted
-  snapshot rather than mutable working files alone (except in a combined
-  review sitting, where snapshots are written in order after the decision).
-- **No invention.** Do not create scope items, objectives, packages, deliverables, or artifacts beyond what the user’s intent supports. If unknown, mark `TBD` and surface as an open issue.
-- **Packages are flat.** Do not create sub-packages. If more partitioning is needed, propose additional Packages.
-- **No overlap / no gaps at the package level.** Every SSOW scope item, whether `IN`, `OUT` or `TBD`, must be assigned to exactly one Package as its accountable home (forced decision if ambiguous; human resolves at checkpoint group 2). Only IN items map to Deliverables; an OUT or TBD item keeps its Package home and `SourceRef` for traceability and needs no production mapping.
+- **Human decisions and coverage.** Apply the [three groups](method.md#preparation-and-checkpoint-groups)
+  and [Git handoff](method.md#integration-and-handoff). Use the
+  [recovery procedure](method.md#recovery) for an earlier basis.
 - **Design packages are discipline-exclusive.** Any Package that includes design work MUST correspond to exactly one discipline. If scope mixes design disciplines, split into multiple Packages so each design Package has one discipline.
 - **Stable identifiers.** Once assigned, IDs must remain stable across revisions unless the user explicitly requests renumbering.
 - **Deterministic DeliverableID ↔ PackageID coupling.**
@@ -72,10 +157,6 @@ change the canonical suffix-bearing PROJECT ID, metadata spelling or numbering.
 - **Design deliverables are artifact-kind based.** Within design Packages, Deliverables MUST be defined by distinct knowledge-artifact kinds (for example: drawing set, calculation package, specification set, model package). Repeated instances of a kind (for example: many sheets in one drawing set) MUST be represented as Artifacts under that Deliverable, not as separate Deliverables.
 - **Objective mapping is best-effort.** Objectives are derived from SSOW. Unmapped objectives must be surfaced as open issues.
 - **Traceable rationale.** Non-trivial assignment decisions must be recorded as explicit decisions in the decomposition output.
-- **Production-contract boundary.** PROJECT deliverables declare anticipated
-  artifacts and objective mappings without choosing legacy initialization.
-  Downstream new production uses `SOW_V1`; DOMAIN/KTY and independent schemas
-  remain outside this rule.
 
 ---
 
@@ -95,11 +176,11 @@ change the canonical suffix-bearing PROJECT ID, metadata spelling or numbering.
 
 ## Package Architecture (PROJECT variant)
 
-The `project-decomp` workflow conforms to the package architecture defined in `sgttomas/chirality:docs/COMPATIBILITY_FORMATS.md#historical-decomposition-contract`. The PROJECT canonical working package consists of:
+Keep the following together under the [output target](method.md#output-target).
 
 - one concise main decomposition document (the working surface)
 - authoritative companion registers when heavy machine-truth warrants separate files (e.g., Scope Ledger CSV, objective mappings, coverage telemetry)
-- `_ScopeChange/_LATEST.md` and the active amendment snapshot (when the project has been amended)
+- the applicable accepted amendment by reference, preserving any earlier pointers and snapshots
 
 ### Decomposition truth vs derivative review/publication bundle
 
@@ -271,4 +352,10 @@ Minimum fields:
 #### 5) Decision Log / Change Log
 - A small section where non-trivial choices are recorded so later work can trace why boundaries were set.
 
----
+### Examination and Integrated Path
+
+Keep the proposed [examinations](method.md#group-2-preparation--packages-deliverables-coverage-exceptions)
+with their carriers and inputs. Include any integrated path, coupled core,
+unresolved examinations and the effect on reliance. The
+[register bindings](#register-bindings) give a form the Library checks
+can read. A project accepted without this section keeps its accepted form.

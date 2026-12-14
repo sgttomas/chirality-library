@@ -29,6 +29,7 @@ import sys
 import yaml
 
 from build_workflow_index import _frontmatter
+from method_eligibility import parse_json
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -89,14 +90,15 @@ def resolve_paths(args: argparse.Namespace, repo_root: Path) -> list[Path]:
 def validate_registry(repo_root: Path) -> list[Finding]:
     findings = []
     path = repo_root / 'agents/registry.json'
-    registry = json.loads(path.read_text())
+    registry = parse_json(path.read_text(encoding="utf-8"))
     if not isinstance(registry, dict) or not isinstance(registry.get('roles'), dict):
         raise ValueError('registry and roles must be mappings')
     roles = registry['roles']
     expected = dict(CANONICAL_ROLES)
     def error(code, message):
         add(findings, 'ERROR', code, path.relative_to(repo_root), message)
-    if registry.get('schema_version') != 1 or set(roles) != set(expected):
+    if (type(registry.get('schema_version')) is not int or registry['schema_version'] != 1
+            or set(roles) != set(expected)):
         error('ROLE_REGISTRY', f'schema_version 1 and exactly the canonical roles required: {", ".join(expected)}')
     catalog = registry.get('workflow_catalog')
     if not isinstance(catalog, dict) or set(catalog) != {'schema','catalog','index'}:

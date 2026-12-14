@@ -1,6 +1,6 @@
 ---
 name: project-setup
-description: Materialize accepted project scope as current deliverable localities, author local contracts and needs, and reconcile affected work before integration. Retained domain and legacy setup is the separate project-setup-retained workflow.
+description: Materialize accepted project scope as current deliverable localities, author local contracts and needs, and reconcile affected work before integration.
 metadata:
   kind: instruction
   surface: workflow
@@ -12,10 +12,9 @@ Materialize an accepted decomposition or an authorized change to its selected
 scope. New PROJECT/SOFTWARE localities use the current method below. Selection
 alone does not start setup, approve a decomposition or authorize scope changes.
 
-WORKING_ITEMS coordinates this undertaking and assigns bounded contributions to TASK.
-Selection does not launch setup or change roles. HELP_HUMAN may coordinate a
-request for this workflow, but execution routes to an eligible WORKING_ITEMS
-instance with actual host permissions and a run-specific brief.
+HELP_HUMAN may coordinate the request. WORKING_ITEMS runs setup under
+the actual host permissions and assignment, and may assign bounded
+contributions to TASK.
 
 ## Inputs and route
 
@@ -30,26 +29,26 @@ When the authorized setup includes a project's entry instructions, use
 the `init-prompt.md` and `AGENTS.md` convention within the selected setup scope.
 Preserve the project's accepted layout until its own authority changes it.
 
-An explicitly retained DOMAIN or legacy phase/control-file project uses the
-separate `project-setup-retained` workflow, which now holds the retained
-contract and method. It is selected explicitly; existing files alone do not
-select it or authorize migration. `resources/contract.md` and
-`resources/method.md` in this package are pointers to it and are not methods.
+Legacy phase folders, control files and DOMAIN workspaces are outside current
+creation. Preserve older layouts for [read-only inspection](resources/current-project.md#basis-and-selection).
+Conversion requires separate authority.
 
 ## Method
 
 1. Confirm the accepted basis, allowed writes, locality convention and actual
    state of the selected work. Identify additions separately from existing work.
-2. Apply the selected `preparation` instruction and its current tool route for
-   structural creation. Author missing production contracts with `scope-of-work`
-   `MODE=INIT`; do not create a blank contract merely to fill a folder.
-3. Author actual consumer needs after local scope exists, using `dependency-extract`
-   and the relevant sources. Derive views on demand; assess suitability from
-   evidence rather than file presence, lifecycle or a successful query.
-4. Reconcile the ScopeOfWork and relevant YAML conditions/pointers with the
-   implementation in the same change before integration. Validate the
-   selected result and preserve actual holds and owner decisions. Routine factual
-   reconciliation is not a new scope amendment or another setup run.
+2. Follow [structural preparation](resources/current-project.md#structural-preparation)
+   with `--current` for authorized additions. Use [scope-of-work](../scope-of-work/WORKFLOW.md)
+   `MODE=INIT` for a missing contract. Check authored identity and validate
+   the contract separately.
+3. Author actual consumer needs after local scope exists, using
+   [dependency-extract](../dependency-extract/WORKFLOW.md) and the relevant
+   sources. Derive views on demand. Examine the input for each use.
+4. [Compare the selection and orders](resources/current-project.md#check-the-selection-and-orders)
+   with the actual localities and needs. Use
+   [bounded-reconciliation](../bounded-reconciliation/WORKFLOW.md) for the
+   scopes, conditions and pointers in the implementation change before
+   integration. Preserve holds and refer changed commitments to their owner.
 
 Apply accepted defaults and carry authorized preparation forward on agent
 initiative. Present human decisions only after the relevant proposal and checks
@@ -58,8 +57,8 @@ prompt by itself.
 
 ## Resources
 
-Resolve tool commands against the selected library root. Estimation, scheduling,
-semantic enrichment and lifecycle acts apply only when independently selected
-and authorized; they are not current-project setup defaults.
-
-For an activated package’s subsequent production, load [package activation and production](resources/package-activation.md). Software implementations additionally use [software activation](resources/software-activation.md).
+Use [incremental setup](resources/current-project.md#accepted-scope-amendments)
+for an accepted amendment and [package activation and production](resources/package-activation.md)
+to plan work. For software, use [software activation](resources/software-activation.md)
+to orient within the read boundary and establish the environment before
+dependent work begins.

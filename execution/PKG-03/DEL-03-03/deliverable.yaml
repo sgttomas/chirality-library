@@ -54,8 +54,7 @@ code_paths:
 - workflows/README.md
 - workflows/*/WORKFLOW.md
 - workflows/*/execution.json
-- .agents/skills/*/SKILL.md
-- .agents/skills/*/execution.json
+- tools/validation/method_eligibility.py
 - tools/validation/build_workflow_index.py
 - tools/validation/validate_agent_instructions.py
 - tools/validation/validate_workflow_metadata.py

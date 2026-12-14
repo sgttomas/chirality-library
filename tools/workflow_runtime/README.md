@@ -7,49 +7,80 @@ metadata:
 ---
 # Library workflow runtime utilities
 
-`agents/registry.json` declares the roles: HELP_HUMAN, HELPS_HUMANS,
-WORKING_ITEMS, TASK and the opt-in Type 2 INTERLOCUTOR. `resolve_workflow.py` resolves
-ordered method selections, the `Workflow` compatibility field, and requested
-resources; it does not preload the library or launch an agent. App and Runtime
-adoption remains a separate owning-loop decision.
+Run from the extracted Library root with Python 3.12 or later. The resolver
+reads one declared root. It selects a role from [the registry](../../agents/registry.json)
+and loads only the requested methods and resources. This command needs no Git
+checkout or network access.
 
 ```sh
-python3 /declared/instruction/root/tools/workflow_runtime/resolve_workflow.py \
-  --root /declared/instruction/root --role TASK --workflow dependency-extract \
-  --resource resources/brief.md --policy /authorized/run/policy.json
+python3 tools/workflow_runtime/resolve_workflow.py --root . --role TASK \
+  --workflow dependency-extract --resource resources/brief.md
 ```
 
-The JSON result includes the role, selected definition and resources with
-SHA-256 hashes, execution configuration, effective tools, and absolute tool
-paths. `--workflow` (or a brief's `Workflow`) names a workflow in the declared
-Library catalog (source root `chirality-root`); a source-qualified identity must
-belong to it. `--method` accepts
-ordered JSON references or source-qualified identities; distinct ordered methods
-stay ordered, and a `Workflow` equal to a listed method resolves once. Results
-record original fields, mapping decisions, normalized methods, and fully
-qualified resolved identities separately.
+Exit 0 returns JSON with the role, method and brief resource in `context`,
+SHA-256 hashes, configuration inputs and effective restrictions. A selection
+error exits 2 with a diagnostic on stderr. For example, substitute
+`--resource resources/missing.md` and check the selected package for the
+correct path. If a required file is absent, restore it from that edition
+before relying on the method. The resolver writes no project files, runs no
+selected command and launches no agent.
 
-The legacy alias ledgers have been removed. `TaskSkill` and legacy agent names
-are no longer accepted: a brief carrying `TaskSkill` fails, and a retired or
-removed name such as `change` or `chirality-change` fails as a missing package
-rather than being redirected. New Git work uses an ordinary authorized brief and
-the applicable repository conventions; omit a workflow when the brief suffices.
-Read pinned historical packages at their recorded Git revision, not through
-current discovery.
+## Select an origin
+
+`--workflow` (or a brief's `Workflow`) names a workflow under that root.
+A qualified reference such as `chirality-root:bundled:workflow:dependency-extract`
+must agree with the root's `workflows/catalog.yaml`. Use repeatable
+`--method` for ordered JSON references or qualified identities. A `Workflow`
+equal to a listed method resolves once. Results distinguish inputs, mapping
+decisions, normalized methods and fully qualified selections.
+
+The [discovery rules](../../workflows/README.md#source-selection)
+apply to a caller combining project, user and bundled roots. It must expose all
+qualified matches and the selection in that order. A malformed higher-priority
+match blocks unqualified fallback. The resolver cannot compare roots.
+The [combining fixture](../validation/test_workflow_catalog.py) exercises that
+exchange separately. Check the actual host before relying on its behaviour.
+
+The bundled edition has no skills. To try a local skill, use a separate
+root with its own v1 catalog, core workflows, role registry, instructions
+and referenced tools. For a catalog declaring source `project` and
+`sourceRootId` of `lab`, put the package at
+`.agents/skills/local-method/SKILL.md` with matching `name`, a description
+in YAML frontmatter, and a sibling `notes.md` resource. From that root,
+with the Library tools and PyYAML available, run the following commands.
+Skill validation reads the packages. The build writes `workflows/index.json`
+in the local root. With `--check` it compares the index without writing.
+A stale or missing index fails the check with
+exit 1. Repair the sources and regenerate.
+
+```sh
+python3 tools/validation/validate_skill_metadata.py .agents/skills --json
+python3 tools/validation/build_workflow_index.py --root .
+python3 tools/validation/build_workflow_index.py --root . --check
+python3 tools/workflow_runtime/resolve_workflow.py --root . --role TASK \
+  --method lab:project:skill:local-method --resource notes.md
+```
+
+Check that `methods` identifies the project and `context` ends with its notes.
+Use `python3 tools/validation/validate_skill_metadata.py skills --legacy-task-contract --json` on
+an earlier TASK skill directory. The read-only check requires its profile,
+version and three companion files. It rejects mixed execution policies.
+With no directory argument the compatibility command checks workflows.
+
+A retired identity fails as unknown. The three lens packages under
+`preserved/workflows/` are outside discovery and direct selection. Read
+earlier packages at their recorded edition. `TaskSkill` is retired.
 
 A package's `compatible_roles` applies to the whole method. TASK receives a
 bounded child workflow or a brief. A package without an execution companion
-is compatible with HELP_HUMAN,
-HELPS_HUMANS, WORKING_ITEMS and TASK, matching the published index; an empty list
-denies every role. INTERLOCUTOR resolves without a method for its ordinary
+is compatible with HELP_HUMAN, HELPS_HUMANS, WORKING_ITEMS and TASK.
+An empty list denies every role. INTERLOCUTOR resolves without a method for its ordinary
 advisory brief and selects a method only when `compatible_roles` names it.
-Legacy resolver behavior for other registered roles and omitted role lists is
-preserved; the new explicit-selection requirement is specific to INTERLOCUTOR.
-The index authoring check continues to require a roles list in an execution
-companion. A string is not a valid roles list.
-Consumers that pin exactly four roles must adopt INTERLOCUTOR deliberately; the
-new role does not widen any existing method's eligibility. Resources are selected explicitly through
-repeatable `--resource` when exactly one method is selected; omitted resources
+Authoring requires a roles list in every execution companion. For legacy
+resolution only, an omitted list inherits the registered roles except
+INTERLOCUTOR, including previously registered custom roles. A null, string,
+duplicate entry or unknown role fails. Select resources explicitly through
+repeatable `--resource` when exactly one method is selected. Omitted resources
 are not read. Missing resources, escaping symlinks, unsupported qualified
 origins, unknown packages, and incompatible roles fail resolution.
 
@@ -58,8 +89,8 @@ origins, unknown packages, and incompatible roles fail resolution.
 `--policy` accepts an object with optional `host`, `brief`, and `bindings`
 objects. Host and brief tool objects may independently declare `capabilities`
 and `commands`. Execution companions provide the workflow restriction.
-Capability lists intersect. Omitted restrictions inherit; an empty list denies.
-Command policy is returned as `effective_tools.commands.all_of`: every layer
+Capability lists intersect. Omitted restrictions inherit and an empty list denies.
+Command policy appears in `effective_tools.commands.all_of`. Every layer
 must permit an operation, with alternatives inside each layer. This preserves
 scope intersections without pretending one glob can represent every overlap.
 
@@ -68,16 +99,21 @@ supply explicit placeholder values, such as `scope_path`. Missing bindings
 fail. `resolved_commands` provides absolute tool paths rooted at `--root`,
 independently from the working directory. `command_allowed` evaluates declared
 interpreter, tool and target claims against each layer. The host must determine
-and enforce actual command effects; this helper is not a process or filesystem
-sandbox. Capabilities and command expressions are different policy domains.
+and enforce actual command effects. Capabilities and command expressions are
+different policy domains.
+
+To try a denial, supply a JSON policy file containing
+`{"host":{"commands":[]}}` with `--policy` in the first example. Resolution
+still succeeds. The empty layer in `effective_tools.commands.all_of` denies
+every command, even when the role has the `bash` capability.
 
 ## Structured brief compatibility
 
 `--brief` requires PyYAML in the Python interpreter running the resolver,
-including for JSON-only briefs. Without it, normalization fails before resolution;
-the current CLI emits an import traceback. Select an existing interpreter with
-PyYAML. Without the resolver, read the selected role, method and required resources
-directly; that fallback supplies neither normalized-brief nor effective-policy evidence.
+including for JSON-only briefs. A missing dependency exits 2. Select an
+interpreter with PyYAML or read the selected role, method and required
+resources directly. Direct inspection leaves normalization and effective
+policy unverified.
 
 `--brief brief.json --repo-root /active/checkout` normalizes structured inline
 fields and an optional structured `INIT-TASK.md`. The latter may be a YAML
@@ -87,7 +123,7 @@ by the caller; the utility does not infer authorization from prose.
 `InitTaskPath`/`INIT_TASK_PATH` explicitly selects the file; otherwise the
 normalizer checks `ScopePath/INIT-TASK.md` and then the legacy
 `DeliverablePath/INIT-TASK.md`. File values fill omitted inline fields. Inline
-values take precedence, while disagreeing path fields or aliases fail.
+values take precedence. Disagreeing paths, aliases or explicit policy bindings fail.
 `DeliverablePath` supplies the context anchor only when `ScopePath` is absent.
 `TaskProfile: DELIVERABLE_TASK` remains a compatibility label with no additional
 method or permissions; unsupported profiles fail.

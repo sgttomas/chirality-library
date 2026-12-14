@@ -2,47 +2,26 @@
 """Validate explicitly discoverable workflow entrypoints and optional execution policy."""
 import argparse
 import json
-import re
 from pathlib import Path
 import yaml
-from build_workflow_index import KNOWN_ROLES, _frontmatter
+from build_workflow_index import KNOWN_ROLES, NAME_RE, _frontmatter, package_resources, parse_execution
 
 ROLES=set(KNOWN_ROLES)
-NAME_RE=re.compile(r'^(?=.{1,64}$)[a-z0-9]+(?:-[a-z0-9]+)*$')
 
 
 def validate_workflow_dir(folder, repo_root):
-    issues=[]
+    issues = []
     try:
-        data=_frontmatter(folder/'WORKFLOW.md')
-        if data.get('name')!=folder.name or not NAME_RE.fullmatch(folder.name):
-            issues.append('name must match the lowercase-hyphen folder name')
-        if not isinstance(data.get('description'),str) or not data['description'].strip():
-            issues.append('description must be a nonempty string')
-        companion=folder/'execution.json'
-        if companion.exists():
-            config=json.loads(companion.read_text())
-            if config.get('schema_version')!=1: issues.append('execution schema_version must be 1')
-            if 'stages' in config: issues.append('stage role overrides are unsupported; select a bounded workflow or brief')
-            stages={}
-            if not isinstance(stages,dict): raise ValueError('stages must be a mapping')
-            for item in [config,*stages.values()]:
-                compatible=item.get('compatible_roles')
-                if compatible is not None and (not isinstance(compatible,list) or any(not isinstance(role,str) or role not in ROLES for role in compatible)): issues.append('invalid compatible_roles')
-                tools=item.get('tools',{})
-                if not isinstance(tools,dict) or set(tools)-{'capabilities','commands'}: raise ValueError('invalid tools mapping')
-                for kind,values in tools.items():
-                    if not isinstance(values,list) or any(not isinstance(x,str) for x in values): raise ValueError('tool restrictions must be string lists')
-                    if kind=='commands':
-                        for command in values:
-                            parts=command.rsplit(':',1)
-                            if len(parts)!=2 or len(parts[0].split())!=2 or not parts[1]: raise ValueError('invalid command/scope expression')
-                            tool=parts[0].split()[1]
-                            path=(repo_root/tool).resolve()
-                            if not tool.startswith('tools/') or not path.is_relative_to((repo_root/'tools').resolve()) or not path.is_file(): issues.append(f'unresolved command: {tool}')
-    except (OSError, ValueError, TypeError, AttributeError, yaml.YAMLError) as exc:
+        if not folder.resolve().is_relative_to(folder.parent.resolve()) or not folder.resolve().is_relative_to(repo_root.resolve()):
+            raise ValueError("escaping workflow package")
+        package_resources(folder)
+        data = _frontmatter(folder / "WORKFLOW.md")
+        if data["name"] != folder.name or not NAME_RE.fullmatch(folder.name):
+            issues.append("name must match the lowercase-hyphen folder name")
+        parse_execution(folder, repo_root, required=False)
+    except (OSError, ValueError, TypeError, yaml.YAMLError) as exc:
         issues.append(str(exc))
-    return {'workflow':folder.name,'valid':not issues,'issues':issues}
+    return {"workflow": folder.name, "valid": not issues, "issues": issues}
 
 
 def main():

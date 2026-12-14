@@ -53,7 +53,10 @@ is not a new library edition.
 | Learn the reasoning | [Thesis](docs/thesis/README.md) and [courses](docs/human-team-courses/README.md) | Read the foundations or follow the learning material for people. |
 | Choose an agent's contribution | [Roles](agents/) | Read the relevant role: HELP_HUMAN, HELPS_HUMANS, WORKING_ITEMS or TASK. A session may also opt in to [INTERLOCUTOR](agents/AGENT_INTERLOCUTOR.md), a second opinion for the agent working with you. |
 | Use a repeatable method | [Workflow guide](workflows/README.md) | Select a workflow and retain its complete package and required resources. |
-| Run a library tool | [Workflow resolver](tools/workflow_runtime/README.md), [deliverable queries](tools/deliverables/README.md), or [other tools](tools/) | Follow the selected tool's guide for commands, dependencies, outputs and limits. |
+| Build a data application | [Design and specification](workflows/data-app-spec/WORKFLOW.md) and [build](workflows/data-app-build/WORKFLOW.md) | Start with a question about your data. Check what a result means and where its coverage ends before relying on it. |
+| Study the semantic lenses | [Preserved sources](preserved/workflows/README.md) | Examine the matrices, questions and examples. The historical sequence needs inputs current setup does not create. |
+| Recover an earlier workflow or skill | [Changes in 4.0](workflows/README.md#moving-from-3110-to-400) | Follow the earlier name to its edition. Check callers and resources before changing your selection. |
+| Run a library tool | [Workflow resolver](tools/workflow_runtime/README.md), [deliverable queries](tools/deliverables/README.md), or [tool registry](tools/REGISTRY.md) | Follow the selected tool's guide for commands, dependencies, outputs and limits. |
 
 Read on GitHub, download the source archive from the release, or clone the
 repository. Reading alone needs no Git installation. Tools have their own
@@ -181,8 +184,10 @@ For agent-assisted work in this repository, start from [AGENTS.md](AGENTS.md).
 To work on an application, use that application's repository and its instructions.
 
 The Python tools run in place from a checkout. `pyproject.toml` declares their
-dependencies: `python3 -m pip install ".[ci]"` installs what CI uses, and
-`".[all]"` adds the optional PDF and data-application dependencies.
+dependencies. From the repository root in a Python 3.12 or newer virtual
+environment, use `python3 -m pip install ".[all]"` for tests and the
+data application checks. For reading editions, also install the
+[renderer dependencies](docs/alignment-manual/requirements.txt).
 
 This repository contains ongoing development and historical evidence as well as
 the current library.

@@ -1,16 +1,18 @@
+---
+name: scope-change-current-project
+description: Bind the three amendment decisions, permitted edits and downstream work.
+metadata:
+  kind: instruction
+  surface: reference
+---
 # Current PROJECT/SOFTWARE scope amendment
 
-Use this profile where the project has adopted `ScopeOfWork.md` and
-consumer-local `deliverable.yaml`. It replaces the retained contract/method's
-phase/control-file obligations for this use. DOMAIN and explicitly adopted
-legacy lifecycle projects keep those resources. Existing old files alone do
-not select a legacy route. If governing project instructions conflict, identify
-the conflicting requirement before acting; do not silently combine profiles.
-
-WORKING_ITEMS owns the amendment through independent examination and its return.
-The human owns changed commitments and the three grouped decisions below.
-TASK can supply bounded contributions; delegation does not transfer integration
-ownership. This profile changes no project scope merely by being selected.
+Use this method where the project has adopted `ScopeOfWork.md` and
+consumer-local `deliverable.yaml`. Start from a human request or an
+evidence-backed proposal. WORKING_ITEMS retains integration ownership
+through independent examination and return. The human owns the three
+decisions below. Resolve any conflict with the project's authority before
+the affected action. Continue independent work.
 
 ## Basis and permitted changes
 
@@ -48,13 +50,16 @@ deliverables, criteria, inputs/consumers and derived publications. Distinguish
 actual effects from assumptions and unknowns. Name which sources are governing
 working carriers, accepted historical evidence or derivatives.
 
-Check ADD IDs and parents, and account for every affected child and scope mapping
-in REMOVE, MERGE, SPLIT or RECLASSIFY actions. Preserve the originating
+Break the proposal into actions. Check ADD identities and parents. Use MODIFY
+for changed attributes or mappings and RECLASSIFY for changed parentage,
+identifying whether scope changes. For REMOVE, MERGE, SPLIT or RECLASSIFY,
+account for every affected child, successor and scope mapping. Preserve the originating
 partition, coverage and identity invariants. If a proposal changes the meaning
 of those invariants, surface it as a contract-level change. Determine actual
-consumer consequences rather than treating every reference as a whole-deliverable
-finish-to-start constraint. The human accepts or returns the change and impact;
-no governing source is changed by this first proposal.
+consumer consequences by following each use, including affected interfaces,
+checks and derivatives outside the proposed edits. Inspect the conditions on
+each use and preserve technical holds. The human accepts or returns the change
+and impact before any governing source changes.
 
 ## Group 2 — exact amendment and propagation
 
@@ -70,13 +75,14 @@ old meaning/value and accepted replacement in the amendment. An extension that
 does not contradict the prior fact remains distinguishable. There is no need for
 a parallel supersession register unless a selected consumer requires it.
 
-ScopeOfWork edits may be included directly in the accepted boundary. Otherwise,
-hand their exact revision scope to `scope-of-work MODE=REVISE` after group 3.
-New localities are prepared by `project-setup` after group 3; do not create blank
-contracts or new lifecycle/control files to represent the candidate. Retire an
-entity in the governing decomposition with its amendment reference and retained
-source; do not delete its files or fabricate a lifecycle transition. Retained
-consumer conditions need their own disposition, not automatic removal.
+For existing contracts, distinguish exact edits in the candidate from
+deferred revisions. For each deferred MODIFY or scope-changing RECLASSIFY,
+specify the exact contract parts to revise. Bind the prior valid contract
+and hash when assigning `scope-of-work MODE=REVISE` after group 3 acceptance.
+Defer new localities to `project-setup` after acceptance. Retire an entity
+in the governing decomposition with its amendment reference and retained
+source. Preserve its files and decide each remaining consumer condition
+on its own evidence.
 
 The human accepts or returns the exact amendment and propagation plan. Record
 the exact reviewed basis and allowed edits. Internal checks and repairs within
@@ -99,20 +105,20 @@ assessment; do not label them expected simply to obtain a pass.
 
 Use actual current capabilities for the claims they support:
 
-- Compare the affected decomposition/PRD sections and mappings directly against
-  the accepted amendment and predecessor. No current decomposition validator is
-  assumed merely because a legacy audit exists.
+- Compare the affected decomposition and PRD sections and mappings directly
+  against the accepted amendment and predecessor. Bind sections by meaning
+  and heading in the originating decomposition. Report ambiguous bindings.
+  Where applicable use the [register and structure checks](../../../tools/validation/README.md)
+  and identify any parts they did not examine.
 - For existing authored localities, run
   `zsh tools/validation/check_min_viable_fileset.sh --current <DEL-path> <DEL-ID>`
   and `python3 tools/scope_of_work/validate_scope_of_work.py <ScopeOfWork-path> --json`
   where relevant. The first needs zsh/Python/PyYAML; the second checks contract
   format, not substantive adequacy.
-- Use `python3 -m tools.deliverables --project <project> check` and scoped queries
-  for native declarations when Git/HEAD and Python/PyYAML are available. These
-  observe structure/references, not satisfaction. If unavailable, read the
-  affected declarations directly and state the unavailable check.
-- Do not use legacy `_STATUS`/`_CONTEXT` structure audits as current-locality
-  validators, even via an inventory option. Do not create their expected files.
+- Use the [declaration checks and bounded queries](../../dependency-extract/resources/tools.md)
+  within their read boundary. Inspect actual affected inputs and uses
+  separately. If a tool is unavailable, read the permitted sources directly
+  and state the coverage limit and the unperformed check.
 
 Present the audited candidate, checks, remaining obligations and exact
 acceptance-conditional edits: pointer changes, accepted-basis references and
@@ -138,15 +144,13 @@ the decomposition and the maintained file do not diverge.
 
 ## Propagate and return
 
-The accepted amendment is the hand-back to `project-setup`'s
-[current-project route](../../project-setup/resources/current-project.md).
-Use accepted IDs and changed scope only. Missing ScopeOfWork contracts use
-`INIT`; existing valid contracts whose authorized changes were deferred use
-`REVISE` under the current-project profile. `dependency-extract` authors/refreshes
-actual affected consumer needs after their scope exists.
+Route the accepted actions and write limits to
+[incremental setup](../../project-setup/resources/current-project.md#accepted-scope-amendments).
+Each receiving owner checks the actual work against that decision. Carry
+unexamined actions as open, including changes to consumers and derivatives.
 
-Check the accepted actions and deferred propagation against actual results,
-using the current-project route of `audit-scope-closure`. Return amendment acceptance,
+Have a TASK that neither authored nor applied the amendment
+[examine closure](../../audit-scope-closure/WORKFLOW.md). Return amendment acceptance,
 implementation/propagation completion and open conditions separately. Neither a
 passing structure check nor amendment acceptance establishes product acceptance,
 release or consumer adoption. The project retains its actual owners and holds.

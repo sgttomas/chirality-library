@@ -5,28 +5,10 @@ import sys
 
 import pytest
 
-from tools.deliverables.cli import parse
-
-HERE=Path(__file__).resolve().parent
-
-
-def test_created_manifest_and_no_overwrite(tmp_path):
-    args=['zsh',str(HERE/'scaffold_deliverable.sh'),str(tmp_path),'DEL-01-01','Test','--memory']
-    first=subprocess.run(args,text=True,capture_output=True,check=True)
-    created=[line.split(': ',1)[1] for line in first.stdout.splitlines() if line.startswith('CREATED_PATH:')]
-    assert len(created)==7
-    created=[p for p in created if Path(p).is_file()]
-    assert len(created)==6
-    assert (tmp_path/"DEL-01-01_Test"/"MEMORY.md").is_file()
-    assert not (tmp_path/"DEL-01-01_Test"/"_MEMORY.md").exists()
-    assert parse((tmp_path/'DEL-01-01_Test/deliverable.yaml').read_text(), 'scaffold') == {'id': 'DEL-01-01', 'needs': []}
-    assert not (tmp_path/'DEL-01-01_Test/_DEPENDENCIES.md').exists()
-    assert not (tmp_path/'DEL-01-01_Test/Dependencies.csv').exists()
-    assert all(Path(p).is_file() for p in created)
-    for p in created:Path(p).write_text('human content')
-    second=subprocess.run(args,text=True,capture_output=True,check=True)
-    assert 'CREATED_PATH:' not in second.stdout
-    assert all(Path(p).read_text()=='human content' for p in created)
+HERE = Path(__file__).resolve().parent
+HISTORICAL = HERE.parent / "validation/check_min_viable_fileset.sh"
+FOUR_DOCUMENTS = HERE.parent / "validation/check_four_documents.sh"
+KIT = ("Datasheet.md", "Specification.md", "Procedure.md", "Guidance.md")
 
 
 def _historical_folder(root, identity="DEL-01-01"):
@@ -47,14 +29,14 @@ def _contents(folder):
     }
 
 
-def _check(folder, accepted_id=None):
-    args = ['zsh', str(HERE.parent/'validation/check_min_viable_fileset.sh'), str(folder)]
+def _check(folder, accepted_id=None, *, tool=HISTORICAL):
+    args = ['zsh', str(tool), str(folder)]
     if accepted_id:
         args.append(accepted_id)
-    before = _contents(folder)
+    before = _contents(folder.parent)
     result = subprocess.run(args, text=True, capture_output=True,
                             env=dict(os.environ, PYTHON=sys.executable))
-    assert _contents(folder) == before
+    assert _contents(folder.parent) == before
     return result
 
 
@@ -66,8 +48,9 @@ def test_historical_reader_requires_each_input(tmp_path, missing):
     assert result.returncode == 1 and missing in result.stdout
 
 
-def test_historical_domain_without_a_declaration(tmp_path):
-    folder = _historical_folder(tmp_path, "KTY-01-01")
+@pytest.mark.parametrize("identity", ["KTY-01", "KTY-01-01"])
+def test_historical_domain_without_a_declaration(tmp_path, identity):
+    folder = _historical_folder(tmp_path, identity)
     assert _check(folder).returncode == 0
     (folder / "_SEMANTIC.md").unlink()
     assert _check(folder).returncode == 1
@@ -78,25 +61,6 @@ def test_historical_reader_leaves_earlier_dependency_files_in_place(tmp_path):
     (folder / "_DEPENDENCIES.md").write_text("Earlier reading")
     (folder / "Dependencies.csv").write_text("Earlier table")
     assert _check(folder, "DEL-123-02").returncode == 0
-
-
-def test_existing_dependency_artifacts_and_empty_metadata_are_preserved(tmp_path):
-    folder = tmp_path/'DEL-123-02_Kept'
-    folder.mkdir()
-    for name, content in {'_CONTEXT.md': '', '_DEPENDENCIES.md': 'original', 'Dependencies.csv': 'original csv'}.items():
-        (folder/name).write_text(content)
-    before = {path.name: path.read_bytes() for path in folder.iterdir()}
-    result = subprocess.run(['zsh', str(HERE/'scaffold_deliverable.sh'), str(tmp_path), 'DEL-123-02', 'Kept'], text=True, capture_output=True)
-    assert result.returncode == 0, result.stderr
-    assert all((folder/name).read_bytes() == content for name, content in before.items())
-    assert _check(folder, 'DEL-123-02').returncode == 0
-
-
-@pytest.mark.parametrize("identity", ["DEL-01-01", "DEL-123-02", "DEL-12-03_Accepted-suffix"])
-def test_legacy_creator_binds_the_numeric_identity(tmp_path, identity):
-    subprocess.run(["zsh", HERE / "scaffold_deliverable.sh", tmp_path, identity, "Test"],
-                   check=True, capture_output=True)
-    assert _check(tmp_path / f"{identity}_Test", identity).returncode == 0
 
 
 @pytest.mark.parametrize('identity', ['DEL-01-01', 'DEL-123-02', 'DEL-12-03_Accepted-suffix'])
@@ -146,71 +110,48 @@ def test_min_fileset_rejects_external_identity_symlinks(tmp_path, name, contents
     assert external.read_text() == contents
 
 
-def test_kty_scaffold_keeps_metadata_without_fabricating_dependency_schema(tmp_path):
-    result = subprocess.run(['zsh', str(HERE/'scaffold_deliverable.sh'), str(tmp_path), 'KTY-01-01', 'Test'], text=True, capture_output=True)
-    assert result.returncode == 0, result.stderr
-    folder = tmp_path/'KTY-01-01_Test'
-    assert {path.name for path in folder.iterdir()} == {'_CONTEXT.md', '_STATUS.md', '_REFERENCES.md', '_SEMANTIC.md'}
-    assert _check(folder).returncode == 0
+@pytest.mark.parametrize("field", ["package_id: PKG-02", "package_id: PKG-01 # comment",
+                                   "deliverable_id: DEL-01-01", "schema: unknown"])
+def test_historical_scope_checks_supplied_identity_fields(tmp_path, field):
+    folder = _historical_folder(tmp_path)
+    (folder / "ScopeOfWork.md").write_text(f"---\ndeliverable_id: DEL-01-01\n{field}\n---\n")
+    assert _check(folder, "DEL-01-01").returncode == 1
 
 
-def test_package_rerun_and_path_boundary(tmp_path):
-    args=['zsh',str(HERE/'scaffold_package.sh'),str(tmp_path),'PKG-01','Test']
-    assert subprocess.run(args,text=True,capture_output=True).returncode==0
-    assert 'CREATED_PATH:' not in subprocess.run(args,text=True,capture_output=True).stdout
-    bad=['zsh',str(HERE/'scaffold_deliverable.sh'),str(tmp_path),'../../outside','Test']
-    assert subprocess.run(bad,capture_output=True).returncode==2
+@pytest.mark.parametrize("identity", ["DEL-01-01", "KTY-01-01"])
+def test_historical_fileset_rejects_linked_controls_and_folder(tmp_path, identity):
+    folder = _historical_folder(tmp_path, identity)
+    alias = folder.with_name(identity + "_Alias")
+    alias.symlink_to(folder)
+    assert _check(alias).returncode == 1
+    (folder / "_STATUS.md").unlink()
+    (folder / "_STATUS.md").symlink_to(folder / "_CONTEXT.md")
+    assert _check(folder).returncode == 1
 
 
-def test_native_scaffold_rejects_directory_symlink_escaping_working_root(tmp_path):
-    working = tmp_path/'working'
-    outside = tmp_path/'outside'
-    working.mkdir()
-    outside.mkdir()
-    retained = outside/'retained.md'
-    retained.write_bytes(b'unchanged outside source\n')
-    (working/'DEL-01-01_Test').symlink_to(outside, target_is_directory=True)
-    result = subprocess.run(
-        ['zsh', str(HERE/'scaffold_deliverable.sh'), str(working), 'DEL-01-01', 'Test'],
-        text=True, capture_output=True,
-    )
-    assert result.returncode == 2
-    assert 'outside the supplied working root' in result.stderr
-    assert 'CREATED_PATH:' not in result.stdout
-    assert {path.name: path.read_bytes() for path in outside.iterdir()} == {
-        'retained.md': b'unchanged outside source\n',
-    }
-
-
-@pytest.mark.parametrize('relative_target', ['.', 'retained'])
-def test_native_scaffold_keeps_in_root_directory_symlink_behavior(tmp_path, relative_target):
-    working = tmp_path/'working'
-    working.mkdir()
-    target = working/relative_target
-    target.mkdir(exist_ok=True)
-    retained = target/'retained.md'
-    retained.write_bytes(b'unchanged in-root source\n')
-    (working/'DEL-01-01_Test').symlink_to(target, target_is_directory=True)
-    result = subprocess.run(
-        ['zsh', str(HERE/'scaffold_deliverable.sh'), str(working), 'DEL-01-01', 'Test'],
-        text=True, capture_output=True,
-    )
-    assert result.returncode == 0, result.stderr
-    assert retained.read_bytes() == b'unchanged in-root source\n'
-    assert parse((target/'deliverable.yaml').read_text(), 'scaffold') == {'id': 'DEL-01-01', 'needs': []}
-
-
-def test_legacy_memory_requires_explicit_consolidation(tmp_path):
-    target=tmp_path/'DEL-01-01_Test'
-    target.mkdir()
-    legacy=target/'_MEMORY.md'
-    legacy.write_text('retained human context')
-    result=subprocess.run(['zsh',str(HERE/'scaffold_deliverable.sh'),str(tmp_path),'DEL-01-01','Test','--memory'],text=True,capture_output=True)
-    assert result.returncode==2
-    assert 'Legacy _MEMORY.md exists' in result.stderr and 'consolidate' in result.stderr
-    assert legacy.read_text()=='retained human context'
-    assert not (target/'MEMORY.md').exists()
-    assert set(target.iterdir())=={legacy}
+def test_historical_four_documents_require_a_complete_unmixed_kit(tmp_path):
+    folder = _historical_folder(tmp_path)
+    for name in KIT:
+        (folder / name).write_text(f"# {name}\n\nRetained source.\n")
+    assert _check(folder, tool=FOUR_DOCUMENTS).returncode == 0
+    for name in KIT:
+        document = folder / name
+        original = folder / "original"
+        document.rename(original)
+        missing = _check(folder, tool=FOUR_DOCUMENTS)
+        assert missing.returncode == 1 and name in missing.stdout
+        document.symlink_to(original)
+        linked = _check(folder, tool=FOUR_DOCUMENTS)
+        assert linked.returncode == 1 and name in linked.stdout
+        document.unlink()
+        original.rename(document)
+    scope = folder / "ScopeOfWork.md"
+    scope.symlink_to(folder / "absent")
+    assert _check(folder, tool=FOUR_DOCUMENTS).returncode == 1
+    scope.unlink()
+    scope.write_text("---\ndeliverable_id: DEL-01-01\n---\n")
+    mixed = _check(folder, tool=FOUR_DOCUMENTS)
+    assert mixed.returncode == 1 and "mixed" in mixed.stdout
 
 
 def _snapshot(tmp_path, root):
@@ -246,3 +187,79 @@ def test_snapshot_folder_fails_rather_than_reuse(tmp_path):
     assert result.returncode==1
     assert result.stdout==''
     assert 'refusing to reuse' in result.stderr
+
+
+def test_snapshot_pointer_selects_the_printed_folder(tmp_path):
+    root = tmp_path / "_Reviews"
+    for decision in ("earlier", "later"):
+        snapshot = Path(_snapshot(tmp_path, root).stdout.strip())
+        (snapshot / "Decision_Log.md").write_text(decision)
+        before = _contents(snapshot)
+        subprocess.run(["zsh", HERE / "update_latest_pointer.sh", root, snapshot.name],
+                       check=True, capture_output=True)
+        latest = (root / "_LATEST.md").read_text().splitlines()[0]
+        assert latest == f"Latest: {snapshot.name}"
+        assert _contents(root / latest.removeprefix("Latest: ")) == before
+    assert sorted(p.read_text() for p in root.glob("*/Decision_Log.md")) == ["earlier", "later"]
+
+
+@pytest.mark.parametrize("occupied", [False, True])
+@pytest.mark.parametrize("tool,identity,options", [
+    ("package", "PKG-01", []),
+    ("package", "CAT-001", []),
+    ("deliverable", "DEL-01-01", []),
+    ("deliverable", "DEL-123-02_Description", ["--memory"]),
+    ("deliverable", "KTY-01", []),
+    ("deliverable", "KTY-01-01", ["--memory"]),
+])
+def test_legacy_creation_refused_without_writes(tmp_path, occupied, tool, identity, options):
+    parent = tmp_path / ("execution" if tool == "package" else "1_Working")
+    parent.mkdir()
+    if occupied:
+        target = parent / f"{identity}_Test"
+        target.mkdir()
+        (target / "empty").touch()
+        (target / "_CONTEXT.md").write_text("retained")
+        (target / "_MEMORY.md").write_text("earlier memory")
+        (target / "empty-directory").mkdir()
+        (target / "link").symlink_to(tmp_path)
+    _refuse_creation(tmp_path, tool, parent, identity, "Test", *options)
+
+
+@pytest.mark.parametrize("destination", ["inside", "outside", "dangling"])
+def test_legacy_creation_refused_through_links(tmp_path, destination):
+    parent = tmp_path / "1_Working"
+    parent.mkdir()
+    target = (parent if destination == "inside" else tmp_path) / "existing"
+    if destination != "dangling":
+        target.mkdir()
+        (target / "retained.md").write_bytes(b"preserved")
+    (parent / "DEL-01-01_Test").symlink_to(target)
+    _refuse_creation(tmp_path, "deliverable", parent, "DEL-01-01", "Test", "--memory")
+
+
+@pytest.mark.parametrize("tool,identity,options", [
+    ("package", "CAT-01", []),
+    ("deliverable", "KTY-01-01", []),
+    ("deliverable", "DEL-01-01", ["--memory"]),
+])
+@pytest.mark.parametrize("occupied", [False, True])
+def test_current_flag_cannot_enable_legacy_operations(tmp_path, tool, identity, options, occupied):
+    if occupied:
+        (tmp_path / "kept").write_bytes(b"unchanged")
+    _refuse_creation(tmp_path, tool, "--current", tmp_path, identity, "Test", *options)
+
+
+def _refuse_creation(root, tool, *args):
+    before = _contents(root)
+    script = HERE / f"scaffold_{tool}.sh"
+    # Trace the actual zsh entry point so even a failed mkdir or an attempted
+    # handoff to a writer is visible. No interpreter is needed for refusal.
+    result = subprocess.run(["zsh", "-fx", script, *args], capture_output=True, text=True,
+                            env=dict(os.environ, PYTHON=str(root / "missing-python")))
+    assert _contents(root) == before
+    assert result.returncode == 2 and not result.stdout, result
+    lines = result.stderr.splitlines()
+    assert any("creation is unsupported" in line for line in lines if not line.startswith("+")), result
+    trace = [line.split("> ", 1)[1] for line in lines if line.startswith(f"+{script}:")]
+    assert trace and all(line.startswith(("[[ ", "print ", "exit ")) for line in trace), trace

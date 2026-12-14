@@ -1,34 +1,30 @@
 ---
 name: reconciliation
-description: Reconcile claims, artifacts, implementation, evidence, lifecycle, and unfulfilled obligations (legacy Remaining only where pinned) with accepted project truth.
+description: Trace a whole undertaking from commitments to evidence and from actual capabilities to accountable work, then check authorized repairs.
 metadata:
   category: Review and validation
-  applicability: Reconcile claims, evidence, lifecycle, and unfulfilled obligations (legacy Remaining only where pinned) across a deliverable corpus.
+  applicability: Use when the comparison must include promises missing from scopes and capabilities outside the latest change.
   kind: instruction
   surface: workflow
 ---
+# Reconcile a whole undertaking
 
-# reconciliation
+Which promises can someone rely on? Who answers for what people can
+actually use? A team can pass every declared check and still offer a
+capability nobody agreed to maintain.
 
-Reconcile claims, artifacts, implementation, evidence, lifecycle, and unfulfilled obligations (legacy Remaining only where pinned) with accepted project truth.
+Use this method when the project selects a whole undertaking for comparison.
+Use `bounded-reconciliation` within each change to reconcile that change
+and its affected uses.
 
-WORKING_ITEMS coordinates this undertaking and assigns bounded contributions to TASK.
+1. WORKING_ITEMS coordinates the comparison. Establish [what governs
+   it](resources/contract.md) with the project. TASK can take a bounded
+   assignment by brief. Each contributor owns its repairs.
+2. Follow the [method](resources/method.md) to examine the selection in both
+   directions without changing it. Check proposed ownership with those
+   concerned. Obtain independent examination of the findings.
+3. Route decisions and corrections to their holders. Backcheck the actual
+   result independently, including decisions to leave work unchanged.
+   Return what each user can rely on and what remains open.
 
-## When to select
-
-Select this workflow for a formal, human-activated corpus concordance program:
-frozen basis, claim ledgers, decision packets, authorized repair tranches, and
-a backcheck. For one undertaking's bounded documentation closeout before its
-final PR, select `bounded-reconciliation`. For one deliverable's lifecycle
-transition, select `review`.
-
-## Method
-
-1. Freeze the accepted source basis and inventory the corpus and representation of each scope unit.
-2. Plan bounded review waves and independently calibrate claims against their actual support.
-3. Validate returns and synthesize cross-package discrepancies, routing decisions to the human and repairs to their authorized owners.
-4. Backcheck repairs against frozen evidence and record closure, deferred derivatives, and remaining blockers.
-
-## Resources
-
-Load [inputs, modes, and output contracts](resources/contract.md) when framing the assignment. Use [the detailed method](resources/method.md) for the current stage. Load [the representation-migration profile](resources/representation-migration.md) only for a deliverable-format or representation migration. Resolve tool commands against the declared tool root.
+For practice or to test an adaptation, use the [event kit trials](resources/trials.md).

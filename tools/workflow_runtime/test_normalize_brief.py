@@ -35,3 +35,16 @@ def test_apply_edits_rejects_numeric_boolean(tmp_path):
     for value in (0,1,'true'):
         with pytest.raises(ValueError,match='boolean'):
             normalize({'ScopePath':str(tmp_path),'ApplyEdits':value},tmp_path,tmp_path)
+
+
+def test_file_brief_keeps_delimiter_substrings_and_rejects_duplicate_selections(tmp_path):
+    path = tmp_path / "INIT-TASK.md"
+    path.write_text("---\nTasks: [before---after]\nWorkflow: chosen\n---\nFree prose\n")
+    inline = {"ScopePath": str(tmp_path)}
+    result = load_brief(inline, tmp_path, tmp_path)
+    assert result["Tasks"] == ["before---after"] and result["Workflow"] == "chosen"
+    for raw in ("Workflow: first\nWorkflow: second\n",
+                "methods: [{kind: workflow, name: first, name: second}]\n"):
+        path.write_text(raw)
+        with pytest.raises(ValueError, match="duplicate key"):
+            load_brief(inline, tmp_path, tmp_path)

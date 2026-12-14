@@ -11,6 +11,8 @@ from pathlib import Path
 from typing import Iterable
 
 SCHEMA = "chirality-deliverable-sow/v1"
+PACKAGE_ID = re.compile(r"PKG-[0-9]{2,3}")
+DELIVERABLE_ID = re.compile(r"DEL-([0-9]{2,3})-[0-9]{2,3}")
 LEGACY_FILES = ("Datasheet.md", "Specification.md", "Procedure.md", "Guidance.md")
 REQUIRED_HEADINGS = (
     "Purpose and Objective Traceability",
@@ -252,10 +254,13 @@ def validate_document(doc: SowDocument, catalog: Catalog | None = None) -> list[
         issues.append(f"schema must equal {SCHEMA}")
     deliverable_id = str(doc.frontmatter.get("deliverable_id", ""))
     package_id = str(doc.frontmatter.get("package_id", ""))
-    if not re.fullmatch(r"DEL-\d{2,3}-\d{2,3}", deliverable_id):
+    deliverable = DELIVERABLE_ID.fullmatch(deliverable_id)
+    if not deliverable:
         issues.append("deliverable_id must match DEL-<2-or-3 digits>-<2-or-3 digits>")
-    if not re.fullmatch(r"PKG-\d{2,3}", package_id):
+    if not PACKAGE_ID.fullmatch(package_id):
         issues.append("package_id must match PKG-<2-or-3 digits>")
+    elif deliverable and package_id != "PKG-" + deliverable.group(1):
+        issues.append("package_id disagrees with deliverable_id")
 
     headings = [name for name, _ in heading_positions(doc.body)]
     found = [heading for heading in headings if heading in REQUIRED_HEADINGS]
@@ -353,8 +358,17 @@ def resolve_production_format(
     """
 
     deliverable = Path(deliverable)
-    legacy = tuple(name for name in LEGACY_FILES if (deliverable / name).is_file())
     sow_path = deliverable / "ScopeOfWork.md"
+    members = [deliverable / name for name in LEGACY_FILES]
+    legacy = tuple(p.name for p in members if not p.is_symlink() and p.is_file())
+    for member in members:
+        if member.is_symlink() or (member.exists() and not member.is_file()):
+            issue = f"{member.name} must be a regular file, not a link"
+            return FormatResolution("INVALID", (issue,), legacy, sow_path.is_file())
+    # A substituted identity source cannot supply the scope or count as an
+    # absent scope beside an older kit, even when the link is dangling.
+    if sow_path.is_symlink() or (sow_path.exists() and not sow_path.is_file()):
+        return FormatResolution("INVALID", ("ScopeOfWork.md must be a regular file, not a link",), legacy, False)
     has_sow = sow_path.is_file()
     complete_legacy = len(legacy) == len(LEGACY_FILES)
     partial_legacy = bool(legacy) and not complete_legacy

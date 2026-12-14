@@ -7,9 +7,10 @@ metadata:
 ---
 # Declare local needs
 
-Use this method during setup or when an undertaking changes the inputs a
-Deliverable needs. The consumer's responsible contributor states what an input
-must support. This includes useful needs formulated from accepted scope and
+Use this method after the consumer's scope exists, during setup or when
+an undertaking changes the inputs a Deliverable needs. The consumer's
+responsible contributor states what an input must support. Include needs
+formulated from accepted scope and
 design, not just phrases that a text scan can extract. A declaration does not
 create a producer commitment, supplier appointment, approval or technical waiver.
 
@@ -34,16 +35,25 @@ passages needed for this work. Use an identified accepted decomposition or refer
 needed to confirm identity or resolve a source; do not choose authority by file
 mtime. Read another locality or external source only within the authorized read
 scope. Do not perform a project-wide census to refresh one consumer.
+If the consumer's scope is missing, return that gap before authoring needs.
+An initial `needs: []` says only that none have been declared. Check the
+actual intended uses and their sources before concluding none are required.
 
-If the local file is missing, create it only when the assignment authorizes that
-write and the stable identity is established. Otherwise return that gap. If the
+If a current locality lacks its declaration, use the authorized
+[preparation step](../project-setup/resources/current-project.md#structural-preparation)
+to establish its numeric ID and accepted name before authoring needs.
+If that step is outside the assignment, return the missing input. For
+other adopted layouts, create a declaration only with an established
+identity and authority to do so. If the
 identity, source meaning or write target is ambiguous, leave the affected part
 unchanged and continue independent work. Missing source material
 limits the claim of coverage; it does not authorize invented content.
 
 The sole persistent write target is the selected `deliverable.yaml`. Within it,
-change only `needs`, apart from supplying an established `id` when creating the
-file. Preserve other fields and useful comments. Do not edit producer files,
+change only `needs`. In a layout permitting creation here, supply the
+established `id` on creation. Leave a missing or disputed existing name
+for a separately authorized correction against the accepted source.
+Preserve other fields and useful comments. Do not edit producer files,
 ScopeOfWork, source originals or decomposition records. Do not
 create a second dependency register, hand-maintained reverse links, graph, status table
 or routine run history. This is an authoring method, not project migration.
@@ -90,7 +100,12 @@ producer/receiver and routing in the condition. Do not turn allocated supplier
 work into native work. Report a discovered need at another native consumer to
 that consumer's coordinator rather than writing outside the local boundary.
 
-For example, these are two uses of one source, not duplicate endpoints:
+When two contributors need results from each other, retain both directions
+at their respective consumers. Distinguish the stages and conditions that
+make each input usable. [Plan from that evidence](../construct-local-work-graph/WORKFLOW.md)
+without imposing an order solely because the declarations form a cycle.
+
+For example, these two uses of one source require different evidence.
 
 ```yaml
 id: DEL-01-02

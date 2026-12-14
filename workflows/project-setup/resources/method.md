@@ -1,11 +1,13 @@
-# project-setup — method (moved)
+---
+name: project-setup-method
+description: Locate the earlier setup method at its historical edition.
+metadata:
+  kind: historical-source
+  surface: reference
+---
+# Earlier setup method
 
-This resource moved. The retained DOMAIN and legacy phase/control-file method is
-now `resources/method.md` in the `project-setup-retained` package. Select
-`Workflow: project-setup-retained` to use it.
-
-This file is not a method. It remains so that an existing reference to this
-path resolves and says where the method went. A later maintenance decision
-removes it once named consumers are on an edition that has the new package.
-
-Current PROJECT/SOFTWARE setup is [current-project.md](current-project.md).
+Earlier records cite this path for the phase and DOMAIN
+[method in Library 3.11.0](https://github.com/sgttomas/chirality-library/blob/library-v3.11.0/workflows/project-setup-retained/resources/method.md).
+That edition preserves the historical instructions. Its creation procedures
+do not apply to [current setup](current-project.md).

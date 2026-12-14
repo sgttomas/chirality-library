@@ -1,37 +1,12 @@
 {
   "schema": "chirality-software-workflow/v1",
   "project_root": "..",
-  "description": "Path-selected tool regressions and repository contracts. Unknown inputs and unavailable diffs select full coverage.",
+  "description": "Path-selected pytest suites under tools/ and repository checks. Unknown inputs and unavailable diffs select all tool suites.",
   "always_checks": [],
   "checks": {
-    "coordination": {
-      "pytest_paths": [
-        "tools/coordination"
-      ]
-    },
-    "decomp": {
-      "pytest_paths": [
-        "tools/decomp"
-      ]
-    },
-    "pdf2md": {
-      "pytest_paths": [
-        "tools/pdf2md"
-      ]
-    },
     "release": {
       "pytest_paths": [
         "tools/release"
-      ]
-    },
-    "reporting": {
-      "pytest_paths": [
-        "tools/reporting"
-      ]
-    },
-    "retrieval": {
-      "pytest_paths": [
-        "tools/retrieval"
       ]
     },
     "scope_of_work": {
@@ -44,16 +19,6 @@
         "tools/software_workflow"
       ]
     },
-    "source_audit": {
-      "pytest_paths": [
-        "tools/source_audit"
-      ]
-    },
-    "source_catalog": {
-      "pytest_paths": [
-        "tools/source_catalog"
-      ]
-    },
     "validation": {
       "pytest_paths": [
         "tools/validation"
@@ -62,11 +27,6 @@
     "workflow_runtime": {
       "pytest_paths": [
         "tools/workflow_runtime"
-      ]
-    },
-    "evaluation": {
-      "pytest_paths": [
-        "tools/evaluation"
       ]
     },
     "scaffolding": {
@@ -79,16 +39,6 @@
         "tools/deliverables"
       ]
     },
-    "drawing_extract": {
-      "pytest_paths": [
-        "tools/drawing_extract"
-      ]
-    },
-    "equation_audit": {
-      "pytest_paths": [
-        "tools/equation_audit"
-      ]
-    },
     "publication": {
       "pytest_paths": [
         "tools/publication"
@@ -96,39 +46,6 @@
     }
   },
   "path_rules": [
-    {
-      "paths": [
-        "tools/coordination/*"
-      ],
-      "checks": [
-        "coordination"
-      ],
-      "exclude_paths": [
-        "tools/*/README.md"
-      ]
-    },
-    {
-      "paths": [
-        "tools/decomp/*"
-      ],
-      "checks": [
-        "decomp"
-      ],
-      "exclude_paths": [
-        "tools/*/README.md"
-      ]
-    },
-    {
-      "paths": [
-        "tools/pdf2md/*"
-      ],
-      "checks": [
-        "pdf2md"
-      ],
-      "exclude_paths": [
-        "tools/*/README.md"
-      ]
-    },
     {
       "paths": [
         "tools/release/*"
@@ -142,54 +59,10 @@
     },
     {
       "paths": [
-        "tools/reporting/*"
-      ],
-      "checks": [
-        "reporting"
-      ],
-      "exclude_paths": [
-        "tools/*/README.md"
-      ]
-    },
-    {
-      "paths": [
-        "tools/retrieval/*"
-      ],
-      "checks": [
-        "retrieval"
-      ],
-      "exclude_paths": [
-        "tools/*/README.md"
-      ]
-    },
-    {
-      "paths": [
         "tools/scope_of_work/*"
       ],
       "checks": [
         "scope_of_work"
-      ],
-      "exclude_paths": [
-        "tools/*/README.md"
-      ]
-    },
-    {
-      "paths": [
-        "tools/source_audit/*"
-      ],
-      "checks": [
-        "source_audit"
-      ],
-      "exclude_paths": [
-        "tools/*/README.md"
-      ]
-    },
-    {
-      "paths": [
-        "tools/source_catalog/*"
-      ],
-      "checks": [
-        "source_catalog"
       ],
       "exclude_paths": [
         "tools/*/README.md"
@@ -218,23 +91,13 @@
         "tools/*/conftest.py"
       ],
       "checks": [
-        "coordination",
-        "decomp",
-        "pdf2md",
         "release",
-        "reporting",
-        "retrieval",
         "scope_of_work",
         "software_workflow",
-        "source_audit",
-        "source_catalog",
         "validation",
         "workflow_runtime",
-        "evaluation",
         "scaffolding",
         "deliverables",
-        "drawing_extract",
-        "equation_audit",
         "publication"
       ],
       "exclude_paths": [
@@ -246,9 +109,14 @@
       ]
     },
     {
+      "description": "Check active discovery and resolution, including exclusion of preserved workflows.",
       "paths": [
         "workflows/*",
-        "agents/*"
+        "agents/*",
+        "preserved/workflows/README.md",
+        "preserved/workflows/*/WORKFLOW.md",
+        "preserved/workflows/*/execution.json",
+        "preserved/workflows/*/resources/*.md"
       ],
       "checks": [
         "workflow_runtime",
@@ -256,17 +124,6 @@
       ],
       "repository_checks": [
         "instructions"
-      ]
-    },
-    {
-      "paths": [
-        "tools/evaluation/*"
-      ],
-      "checks": [
-        "evaluation"
-      ],
-      "exclude_paths": [
-        "tools/*/README.md"
       ]
     },
     {
@@ -321,39 +178,6 @@
     },
     {
       "paths": [
-        "tools/validation/check_amendment_reopen.py"
-      ],
-      "checks": [
-        "scaffolding"
-      ],
-      "exclude_paths": [
-        "tools/*/README.md"
-      ]
-    },
-    {
-      "paths": [
-        "tools/drawing_extract/*"
-      ],
-      "checks": [
-        "drawing_extract"
-      ],
-      "exclude_paths": [
-        "tools/*/README.md"
-      ]
-    },
-    {
-      "paths": [
-        "tools/equation_audit/*"
-      ],
-      "checks": [
-        "equation_audit"
-      ],
-      "exclude_paths": [
-        "tools/*/README.md"
-      ]
-    },
-    {
-      "paths": [
         "tools/publication/*"
       ],
       "checks": [
@@ -390,6 +214,17 @@
       ]
     },
     {
+      "description": "Catalog tests compare eligibility with the resolver. Both readers use the shared policy.",
+      "paths": [
+        "tools/validation/method_eligibility.py",
+        "tools/workflow_runtime/resolve_workflow.py"
+      ],
+      "checks": [
+        "validation",
+        "workflow_runtime"
+      ]
+    },
+    {
       "description": "Manual renderer contract tests import this renderer with its pinned dependencies.",
       "paths": [
         "docs/alignment-manual/render_manual.py",
@@ -411,12 +246,13 @@
       ]
     },
     {
-      "description": "Published prose, rendered editions and retained illustration; no behavior test consumes their bodies.",
+      "description": "Published prose, the frozen campaign brief, rendered editions and illustration have no tool tests.",
       "paths": [
         "README.md",
         "LICENSE.md",
         "tools/EXTERNAL_TOOLS.md",
         "tools/REGISTRY.md",
+        "tools/pdf2md/PILOT_ORCHESTRATOR_BRIEF.md",
         "docs/alignment-manual/*.html",
         "docs/human-team-courses/*.html",
         "docs/alignment-manual/assets/Figure_1_1.png"
@@ -446,35 +282,20 @@
       ]
     },
     {
-      "description": "Repository configuration and legacy tools have no narrower demonstrated coverage.",
+      "description": "Repository configuration has no narrower demonstrated coverage.",
       "paths": [
         ".editorconfig",
         ".gitattributes",
-        ".gitignore",
-        "tools/aggregation/*",
-        "tools/diagnostics/ka_coverage_audit.py",
-        "tools/domain_extract/assemble_equipment_master_csv.py",
-        "tools/query/*.sh",
-        "tools/review/*.py"
+        ".gitignore"
       ],
       "checks": [
-        "coordination",
-        "decomp",
-        "pdf2md",
         "release",
-        "reporting",
-        "retrieval",
         "scope_of_work",
         "software_workflow",
-        "source_audit",
-        "source_catalog",
         "validation",
         "workflow_runtime",
-        "evaluation",
         "scaffolding",
         "deliverables",
-        "drawing_extract",
-        "equation_audit",
         "publication"
       ],
       "repository_checks": [
@@ -483,15 +304,13 @@
       ]
     },
     {
-      "description": "Scope parsers and ID catalog are imported by validators, reporting, evaluation and the validator exercised by scaffolding.",
+      "description": "Scope parsers and ID catalog are used by validators and by the scope checks in scaffolding.",
       "paths": [
         "tools/scope_of_work/common.py",
         "tools/scope_of_work/id_catalog.json"
       ],
       "checks": [
         "validation",
-        "reporting",
-        "evaluation",
         "scaffolding"
       ]
     },
@@ -505,44 +324,23 @@
       ]
     },
     {
-      "description": "Scaffolding tests execute the shared fileset checker.",
+      "description": "Scaffolding tests exercise both historical and current fileset checks.",
       "paths": [
-        "tools/validation/check_min_viable_fileset.sh"
+        "tools/validation/check_min_viable_fileset.sh",
+        "tools/validation/check_four_documents.sh"
       ],
       "checks": [
         "scaffolding"
       ]
     },
     {
-      "description": "Retrieval imports packet schemas and database helpers.",
-      "paths": [
-        "tools/source_catalog/research_packet.py",
-        "tools/source_catalog/source_database.py"
-      ],
-      "checks": [
-        "retrieval"
-      ]
-    },
-    {
-      "description": "Scaffolding imports declaration parsing; evaluation executes the dependency CLI; the setup cross-check in validation imports the needs reader.",
+      "description": "Scaffolding imports declaration parsing and setup cross-checks import the needs reader.",
       "paths": [
         "tools/deliverables/*.py"
       ],
       "checks": [
         "scaffolding",
-        "evaluation",
         "validation"
-      ]
-    },
-    {
-      "description": "Dispatch-brief rendering reads the required fields from these workflow contracts.",
-      "paths": [
-        "workflows/dbm-concordance-verify/CONTRACT.md",
-        "workflows/dbm-section-publish/CONTRACT.md",
-        "workflows/dbm-publish/CONTRACT.md"
-      ],
-      "checks": [
-        "publication"
       ]
     }
   ]

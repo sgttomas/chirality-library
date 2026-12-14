@@ -1,3 +1,10 @@
+---
+name: scope-of-work-brief
+description: Specify inputs, authority and permitted outputs for one scope operation.
+metadata:
+  kind: instruction
+  surface: reference
+---
 # BRIEF SCHEMA — scope-of-work
 
 ## Required fields
@@ -15,13 +22,13 @@
 | `RuntimeOverrides.MODE` | `INIT`, `CONVERT`, `REVISE`, or `VERIFY` |
 | `RuntimeOverrides.FORMAT_AUTHORITY_REF` | Required only for `CONVERT`/authorized `MIGRATION_DUAL`; exact path-scoped accepted authority |
 | `RuntimeOverrides.SOURCE_STATE` | Actual lifecycle state only where the project adopts one. Current `INIT`/`VERIFY`/`REVISE` may state `not used`; do not create a status file. `REVISE` under an explicitly adopted legacy lifecycle accepts only `INITIALIZED`, `SEMANTIC_READY` or `IN_PROGRESS` |
-| `RuntimeOverrides.AMENDMENT_REF` | Required only for `REVISE`: the amendment ID, the exact accepted amendment/review basis (checkpoint group 3 accepted), accepted actions naming this deliverable with `MODIFY` or `RECLASSIFY`, and their source revision/content binding; snapshot path and register hash where the selected route uses them |
+| `RuntimeOverrides.AMENDMENT_REF` | For `REVISE`, the amendment ID, group 3 acceptance, exact reviewed revision or content, and accepted `MODIFY` or scope-changing `RECLASSIFY` action naming this deliverable. Include snapshot path and register hash where the project uses them |
 | `RuntimeOverrides.REVISION_SCOPE` | Required only for `REVISE`: the contract parts (sections, IDs, matrix rows, frontmatter references) the amendment changes |
 | `RuntimeOverrides.PRIOR_CONTRACT_SHA256` | Required only for `REVISE`: hash of the `ScopeOfWork.md` being revised |
 | `ExpectedOutputs` | Contract or verification result, applicable checks and findings through the normal return; conversion additionally needs its distinct evidence candidate, clean production contract and mapping/parity/finalization evidence. No routine receipt for current INIT/VERIFY/REVISE |
 
-The brief identifies the selected current-project or adopted legacy profile and
-the governing project instructions; do not infer that choice from file presence.
+Identify the governing project instructions, read limits and actual holds.
+Historical files alone grant no authority to convert or revise.
 
 The brief also supplies or authorizes grounded determination of the initial
 `OUT-*`, `AC-*`, and `VER-*` definitions. Tests may implement a verification
@@ -35,7 +42,7 @@ method but may not create scope or acceptance criteria.
 | `RuntimeOverrides.ISSUED_PREPARATION_BINDING` | Required source commit, four source hashes, status hash, and accepted basis for `ISSUED` preparation; does not satisfy H1 | empty |
 | `CustomInstructions` | Deliverable-specific emphasis within the frozen scope | none |
 | `RuntimeOverrides.STATUS_POLICY` | `PRESERVE_CURRENT` or `NO_STATUS_TOUCH`: existing status bytes remain unchanged and absent status remains absent. `REVISE` uses `NO_STATUS_TOUCH`. Any separately authorized status act belongs to its actual actor outside this workflow | `NO_STATUS_TOUCH` |
-| `RuntimeOverrides.DECOMP_VARIANT` | `PROJECT` or `SOFTWARE`, matching the accepted decomposition basis; canonical enum `DECOMP_VARIANT` in `tools/validation/validate_enum.py`. `DOMAIN` is out of this workflow's scope | inferred from `DECOMPOSITION_BASIS` |
+| `RuntimeOverrides.DECOMP_VARIANT` | `PROJECT` or `SOFTWARE`, matching the accepted decomposition basis. `DOMAIN` is outside this workflow's scope | inferred from `DECOMPOSITION_BASIS` |
 | `RuntimeOverrides.PHASE` | Project-loop phase label carried for attribution only; it grants no authority and changes no tool behavior | empty |
 
 ## Write boundary

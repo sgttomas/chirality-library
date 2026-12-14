@@ -13,7 +13,13 @@ check the builder input contract's preconditions P1 to P6:
 - no extensions in the coverage;
 - every component bundle with an entry point for the target.
 
-Copy every closure member into `BUILD_ROOT/closure/`, at the lock's relative paths, and
+Before freezing the conformance suite, refuse a lock that requires the
+author's tree. A required member needs a unique relative destination
+inside the isolated copy. Refuse absolute paths, parent traversal,
+unresolved references and links outside the root. Return the offending
+member to the specification owner for a newly examined closure.
+
+Copy every closure member into `BUILD_ROOT/closure/` at the lock's relative paths and
 verify each copy against the lock. Install component runtimes there from the locked
 artifacts. The suite author and builder then work from this isolated tree, not from the
 specification run's folder, where inventories and reference captures are within reach.

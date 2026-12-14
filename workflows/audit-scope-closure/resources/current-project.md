@@ -1,71 +1,75 @@
+---
+name: audit-scope-closure-current-project
+description: Examine an accepted amendment independently through implementation and affected uses.
+metadata:
+  kind: instruction
+  surface: reference
+---
 # Current PROJECT/SOFTWARE amendment closure
 
-Use this read-only profile when the accepted amendment selects current
-`ScopeOfWork.md` and `deliverable.yaml` localities. DOMAIN and explicitly
-adopted legacy lifecycle projects retain the other contract/method. Old files'
-presence does not select them. TASK returns findings to the implementation owner;
-it does not repair source, amend decisions or declare acceptance/release.
+Examine the result independently of both authorship and application. Read
+only within the assignment. Return findings to the implementation owner
+without changing files, repairing the work or making acceptance decisions.
 
 ## Inputs and subject
 
-Read the identified accepted amendment, its exact group-2 action/write boundary,
-group-3 decision, current applied source, propagation dispositions and relevant
-checks. For the current scope-change profile, these may be a committed amendment
-and actual review record rather than the retained multi-file snapshot/register
-layout. Bind each decision to the reviewed revision/content; a mutable proposal
-is not accepted authority. An absent or contradictory decision basis prevents
-closure and is returned with its actual uncertainty.
+Identify the predecessor, the [three decisions](../../scope-change/resources/current-project.md)
+and the actual applied revision. Bind each decision to its reviewed content
+in the governing sources and review. Compare the agreed change and impact,
+exact actions and write limits, independently examined candidate, listed
+acceptance-conditional edits and any subsequent authorized dispositions.
+Where sources disagree, cite both. Missing or contradictory authority prevents
+closure even if the implementation looks complete.
 
-Audit the affected action set and intended uses, not the whole project. Follow
-necessary consumer references beyond the directly edited localities: use native
-reverse-needs/impact observations and named interfaces to find affected uses,
-then inspect their conditions. Changed-file or changed-package coverage alone
-is not consequence coverage. State the selected coverage and unknown bindings;
-derived links do not prove that every consumer was declared. Preserve
-source/candidate identity for each finding.
+Start from every accepted action and its intended uses. Look beyond the
+diff and the propagation list. Trace old and new identifiers, paths and
+changed meanings through scopes, declarations, interfaces, callers,
+generators, published derivatives and checks. Compare the expected users
+with [direct and transitive consumer observations](../../dependency-extract/resources/tools.md)
+where available. A missing link can be the omission under examination.
+Identify unexamined uses and unresolved bindings. Keep findings specific to
+the amendment.
 
 ## Examine actions and propagation
 
-- **ADD:** after incremental current setup, confirm the accepted entity/parent,
-  substantive `ScopeOfWork.md` and valid `deliverable.yaml`. At amendment
-  acceptance before that setup, report the addition as an outstanding setup
-  obligation; its accepted deferral explains the missing locality but does not
-  establish implementation closure.
-- **MODIFY:** compare the actual PRD/decomposition/ScopeOfWork changes with the
-  accepted exact revisions, stable IDs and prior contract basis. Inspect affected
-  needs/pointers where their meaning changed. Unchanged declarations
-  need no cosmetic edit.
-- **REMOVE/RECLASSIFY/MERGE/SPLIT:** check accepted disposition, source retention,
-  reserved IDs, all affected children/mappings and actual consumer conditions.
-  Do not infer deletion, automatic need removal or a lifecycle transition.
-- **Derivatives and other propagation:** verify each selected rerun against its
-  actual changed inputs and intended use. Distinguish implemented, pending,
-  explicitly deferred or superseded work, citing the deciding basis. A handoff
-  does not prove that its receiving work occurred.
+- **ADD** — Confirm the accepted entity and parent. For a new deliverable,
+  check that setup produced a substantive `ScopeOfWork.md` and correct
+  `deliverable.yaml` with the needs the use requires. A prepared folder
+  or an agreed deferral leaves the missing contract open.
+- **MODIFY** — Compare actual PRD, decomposition and scope changes with the
+  permitted edits and predecessor. Check stable IDs, unaffected criteria and
+  material changes to needs and pointers. For a deferred contract revision
+  check the prior hash, authorized parts, actual diff and closing `VERIFY`.
+- **REMOVE, RECLASSIFY, MERGE or SPLIT** — Verify each child's disposition,
+  mappings, successors, preserved sources and reserved IDs. Examine any
+  scope-changing reclassification as a revision too. Check each surviving
+  use, including cases where an earlier result remains suitable.
+- **Propagation** — Inspect each receiving result and the evidence of each
+  required rerun. Match its inputs, revision, cases and coverage to the
+  amended use. For example, if a changed field feeds an unchanged export,
+  inspect the exported values and the input version used to produce them.
+  A successful run on the predecessor leaves this consequence unverified.
 
-Use `zsh tools/validation/check_min_viable_fileset.sh --current <DEL-path> <DEL-ID>`
-and `python3 tools/scope_of_work/validate_scope_of_work.py <ScopeOfWork-path> --json`
-where relevant. The structural helper requires zsh/Python/PyYAML; contract format
-validation is distinct from substantive examination. Native
-`python3 -m tools.deliverables --project <project> check` and relevant queries
-require Git/HEAD and Python/PyYAML. They observe declarations/references; inspect
-the actual consumer conditions and evidence before any suitability finding.
-If a tool is unavailable, read the affected sources directly and state the
-unperformed check. Do not substitute a successful legacy structure audit for
-these claims or manufacture `_STATUS.md`, `_CONTEXT.md` or other control files.
+Within the authorized read boundary use the applicable read-only
+[authored identity and contract checks](../../project-setup/resources/current-project.md#production-authoring-and-needs)
+and [selection and order comparisons](../../project-setup/resources/current-project.md#check-the-selection-and-orders).
+Keep structural findings separate from suitability for each use. If a tool
+or the wider read scope is unavailable, inspect permitted sources directly.
+State the missing comparison. Return any needed repair or rerun outside
+the read-only assignment to the responsible owner.
 
 ## Return
 
-Return an action-by-action finding, evidence basis, coverage, unresolved conditions
-and useful next action in the caller's selected output/review location. Report
+Return an action-by-action finding through the caller's review. Cite the
+examined revision, file and locus, affected use, coverage and limits. Report
 amendment acceptance separately from actual implementation and propagation
 closure. Where work is explicitly deferred, identify what is closed and what
-remains; never report full closure while a required obligation is unestablished.
+remains, the receiving owner and the examination still needed. Trace a
+superseded action to the decision replacing it. Withhold full closure while
+a required obligation is unestablished.
 Severity and uncertainty are distinct. A source mismatch, missing evidence and
 an intentionally pending consequence do not warrant the same finding.
 
-Use existing governing/review material; no separate run directory, input manifest
-or handoff file is required unless the selected consumer needs it. Do not rewrite
-previous audit evidence. A retained record identifies the exact examined inputs
-and limitations. Neither the report nor a passing validator authorizes source
-changes, adoption, acceptance or release.
+After interruption confirm the decision basis and actual revisions before
+reusing earlier evidence. Recheck affected uses where inputs changed.
+The findings authorize no changes, adoption, acceptance or release.

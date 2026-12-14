@@ -423,11 +423,11 @@ An archive transports the tree as bytes. A test runner transports commands.
 Neither defines the contents it transports. The nightly route reaches the
 other tools through tests and the routing profile. Changing any such input
 requires exercising its caller. Before withdrawing suppliers, account for their
-remaining readers. The [source database](../../tools/source_catalog/build_source_database.py)
+remaining readers. The [source database](https://github.com/sgttomas/chirality-library/blob/2fb826235e1d7c859f2498bc3f6e21c31214a7b0/tools/source_catalog/build_source_database.py)
 reads page text, audit sidecars and DOMAIN ledger fields. The
-[equation correction](../../tools/equation_audit/process_flagged.py)
-calls PDF assembly and cleanup. The [structure audit](../../tools/evaluation/audit_structure.py)
-reads lifecycle controls and the [dependency audit](../../tools/evaluation/audit_dependencies.py)
+[equation correction](https://github.com/sgttomas/chirality-library/blob/2fb826235e1d7c859f2498bc3f6e21c31214a7b0/tools/equation_audit/process_flagged.py)
+calls PDF assembly and cleanup. The [structure audit](https://github.com/sgttomas/chirality-library/blob/2fb826235e1d7c859f2498bc3f6e21c31214a7b0/tools/evaluation/audit_structure.py)
+reads lifecycle controls and the [dependency audit](https://github.com/sgttomas/chirality-library/blob/2fb826235e1d7c859f2498bc3f6e21c31214a7b0/tools/evaluation/audit_dependencies.py)
 calls the native query. Withdraw callers first or together with their
 dedicated inputs. Preserve the native query, historical inspection and
 reviewed material. These are present dependencies until withdrawal.
