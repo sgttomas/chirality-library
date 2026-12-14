@@ -45,16 +45,19 @@ flowchart TB
     Root["Root"] <-->|Evidence and findings| Hosts
 ```
 
-**Solid lines through Engine show software connections.** Each
+**Solid lines through Engine show the software architecture.** Each
 host embeds the Engine parts it needs at a revision it chooses. The
-diagram shows the shared design once. Two applications on the same
-machine can run different versions. Each owns its work, permissions and
-release. A new application can embed Engine directly. There is no central
-Engine service or requirement to install Chirality App.
+diagram shows that design once. Two applications on the same machine
+can run different versions. A [new host][standalone] can run an agent
+with Engine and a supported harness, independently of App, Library,
+Root and Scale. No central Engine service is required.
 
-The dotted line is a **proposal** for Scale. The [Engine design](#how-interaction-works-in-software)
-supports all three harnesses. Which ones a person can use depends on
-the host, the revision and the installation.
+The [App configuration][app-config] and [SWBPIPE dependency][pipe-pin]
+show two integrations in source. The EPC line follows the
+[public project guide](https://chirality.ai/tools#engine), which places
+Project Init over Engine. The [demonstration][proposal] illustrates the
+planning work. It identifies no Engine revision. The dotted line shows
+a [possible role for Scale](#app-and-scale-as-complementary-scratchpads).
 
 The arrows show **what people can exchange across projects**. A team
 can take up a Library method, find an exception and offer the case back.
@@ -64,14 +67,9 @@ Root themselves. They require neither a shared database nor automatic
 reporting by any application.
 
 This is the [Library's account of the Program](PRD.md#lib-06--keep-the-contributions-distinct-and-usable-together).
-Each project decides what it undertakes. The [public project guide](https://chirality.ai/tools#engine)
-places App, the EPC demonstration and SWBPIPE over Engine. The
-[App configuration][app-config] and [SWBPIPE dependency][pipe-pin]
-show two integrations in source. SWBPIPE's [requirements][pipe-scope]
-describe a rebuild. App's wider scratchpad is a [design direction][app-intent].
-For EPC Project the public evidence here is a [demonstration][proposal].
-[Root and Scale][practice] are private. Their descriptions below distinguish
-current practice from proposed uses.
+Each project decides what it undertakes, permits and releases. SWBPIPE's
+[requirements][pipe-scope] describe a rebuild. App's wider scratchpad is a
+[design direction][app-intent]. [Root and Scale][practice] are private.
 
 ## The surfaces of the Program
 
@@ -83,7 +81,7 @@ can work on there and which distinctions they can rely on it to preserve.
 | Component | What people and agents develop | A question it helps them ask |
 | --- | --- | --- |
 | [App][app-intent] | A general-purpose scratchpad for developing instruments and new applications. Workflow is the first instrument. | Could we turn the comparison we just made into a control we can use again? |
-| [Scale][scale] | A proposed scratchpad for developing relationships, organizations and collective agency. | Could the people affected challenge the decision in time, even if the usual coordinator is away? |
+| [Scale][practice] | A proposed scratchpad for developing relationships, organizations and collective agency. | Could the people affected challenge the decision in time, even if the usual coordinator is away? |
 | [EPC Project][proposal] | A capital project and the means to engineer it, including its scope, estimate, resources and schedule. | Which assumption about engineering work makes this completion date possible? |
 | [SWBPIPE][pipe-scope] | A piping design, its analytical model and the means to evaluate it. | Which support, load case and model state does this force belong to? |
 | [Engine][engine-intent] | Reusable ways for people and agents to interact over work in a host application. | Can an agent act on the item the person indicated and show what took effect? |
@@ -126,6 +124,11 @@ operations it needs at a boundary. That contract is a **port**. An
 **adapter** implements it for a particular supplier. The following view
 shows two ports at Engine revision [`99b36a5`][assembly]. The lines below
 the ports connect them to their implementations.
+
+The [App][app-engine] and [SWBPIPE][pipe-pin] revisions cited here select
+versions of Engine that predate this separation of the core. Which
+harnesses a person can use depends on the host, its version of Engine
+and the installation.
 
 ```mermaid
 flowchart TB
@@ -171,8 +174,9 @@ limits the session to one catalog.
 Follow a different revision here, the one **App actually selects**.
 At App [`ae0485d`][app-basis] the team uses Library 3.11.0 for development.
 The [desktop build][app-bundle] selects Library 4.0.0 and pins
-[Engine `3c044f2`][app-engine]. The default configuration gives Engine the
-bundled workflows directory. A project can supply its own methods too.
+[Engine `3c044f2`][app-engine], which [runs Codex][app-runtime] alone.
+The default configuration gives Engine the bundled workflows directory.
+A project can supply its own methods too.
 
 App's [workflow choice test][app-choice] supplies two methods named
 `estimate`, one in a project and one in a simulated bundle. The name is
@@ -193,6 +197,10 @@ sequenceDiagram
     Engine-->>App: Text, source, path
     Person->>App: Choose and send
     App->>Engine: Project, message, path
+    Engine->>Files: Check the chosen path
+    Files-->>Engine: Name and body
+    Engine->>Harness: Start thread
+    Harness-->>Engine: Thread
     Engine->>Files: Read again for turn
     Files-->>Engine: Name and body
     Engine->>Harness: Message with workflow name, path and text
@@ -200,11 +208,14 @@ sequenceDiagram
 
 The [App replay][app-test] at that revision sent no turn on preview.
 The outgoing request carried the chosen path in both list orders.
-[Engine reads the workflow][turn] and [prepares the input][mapping].
-Neither source establishes what a live supplier received on a particular
-occasion. Replace the file between preview and send, then restore it.
-The preview, the history path and today's file can all agree while the
-text sent for the turn differs. Recovering that text would require
+The pinned Engine [checks the workflow before starting the thread][thread],
+then [reads it again][turn] to [prepare the turn input][mapping].
+The replay observes the client request. It cannot establish what a
+live supplier received.
+
+Suppose someone replaces the file between preview and send, then restores
+it. The preview, the history path and today's file can all agree while
+the text sent for the turn differs. Recovering that text would require
 evidence from the turn itself.
 
 The [4.0.0 edition of this account][earlier] followed an earlier App
@@ -282,13 +293,18 @@ take turns using it, and for how long? A change to the design has
 created a continuing job. A planner could develop the means to estimate
 that job inside EPC Project, independently of App.
 
-A group could use App to make its first instrument for experimenting
-with an organization. It could then try that organization on the work of
-developing App. In the proposed design Scale could host agents through
-Engine. People working in another host could also participate from
-there, if both applications supported the exchange. Sharing Engine
-alone establishes no such connection.
-[Scale design inquiry][scale] · [What belongs where][allocation]
+The Library interprets [Scale's aim][practice] as a scratchpad for
+organizations. A group could use App to make its first instrument for
+experimenting with an organization. It could then try that organization
+on the work of developing App. In the composition proposed here, Scale
+would host agents through Engine. People in another host could also
+participate from there if both applications supported the exchange.
+Sharing Engine alone establishes no such connection.
+
+Engine's [design paper on collective agency][scale] asks how an
+observation can reach a decision in time. It recommends a
+[small field inquiry][inquiry] before deciding which parts of the
+exchange warrant [a shared capability][allocation].
 
 ## One possible composition
 
@@ -299,10 +315,10 @@ construction (EPC) proposal. The proposal team is the group using the
 instruments in this example. **EPC Project** is the application concerned
 with planning and estimating capital projects.
 
-In the demonstration, overlapping work brings the forecast finish
-from Week 13.4 to Week 12. The additional $4,800 fits the client's fee
-limit. The change also moves the date for confirming suction conditions
-from the end of Week 5 to the end of Week 3.
+In the demonstration, starting part of the piping stress work earlier
+brings the forecast finish from Week 13.4 to Week 12. The additional
+$4,800 fits the client's fee limit. The change also moves the date for
+confirming suction conditions from the end of Week 5 to the end of Week 3.
 
 **Can the lead offer Week 12?** If the Week 3 date records a need in
 the schedule, the lead has a question for the process engineers. If
@@ -367,8 +383,8 @@ could pass this check?*
 A [Library experiment](thesis/08_implementation.md#857-an-experiment-with-the-means-of-examination)
 found that changing `>` to `→` could hide a missing dependency. The
 checker examined zero pairs and reported the same absence of findings
-as it had for a complete case. Warning about that arrow helped. A
-different separator, `⇒`, exposed a further limit. Even two runs that
+as it had for a complete case. The revised checker warned about `→`.
+A different separator, `⇒`, exposed a further limit. Even two runs that
 each check one pair can have checked **different pairs**.
 [The regression test][regression]
 swaps the unread separator between two orders and checks that the
@@ -408,10 +424,13 @@ discover where the method breaks down and change it without its author?
 [app-engine]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/apps/desktop/src-tauri/Cargo.toml#L19
 [app-choice]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/apps/desktop/src/workflow-choice.test.tsx#L46-L99
 [app-test]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/apps/desktop/README.md#check-a-workflow-choice
+[app-runtime]: https://github.com/sgttomas/chirality-engine/blob/3c044f2bf11b642311bef577eda82c4abae3b5a7/README.md
+[thread]: https://github.com/sgttomas/chirality-engine/blob/3c044f2bf11b642311bef577eda82c4abae3b5a7/crates/engine/src/threads.rs#L169-L192
 [turn]: https://github.com/sgttomas/chirality-engine/blob/3c044f2bf11b642311bef577eda82c4abae3b5a7/crates/engine/src/turns.rs#L157
 [mapping]: https://github.com/sgttomas/chirality-engine/blob/3c044f2bf11b642311bef577eda82c4abae3b5a7/crates/engine/src/mapping.rs#L30
 [hexagonal]: https://alistair.cockburn.us/hexagonal-architecture/
 [engine-intent]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/PRD.md#1-purpose-and-scope
+[standalone]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/PRD.md#standalone-domain-applications
 [open]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/crates/core/src/engine.rs#L323
 [ports]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/crates/core/src/ports.rs#L82
 [installs]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/crates/core/src/ports.rs#L236
@@ -425,6 +444,7 @@ discover where the method breaks down and change it without its author?
 [live]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/PRD.md#exp-02--what-changes-when-the-work-is-live
 [exchange]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/chirality-at-scale.md#07-what-crosses-the-boundary
 [scale]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/chirality-at-scale.md#02-what-grows-when-a-group-grows
+[inquiry]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/chirality-at-scale.md#22-commission-an-encounter-before-a-platform
 [allocation]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/chirality-at-scale.md#18-what-belongs-where
 [pipe-scope]: https://github.com/sgttomas/SWBPIPE/blob/be1b3b06c3a910708e75cae9a4e10688c074a430/docs/PRD.md#swbpipe-and-other-applications
 [pipe-case]: https://github.com/sgttomas/SWBPIPE/blob/be1b3b06c3a910708e75cae9a4e10688c074a430/docs/PRD.md#what-is-holding-the-line-in-place
