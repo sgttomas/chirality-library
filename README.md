@@ -8,7 +8,7 @@ asks what should guide work shared between people and agents, and it supplies th
 means to carry that work out: roles, methods, tools and artifacts, kept open to
 revision as experience shows what serves the work and what does not.
 
-[Website](https://chirality.ai) · [Thesis](docs/thesis/README.md) · [Books and reflection](docs/alignment-manual/README.md)
+[Website](https://chirality.ai) · [Program architecture](docs/SYSTEM_ARCHITECTURE.md) · [Thesis](docs/thesis/README.md) · [Books and reflection](docs/alignment-manual/README.md)
 
 This repository is the Chirality **Library**: the shared roles, workflows, tools
 and publications the Chirality projects draw on. Chirality **Root**, a separate
