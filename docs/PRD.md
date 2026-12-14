@@ -1,497 +1,508 @@
 ---
 name: prd
-description: Chirality Library — Product Requirements Document.
+description: Define what the Chirality Library should enable people and agents to understand, do and reconsider in their own undertakings.
 metadata:
   kind: instruction
   surface: requirements
 ---
-# Chirality Library — Product Requirements Document
-
-**Status:** The owner accepted SCA-20261101-UNDERTAKING-EVALUATION on 2026-11-01, against candidate e157d14910e84cf149f2ead524d585467b18e0f7. The predecessor acceptance below remains historical.
-**Revision:** 2026-10-31.  
-**Acceptance:** "I approve this PRD." The approved source, before these acceptance
-annotations, has SHA-256 `0e9c38d1550ebef5aa933efb4dcddd201f325f3b9a04d6a2c2861d581185e70a`.  
-**Owner clarification:** “There is no PEC.” The current §2.3 frozen-product
-list reflects this correction; the original acceptance and source identity above
-remain historical.
-
-**Downstream use:** Project decomposition, project setup, ScopeOfWork authoring
-and consumer-local dependency authoring. Package and deliverable definition
-belongs to decomposition; this PRD assigns neither.
-
-## 1. Product outcome
-
-Deliver a maintained Chirality library containing the information, instructions,
-tools and execution material needed to use, maintain and develop its own holdings.
-A maintainer working under an authorized undertaking must be able to locate the
-current basis, pursue the work through the library's methods, verify the result,
-reconcile affected holdings and leave the work usable for continued maintenance.
-
-The holdings include principles, publications, roles, workflows, tool-use
-instructions, executable tools, formats, reference information and `execution/`.
-The library serves the owner's work across projects, embedded agents in products
-such as App v4, and other adopters. Consumers retain their own authority, data,
-product operation, acceptance and release decisions.
-
-The repository remains usable on its own. An optional thin companion can support
-repeated operations where a concrete need warrants it. Existing Git, search,
-review, release, validation and scheduling mechanisms are the implementation
-baseline; a new application or hosted service is not required.
-
-The selected successor increment adds optional local examination of repository
-state change, whether that change justifies the effort under relevant conditions,
-and how those conditions can guide more specific local goals and improvement
-hypotheses. An undertaking trace supplies evidence of effort and possible means;
-activity alone is not the benefit. Repository comparison may span undertakings
-or proceed without a complete execution trace where its question permits.
-
-## 2. Objectives and scope
-
-### 2.1 Product objectives
-
-These objectives are the source for decomposition's objective and scope mapping.
-Their labels identify PRD intent, not packages or deliverables. A deliverable may
-support several objectives, and an objective may require several deliverables.
-
-| Ref | Objective | Required outcome |
-|---|---|---|
-| O1 | Make maintenance accessible from within the library | A maintainer can enter from a bounded undertaking and find the relevant holdings, instructions, execution work, source basis and unresolved conditions |
-| O2 | Maintain the library through its own methods and tools | Additions, revisions, verification, integration and recovery can be carried out using maintained instructions and actual tools; necessary reusable procedure is available in the library |
-| O3 | Preserve coherence through changes in understanding and structure | Affected definitions, claims, methods, tools, publications and work records remain consistent with their intended uses, evidence and governing values, or expose the unresolved conflict for decision |
-| O4 | Support local progress within the product's wider network | Deliverable localities support objective-directed action, meaningful input/use conditions, evolving understanding and coordinated integration without requiring a complete global graph |
-| O5 | Make reuse, change and continuity dependable | Consumers can obtain identified material, inspect consequential changes and choose adoption; maintainers can preserve history, prepare publication and recover unfinished work |
-
-### 2.2 In scope
-
-- Library entry, organization, categorization and directed discovery instructions.
-- Reusable evaluation methods and deterministic adherence tools retained in the
-  Library. The repository-change executable capability and its paired workflow
-  have the historical disposition in R18; they are not a private dependency of
-  ordinary Library use.
-- Instructions and tools for maintaining the holdings, including the means of
-  revising those maintenance instructions and tools.
-- Scope-bounded reconciliation of instructions, executable behavior, shared
-  definitions and publication content affected by the work.
-- An accepted decomposition and fresh setup of the Library's own maintenance execution,
-  using the library's existing methods and tools.
-- Consumer-local dependency declarations, query use and recoverable working
-  material supporting the resulting local goals.
-- Procedures for obtaining copies, proposing and integrating changes, occasional
-  exclusive maintenance custody, publication preparation and polling for changes.
-- Compatibility checks for affected known consuming interfaces.
-- The authorized archive transition and preservation of historical references.
-
-For each affected area, establish what is already usable, what needs connecting
-or repairing, and what is absent. Scope implementation to the required changes
-and reuse applicable evidence. This classification belongs in the work, not a
-new permanent register.
-
-### 2.3 Boundaries
-
-- Principles, thesis, manuals and courses remain maintained holdings. Their
-  authoring work can live in execution; their sources retain their actual homes.
-- The Library's execution, repository grants and host coordination rules are
-  scoped Library holdings. Library consumption does not transfer them to other
-  projects. Chirality Root, the separate private `sgttomas/chirality`, is not a
-  Library holding; records before 2026-11-05 used "Root" for the Library.
-- App v4 and SWBPIPE remain independent. Their production adoption and release
-  are not prerequisites for accepting a verified library interface.
-- App v3 and Runtime remain frozen. Recovery does not reactivate them.
-- Private knowledge, consumer operational data and credentials stay outside the
-  public library. Public examples and fixtures must be suitable for publication.
-- No standing global audit, central relationship graph, subscriber registry,
-  automated project management or mandatory companion installation is in scope.
-- `plans/` and `_DomainEngines/` were removed from this repository on
-  2026-11-04 and remain in the private `sgttomas/chirality` repository.
-  Additional archival removals remain subject to the disposition in §5.
-
-## 3. Requirements
-
-The R01–R17 labels are product requirement references. Decomposition will normalize
-accepted scope and map it to objectives and deliverables using its own contracts.
-
-### 3.1 Holdings and discovery — O1, O3, O5
-
-**R01 — Entry.** Maintain an explicit starting route to the selected library
-basis, applicable role and repository instructions, relevant holdings and current
-execution. The undertaking comes from the conversation. Initialization starts
-none. The entry must itself be locatable and maintainable through this route.
-
-**R02 — Local meaning.** Organize holdings in recognizable localities. Entries
-must supply the purpose, applicability, source standing, relevant inputs/resources,
-outputs and limits needed to use the material. Categories and references remain
-searchable where the material lives. Distinguish explanation, instruction,
-example, proposal and historical source. Preserve required resources and notices
-when material is copied or packaged.
-
-**R03 — Directed discovery.** Supply instructions for purposeful file/content
-search, following relevant references and querying structured information.
-Discovery must preserve source identity and distinguish stated relationships,
-inferences, unknowns and search limits. Local views may be incomplete, cyclic
-and revised as the inquiry changes. No DAG or globally maintained representation
-is required. Existing indexes remain where consumed and are checked or regenerated
-from their owning sources; they do not substitute for reading selected material.
-
-### 3.2 Maintenance operations — O2, O3, O5
-
-**R04 — Operational coverage.** The library must contain applicable instructions
-for the following operations. Reuse or connect existing methods; the list does
-not require one new workflow or tool per operation.
-
-| Operation | Required coverage |
-|---|---|
-| Add or revise a holding | Purpose, scope, destination, relevant existing material, source identity and checks |
-| Organize, relocate or retire | Actual references and consumers, replacements or historical standing, recovery and deletion authority |
-| Diagnose and reconcile | Conflicting claims, source meaning and observed behavior; owning material; evidence and repair scope |
-| Assess connected change | Relevant inputs, uses and consequences across instructions, tools, publications and execution |
-| Review and integrate | Proportionate scrutiny, actual checked revision, findings, owning-text updates and repository change procedure |
-| Prepare publication and inspect updates | Version basis, consequential changes, dependencies, limitations and independent adoption |
-| Recover or continue | Preserved basis and work, available checks, open conditions and current authority |
-| Change the maintenance means | Existing applicable method, proposed replacement, review, adoption and recovery of the previous basis |
-
-**R05 — Actual capabilities.** Tool instructions must describe executable commands
-or interfaces, dependencies, outputs, write effects, failure behavior and limits.
-Use the selected library's tools for repeatable operations where available. State
-unavailable capabilities and permitted fallbacks. Repair a necessary reusable
-procedure in its owning material rather than leave it only in a conversation.
-
-**R06 — Self-maintenance.** The entry, roles, maintenance methods, tools and
-execution records are subjects of maintenance under these same requirements.
-Proposed replacement instructions do not authorize themselves or retroactively
-change the basis of their review. Keep a usable selected method and entry until
-their replacements are verified and adopted.
-
-### 3.3 Execution and dependencies — O1, O2, O4
-
-**R07 — Local goals.** Decomposition must define bounded contributions to the
-product objectives. Each resulting deliverable must have a meaningful intended
-improvement, scope, expected outputs and evidence for evaluating its result.
-Objectives do not prescribe package boundaries; source directories and activities
-are not automatically deliverables. Shared material can be relevant to several
-contributions without creating conflicting ownership of the same change.
-
-**R08 — Work locality.** Setup must materialize the accepted deliverables under
-`execution/PKG-nn/DEL-nn-nn/` with:
-
-- `ScopeOfWork.md`: the local goal, accepted scope/objective references, output
-  definitions, boundaries, acceptance criteria, verification methods and
-  undecided conditions.
-- `deliverable.yaml`: actual consumer-local needs and conditions, plus useful
-  source, code and check references.
-
-Code, tests, schemas, fixtures, validation references, publications and
-reusable instructions keep their maintained homes, referenced by `code_paths`.
-Leave unchanged declarations alone.
-
-**R09 — Meaningful dependencies.** A need must identify the input, its intended
-use/condition, the relevant case or trigger, and its source or unresolved binding.
-Author local needs after scope exists, using accepted decomposition inputs,
-ScopeOfWork, relevant work material and sources. Preserve distinct conditions
-between the same endpoints, preliminary versus final use, reciprocal relationships
-and technical holds. Do not infer whole-deliverable finish-to-start constraints
-or supplier commitments from a dependency. Assess suitability from evidence;
-file presence, merge status and structural checks are insufficient.
-
-**R10 — Local progress and integration.** A locality must support choosing an
-authorized action from the goal, current evidence and actual input conditions,
-examining its effect and revising the route. Refine work and understood dependency
-neighborhoods as knowledge develops. Continue unaffected work when a particular
-condition remains unresolved. Changes to commitments, acceptance criteria or
-reserved decisions return to the owner. Check local results against affected
-uses; one integration owner retains the broader purpose for related contributions.
-
-Queries derive relevant relationships from owning declarations and report source
-basis, scope, unknowns and partial coverage. Do not maintain a second manual
-progress graph. An inquiry may reveal that a goal or partition needs revision;
-return that finding through the applicable authority rather than optimize local
-completion at the expense of the product.
-
-### 3.4 Coherence and verification — O2, O3, O4
-
-**R11 — Coherence under revision.** Review affected holdings against their
-ontology, epistemology, praxeology and axiology: their definitions and relationships,
-warranted claims, described actions and governing values. Record consequential
-reasoning in the owning work. These perspectives do not require four separate
-reports or approvals. Bound the holdings, relationships and uncertainty being
-examined; expand inquiry where needed without silently expanding the commitment
-to change every connected item.
-
-A change in a distinction, evidence, method or goal must be appraised for its
-consequences in the other affected perspectives. Reconcile operating guidance
-and publications that describe it, or identify the retained edition's earlier
-basis. Preserve historical identities and scoped adopted contracts. Distinguish
-library definitions from product-specific runtime policy and enforcement.
-
-**R12 — Evidence and continuity.** Verify the actual candidate in proportion to
-the change. Numerical meaning, persistence, permissions and destructive operations
-require focused regression checks and independent scrutiny. Content review,
-behavior tests and consumer-interface checks establish different claims. Reuse
-applicable evidence; report missing evidence as unverified.
-
-Unfinished work must be recoverable from its locality and actual review record:
-source basis, usable result, checks, unresolved conditions and next needed action.
-Keep at most one replaceable recovery note where those records are insufficient.
-A past record does not authorize restarting work or create a standing backlog.
-
-### 3.5 Use and change management — O3, O5
-
-**R13 — Independent consumption.** Consumers may consult, invoke or copy selected
-material through ordinary files, Git, archives and documented interfaces. They
-retain required resources, applicable licenses and the actual source basis.
-Git is not required merely to read the library; tools declare their own real
-dependencies. Local adaptations remain distinguishable from shared and packaged
-sources. Check affected named consumer interfaces at an explicit basis; provide
-a supported path or coordinated adapter before an incompatible change.
-
-**R14 — Check-in and custody.** Maintainers review and integrate contributions
-within their grants. For an operation that requires exclusive custody, identify
-the holder, affected item, reserved operation and release/recovery condition.
-Use an existing locking or coordination mechanism with honest enforcement limits.
-Readers normally retain the last checked-in material. Resolve interrupted custody
-through its authorized maintainer; elapsed time does not authorize discarding work.
-
-**R15 — Publication.** The owner publishes named versions from verified source
-revisions; these are the downstream default. Consumers may explicitly follow
-`main` for development. A merge is not an owner release. Published material must
-retain source identity, applicable notices, dependencies and known limitations.
-Commit-pinned history and publication editions must remain recoverable through
-their documented routes. Adoption stays with the consumer.
-
-**R16 — Change inspection.** Existing review descriptions and publication notes
-must explain affected holdings, the old/new basis, the reason and difference in
-meaning or use, and known migration consequences. Provide a polling/inspection
-procedure using existing release and diff facilities. Consumer interests and
-impact inquiry stay local. Distinguish the basis in use from publications examined;
-failed or partial checks must not claim no change or imply adoption. Scheduling,
-external delivery and unattended operation need their actual configuration and
-authority. No new notice register is required.
-
-**R17 — Existing foundations and public boundary.** The repository must remain
-usable without a companion. Add bespoke tooling only for a demonstrated gap in
-these operations. Ordinary library use must not depend on undisclosed sibling
-checkouts, dated run directories, private source inputs or credentials. Private
-consumer evidence stays local; public fixtures and summaries must be cleared.
-Required credential checks apply to public changes.
-
-### 3.6 Work and repository-change evaluation — O2, O3, O4, O5
-
-**Accepted R18/A9 amendment.** On 2026-11-07, the owner approved the exact
-amendment and integration presented in [Library PR #7](https://github.com/sgttomas/chirality-library/pull/7),
-proposal source `4c13d6b23c5d9102f82541217277cb1fa7073f8c`: “I approve.”
-The relocation/removal of `tools/undertaking_evaluation/`,
-`evaluate-repository-change` and
-`audit-agents` is already authorized. This amendment separately changes the
-Library's current product commitments: the executable record-import,
-repository-state report and case/trial comparison route, and its paired
-repository-change evaluation workflow, cease to be current Library production
-or acceptance obligations. DEL-03-02 retains their identified historical source,
-contract and bounded evidence; DEL-04-02 retains its other reflective
-contributions, without an obligation to supply that moved workflow or a new
-combined application through the moved software. This changes prospective scope;
-it is not a finding of fulfillment, retirement or prior acceptance.
-
-`evaluation-protocol`, `evaluation-report` and `tools/evaluation/` remain Library
-holdings for locally authorized evaluation and adherence checks. Ordinary Library
-use requires no private Root checkout, runtime, credentials or adoption. Root's
-copies are starting material under Root's independent commitments; their presence
-does not fulfill a Library criterion or qualify a public replacement.
-
-With this removal, public Library users have no runnable
-repository-change evaluator in the current source. The former evaluator remains
-recoverable at the identified public pre-removal revision; Root's private copy
-is starting material, not a replacement public service or supported adoption route.
-
-The original R18 text below and A9 row remain the historical accepted basis for
-their original editions and evidence. They impose no successor production
-obligations under this accepted amendment.
-
-#### Original R18 — historical accepted text, preserved unchanged
-
-**R18 — Evaluate useful state change and its means.** Supply an optional local
-capability to select an evaluation question, bind before/after repository bases
-and relevant conditions, examine the resulting change against its grounds and
-intended use, and relate the result to observed effort without invented attribution.
-Distinguish commitments, representations, implementation, observed behavior,
-evidence, uncertainty and accepted/issued standing. A commit, merge, file count
-or completion claim alone does not establish improvement. Repository comparison
-shall not require a complete host trace when its selected claim can be supported
-without one.
-
-Make it possible to derive more specific local goals from conditions of useful
-state change and to examine hypotheses about methods, tools, context and
-coordination that might establish those conditions more effectively. Bind actual
-outcomes, affected uses, relevant total effort and the cost of evaluation itself.
-Preserve the preceding basis when goals or criteria change. Retention, reframing,
-negative findings and a supported conclusion that evidence is insufficient are
-valid returns; a faster variant or positive numerical score is not mandatory.
-
-The initial capability shall provide one actual supported record-import route,
-evidence-linked local inspection, identified case preparation and a supported
-route for collecting/comparing baseline and variant trial results. Use the selected
-host's execution mechanism rather than commission a new agent runtime. Bind the
-host/export and invocation contracts, permitted data, project, task family and
-outcome examination before dependent implementation or claims. Demonstrate actual
-use as well as labelled fixtures for failures, missing evidence and variability.
-State observed coverage and unsupported cases; a synthetic record alone cannot
-qualify the promised real route.
-
-Human judgment shapes purpose and relevant consequences throughout. Software
-collects and calculates; bounded agent work investigates meanings and returns
-supported findings. Keep the evaluation's own categories, grounds and burden open
-to examination. A profile-specific score requires its explicit rubric and grounds;
-there is no universal reward or automatic change to commitments. Activation does
-not authorize all project observation, new host permissions, public data egress,
-a mandatory merge gate, a permanent observer, a global project manager or automatic
-model training/adoption. Existing standalone, privacy and consumer boundaries apply.
-
-## 4. Acceptance criteria
-
-The criteria below evaluate product requirements. They do not define deliverables
-or require a separate project for each test. Select substantive authorized
-maintenance cases; one case can establish several criteria. Reuse relevant prior
-evidence and distinguish walkthroughs, synthetic cases and actual observed work.
-
-| Ref | Acceptance criterion and evidence | Requirements | Objectives |
-|---|---|---|---|
-| A1 | From the entry and a bounded brief, locate the relevant holdings, method, source basis and execution work, including unresolved conditions. Verify directed discovery and source distinctions without relying on a complete central graph. | R01–R03 | O1 |
-| A2 | Carry an actual instruction or tool change through preparation, review and integration using maintained library methods. Establish usable commands/resources and make any necessary reusable procedural repair available in its owning material. | R04–R06 | O2 |
-| A3 | For accepted and set-up scope, trace a local goal to product objectives and demonstrate action selected from evidence and an actual input/use condition. Show how a finding changes the route or understanding, with affected neighboring uses examined. | R07–R10 | O4 |
-| A4 | Resolve a scoped inconsistency across relevant holdings, including publication content where affected. Verify the owning changes, their warrant, their use and their consistency with governing values; preserve historical qualifications. | R11–R12 | O2, O3 |
-| A5 | Revise a maintenance instruction, entry or supporting tool under the existing basis. Verify both the resulting holding and the means used to maintain it; preserve the preceding basis and actual adoption authority. | R06, R11–R12 | O1, O2, O3 |
-| A6 | Obtain and use identified material through a documented consumer path. Test claimed compatibility against a named consumer's maintained contract or fixtures at a specified revision. Confirm notices, required resources and source identity. | R13, R17 | O5 |
-| A7 | Prepare an identifiable publication candidate and meaningful change account; exercise the documented change-inspection procedure against a prior basis. Distinguish proposed, integrated, published, examined and adopted material. Actual release is an owner act. | R15–R17 | O3, O5 |
-| A8 | Recover real retained work or a labelled recovery case from its locality and review record. Establish the usable basis and remaining conditions; where custody applies, verify release/recovery and its actual enforcement boundary. | R08, R12, R14 | O4, O5 |
-| A9 | **Historical criterion under the accepted R18 amendment.** Original criterion: On a named project/task family, demonstrate an actual supported host-record route, identified repository before/after examination and baseline/variant comparison. Trace a useful state condition through a local goal or improvement hypothesis to the examined state change and relevant effort. Establish faithful data binding, meaningful outcome examination, comparability and limits; expose missing/malformed evidence and unsupported attribution. Return a warranted conclusion without requiring a positive improvement. The recipient can inspect findings and their grounds. | R05, R11–R13, R17–R18 | O2, O3, O4, O5 |
-
-A repaired output alone does not establish that its maintenance procedure is
-available in the library. A walkthrough does not establish executable behavior.
-A generic demonstration does not establish compatibility with a named consumer.
-Test the claim actually made. Consumer adoption and release remain independent;
-compatibility checks may use an isolated environment.
-
-The undertaking is complete when accepted objective/scope coverage is established,
-the required maintenance paths work, and scoped findings are resolved or explicitly
-dispositioned by the owner with their consequences. Check how the local results
-fit together. New needs outside the commitment are returned with their relevance;
-they do not create an unlimited audit or standing maintenance obligation.
-
-## 5. Reserved choices
-
-**PRD acceptance:** the owner has accepted the objectives, scope, requirements
-and criteria. Decomposition, its deliverables and later implementation results
-retain their applicable review and acceptance requirements.
-
-**Additional archival scope:** the recommendation is to archive only the old
-execution selected by the owner. The owner later disposed of `plans/` and
-`_DomainEngines/`; they were removed from this repository on 2026-11-04 and
-remain in the private `sgttomas/chirality` repository. Classification as
-historical does not authorize removal.
-Principles, thesis, manuals and courses remain library holdings. Existing indexes
-are retained or deliberately migrated according to actual consumer needs.
-
-No additional decision on a hosting platform, global graph schema or compulsory
-companion is required to proceed with this proposal after acceptance.
-
-**Original additional-tooling selection:** SCA-20261101-UNDERTAKING-EVALUATION selects
-only the R18/A9 capability. The owner accepted its audited poststate and listed
-corrections on 2026-11-01 against `e157d14910e84cf149f2ead524d585467b18e0f7`.
-At that original basis, setup and product implementation were separately examined
-obligations; the accepted amendment above supplies their current disposition. Other
-bespoke tooling and companions remain conditional. This does not reopen or
-invalidate an earlier accepted edition or authorize a successor release.
-
-**Holding-transfer commitment disposition:** the accepted R18/A9 amendment above
-and corresponding DEL-03-02/DEL-04-02 scope dispositions end the Library's ongoing
-obligation to supply the moved executable route and paired workflow. Original
-contracts, editions, actual evidence and unverified claims remain historical.
-Root's integrated destination and matching source bytes/modes are verified in
-DEL-03-02's [evaluation basis](https://github.com/sgttomas/chirality-library/blob/1d536c58b787db14d544783667e0fbe4d8c44cbd/execution/PKG-03/DEL-03-02/Work/EvaluationBasis.md#holding-transfer-and-current-availability),
-under "Holding transfer and current availability", at revision
-`1d536c58b787db14d544783667e0fbe4d8c44cbd`; the file is no longer in the tree.
-No Library release or consumer adoption is authorized here.
-
-## 6. Inputs, dependency considerations and downstream use
-
-### 6.1 Input basis
-
-| Input | Intended use and condition |
-|---|---|
-| Owner steering and this PRD | Accepted scope and objectives for decomposition; unresolved scope remains explicit |
-| `AGENTS.md`, active role instructions and Library entry | Current authority and maintenance route; remain usable until replacements are checked and adopted |
-| Existing workflows and tools | Reuse for decomposition, setup, authoring, review, queries and publication; inspect the selected method's actual applicability and dependencies |
-| Maintained holdings and their references | Source basis for affected changes; preserve meanings, editions, required resources and identified consumer uses |
-| Consumer inventory and actual consumer contracts | Locate affected interfaces and provenance; inventory is bounded evidence, not a current global census or an adoption instruction |
-| Relevant execution and review evidence | Reuse applicable findings and checks; historical plans create no backlog or new authority |
-| R18 evaluation inputs | Identified repository states, available host records and permitted data, actual tool/execution interface, selected question and outcome/comparison basis; unknown coverage stays explicit |
-| Pre-removal source history | Recovery and historical consumer pins; verify reachability and selected bytes before relying on the archive |
-
-The initial compatibility questions included Root-specific versus reusable
-instruction scope in the former runtime-interface, product-boundary and
-compatibility-format references (removed on 2026-11-04; retained in the private
-`sgttomas/chirality` repository); publication source/edition bindings; and the
-deliverables format and queries consumed by the products and private planning.
-These identify relevant inputs, not preassigned work packages.
-
-The current deliverables CLI requires Git, HEAD and its declared dependencies.
-Preserve actual live-metadata selection and project-root reference semantics.
-A file-only query interface or namespace adapter is bounded implementation work
-only where a selected consumer need requires it; its availability is not assumed.
-
-### 6.2 Decomposition and setup contract
-
-Use the Library's `project-decomp`, then `project-setup` on the accepted
-decomposition. `scope-of-work` initializes objective-grounded local contracts;
-`dependency-extract` authors actual consumer-local needs after scope exists.
-`construct-local-work-graph` supports subsequent inquiry and sequencing.
-
-Decomposition normalizes accepted scope, vocabulary, objectives and open questions;
-proposes cohesive packages and bounded deliverables with anticipated artifacts;
-and checks coverage, ownership, interfaces and boundaries through its applicable
-review and acceptance stages. It assigns the package, deliverable and formal
-scope/objective identities. This PRD's O/R/A references remain source references.
-
-Carry needed inputs with the responsible consuming deliverable, intended use and
-condition, case/trigger and source location. Leave unknown bindings explicit.
-Do not convert a general interface into every possible producer/consumer edge
-or invent producer commitments. Setup materializes accepted localities and
-ScopeOfWork contracts, then authors their local needs from actual scope and
-work material. Reverse links and inquiry-specific graphs are derived on demand.
-
-### 6.3 Required order
-
-1. Obtain owner acceptance of the PRD.
-2. Tag the verified complete pre-removal main tree before removal. Proposed tag:
-   `archive/pre-library-execution-<actual-date>`. Remove accepted archive paths
-   in one reviewed PR, retain/rewrite the operational entry and add recovery
-   instructions. Repair removal-caused references/checks and preserve original
-   consumer-pinned history, including App's historical SWBPIPE source bytes.
-   Integrate after required checks and independent scrutiny.
-3. Decompose the accepted scope using the selected library workflow. Obtain its
-   applicable decisions and independent audit before decomposition acceptance.
-4. Set up the accepted decomposition and authorized scope with Chirality's own
-   preparation and authoring tools. Verify their current locality assumptions
-   before use. Create `execution/PKG-nn/DEL-nn-nn/` with `ScopeOfWork.md`
-   and `deliverable.yaml`; author actual needs after local scope exists.
-   Run `python3 -m tools.deliverables --project . check` and inspect relevant
-   neighborhoods. Structural checks do not decide input suitability.
-5. Execute and integrate the resulting authorized work using the library's roles,
-   methods and tools; verify §4 and return the result for acceptance. Necessary
-   method/tool repairs remain explicit bounded work. Do not silently adopt
-   historical scaffold, lifecycle or record requirements that conflict with the
-   current instructions and selected project basis.
-
-This acceptance supplies the basis for the ordered transition above. Subsequent
-decomposition, setup, implementation acceptance and release retain their actual
-authority requirements. Recovery does not reactivate frozen work. Private material
-remains local; public material uses cleared requirements and consumer evidence.
-
-### 6.4 Successor scope amendment
-
-For SCA-20261101-UNDERTAKING-EVALUATION, use the current-project scope-change
-route to preserve the predecessor and identify the exact PRD, decomposition and
-contract changes. Materialize new localities only after amendment poststate
-acceptance. Author new scopes before their native needs; reconcile affected
-existing sources within accepted boundaries. Initial archival removal and
-seven-locality formation are historical acts, not new work selected by this
-increment. Product fulfillment, owner acceptance, publication and independent
-consumer adoption remain subsequent, separately identified acts.
+# Chirality Library — Product requirements
+
+The Library keeps the Chirality Program's account of itself and the methods
+people and agents use to develop it. Its purpose is to deepen understanding
+of an undertaking **where the work is being done**, including what makes
+the work worth doing.
+
+The primary test is in another project. **What does an agent working
+there come to understand through the Library?** What can the person working
+with it now question, try, entrust to others or decide? A discovery there
+can change what the Library teaches here.
+
+## 1. What did the check examine?
+
+A developer is about to start work. The setup checker reports no missing
+dependencies. The agent suggests going ahead.
+
+In [an experiment with the Library's own checker](thesis/08_implementation.md#857-an-experiment-with-the-means-of-examination),
+one run examined both links in a sequence of three deliverables. In another,
+the last dependency was missing. A change of separator from `>` to `→` put the
+sequence outside the notation the checker read. It examined **neither link**.
+Both runs returned an empty list of findings.
+
+The [revised checker](../tools/validation/README.md#setup-cross-checks-xsu)
+warns when it recognizes an order declaration it cannot read. A developer
+who never reads the thesis can encounter the distinction in time to act.
+They can inspect the declaration, correct it and find the missing dependency.
+
+Now the checker reads both links. **Can the work begin?** The answer still
+depends on what someone needs to do. A preliminary range may let a team
+compare alternatives today. Issuing the design may require a confirmed
+value. Recording that need commits nobody to supply it.
+
+An agent could propose splitting the work. A practitioner could turn the
+distinction into a lesson. Another team could discover that every plan
+calls on the same reviewer while the reviewer still has a choice about
+taking the work. They could ask whose options would close if that person
+agreed. These are possible developments of the example. The experiment
+established what the checker examined.
+
+The Library's surface is **understanding expressed in a form someone else
+can work on**. Here the distinction between finding nothing and examining
+nothing is itself a subject of work. A reader can find it in an argument,
+encounter it in an instrument, challenge it with experience and give it
+a form someone else can use.
+
+## 2. What people and agents should be able to do
+
+The requirements below apply to the successor. A holding is something the
+Library makes available for use or reference, from an authored work to a
+command a project runs. Its obligations follow what it offers and what
+people are invited to rely on. The examples illustrate choices of form.
+[Section 6](#6-how-to-examine-the-result) describes how to judge the result.
+
+### LIB-01 · Find a way into the work
+
+A reader may arrive with an unfinished task, a surprising result, an
+example they want to imitate or a question they cannot yet put into words.
+Let them start from the [public entry](../README.md), the material itself
+or a method offered in another application. A maintainer can start from
+the [development entry](../AGENTS.md#chirality-library-development-entry)
+and locate the applicable role, authority, instructions and affected work.
+Opening the Library starts no assignment.
+
+Support search in ordinary files, following sources and examples, selecting
+an identified method and making bounded queries where structured material
+exists. At the point of use, let a participant establish what they have,
+where it came from, what else it needs and where its account stops.
+Distinguish an instruction from an explanation, illustration, proposal or
+historical source. Expose conflicting names, incomplete searches, inferred
+connections and unknowns. A reader can pursue a different interpretation
+without first classifying the whole undertaking.
+
+### LIB-02 · Develop and challenge an understanding
+
+Keep the [thesis](thesis/README.md), [Framework](thesis/CHIRALITY_FRAMEWORK.md)
+and [Program architecture](SYSTEM_ARCHITECTURE.md) available as connected,
+authored accounts. Someone examining a consequential proposition should be
+able to identify its grounds, the conditions under which it was advanced,
+its consequences in practice and what might give reason to revise it.
+Distinguish a commitment, a conjecture and an observation. Preserve the
+author's meaning and attribution when offering a rival account.
+
+Let people and agents work from the same material and develop different
+readings. Bring a difference back to a case in which the readings would
+change what someone could justifiably do. Allow the inquiry to change the
+question, the division of work, the explanation or the purpose. Where
+the evidence runs out, a better question with a way of pursuing it can be
+a useful result.
+
+A participant may develop a distinction through prose, mathematics, an
+example, a drawing, a method, software or another form suited to the work.
+When changing form, show what survived and what the new expression leaves
+out. A requirement for judgment can disappear when an example becomes an
+automated check. A rule embedded in a tool may need to be recovered before
+anyone can question it.
+
+### LIB-03 · Use a result without its author
+
+Let a practitioner or an agent take up a useful part directly. Provide
+the instructions, inputs, dependencies and examples needed for its stated
+use. For an executable operation, make its effects, failure behaviour,
+limits and recovery intelligible to the caller. If it can proceed with
+partial information, show what was examined, omitted or unavailable wherever
+that difference could change reliance. Give a usable next step when a
+required resource is absent.
+
+For a person who encounters a Library result through another product, make
+the distinction needed to interpret it available across that boundary.
+For instance, a caller needs a way to distinguish zero findings from zero
+comparisons. The product owner chooses how to present the result. Examine
+what actually reaches the recipient before claiming that the distinction
+survived the exchange.
+
+### LIB-04 · Teach, adapt and return a discovery
+
+Use the [books](alignment-manual/README.md), [courses](human-team-courses/README.md),
+worked examples and methods to let someone practise a judgment, encounter
+a case that defeats an apparently good rule and explain their next choice.
+A person may work alone, learn with an agent or teach somebody else.
+Understanding belongs to the knower. A saved explanation gives another
+person an opportunity to develop their own.
+
+Let a participant try a variation locally, keep the earlier version and
+offer a correction, a counterexample or an entirely different use back
+to the Library. The responsible maintainer must be able to reproduce or
+examine the difficulty, compare alternatives and carry a warranted change
+to its source. A contribution may be useful in one project and remain
+local. Preserve the ability to decline publication, continued maintenance
+or adoption. Reusing a method carries no prior assignment or grant.
+
+### LIB-05 · Reconsider how the Library learns
+
+<a id="34-coherence-and-verification--o2-o3-o4"></a>
+
+When a finding calls the basis of the work into question, examine it with
+the people who can change that basis. Carry forward the four perspectives
+of [the earlier R11](https://github.com/sgttomas/chirality-library/blob/031716443c329e8a412071674da62bbc48703a5e/docs/PRD.md#34-coherence-and-verification--o2-o3-o4).
+They can change one another in the course of one inquiry.
+
+| Perspective | Question a participant can pursue |
+| --- | --- |
+| Ontology | Which things or relationships have we treated as one? What becomes visible if we separate them? |
+| Epistemology | What supports this claim? What else could account for the same result? |
+| Praxeology | What could we try now? Could changing the means of examination reveal a failure we have been missing? |
+| Axiology | Whose options change, who bears the cost and what would make another undertaking more worthwhile? |
+
+Apply the inquiry to the Library's own explanations, methods, checks and
+criteria. A group can improve a result by correcting an application of a
+sound method. It can also discover that the method makes the wrong thing
+easy. Preserve the case that exposed the difference. Compare a proposed
+revision with the earlier practice, including a case the earlier practice
+handled well. Rejecting a revision can be a sound outcome. A claim of
+improvement needs evidence from subsequent work.
+
+## 3. What the Library supplies to the Program
+
+### LIB-06 · Keep the contributions distinct and usable together
+
+The Library holds the Program's account of how its parts relate. Revise
+that account when the work gives reason to redraw a boundary. Check
+claims about another component against what its owner has undertaken
+or what can be observed at an identified revision. Label possible
+compositions as possibilities.
+
+| Participant | What the Library can contribute | What the participant determines |
+| --- | --- | --- |
+| App | Methods a person can select, vary and use to develop an instrument, including a data application | What the workspace offers, bundles and lets participants change |
+| Engine | Shared meanings and examples against which to examine an exchange | How a host and an agent interact and what the connection can establish |
+| Scale | Ways to distinguish a dependency, an offer, a commitment and a consequence for someone outside the original arrangement | How participants can discover, exercise and reconsider arrangements for working together |
+| Root | An identifiable method, the claim being examined and a way to try a counterexample | How to investigate consequences across projects with the evidence it may use |
+| EPC, SWBPIPE and other practitioners | Work definitions, examples and methods for development and examination | What a domain result means, which operations are available and who can rely on it |
+
+A discovery can originate in any of these settings. Someone may use an
+ordinary worksheet to show a relationship the Library's methods missed.
+The Library can make the resulting question available to the next team
+without taking custody of the worksheet or assuming control of that work.
+
+<a id="23-boundaries"></a>
+
+**Boundaries.** Each project retains its own authority, access decisions,
+data, operating rules, product acceptance and release. People remain
+answerable for commitments they undertake and for the professional
+judgments assigned to them. Agents can initiate inquiries, propose
+alternatives and act within delegated authority. A role, a saved method
+or a shared name confers no permission. Keep App v3 and Runtime frozen.
+Recovery of their historical sources does not reactivate development.
+
+### LIB-07 · Support work from intent through change
+
+Provide the shared [roles](../agents/registry.json), working methods and
+tools through which an undertaking can be understood, divided, exercised,
+examined and changed. Let a small contribution begin with a sufficient
+brief. Let a larger project follow a decision from its intent through
+the work and the product to the use it was intended to serve.
+
+The following is the selected offering for the transition from the
+[reviewed catalog](https://github.com/sgttomas/chirality-library/blob/031716443c329e8a412071674da62bbc48703a5e/workflows/index.json).
+The same names occur in [Library 3.11.0](https://github.com/sgttomas/chirality-library/tree/library-v3.11.0/workflows).
+The 21 names identify the methods to carry forward in active use. This
+selection sets no quota for later editions.
+
+| What the practitioner needs to do | Active workflows |
+| --- | --- |
+| Make a useful way of working available again | `create-workflow` |
+| Develop a working design basis memorandum from sources | `prepare-sources-and-dbm` |
+| Design a data application, establish its domain basis, bind its calculations and build it | `data-app-spec`, `domain-knowledge-intake`, `analysis-binding`, `data-app-build` |
+| Form software intent or recover a basis for a successor | `software-prd`, `reverse-engineer-software` |
+| Divide an undertaking and examine the proposed structure | `project-decomp`, `software-decomp` |
+| Define contributions, state what they need and decide what can proceed | `define-work`, `dependency-extract`, `construct-local-work-graph` |
+| Establish the working environment, author scopes, amend them and examine the effects | `project-setup`, `scope-of-work`, `scope-change`, `audit-scope-closure` |
+| Compare a change or a whole undertaking with its commitments, reconsider the practice and examine local adaptations | `bounded-reconciliation`, `reconciliation`, `reflect-on-work`, `compare-library-derivations` |
+
+**Data applications.** Make this family available as a standard offering
+for App and for independent use. A person should be able to turn a question
+about their data into an instrument, examine how the displayed result was
+obtained and change the design through use. Keep the design vocabulary,
+schemas, patterns, examples, checkers and means of binding calculations with
+the methods. Distinguish a design that addresses every stated need, a
+specification that can be built, a build that conforms, a method appropriate
+to the data and a result adequate for the decision. App decides how these
+methods appear in its product.
+
+For example, extend the [illustrative groundwater review](../workflows/data-app-spec/examples/gw-review.design.yaml).
+Two wells show no recorded exceedances. For one, every scheduled sample
+was tested and fell below the limit. For the other, the lab returned no
+results. What would a person preparing next year's sampling plan need
+to see? Let them try the distinction in a view, follow it back to the
+source observations and challenge the recommendation it informs. The
+practitioner remains responsible for deciding the plan.
+
+**Decomposition.** Derive the common method from `software-decomp`.
+Keep both entry points. Both should connect purpose, scope, responsible
+contributions, needed inputs and the means of examining the result. Preserve
+the project method's treatment of disciplines, kinds of work product and
+individual artifacts. Preserve the software method's separate accounts
+of work and product, the allocation between them, interfaces, order of
+work, module depth and examination of the integrated result. A team can
+undertake a study and develop the instrument it uses without conflating
+their acceptance decisions.
+
+**Reconciliation.** Modernize the whole-undertaking method for current
+projects. Look in both directions. Which commitments lack a result or
+evidence? Which capabilities, including ones outside the latest change,
+lack an accountable home? Check proposed ownership with those concerned.
+Distinguish a person who declined from one who was never asked. Separate
+a missing implementation from stale wording and from a decision made
+but never applied. Check the actual repairs against the authority given.
+Keep ordinary reconciliation within the change doing the work.
+
+### LIB-08 · Reduce the offering without losing the work
+
+Preserve `semantic-matrix-build`, `lens-register` and `semantic-lensing`
+with their [semantic algebra](../workflows/semantic-matrix-build/WORKFLOW.md#semantic-algebra),
+examples and supporting tools for future inquiry. Keep them outside ordinary
+setup and distinguish them from the active offering. Their existing sequence
+relies on older inputs, including `_CONTEXT.md`, absent from current setup.
+Preservation makes no claim that the sequence runs on a current project.
+Whether a short phrase at a particular matrix, row and column helps someone
+see their work differently, and how best to construct the matrices, remain
+open.
+
+Retire the other 46 workflows in the reviewed catalog and all five bundled
+skills from the successor offering. Remove their dedicated tooling after
+checking actual uses. Keep the useful preparation guidance in `project-setup`,
+including the distinction between no needs declared and no inputs required.
+Keep read-only orientation to unfamiliar software in the development
+environment guidance. Keep the judgment about what a dependency query can
+establish with the methods and tools that use it. Keep `audit-scope-closure`
+focused on the consequences of accepted changes in current projects.
+
+Retain shared capabilities wherever they are still needed, including role
+and workflow discovery, queries, test selection, validation, rendering,
+publication and recovery. Examine use at the level of the operation. A
+manual rendering test can live beside retired publishing tools. Preserve
+the evidence of earlier human examination, including reviewed equations,
+under its holder's control. End bundled distribution of skills without
+invalidating skill references in older editions or ruling out local skills.
+
+Stop creating the legacy phase folders, control files and DOMAIN workspaces.
+Keep the explicit `--current` setup route. A legacy creation request must
+report that creation is unsupported and leave the destination untouched.
+Current preparation must preserve existing work, including empty files,
+on first use and on repetition. Refuse conflicting identities. Recognize
+older and mixed inputs so that opening or checking a project cannot silently
+convert or overwrite it. Keep applicable earlier readers and conversion
+means recoverable.
+
+<a id="36-work-and-repository-change-evaluation--o2-o3-o4-o5"></a>
+
+The [earlier R18 amendment](https://github.com/sgttomas/chirality-library/blob/031716443c329e8a412071674da62bbc48703a5e/docs/PRD.md#36-work-and-repository-change-evaluation--o2-o3-o4-o5)
+ended the Library's obligation to supply a repository-change evaluator.
+Its original evidence and qualifications remain historical. This transition
+also retires `evaluation-protocol`, `evaluation-report` and the associated
+project evaluation tools. Independent examination remains with the project.
+There is no common review report or reader to establish as a condition of
+participation.
+
+## 4. What a recipient can rely on
+
+### LIB-09 · Use the Library independently
+
+A person can read, copy or use selected material from ordinary files, a
+Git revision, a published archive or a documented interface. Include the
+resources, notices, licences, dependencies and limitations needed for that
+use. Reading requires no Git installation. State actual prerequisites for
+operations that need more, including a resolvable Git revision for project
+queries. Ordinary use must work without private inputs, credentials, a
+sibling checkout, a mandatory application or an online service.
+
+Maintain the catalog, index, role definitions and method resolution used
+by consumers. Keep an identified selection distinct from a local adaptation
+and from the edition an application bundles. Preserve the identity of the
+source actually used even when names collide. A project can try, decline or
+adopt a change independently. Let it compare a local adaptation with both
+its earlier source and the proposed replacement where available.
+
+### LIB-10 · Change and publish dependably
+
+Before retiring or moving a holding, identify the affected uses, authority,
+replacement or historical standing and a verified recovery route. Account
+for callers outside the changed files. Preserve original identifiers,
+accepted records and earlier editions. If a required consumer cannot yet
+move, keep a supported path or coordinate an adapter before making an
+incompatible change. Check affected named interfaces with the consumer's
+maintained reader or fixtures at identified revisions. State exactly what
+was exercised and what remains unverified.
+
+The owner publishes named editions from verified revisions. Supply a
+complete source archive with a verifiable checksum, preserved file modes,
+required notices and a change account against the preceding basis. Explain
+the difference in meaning or use, reason, dependencies, migration and known
+limits. Keep [inspection of releases and changes](../README.md#inspect-changes-before-adopting-them)
+available through ordinary polling and comparison. Report a failed or
+partial comparison as such. Publication is separate from integration,
+and each consumer chooses its edition. A project may explicitly select a
+development revision.
+
+### LIB-11 · Preserve authorship, privacy and authority
+
+Keep responsibility for the thesis and other authored works with their
+authors and authorized custodians. A reader may contest an account or
+offer a revision. Changing the maintained work requires the corresponding
+authority. Preserve original editions, attribution and the standing of
+claims when publishing or adapting material.
+
+Keep private evidence, project data and credentials outside the public
+Library. Where a case cannot travel, use cleared material or a constructed
+example and state its limits. A participant can withhold a contribution.
+A gap in access limits what the recipient can claim. Library use grants
+no access to a project's work and creates no duty to disclose it. Keep
+the required credential and publication checks in force.
+Repository rules, release decisions and operating permissions stay with
+their owners.
+
+## 5. How the Library develops its own practice
+
+### LIB-12 · Use the methods on the Library itself
+
+Use the Library's own methods for decomposition, setup, scope, dependencies,
+review and change. Give each accepted contribution a local purpose related
+to the whole and a way to examine its adequacy. Maintain the scope and
+consumer's needs in `ScopeOfWork.md` and `deliverable.yaml` beside one
+another under `execution/PKG-nn/DEL-nn-nn/`. Keep the work, tests and
+publications in their source locations and the pointers accurate.
+
+State what each input must support, for which use and when. Preserve
+separate uses of the same input, reciprocal needs, technical holds and
+unresolved sources. Derive relationships on demand. Use the actual
+conditions to choose what can proceed and what must wait. Reconsider
+the route as evidence changes. Keep one owner responsible for integrating
+the contributions. A project can use this approach without maintaining a
+global graph or progress register.
+
+Establish the working environment early. Where recurring errors can be
+prevented by design or caught by an executable check, make the tools and
+checks carry that work. Ask what wrong result could pass. Keep judgments
+that require people visible. Add dedicated tooling where an actual use
+shows a gap. Keep instructions consistent with the available commands
+and their failure modes.
+
+### LIB-13 · Revise a holding and the means of revising it
+
+Let a maintainer receive a contribution, identify what governs it, diagnose
+a discrepancy and follow the proposed change into affected instructions,
+explanations, publications, tools and uses. Reconcile them in the change
+or identify the earlier basis that a preserved account describes. Bring
+changes of purpose, commitment, acceptance criteria, risk or holds to
+the person who can decide. Keep independent work moving.
+
+Use the preceding instructions to examine their own replacement. Keep
+them recoverable and usable until the replacement is checked and adopted.
+Exercise the actual candidate in proportion to the consequences. Require
+independent scrutiny and focused regression checks where changes affect
+numerical meaning, persistence, destructive operations, authority, access,
+public disclosure, publication or consumer interfaces. Keep the evidence
+for meaning, executable behaviour and compatibility distinct. Preserve
+the [standing review and verification rules](../AGENTS.md#verification-and-authority).
+
+After interruption, another authorized maintainer can recover the basis,
+usable result, checks, outstanding decisions and next action from the
+work and review. Establish the effect of an uncertain operation before
+repeating it. Where exclusive custody matters, identify the holder, item,
+operation, actual enforcement and release or recovery condition. Keep the
+last integrated material available. Elapsed time gives no authority to
+discard another person's work.
+
+## 6. How to examine the result
+
+### Verification against the requirements
+
+Exercise the following cases on identified material. Reuse relevant
+evidence where its basis and limits still hold. These are acceptance
+scenarios for the product. They add no standing report or per-change
+suite. A proposed experiment, a walkthrough and an observed result
+support different conclusions.
+
+| Case | What would establish the claim |
+| --- | --- |
+| **V1 · Enter and use** (LIB-01, LIB-03, LIB-09) | Give a new participant a real task and a copy of an identified edition. They find the relevant material and use it with its stated dependencies. Introduce a same-name local variation and withhold a resource. They can tell which source was used and where reliance must stop. |
+| **V2 · Challenge a result** (LIB-02 to LIB-05) | Try the checker example with a complete order, a missing need and a recognized but unreadable declaration. A caller can distinguish coverage from findings. Have another reader try a different notation and show what the caller can still establish. Follow any warranted correction into the teaching example and the tool. |
+| **V3 · Build from a question** (LIB-02, LIB-03, LIB-06, LIB-07) | Use a new data question with public or invented data. Follow one consequential choice into an accepted specification, an independent conformance test and a working application. Change a condition so a correct calculation ceases to answer the question. The practitioner can locate and challenge the assumption. A structurally valid but incomplete specification must remain distinguishable from a buildable one. |
+| **V4 · Change the Library** (LIB-05, LIB-07, LIB-12, LIB-13) | Take an actual change through the applicable project or software method. Trace an objective to the work, the conditions for starting it and the evidence of its effect. Try a conflict across contributions and a capability that no scope covers. Revise a maintenance method under its predecessor and exercise the revision on further work. Check the repair against what was authorized. |
+| **V5 · Reduce and recover** (LIB-07 to LIB-11, LIB-13) | Compare the agreed selection with what a fresh recipient can discover and use. Try a retired name, a historical edition, a preserved lens and a retained method that depended on removed material. Check that shared resources survive. Attempt legacy creation and repeat current preparation over existing work. Verify refusal or preservation against the original bytes. Interrupt a change and have another maintainer recover it, including custody where applicable. |
+| **V6 · Offer and adopt** (LIB-06, LIB-09 to LIB-11) | Prepare and extract a release candidate, verify its contents and inspect the changes from an earlier edition. Exercise each selected compatibility claim with its actual reader or maintained fixtures. Leave one consumer on its prior choice. Check that the change account lets another preserve a deliberate adaptation and that the public material discloses only what was cleared. |
+
+For product acceptance, show that the selected uses work together, that
+the requirements have been examined and that each material gap has been
+resolved or brought to the owner for an explicit decision. Include the
+results and limits of validation in another undertaking. The owner judges
+whether the benefit warrants the cost.
+An unavailable check remains unverified. A release, a consumer's adoption
+and a claim of benefit each need their own grounds.
+
+### Validation in someone else's work
+
+**Give the next team a problem the authors did not choose.** Invite a
+practitioner elsewhere in the Program and an agent unfamiliar with the
+original discussion to bring an undertaking of their own. Start with the
+work as they received it. What were they about to do, on what grounds,
+and what could still change? Let them use the Library without coaching
+from the author. Include someone who encounters just the resulting
+instrument or advice.
+
+Look for an observable difference. A participant might identify two uses
+of the same result, decline an unwarranted commitment, discover an
+alternative while there is time to pursue it, or decide the work is worth
+doing for a different reason. Ask what in the Library contributed, what
+else could explain the difference and who could challenge it. Record a
+failure to help as readily as an apparent gain.
+
+Compare with ordinary resources, equally capable agents, equivalent
+authority and the same freedom to make tools. Use fresh comparable work
+and vary the order where practical. Repeating a known answer can show
+effort or reproducibility. It cannot establish independent discovery.
+Consider displaced effort, misleading advice, missed alternatives and the
+cost of maintaining, checking and correcting the result. People affected
+by a proposed change speak for their own experience.
+
+**Let a challenge travel back.** Can a recipient use the idea for another
+purpose, show where it breaks and offer the original team a case they
+overlooked? Try the proposed response alongside the earlier method. Then
+let someone who missed both conversations try unfamiliar work. Who can
+now recognize when the revised method itself needs changing?
+
+These inquiries test the Library's value in use. Limit any conclusion to
+the circumstances examined. A finding of no advantage can justify
+simplifying or retiring a holding. It leaves open what the participants
+learned in the process.
+
+## 7. Passage to the successor
+
+On owner acceptance, LIB-01 through LIB-13, the transition they define
+and the examinations in section 6 guide the successor undertaking. The
+examples illustrate the intent. They prescribe no particular implementation
+and establish no claim of benefit.
+
+Earlier objectives O1–O5, requirements R01–R18, criteria A1–A9 and numbered
+sections cited by the existing scopes refer to the
+[predecessor at the revision examined](https://github.com/sgttomas/chirality-library/blob/031716443c329e8a412071674da62bbc48703a5e/docs/PRD.md),
+including its amendments. In older records *Root* can mean today's Library.
+The [accepted decomposition](../execution/_Decomposition/_LATEST_ACCEPTED.md),
+scopes and checks continue to govern existing work until their respective
+replacements or amendments take effect. Preserve earlier decisions and
+evidence at their original revisions.
+
+Acceptance sets direction for the next decomposition. Reconcile the
+existing allocation, consumers and checks before implementing departures
+from their contracts. In particular, settle the effect of retiring the
+evaluation methods with Root and change the requirement to keep creating
+the old layout before withdrawing that behaviour. Keep the current
+interface protections throughout. A PRD decision alone changes no
+installation, retires no files and publishes no edition.
+
+### Questions to carry into the work
+
+| Question | Who decides, on what grounds and when |
+| --- | --- |
+| **Q1 · How should a mixed undertaking use the two decomposition methods?** | In preparing the division of work, start with `project-decomp` for the whole and try the software examinations on the executable parts. Check where a software boundary matters and where it would obscure the contribution. The owner decides the allocation before setup. This can inform the common method while it is being developed. |
+| **Q2 · Which uses need a transition path?** | Before each removal, the integrating maintainer examines real callers, stored material, shared dependencies and supported recovery. The affected projects decide their own adaptations. Unresolved incompatibility holds the affected change for a supported path or a coordinated adapter. The owner decides changes to commitments. |
+| **Q3 · Would another way of encountering the material help?** | Before investing in a new interface, the Library owner and prospective users compare it with ordinary files, search and direct use on a task of their choosing. A useful discovery may warrant a lesson, a local instrument or a change in another product. No new runtime, central service or mandatory companion is assumed. |
