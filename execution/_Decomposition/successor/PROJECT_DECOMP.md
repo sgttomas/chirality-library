@@ -14,7 +14,7 @@ work](#8-deliverables-and-formation-obligations), [one way to try it](#examinati
 and [the amendment](#9-what-changes-and-when).
 
 The owner accepted [Group 1](successor/_LATEST_GROUP1.md) at `4f25d54`
-and [Group 2](successor/_LATEST_GROUP2.md) at `cd3d682`. The
+and Group 2 at `cd3d682`, with the [transition identifier correction](successor/_LATEST_GROUP2.md). The
 [acceptance pointer](_LATEST_ACCEPTED.md) identifies the governing
 revision, independent examination and preceding allocation. This text
 takes effect only on final acceptance. Until each scope is amended,
@@ -311,7 +311,7 @@ resources. An operation embedded in guidance still has a tool maintainer.
 | DEL-04-02 | `reflect-on-work`, *Chirality in Practice*, Library formation | How experience can change a goal or practice and where a decision took effect. |
 | DEL-04-03 | `reconciliation` | A chosen undertaking examined in both directions, including capabilities missing from every scope. |
 | DEL-05-01 | `compare-library-derivations`, consumer and publication guidance | Compare an adaptation with its source. Preserve deliberate differences and choices about adoption. |
-| DEL-05-02 | Transition to the reduced offering | Examine the combined selection and end this work after reconciliation. DEL-05-01 retains publication and recovery. |
+| DEL-05-03 | Transition to the reduced offering | Examine the combined selection and end this work after reconciliation. DEL-05-01 retains publication and recovery. |
 | DEL-06-01 | `define-work`, `prepare-sources-and-dbm`, `software-prd`, `reverse-engineer-software`, `dependency-extract`, `construct-local-work-graph` | What is being undertaken and on what conditions. A brief can suffice. Choose the memorandum or software route only where it fits. Preserve the limits of dependency evidence in the methods and query guide. |
 | DEL-06-02 | `project-decomp`, `software-decomp` | Derive the common method from the software text. Keep discipline, artifact kind and instance in one specialization and separate work and product examinations in the other. |
 | DEL-06-03 | `project-setup`, `scope-of-work`, `scope-change`, `audit-scope-closure` | Establish and revise one working locality. The separate closure examination goes to someone who neither authored nor applied the amendment. |
@@ -346,7 +346,7 @@ resources. An operation embedded in guidance still has a tool maintainer.
   particular use each require their own evidence. Keep the two contributions
   together in PKG-07.
 - **D9 · End the transition.** DEL-03-05 ends when each selected removal
-  and its last uses have been dealt with. DEL-05-02 ends after the combined
+  and its last uses have been dealt with. DEL-05-03 ends after the combined
   offering has been tried, recovered and reconciled in both directions.
   Unresolved losses remain visible to the owner. The finite contributions
   keep their identities for recovery. They acquire no standing review job.
@@ -523,7 +523,7 @@ writing a method alone puts no code in a Module.
 | DEL-04-02 | none |
 | DEL-04-03 | none |
 | DEL-05-01 | MOD-12 defines, MOD-12 changes, MOD-13 defines, MOD-13 changes |
-| DEL-05-02 | none |
+| DEL-05-03 | none |
 | DEL-06-01 | none |
 | DEL-06-02 | none |
 | DEL-06-03 | none |
@@ -591,7 +591,7 @@ cases only.
 | DEL-04-02 | Recover a formation decision and its exact inputs. Check a claim in the book against its cited edition. | Follow a real reflection with the owner into a changed decision or a reason to keep the practice, with its uncertainty. |
 | DEL-04-03 | Try a changed claim and an untouched capability without an owner on a selected sample. | V4. Reconcile the full selected population in both directions. Distinguish refusal, silence and never having asked, stale text, absent behaviour and unapplied decisions. Check actual repairs against authority. |
 | DEL-05-01 | Compare a selection with its basis, then limit and fail the comparison. Check rendered correspondence. | V6. Exercise the actual candidate archive, extraction, notices, adapter or hold and independently chosen adoptions. Apply named-reader checks at change time too. |
-| DEL-05-02 | Compare one changed family with its old and proposed use, including shared tests. | V5. Try the combined offering through discovery and use. Reconcile it with DEL-04-03 before concluding the transition. |
+| DEL-05-03 | Compare one changed family with its old and proposed use, including shared tests. | V5. Try the combined offering through discovery and use. Reconcile it with DEL-04-03 before concluding the transition. |
 | DEL-06-01 | Try a short brief, a changed source for a working memorandum and two uses of one input. | Exercise both software intent routes including independent examination. Use reciprocal needs, an unknown source and a technical hold to justify continuing one use while another waits. |
 | DEL-06-02 | Follow one item through both methods to the proposed examination. | V4. Try each revised entry with an uncoached agent. Separate discipline, output kind and instances on a project, then work, product, order, depth and a running path in software. |
 | DEL-06-03 | Form a locality without the preparation skill. Try the old empty-needs inference and read-only orientation. | V4, V5. Exercise an actual amendment. An independent closure check detects an accepted but unapplied consequence beyond the diff. |
@@ -670,10 +670,12 @@ governs propagation. No PRD edit is proposed.
 1. Keep the names, numbers and disciplines of PKG-01 through PKG-05.
    Replace the earlier descriptions with section 8. Add PKG-06 through
    PKG-08. Retain all eight prior deliverable identities and their parents.
-   Add DEL-02-03, DEL-03-03 through DEL-03-05, DEL-04-03, DEL-05-02 and
+   Add DEL-02-03, DEL-03-03 through DEL-03-05, DEL-04-03, DEL-05-03 and
    every entry in the three new packages. The register gives the exact
-   new boundaries and artifact kinds. No renumbering, merger or deletion
-   of a locality.
+   new boundaries and artifact kinds. The owner corrected the transition
+   identifier to DEL-05-03_offering-transition. DEL-05-02 remains reserved
+   for the [removed publication candidate](https://github.com/sgttomas/chirality-library/blob/2fb826235e1d7c859f2498bc3f6e21c31214a7b0/execution/_Decomposition/PROJECT_DECOMP.md#10-owner-decisions-translated-correspondence-and-open-matters).
+   No existing locality is renumbered, merged or deleted.
 2. Replace the predecessor's objective and scope tables with sections
    4 and 5 and the two companion files. Keep D1–D4. Relative to the
    [preceding ledger](https://github.com/sgttomas/chirality-library/blob/2fb826235e1d7c859f2498bc3f6e21c31214a7b0/execution/_Decomposition/PROJECT_DECOMP.md#4-scope-ledger-reconciled-to-the-owner-direction),
@@ -820,7 +822,7 @@ structure edits are deferred to setup.
 - **Learning.** DEL-06-02 takes the order questions from this division
   into the common-method trial. DEL-04-03 tries the revised reconciliation
   on the reduced Library, following retained paths back to commitments,
-  including ones no change query found. DEL-05-02 checks the combined
+  including ones no change query found. DEL-05-03 checks the combined
   result against the selection and repairs. DEL-08-02 needs a willing
   practitioner and agent, permission to use their evidence, a recipient
   and comparable subsequent work. Preserve the difference between no
@@ -830,7 +832,7 @@ structure edits are deferred to setup.
 
 | Field | Final allocation |
 | --- | --- |
-| Revision | 2026-12-14, SCA-20261214-LIBRARY-SUCCESSOR, Group 3 on the accepted Group 2 at `cd3d682` |
+| Revision | 2026-12-14, SCA-20261214-LIBRARY-SUCCESSOR, Group 3 on the [corrected Group 2 basis](successor/_LATEST_GROUP2.md) |
 | ScopeItemCount | 80 comprising 70 IN, nine OUT and one TBD. All 13 requirements and V1–V7 have in-scope references. |
 | PackageCount and DeliverableCount | Eight flat packages. 21 deliverables including eight prior identities and 13 additions. Two of the additions end with the transition. |
 | ObjectiveCount and UnmappedObjectives | Nine objectives, zero unmapped. |
