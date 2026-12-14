@@ -1,0 +1,80 @@
+id: DEL-02-03
+name: The Program and its relationships
+needs:
+- from: external:component-owners
+  condition: The component's own terms at an identified revision establish its intended scope,
+    responsibilities and limits. An illustrated composition creates no undertaking by that project.
+  when: Attributing a commitment to another component under V7
+- from: external:component-owners
+  condition: Identified source, tests or observations at the cited revision support the particular
+    claim. For the Library to App to Engine example distinguish the development selection, bundle,
+    path sent and actual turn input. Withheld or inaccessible evidence limits the claim.
+  when: Comparing an account of behaviour with what can be observed
+- from: external:authors-and-custodians
+  condition: The original edition and attribution are identifiable. Changing a maintained work
+    requires its author's or custodian's authority. Share only cleared material and respect refusal.
+  when: Comparing a rival reading, proposing a revision or publishing a case
+- from: DEL-02-02
+  condition: The three historical references retain their original qualifications, adopted safeguards
+    and limits on public reliance. An unverified private reading remains unresolved.
+  when: A Program claim touches the earlier applicability case in the architecture chapter
+- from: DEL-04-02
+  condition: The accepted allocation and predecessor can be distinguished and recovered, including
+    the executable product structure and the limits of its acceptance.
+  when: Checking what the architecture chapter and glossary say about the Library's own structure
+- from: DEL-04-01
+  condition: Bounded reconciliation traces a changed reading into affected passages, citations
+    and uses and distinguishes authorised corrections from a disputed commitment.
+  when: Carrying a correction to a maintained account through integration
+- from: DEL-02-01
+  condition: The maintenance instructions identify authority, affected uses, existing custody,
+    historical standing and verified recovery before a move.
+  when: Preparing a change to the location or standing of a lens package
+- from: DEL-01-01
+  condition: Guide links reach all three packages under preserved/workflows/ and identify them
+    as material for inquiry outside ordinary selection and setup.
+  when: Trying the proposed and assembled route for finding lenses under Q4
+- from: DEL-03-01
+  condition: The semantic matrix, lens register and related checks stay in place. They can examine
+    the preserved formats against the original algebra without asserting research value or readiness.
+  when: Checking continued access to the supporting tools and the limits of their results
+- from: DEL-03-03
+  condition: Active discovery omits all three lenses and direct resolution cannot load them,
+    even without an index. A retained method can still reach its required resources.
+  when: Testing the preservation route before withdrawal and on the assembled selection
+- from: DEL-03-05
+  condition: The withdrawal accounts for surviving callers, shared resources and prior sources
+    before removing the old setup route. Any unreconciled use remains held under Q2.
+  when: Separating the preserved packages from active setup
+- from: DEL-05-01
+  condition: The earlier edition and its setup instructions can be retrieved with their original
+    identities, resources and notices at an identified source revision.
+  when: Comparing the proposed preservation with the original methods and their historical inputs
+- from: DEL-05-01
+  condition: Exercise each affected named consumer's maintained reader or fixtures at an identified
+    revision against the exact candidate. Missing evidence stays unverified. Hold incompatibility
+    for a supported path or coordinated adapter even without a release claim.
+  when: Moving a lens or changing material a named consumer reads
+- from: DEL-03-04
+  condition: The credential and disclosure checks identify the revisions screened, any findings
+    and the limits of coverage without exposing private evidence.
+  when: Examining public text, examples or supporting resources
+code_paths:
+- docs/SYSTEM_ARCHITECTURE.md
+# Includes the Framework, chapter 4, the glossary and source qualifications.
+# DEL-02-02 protects the original applicability case. DEL-01-01 owns index navigation.
+- docs/thesis/*.md
+# Source locations before the Q4 move. Supporting tools remain with DEL-03-01.
+- workflows/semantic-matrix-build/**
+- workflows/lens-register/**
+- workflows/semantic-lensing/**
+checks:
+- tools/validation/validate_run_record_leaks.py
+- tools/validation/build_workflow_index.py
+- tools/validation/test_workflow_catalog.py
+- tools/workflow_runtime/resolve_workflow.py
+- tools/workflow_runtime/test_resolve_workflow.py
+- tools/validation/validate_semantic_matrix.py
+- tools/validation/validate_lens_register.py
+- tools/validation/validate_semantic_pipeline_scope.py
+- tools/validation/test_semantic_artifact_validators.py

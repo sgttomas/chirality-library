@@ -1,10 +1,11 @@
 id: DEL-02-02
-name: Make library and adopted-product meanings explicit
+name: Applicability of earlier shared terms
 needs:
 - from: external:sgttomas/chirality
-  condition: The runtime-interface, product-boundary and compatibility-format references, which are no
-    longer Library holdings, remain readable with their opening qualifications in the Git history of the
-    private repository, at a revision that can be named.
+  condition: Confirm with the holder under I2 that the original AGENT_WORKFLOW_RUNTIME.md,
+    PRODUCT_BOUNDARIES.md and COMPATIBILITY_FORMATS.md in the private repository's docs history
+    are readable with their opening qualifications at an identified revision. Without that access
+    the dependent comparison remains unverified. Ordinary public use needs no private access.
   when: Reading or citing a reference passage of the applicability case
 - from: DEL-01-01
   condition: docs/alignment-manual/README.md presents Consolidated v9 as a retained historical manual with
@@ -27,15 +28,34 @@ needs:
     missing, partial or invalid contract is invalid; a contract beside a legacy kit is ambiguous unless
     the conversion's migration authority is supplied), and creates or requires no `_STATUS.md` or legacy
     document kit in a current locality; and each usage contract states what its command does and its limits.
-  when: A passage states how a tool behaves or what it enforces
+  when: A passage states how the scope format reader or validator behaves or what it enforces
+- from: DEL-03-03
+  condition: The resolver and its guide distinguish source-qualified selection and role and
+    command restrictions from any host's actual enforcement. Behaviour claims need observed results.
+  when: Checking a claim about discovery or selection against the historical Runtime reading
 - from: DEL-05-01
-  condition: For the adopted clause to be changed, the named consumer's maintained contract or fixtures are
-    bound at an exact revision and the supported path or coordinated adapter is in place. No compatibility
-    claim covering an adopted containment, governance or instruction-root clause is selected; until one is,
-    this binding is unresolved.
+  condition: Each affected named consumer's maintained reader or fixtures exercise the exact
+    candidate at an identified revision, even without a release claim. Missing comparisons stay
+    unverified and incompatible changes stay held.
+  when: Changing material a named consumer reads
+- from: DEL-05-01
+  condition: Establish the named consumer's maintained contract or fixtures at an exact revision
+    and a supported path or coordinated adapter. Adoption of the containment, governance and
+    instruction-root clauses by App v4 or SWBPIPE remains unresolved. Keep each clause intact
+    until its binding is established.
   when: Changing a clause a consumer adopted in a way incompatible with its use
+- from: DEL-03-04
+  condition: The credential scan screens changed public material at the specified revisions,
+    distinguishes findings from an unread input and states its limits.
+  when: Checking the public reading and its citations before integration
 code_paths:
+# Only the case passages and their edition references. DEL-02-03 owns the wider account.
 - docs/thesis/04_architecture.md
+- docs/alignment-manual/README.md
 - docs/alignment-manual/Project_Management_for_Human_Agent_Teams_Consolidated_v9.*
 checks:
 - docs/alignment-manual/render_manual.py
+- tools/scope_of_work/validate_scope_of_work.py
+- tools/scope_of_work/test_scope_of_work_tools.py
+- tools/workflow_runtime/resolve_workflow.py
+- tools/validation/validate_run_record_leaks.py

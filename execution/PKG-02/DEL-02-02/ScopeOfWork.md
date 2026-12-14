@@ -4,34 +4,25 @@ deliverable_id: DEL-02-02
 package_id: PKG-02
 decomposition_basis: execution/_Decomposition/PROJECT_DECOMP.md
 project_scope_refs: [SOW-0016]
-package_objective_refs: [OBJ-002, OBJ-003]
+package_objective_refs: [OBJ-003, OBJ-006]
 ---
 
-# Make library and adopted-product meanings explicit
+# Applicability of earlier shared terms
 
 ## Purpose and Objective Traceability
 
-A maintainer or a consumer who relies on a statement in a shared reference,
-the thesis or the manual can tell which of five things it is: a reusable
-Library definition, current Library practice, a contract a consuming product
-adopted, historical runtime policy, or an explanatory edition's account. They
-can then act on it without taking on an obligation that is not theirs:
-ownership by the retired Runtime, approval procedures that applied only to an
-earlier deployment, or an edition's earlier convention for where work lives.
+Can a reader use a current locality without inheriting a retired deployment's
+approval rules? For the three references below and the passages that rely
+on them, distinguish a reusable definition, Library practice, an adopted
+contract, historical Runtime policy and an explanatory edition's account.
 
-This deliverable contributes that distinction for one bounded case, finding
-F-02 of the decomposition: the passages of three shared references whose
-wording allows the wrong reading, and the thesis and manual passages that
-describe the same matters. Resolving it is the Library's scoped-inconsistency
-case for PRD acceptance criterion A4.
-
-Its allocation is the DEL-02-02 card of the
-[accepted decomposition](../../_Decomposition/PROJECT_DECOMP.md), with its
-interfaces in §9. It serves [PRD](../../../docs/PRD.md) objectives O2 and O3.
-
-| Scope item | What this deliverable contributes | Objectives | PRD |
-|---|---|---|---|
-| SOW-0016 | The affected definitions and relationships, warranted claims, described actions and governing values reconciled together; the guidance and publications that describe them reconciled, or the earlier basis of a retained edition named; historical identities and scoped adopted contracts preserved; the reasoning for each consequential reading recorded in the owning work | OBJ-002 (O2): the clarification is usable in authorised maintenance through the Library's existing methods. OBJ-003 (O3): the affected meanings are coherent for their uses, or a consequential conflict is exposed for the owner | R11, §2.3, A4; A5 where a maintenance instruction is itself revised |
+[The allocation](../../_Decomposition/PROJECT_DECOMP.md#8-deliverables-and-formation-obligations)
+bounds DEL-02-02 to this earlier case (F-02). Under SOW-0016 a reader
+can trace a disputed interpretation to its grounds, consequences and
+values, raise a conflict for decision (OBJ-003) and question what to do
+next (OBJ-006). See [the PRD](../../../docs/PRD.md), LIB-02, LIB-05,
+LIB-13, V2 and V4. R and A references and earlier numbered PRD sections
+refer to the [predecessor](../../../docs/PRD.md#7-passage-to-the-successor).
 
 ## Deliverable Definition — Ontology
 
@@ -46,9 +37,9 @@ An **adopted contract** is the identified basis a project selected. Consulting
 the Library, or a later publication, does not amend it.
 
 **Current Library practice** is what `AGENTS.md`, the active undertaking and
-the accepted PRD require of work in this repository. The references and the
-decomposition call it Root practice, the Library's name when they were
-written.
+the accepted PRD require of work in this repository. In the earlier
+references and allocation, Root practice can mean what is now Library
+practice.
 
 A **historical source** keeps a recoverable meaning and creates no active
 obligation.
@@ -59,13 +50,15 @@ distinct standing.
 These terms specialise the decomposition's vocabulary for this case. They do
 not replace a consumer's own definitions.
 
-- **OUT-001** — The applicability reference set: the affected sections of the runtime-interface reference (`sgttomas/chirality:docs/AGENT_WORKFLOW_RUNTIME.md`), the product-boundary reference (`sgttomas/chirality:docs/PRODUCT_BOUNDARIES.md`) and the compatibility-format reference (`sgttomas/chirality:docs/COMPATIBILITY_FORMATS.md`). Warranted changes or explicit qualifications there distinguish reusable concepts, current Library practice and adopted or historical product rules, and keep retained identities and their original meanings. A passage that already reads correctly is kept. Serves SOW-0016.
-- **OUT-002** — A consistent account of the same meanings in the affected thesis and manual passages at their maintained homes: `docs/thesis/04_architecture.md`, and the Consolidated v9 manual's Markdown source with its generated HTML under `docs/alignment-manual/`. Where an edition keeps an earlier account, it says which earlier basis it keeps. Serves SOW-0016.
+- **OUT-001** — Historical citations and applicability qualifications for the passages below in `sgttomas/chirality:docs/AGENT_WORKFLOW_RUNTIME.md`, `sgttomas/chirality:docs/PRODUCT_BOUNDARIES.md` and `sgttomas/chirality:docs/COMPATIBILITY_FORMATS.md`. Distinguish reusable concepts, Library practice and adopted or historical rules. Preserve original meaning and identifiers. Serves SOW-0016.
+- **OUT-002** — The corresponding readings in `docs/thesis/04_architecture.md` and the Consolidated v9 manual's Markdown and generated HTML under `docs/alignment-manual/`. A retained account identifies the earlier basis it describes. Serves SOW-0016.
 
-The three references in OUT-001 are no longer Library holdings. They are kept
-in the Git history of the private `sgttomas/chirality` repository, and Library
-methods and the thesis cite them there. Whether OUT-001 keeps a home, and
-where, is the owner's to decide.
+The references remain in the private repository's history. Under I2,
+confirm the identified revision and access with its holder before relying
+on the passages. Unavailable evidence leaves the dependent comparison
+unverified. Keep ordinary public use independent of that access. Make
+any warranted qualification where the Library cites or uses the passage.
+Preserve the historical originals.
 
 ### The case and its passages
 
@@ -98,7 +91,7 @@ association.
 
 Boundary:
 
-- **CLM-002** — The reconciliation method belongs to `DEL-04-01`, the wider maintenance procedures to `DEL-02-01`, tools and their usage instructions to `DEL-03-01`, navigation and the standing of each publication to `DEL-01-01`, named-consumer qualification, the render route and publication preparation and inspection to `DEL-05-01`, and reflection on the practice and its framing to `DEL-04-02`. This deliverable owns the content of this one reference and publication comparison. A shared file has one editor for a combined change.
+- **CLM-002** — This deliverable owns the comparison in the table. `DEL-02-03` owns the wider Program account and new architecture claims. `DEL-04-01` owns reconciliation, `DEL-02-01` maintenance procedures, `DEL-03-01` scope tools and usage, `DEL-03-03` selection tools and usage, `DEL-01-01` navigation and publication standing, `DEL-05-01` named-consumer qualification, rendering, publication preparation and inspection, and `DEL-04-02` reflection on practice. A shared file has one editor for a combined change.
 - **CLM-003** — App v4 and SWBPIPE each own their product, local policy, adaptations, adoption and release. App v3 and Runtime are frozen, and a Library edit does not reactivate them. There is no PEC product; a PEC-labelled identifier in retained invariant text is a historical name.
 - **CLM-004** — The references assign engineering approval, certification, signing, sealing and issuance for reliance to a competent licensed professional, and writes to a protected domain baseline to the owning domain engine with the human acceptance it requires. Changes to commitments or acceptance criteria, explicit holds, risk acceptance, acceptance and release belong to the owner.
 
@@ -111,20 +104,17 @@ consistently.
 ## Completion and Reliance Basis — Epistemology
 
 - **REQ-001** — The reference set resolves the case by qualifications or warranted revisions grounded in the sources, treating the affected definitions, claims, described actions and governing values together. It keeps adopted and historical identities, and states a conflict that remains with its sources and consequence. Every row of the case table is addressed; keeping a passage unedited for a stated reason is valid, and leaving a row out is not. Where a revised passage is a maintenance instruction, or one a Library method cites as governing, the revision is examined under the text that preceded it, that text stays recoverable, and the revision does not authorise itself. Source: SOW-0016; PRD R06, R11, A4, A5.
-- **REQ-002** — Each affected publication passage agrees with the reference meaning for its stated use, or says which earlier edition or source basis it keeps. Where a claim depends on exact content, the edition and source revision are identified and a mutable pointer is not relied on. A generated HTML edition is the renderer's output for its Markdown source. Unaffected passages and editions are unchanged. Source: PRD R11, R12; decomposition card.
+- **REQ-002** — Each affected publication passage agrees with the reference meaning for its stated use, or says which earlier edition or source basis it keeps. Where a claim depends on exact content, the edition and source revision are identified and a mutable pointer is not relied on. A generated HTML edition is the renderer's output for its Markdown source. Unaffected passages and editions are unchanged. See R11, R12 and the allocation in section 8.
 - **REQ-003** — A statement in the reference set or the publication passages that a tool or a host behaves in a given way, or enforces a rule, rests on observation of that behaviour. Where there is none, the statement is worded as a requirement or a description and not as a fact. A statement about a named consumer's compatibility rests on that consumer's contract (REQ-004). Source: PRD R11, R12.
-- **REQ-004** — A clause a consumer adopted is changed incompatibly only after that consumer's maintained contract or fixtures are established at an exact revision, with the supported path or coordinated adapter PRD R13 requires. While that is not established, the clause keeps its text and work it does not affect continues. Integrating a clarification is not qualification, publication or adoption. Source: PRD R13.
+- **REQ-004** — For any change affecting what a named consumer reads, exercise its maintained reader or fixtures at an identified revision against the exact candidate under LIB-10, independently of release claims. Before an incompatible change to an adopted clause, establish the consumer's maintained contract or fixtures at an exact revision and a supported path or coordinated adapter. Until then keep the clause intact and continue unaffected work. Integration confers no qualification, publication or adoption. See R13 and TBD-001.
 - **REQ-005** — Each consequential reading that is changed or deliberately kept has its reasoning recorded in the owning work: the source reading, the decision and the limit on its use, sufficient for the next specialist. No routine receipt and no second register is kept. Source: SOW-0016; PRD R11.
-- **REQ-006** — This deliverable shall perform no act owned by another deliverable: stating the reconciliation method (`DEL-04-01`), stating wider maintenance procedures (`DEL-02-01`), implementing a tool or stating its usage instructions (`DEL-03-01`), stating navigation or the standing of a publication (`DEL-01-01`), qualifying a named consumer, changing the render route or preparing or inspecting a publication (`DEL-05-01`), and stating reflective guidance (`DEL-04-02`), as CLM-002 allocates. Applying another deliverable's method or tool to this case keeps the boundary.
+- **REQ-006** — This deliverable shall perform no act owned by another deliverable. Under CLM-002 it leaves new Program claims to `DEL-02-03`, reconciliation to `DEL-04-01`, wider maintenance to `DEL-02-01`, tool implementation and usage to `DEL-03-01` and `DEL-03-03`, navigation and publication standing to `DEL-01-01`, consumer qualification, rendering procedures and publication preparation and inspection to `DEL-05-01`, and reflective guidance to `DEL-04-02`. Applying their methods to this case stays within scope.
 - **REQ-007** — The clarification keeps the meaning of the safeguards and the names of the identities CLM-003 and CLM-004 name, changes an adopted safeguard incompatibly only as REQ-004 allows, sends each choice CLM-004 reserves to the owner, and implies no acceptance, release, adoption or reactivation. Its public text holds no private operational data or credentials. Source: PRD §2.3, §5, R17.
 
-A locality holds only its scope and its needs. The reasoning REQ-005 requires
-is kept in the description of the pull request that makes the change; a reader
-reaches it from the changed text through the merge commit that brought the
-change to `main`, which names that pull request. The reasoning recorded before
-the `Work/` folders were removed is in the
+Keep the grounds for the public reading in the pull request that makes
+the change. Withhold private evidence. The earlier reasoning is in the
 [applicability comparison](https://github.com/sgttomas/chirality-library/blob/1d536c58b787db14d544783667e0fbe4d8c44cbd/execution/PKG-02/DEL-02-02/Work/Applicability.md)
-at revision `1d536c58b787db14d544783667e0fbe4d8c44cbd`.
+at its original revision.
 
 - **AC-001** — For each reference row of the case table, a reader of the passage can say which standing each consequential statement has (reusable definition, current Library practice, adopted contract, historical policy, or not established) and which adopter or condition makes a retained rule apply. Retained identifiers keep their names and adopted safeguards keep their meaning. A passage left unedited has a stated reason. A revised passage that is a maintenance instruction, or that a Library method cites as governing, was examined under its preceding text, and that text is recoverable. Verify with VER-001.
 - **AC-002** — Each thesis and manual row either agrees with the reference meaning for its stated audience and use or states the earlier basis it keeps. Each has a reasoned change or a stated reason for none. The edition and source revision compared are identified, and an HTML edition whose source changed equals the renderer's output for that source. Verify with VER-002.
@@ -144,10 +134,10 @@ Choices that define the product:
 - Inquiry widens only for a concrete consequence. A wider commitment goes to
   the owner.
 
-- **VER-001** — Judgment by a reader who did not write the text (reads each reference row's passage against PRD §2.3, §6.1 and R11 and `AGENTS.md`), with a comparison with a named reference for the format row (the behaviour of the scope format resolver, observed by running it) and for a revised governing passage (its preceding text, recovered from Git): For each reference row, read the candidate or retained passage for its source standing, its adopter or trigger, the original meaning of each retained identifier and the reason for any passage left unedited. Check that current Library use can be told from retained Runtime and deployment rules without inferring what a host implements. Where a revised passage is a maintenance instruction or one a Library method cites as governing, recover its preceding text, confirm from the review record that the revision was judged under it, and check that the method citing it still resolves to a recoverable basis. Record a contradictory reading that remains, with its sources.
+- **VER-001** — Judgment by an independent reader and comparison with a named reference (each original passage and opening qualification in OUT-001, the earlier PRD §§2.3 and 6.1 and R11, and `AGENTS.md`). Establish access and revision with the holder. Trace a disputed term into a current passage, then check every reference row for standing, adopter, retained identifiers and grounds for keeping or qualifying it. Run the scope format resolver and compare its results with the format row. For a revised governing passage recover its predecessor from Git, check that it governed review and follow the citing method to a recoverable basis. Identify unresolved contradictions and leave each inaccessible comparison unverified.
 - **VER-002** — Judgment by a reader who did not write the text (reads each publication row against the reference dispositions) and an executable check (`python3 docs/alignment-manual/render_manual.py` with `--check`, which observes only that the HTML equals the renderer's output for the named source): Compare the meaning of locality, condition, authority and recovery in the thesis and manual passages with the reference dispositions, keeping each passage's audience and edition standing. Identify the edition and source revision compared. If a Markdown source changed, run the renderer check on its HTML and read the changed passage in the rendered page; otherwise say why no derivative changed.
 - **VER-003** — Judgment by a reviewer who did not make the change (follows one distinction end to end in the pull request and its sources): Trace at least one consequential distinction from its source warrant through the permitted action to the value it protects, then read the neighbouring claims it touches. Compare the reading before and after, or the reason a reading was kept. Say what remains unresolved and whether it prevents A4. This examines content and use; it is not a runtime test and does not stand in for the owner's acceptance.
-- **VER-004** — Judgment by a reviewer who did not make the change (reads the diff against REQ-003, REQ-004, REQ-006 and REQ-007, one protected item at a time), with an executable check (the credential scan, which observes only the patterns it holds): For any adopted clause the diff changes, find the named consumer's contract at an exact revision or record that the change is held. For any behaviour or compatibility statement, find its observation. Run `python3 tools/validation/validate_run_record_leaks.py --base <base> --head <head>` on the change and state what the scan does not cover.
+- **VER-004** — Judgment by an independent reviewer of the diff against REQ-003, REQ-004, REQ-006 and REQ-007, with an executable check of changed files using `python3 tools/validation/validate_run_record_leaks.py --base <base> --head <head>`. Check every protected item and excluded act. Match each behaviour claim to an observation and each affected consumer to its maintained reader or fixture, exact revisions and result. For a changed adopted clause identify the binding contract or hold. Verify any necessary support or adapter, otherwise confirm the hold. Identify private material and gaps beyond the scan's patterns.
 
 ## Governing Values and Decisions — Axiology
 
@@ -160,9 +150,9 @@ Choices that define the product:
 
 | Output | Objective refs | Requirement/claim refs | Acceptance refs | Verification refs | Evidence expectation |
 |---|---|---|---|---|---|
-| OUT-001 | OBJ-002, OBJ-003 | REQ-001, REQ-003, CON-001 | AC-001 | VER-001 | What each standing means comes from PRD §2.3, R11 and R13 and from `AGENTS.md`. What a retained clause meant comes from the reference text before the change, which this deliverable did not write. That a revised governing passage is examined under its preceding text comes from PRD R06 and A5, and that text is read from Git, which the revision did not write. For the format row the reading is compared with the behaviour of the scope format resolver, DEL-03-01's tool. Whether a reader can tell the standings apart is judged by a reader who did not write the text. |
-| OUT-002 | OBJ-002, OBJ-003 | REQ-002, REQ-003 | AC-002 | VER-002 | The meaning to agree with is the reference meaning, which AC-001 grounds in the PRD and `AGENTS.md`; an edition's standing comes from the manual index, which is not this deliverable's text. The HTML is compared with the renderer's output for the committed Markdown; the renderer is not this deliverable's code, and the comparison shows only that the derivative matches its source. |
-| OUT-001 | OBJ-002, OBJ-003 | REQ-001, REQ-002, REQ-005, CON-001 | AC-003 | VER-003 | What the case must show comes from PRD A4. The warrant traced is a PRD clause, `AGENTS.md` or an adopted contract, none of them written by the change, and the tracing is judged by a reviewer who did not make the change. |
-| OUT-002 | OBJ-002, OBJ-003 | REQ-001, REQ-002, REQ-005, CON-001 | AC-003 | VER-003 | What the case must show comes from PRD A4. The warrant traced is a PRD clause, `AGENTS.md` or an adopted contract, none of them written by the change, and the tracing is judged by a reviewer who did not make the change. |
-| OUT-001 | OBJ-002, OBJ-003 | REQ-003, REQ-004, REQ-006, REQ-007, CLM-002, CLM-003, CLM-004, TBD-001 | AC-004 | VER-004 | The condition for changing an adopted clause comes from PRD R13, and the contract compared is the named consumer's own at an exact revision, an outside source. The sibling allocation comes from decomposition §9. The credential scan is the Library's own tool and covers only the patterns it holds. |
-| OUT-002 | OBJ-002, OBJ-003 | REQ-003, REQ-004, REQ-006, REQ-007, CLM-002, CLM-003, CLM-004, TBD-001 | AC-004 | VER-004 | The condition for changing an adopted clause comes from PRD R13, and the contract compared is the named consumer's own at an exact revision, an outside source. The sibling allocation comes from decomposition §9. The credential scan is the Library's own tool and covers only the patterns it holds. |
+| OUT-001 | SOW-0016, OBJ-003, OBJ-006 | REQ-001, REQ-003, CON-001 | AC-001 | VER-001 | Compare every row with the qualified original, identified adoption and applicable instructions. A citation alone cannot resolve missing access. |
+| OUT-002 | SOW-0016, OBJ-003, OBJ-006 | REQ-002, REQ-003 | AC-002 | VER-002 | Compare each publication passage and retained basis with the source reading. The render comparison establishes correspondence only. |
+| OUT-001 | SOW-0016, OBJ-003, OBJ-006 | REQ-001, REQ-002, REQ-005, CON-001 | AC-003 | VER-003 | Follow a consequential reading from a governing source to the action and value it protects. |
+| OUT-002 | SOW-0016, OBJ-003, OBJ-006 | REQ-001, REQ-002, REQ-005, CON-001 | AC-003 | VER-003 | Trace that distinction through affected editions and neighbouring claims to the decision or unresolved conflict. |
+| OUT-001 | SOW-0016, OBJ-003, OBJ-006 | REQ-003, REQ-004, REQ-006, REQ-007, CLM-002, CLM-003, CLM-004, TBD-001 | AC-004 | VER-004 | Compare each retained protection with its original meaning, adoption, direct observations and any hold. Check authority and disclosure. |
+| OUT-002 | SOW-0016, OBJ-003, OBJ-006 | REQ-003, REQ-004, REQ-006, REQ-007, CLM-002, CLM-003, CLM-004, TBD-001 | AC-004 | VER-004 | Compare published claims with observed behaviour and the affected consumer's own evidence. Inspect the public text beyond scan coverage. |

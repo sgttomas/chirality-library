@@ -1,11 +1,11 @@
 id: DEL-04-01
-name: Library reconciliation
+name: Reconciliation within a change
 needs:
 - from: DEL-04-02
-  condition: The accepted decomposition gives each allocated deliverable its goal, scope items, objectives,
-    anticipated outputs, evaluation and boundary, and `execution/_Decomposition/_LATEST_ACCEPTED.md` identifies
-    which decomposition is accepted.
-  when: Forming a locality, or reading a scope against the card it must satisfy
+  condition: The acceptance pointer distinguishes founding, predecessor and successor allocations.
+    The applicable decomposition and registers give the goal, scope items, objectives, anticipated
+    outputs, examination and boundary for each selected identity.
+  when: Forming a locality or comparing a scope with the allocation governing that use
 - from: DEL-04-02
   condition: The reflect-on-work method takes a finding that questions a purpose, a commitment or the chosen
     practice and yields a reasoned choice to retain or change it, or a reserved choice returned to the owner
@@ -13,8 +13,8 @@ needs:
   when: A reconciliation finding questions the goal or framing rather than a description
 - from: DEL-03-01
   condition: Current preparation creates the numeric `execution/PKG-nn/DEL-nn-nn/` locality with its
-    `deliverable.yaml` identity, preserves existing content, and writes no blank contract; the setup and
-    scope-of-work usage instructions agree with those tools on inputs, outputs and limits.
+    `deliverable.yaml` identity, preserves existing content and writes no blank contract.
+    The setup and scope-of-work usage instructions agree with the tools on inputs, outputs and limits.
   when: Forming a locality for a newly allocated deliverable
 - from: DEL-03-01
   condition: The scope validator reports whether a ScopeOfWork.md meets the SOW_V1 contract, the authored-locality
@@ -32,53 +32,152 @@ needs:
     distinction can be followed from its source warrant to the reading that changed or was kept, with the
     neighbouring claims it touches.
   when: Examining the reconciliation method in an actual application under AC-002 and AC-005
-- from: doc:workflows/dependency-extract/WORKFLOW.md
-  condition: The need-authoring method has the consumer author each need after its scope exists, state the
-    input, use condition, trigger and source or unresolved binding in the provider's terms, and test the
-    condition against the provider's scope.
+- from: DEL-06-01
+  condition: The method in workflows/dependency-extract/WORKFLOW.md has the consumer author each need
+    after its scope exists, state the input, use condition, trigger and source or unresolved binding
+    in the provider's terms, and test the condition against the provider's scope.
   when: Authoring or examining the needs of a locality
+- from: DEL-06-01
+  condition: The route guidance distinguishes reciprocal and preliminary uses, unknown sources
+    and technical holds, and shows how actual evidence changes what can proceed.
+  when: Reconsidering a route or checking a decision to proceed with one use while another waits
+- from: DEL-06-03
+  condition: Current setup and scope-of-work show how to prepare, initialise or revise the selected
+    locality from accepted work, preserve existing content and author needs only after scope.
+    Their invocation passages reach bounded reconciliation before integration.
+  when: Applying setup to an addition or revision or checking its reconciliation steps
+- from: DEL-03-01
+  condition: The setup comparison identifies the declarations and order pairs it read or skipped,
+    including missing receiving declarations and nonnumeric phase hints, for comparison with the
+    expected population. Unread pairs supply no passing result.
+  when: Checking selected successor references and the two declared orders
+- from: DEL-06-03
+  condition: The current audit-scope-closure method directs an examiner independent of authorship
+    and application to trace the amendment into affected uses beyond the diff and distinguish
+    authority, actual implementation and outstanding consequences.
+  when: Checking propagation of an accepted amendment
+- from: DEL-02-01
+  condition: The receiving maintainer can identify the actual counterexample, earlier basis,
+    proposed alternative and permitted extent of repair without requiring disclosure or adoption.
+  when: Following a returned correction into its owning work
+- from: DEL-03-01
+  condition: Through the actual caller the recipient can tell which order comparisons ran, including
+    a working case, a missing need, an unread order and prose with no order.
+  when: Tracing the V2 correction through the tool and caller
+- from: DEL-08-01
+  condition: The teaching case carries the distinction between no findings and no comparisons
+    into a second use where the reader can test its limits.
+  when: Following the V2 correction into a lesson
+- from: DEL-02-03
+  condition: The affected account identifies attribution, the component's own commitment,
+    observed behaviour and any conjecture at the stated source.
+  when: Following a change in a Program claim across forms and uses
+- from: DEL-03-04
+  condition: The public scan identifies the examined change, credential findings and coverage limits.
+  when: Checking the method, invocation passages or a public repair
+- from: DEL-05-01
+  condition: The affected named consumer's maintained reader or fixtures exercise the exact candidate
+    at an identified revision even without a release claim. Keep incompatible changes held for a
+    supported path or coordinated adapter and unperformed comparisons unverified.
+  when: A correction or withdrawal affects an interface or material a named consumer reads
+- from: DEL-05-03
+  condition: The transition comparison identifies prior uses, proposed withdrawals and retained
+    callers, recovery and unresolved losses for the affected family.
+  when: Reconciling prior contracts, checks and consumers before a departure under Q2
+# Each contributor supplies only the selected setup material. Product fulfilment is a separate question.
 - from: DEL-01-01
-  condition: The DEL-01-01 locality holds the ScopeOfWork.md its contributor authored from its decomposition
-    card and a deliverable.yaml with that contributor's needs and code and check pointers. The contributor
-    keeps the content; only this setup material is needed, not fulfilment of the deliverable's criteria.
+  condition: The contributor's scope and declaration at the examined basis give the allocated
+    work, actual consumer needs and source, code and check pointers for a route into the selected Library.
   when: Checking the formed localities and their needs together
 - from: DEL-02-01
-  condition: The DEL-02-01 locality holds the ScopeOfWork.md its contributor authored from its decomposition
-    card and a deliverable.yaml with that contributor's needs and code and check pointers. The contributor
-    keeps the content; only this setup material is needed, not fulfilment of the deliverable's criteria.
+  condition: The contributor's scope and declaration at the examined basis give the allocated
+    work, actual consumer needs and source, code and check pointers for maintaining a holding.
   when: Checking the formed localities and their needs together
 - from: DEL-02-02
-  condition: The DEL-02-02 locality holds the ScopeOfWork.md its contributor authored from its decomposition
-    card and a deliverable.yaml with that contributor's needs and code and check pointers. The contributor
-    keeps the content; only this setup material is needed, not fulfilment of the deliverable's criteria.
+  condition: The contributor's scope and declaration at the examined basis give the allocated
+    work, actual consumer needs and source, code and check pointers for applicability of earlier shared terms.
+  when: Checking the formed localities and their needs together
+- from: DEL-02-03
+  condition: The contributor's scope and declaration at the examined basis give the allocated
+    work, actual consumer needs and source, code and check pointers for the Program and its relationships.
   when: Checking the formed localities and their needs together
 - from: DEL-03-01
-  condition: The DEL-03-01 locality holds the ScopeOfWork.md its contributor authored from its decomposition
-    card and a deliverable.yaml with that contributor's needs and code and check pointers. The contributor
-    keeps the content; only this setup material is needed, not fulfilment of the deliverable's criteria.
+  condition: The contributor's scope and declaration at the examined basis give the allocated
+    work, actual consumer needs and source, code and check pointers for locality preparation and recognition.
+  when: Checking the formed localities and their needs together
+- from: DEL-03-02
+  condition: The contributor's scope and declaration at the examined basis give the allocated
+    work, actual consumer needs and source, code and check pointers for recovery of the former evaluator.
+  when: Checking the formed localities and their needs together
+- from: DEL-03-03
+  condition: The contributor's scope and declaration at the examined basis give the allocated
+    work, actual consumer needs and source, code and check pointers for selection from identified sources.
+  when: Checking the formed localities and their needs together
+- from: DEL-03-04
+  condition: The contributor's scope and declaration at the examined basis give the allocated
+    work, actual consumer needs and source, code and check pointers for working checks and disclosure controls.
+  when: Checking the formed localities and their needs together
+- from: DEL-03-05
+  condition: The contributor's scope and declaration at the examined basis give the allocated
+    work, actual consumer needs and source, code and check pointers for withdrawal of the retired holdings.
   when: Checking the formed localities and their needs together
 - from: DEL-04-02
-  condition: The DEL-04-02 locality holds the ScopeOfWork.md its contributor authored from its decomposition
-    card and a deliverable.yaml with that contributor's needs and code and check pointers. The contributor
-    keeps the content; only this setup material is needed, not fulfilment of the deliverable's criteria.
+  condition: The contributor's scope and declaration at the examined basis give the allocated
+    work, actual consumer needs and source, code and check pointers for reflection on practice.
+  when: Checking the formed localities and their needs together
+- from: DEL-04-03
+  condition: The contributor's scope and declaration at the examined basis give the allocated
+    work, actual consumer needs and source, code and check pointers for reconciliation across an undertaking.
   when: Checking the formed localities and their needs together
 - from: DEL-05-01
-  condition: The DEL-05-01 locality holds the ScopeOfWork.md its contributor authored from its decomposition
-    card and a deliverable.yaml with that contributor's needs and code and check pointers. The contributor
-    keeps the content; only this setup material is needed, not fulfilment of the deliverable's criteria.
+  condition: The contributor's scope and declaration at the examined basis give the allocated
+    work, actual consumer needs and source, code and check pointers for independent reuse and publication.
+  when: Checking the formed localities and their needs together
+- from: DEL-05-03
+  condition: The contributor's scope and declaration at the examined basis give the allocated
+    work, actual consumer needs and source, code and check pointers for the reduced offering.
+  when: Checking the formed localities and their needs together
+- from: DEL-06-01
+  condition: The contributor's scope and declaration at the examined basis give the allocated
+    work, actual consumer needs and source, code and check pointers for defining work from evidence.
+  when: Checking the formed localities and their needs together
+- from: DEL-06-02
+  condition: The contributor's scope and declaration at the examined basis give the allocated
+    work, actual consumer needs and source, code and check pointers for division of an undertaking.
+  when: Checking the formed localities and their needs together
+- from: DEL-06-03
+  condition: The contributor's scope and declaration at the examined basis give the allocated
+    work, actual consumer needs and source, code and check pointers for establishing and changing a locality.
+  when: Checking the formed localities and their needs together
+- from: DEL-07-01
+  condition: The contributor's scope and declaration at the examined basis give the allocated
+    work, actual consumer needs and source, code and check pointers for a defensible application specification.
+  when: Checking the formed localities and their needs together
+- from: DEL-07-02
+  condition: The contributor's scope and declaration at the examined basis give the allocated
+    work, actual consumer needs and source, code and check pointers for a result a practitioner can question.
+  when: Checking the formed localities and their needs together
+- from: DEL-08-01
+  condition: The contributor's scope and declaration at the examined basis give the allocated
+    work, actual consumer needs and source, code and check pointers for teaching a distinction.
+  when: Checking the formed localities and their needs together
+- from: DEL-08-02
+  condition: The contributor's scope and declaration at the examined basis give the allocated
+    work, actual consumer needs and source, code and check pointers for evidence from another undertaking.
   when: Checking the formed localities and their needs together
 code_paths:
 - workflows/bounded-reconciliation/**
-# Shared with DEL-01-01 and DEL-02-01. Here: the working cycle's reconciliation rule and the pointer
-# to the reconciliation method.
+# The working cycle's reconciliation rule and pointer are shared with navigation and maintenance.
 - AGENTS.md
+# Only the invocations of bounded reconciliation. DEL-06-03 owns the reusable setup route
+# and DEL-03-01 the commands and their usage contracts.
 - workflows/project-setup/WORKFLOW.md
 - workflows/project-setup/resources/project-entry.md
-# Shared with DEL-03-01. Here: the reconciliation steps. The statements of the preparation, checking
-# and query commands are DEL-03-01's.
 - workflows/project-setup/resources/current-project.md
 - workflows/project-setup/resources/package-activation.md
 checks:
 - tools/validation/check_min_viable_fileset.sh
 - tools/scope_of_work/validate_scope_of_work.py
 - tools/deliverables/cli.py
+- tools/validation/validate_setup_crosschecks.py
+- tools/validation/validate_run_record_leaks.py

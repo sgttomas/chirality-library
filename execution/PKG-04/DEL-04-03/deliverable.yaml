@@ -1,0 +1,63 @@
+id: DEL-04-03
+name: Reconciliation across an undertaking
+needs:
+- from: DEL-02-01
+  condition: The preceding creation and maintenance rules keep the earlier method recoverable,
+    distinguish authority from examination and provide independent review and an uncoached
+    comparison on the disputed and working cases.
+  when: Revising reconciliation or its instructions for review
+- from: DEL-03-05
+  condition: The withdrawal identifies the retiring review route and its affected callers,
+    preserved sources and removal boundary. The current route must work with review absent
+    before or with withdrawal, independently of the later trial on the reduced Library.
+  when: Coordinating removal of the live review references from the entry and its resources
+- from: DEL-03-03
+  condition: The index and resolver expose the identified reconciliation package, applicable
+    role and resources, with a missing or withdrawn selection distinguishable from a usable one.
+  when: Exercising the current route with the former review workflow absent
+- from: DEL-04-02
+  condition: The accepted decomposition, registers, decisions and software structure give
+    the obligations, exclusions and accountable boundaries for the selected Library revision.
+  when: Establishing the forward comparison independently of the capabilities found
+- from: DEL-04-01
+  condition: The comparison of actual Library localities and needs against the allocation
+    identifies gaps, shared paths and limits on the declaration evidence.
+  when: Relating Library commitments to their owning scopes and uses
+- from: DEL-03-01
+  condition: The declaration queries expose source, revision, actual conditions, unknowns
+    and partial results. Path matches and reverse links can suggest uses but cannot establish
+    the entire population or settle responsibility.
+  when: Following declared relationships or checking for paths missed by a change query
+- from: DEL-05-03
+  condition: An identified reduced candidate and its comparison with the starting offering
+    expose retained and withdrawn holdings, resources, actual callers and migration consequences.
+    The whole comparison can examine this candidate before the transition concludes.
+  when: Trying both directions on the reduced Library after the coordinated withdrawals
+- from: DEL-04-01
+  condition: The change and its evidence identify the actual corrections, affected uses,
+    prior authority, reasoned non-edits and unresolved conditions at the examined revision.
+  when: Checking an authorised Library repair against its ruling
+- from: DEL-04-02
+  condition: Reflection with the owner distinguishes a decision to retain or revise the
+    disputed practice from a reserved choice still awaiting a ruling.
+  when: A finding calls purpose, a commitment or the practice into question
+- from: DEL-06-03
+  condition: The amendment and independent closure methods distinguish a settled decision,
+    its implementation and outstanding effects, including uses outside the change.
+  when: Resolving a finding that requires a formal scope change or exposes unapplied propagation
+- from: DEL-05-01
+  condition: Affected maintained readers or fixtures exercise the exact candidate at identified
+    revisions. Hold an incompatible change until a supported path or coordinated adapter exists.
+    Missing examination remains unverified even without a release claim.
+  when: Changing material a named consumer uses or checking a repair bearing on that interface
+- from: DEL-03-04
+  condition: The change checks expose disclosure findings, their basis and unexamined inputs.
+  when: Checking the method or findings intended for public use
+code_paths:
+- workflows/reconciliation/**
+checks:
+- tools/validation/validate_workflow_metadata.py
+- tools/validation/build_workflow_index.py
+- tools/workflow_runtime/resolve_workflow.py
+- tools/deliverables/cli.py
+- tools/validation/validate_run_record_leaks.py
