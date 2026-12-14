@@ -1,0 +1,41 @@
+id: DEL-07-02
+name: A result a practitioner can question
+needs:
+  - from: external:application-owner
+    condition: The owner directs the build for an identified use and target. The permitted environment
+      and target capabilities identify the supported versions, operations and component entry points.
+    when: Establishing which build can be attempted
+  - from: DEL-07-01
+    condition: The accepted coverage, canonical specification and unchanged lock identify every required
+      resource by relative path and hash. Refuse missing, altered or nonportable inputs before freezing the suite.
+    when: Admitting an initial or revised closure without access to the author's tree
+  - from: DEL-07-01
+    condition: The admitted specification and locked resources supply declared behaviour, data rules,
+      component interfaces and independently grounded answers with tolerances. Return missing decisions
+      for revision before deriving expectations for the affected elements.
+    when: Preparing and independently examining conformance cases
+  - from: external:practitioner
+    condition: A practitioner can examine the delivered view against a decision and challenge an
+      assumption when a changed use makes the same calculation inadequate.
+    when: Examining the limits of a conforming result
+  - from: DEL-07-01
+    condition: A newly accepted closure embodies the ruling on the challenge, with affected bindings
+      and results re-examined. Keep the earlier basis available for comparison.
+    when: Independently updating the suite before the successor build
+  - from: external:subsequent-user
+    condition: Another user can try the revised result without the designer's explanation and say
+      what distinction and remaining limits they can see.
+    when: Examining what the revision changed for a recipient
+  - from: DEL-05-01
+    condition: The affected reader or maintained fixtures exercise the exact candidate at an identified
+      consumer revision. Hold incompatible changes until a supported path or coordinated adapter exists.
+    when: Changing build guidance or resources a named consumer reads
+code_paths:
+  - workflows/data-app-build/WORKFLOW.md
+  - workflows/data-app-build/execution.json
+  - workflows/data-app-build/resources/**
+checks:
+  - workflows/data-app-build/resources/builder-input-contract.md
+  - workflows/data-app-build/resources/checks.md
+  - workflows/data-app-spec/tools/check_spec.py
+  - workflows/analysis-binding/resources/kat.md

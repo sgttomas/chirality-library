@@ -1,0 +1,45 @@
+id: DEL-08-01
+name: Teaching a distinction
+needs:
+  - from: DEL-01-01
+    condition: The guides distinguish active steps from preserved or retired instructions and identify
+      the cited edition of a historical manual. A lesson directing action needs a working step.
+    when: Choosing or rechecking a reading as the offering changes
+  - from: DEL-02-03
+    condition: The authored account identifies the claim, grounds, limits and who can revise it so
+      a learner can compare a rival reading without attributing it to the author.
+    when: Teaching from a thesis passage or its worked example
+  - from: DEL-04-02
+    condition: Chirality in Practice distinguishes documented experience, constructed examples and
+      proposals, with sources the learner can follow.
+    when: Using a book passage to challenge a decision in an exercise
+  - from: DEL-03-01
+    condition: The order checker and fixture expose which declared pairs were examined, missed or
+      unread. The learner can compare the actual result with the intended pairs and needs.
+    when: Preparing the V2 example and testing the limits of a clean report
+  - from: DEL-04-01
+    condition: A warranted correction is traceable from the original failure to the actual caller,
+      with the authorized change and remaining limits identified.
+    when: Carrying a correction into a lesson and repeating the earlier working case
+  - from: external:learner
+    condition: A willing learner unfamiliar with the new case can attempt it before seeing an answer
+      and explain their own next choice. Without that attempt the teaching result is unverified.
+    when: Examining whether the judgment carries to another field
+  - from: DEL-05-01
+    condition: The reading edition can be checked against the identified committed Markdown while
+      unaffected editions retain their source identities.
+    when: Checking a changed lesson in its rendered form
+code_paths:
+  # DEL-01-01 handles the entry. DEL-05-01 handles rendering.
+  - docs/human-team-courses/**
+  # Teaching uses of these passages. The source works retain their own custodians.
+  - docs/alignment-manual/Chirality_in_Practice_Edition_3.*
+  - docs/alignment-manual/Project_Management_for_Human_Agent_Teams_Consolidated_v9.*
+  - docs/thesis/WORKED_EXAMPLE.md
+  - docs/thesis/08_implementation.md
+checks:
+  - docs/human-team-courses/instructor-guide.md
+  - docs/human-team-courses/references.md
+  - tools/validation/test_validate_setup_crosschecks.py
+  - docs/human-team-courses/MAINTAINING.md
+  - docs/alignment-manual/render_manual.py

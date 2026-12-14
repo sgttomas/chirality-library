@@ -1,0 +1,78 @@
+id: DEL-08-02
+name: Evidence from another undertaking
+needs:
+  - from: DEL-02-03
+    condition: The worked fee comparison and proposed change to one discipline's rate identify
+      the assumptions, missing allocation and limits of this constructed case.
+    when: Rehearsing the comparison before seeking evidence in fresh work
+  - from: external:practitioner-and-agent
+    condition: A willing practitioner elsewhere and an agent unfamiliar with the discussion bring
+      their own question, starting evidence and decision still open to change without author coaching.
+    when: Establishing a trial in another undertaking
+  - from: external:evidence-holders
+    condition: Participants and custodians permit the particular observations and their intended use.
+      Withheld evidence stays private and limits the claim. Publication requires separate clearance.
+    when: Before examining, sharing or relying on another team's evidence
+  - from: external:participating-team
+    condition: Fresh comparable work is available with ordinary resources, equivalent authority,
+      equally capable agents and the same freedom to make tools. A replay cannot establish discovery.
+    when: Comparing what the Library contributed with what the team could otherwise do
+  - from: external:recipient
+    condition: A willing recipient of the instrument or advice alone can show what reached them
+      through the product, what choice remained and what they could challenge or return.
+    when: Examining a distinction after delivery
+  - from: external:affected-people
+    condition: Those affected can describe changes in their own options, burdens and costs.
+      Absent accounts leave the corresponding effects unverified.
+    when: Weighing a benefit or harm and its alternative explanations
+  - from: DEL-02-01
+    condition: The maintainer can examine a returned case, recover the earlier method and identify
+      the proposed response or the reason for keeping the practice.
+    when: Comparing a response to a challenge with the earlier method
+  - from: DEL-08-01
+    condition: The lesson identifies the earlier rule, a counterexample and what the learner had
+      to decide, so the later task can test that judgment outside the teaching example.
+    when: Following a taught distinction into subsequent work
+  - from: external:later-participant
+    condition: Someone outside both conversations is willing to try the challenged method on
+      unfamiliar subsequent work and explain when it would need changing again.
+    when: Assessing transfer beyond the first comparison
+  - from: DEL-01-01
+    condition: A new reader's route through the extracted edition identifies which material,
+      origin and limits were visible, including what happened with a missing resource.
+    when: Assessing independent entry under V1
+  - from: DEL-08-01
+    condition: A learner's explanation shows whether they recognized the missed comparison
+      in an unfamiliar case after the correction reached the lesson.
+    when: Assessing the teaching result under V2 separately from transfer elsewhere
+  - from: DEL-07-02
+    condition: The original and revised application results identify what the practitioner challenged,
+      what conformance covered and what another user could tell after the change.
+    when: Bringing the V3 examination into the owner's combined assessment
+  - from: DEL-04-01
+    condition: An actual correction can be traced from its objective through the integrated
+      change to the affected use, with unresolved consequences visible.
+    when: Assessing whether a change reached its recipient under V4
+  - from: DEL-05-03
+    condition: The combined offering shows which retained uses, refusals and recovery routes
+      were exercised and which losses remain unresolved.
+    when: Assessing the transition under V5
+  - from: DEL-05-01
+    condition: The identified candidate, comparisons and independent adoption choices distinguish
+      verified compatibility from an unavailable examination or an incompatible change on hold.
+    when: Assessing evidence for V6 without authorizing publication
+  - from: DEL-02-03
+    condition: A reader can distinguish a component owner's commitments from a proposed use,
+      an author's interpretation and observations at an identified revision.
+    when: Assessing claims about others under V7
+  - from: doc:docs/PRD.md#6-how-to-examine-the-result
+    condition: The seven cases and the comparison in use define the full selection against which
+      Agent 0 must account for missing observations, interactions and unresolved findings.
+    when: Assembling evidence for product judgment
+code_paths:
+  # Public rehearsal material only. Observations belong with the permitted acceptance work.
+  - docs/thesis/WORKED_EXAMPLE.md
+  - docs/thesis/09_discussion.md
+checks:
+  - docs/PRD.md#validation-in-someone-elses-work
+  - docs/PRD.md#verification-against-the-requirements
