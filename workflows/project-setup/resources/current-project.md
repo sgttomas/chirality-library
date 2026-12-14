@@ -112,6 +112,15 @@ or an operational failure inspect any partial creation before resuming.
 Return created and preserved paths and remaining conditions to the coordinator.
 Never delete existing work as rollback.
 
+A declaration with no `name` can be readable by the query tool and still
+fail current preparation. If the name is missing or differs from the
+accepted name, keep the file intact. Check the numeric ID and owning
+folder against the accepted register. With authority to correct that
+field, set only `name` to the accepted value, preserve needs, comments
+and paths, and repeat the fileset check and source comparison. Otherwise
+return the discrepancy to the locality owner. A needs refresh cannot
+authorize a rename.
+
 `needs: []` means no needs declared yet. Examine the scope, sources and
 intended uses before concluding that no input is required.
 

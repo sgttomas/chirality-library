@@ -39,15 +39,21 @@ If the consumer's scope is missing, return that gap before authoring needs.
 An initial `needs: []` says only that none have been declared. Check the
 actual intended uses and their sources before concluding none are required.
 
-If the local file is missing, create it only when the assignment authorizes that
-write and the stable identity is established. Otherwise return that gap. If the
+If a current locality lacks its declaration, use the authorized
+[preparation step](../project-setup/resources/current-project.md#structural-preparation)
+to establish its numeric ID and accepted name before authoring needs.
+If that step is outside the assignment, return the missing input. For
+other adopted layouts, create a declaration only with an established
+identity and authority to do so. If the
 identity, source meaning or write target is ambiguous, leave the affected part
 unchanged and continue independent work. Missing source material
 limits the claim of coverage; it does not authorize invented content.
 
 The sole persistent write target is the selected `deliverable.yaml`. Within it,
-change only `needs`, apart from supplying an established `id` when creating the
-file. Preserve other fields and useful comments. Do not edit producer files,
+change only `needs`. In a layout permitting creation here, supply the
+established `id` on creation. Leave a missing or disputed existing name
+for a separately authorized correction against the accepted source.
+Preserve other fields and useful comments. Do not edit producer files,
 ScopeOfWork, source originals or decomposition records. Do not
 create a second dependency register, hand-maintained reverse links, graph, status table
 or routine run history. This is an authoring method, not project migration.
