@@ -3,34 +3,21 @@ schema: chirality-deliverable-sow/v1
 deliverable_id: DEL-03-02
 package_id: PKG-03
 decomposition_basis: execution/_Decomposition/PROJECT_DECOMP.md
-project_scope_refs: [SOW-0035]
-package_objective_refs: [OBJ-002, OBJ-003, OBJ-004, OBJ-005]
+project_scope_refs: [SOW-0026, SOW-0076]
+package_objective_refs: [OBJ-003, OBJ-005, OBJ-009]
 ---
 
-# Inspect repository change and compare its means
+# Recovery of the former evaluator
 
 ## Purpose and Objective Traceability
 
-The Library no longer makes a repository-change evaluator and accepts no work
-against one: [PRD](../../../docs/PRD.md) §3.6 ended that obligation when the
-evaluator's source left the Library. What this deliverable contributes is what
-remains. A reader who meets the former evaluator in the Library's history or
-in a reference to it can recover exactly what it was, namely its source and
-tests, its paired workflow, the contract it was built to and the account of
-its first use, from one identified public revision; and the current Library
-works without it.
-
-Its allocation is the DEL-03-02 card of the
-[accepted decomposition](../../_Decomposition/PROJECT_DECOMP.md). It serves
-PRD objectives O2, O3 and O5.
-
-| Scope item | What this deliverable contributes | Objectives | PRD |
-|---|---|---|---|
-| SOW-0035 | No executable capability. The former evaluator's source, contract and evidence stay identified and recoverable, and nothing in the current Library depends on them | OBJ-002, OBJ-003, OBJ-005 (O2, O3, O5) | §2.2, §3.6 (R18 as amended), R15, R17 |
-
-The decomposition ledger and this deliverable's card still describe SOW-0035
-as an executable capability to supply. They have not been amended to match
-PRD §3.6, and this scope follows the PRD.
+A reader can recover the former evaluator and its original grounds from
+public history (SOW-0026) and distinguish its transfer from the separate
+withdrawal of adherence tools (SOW-0076, I4). The Library runs independently.
+The [allocation](../../_Decomposition/PROJECT_DECOMP.md#9-what-changes-and-when)
+excludes renewed production under SOW-0035. [PRD](../../../docs/PRD.md)
+LIB-08 to LIB-11 and V5 govern recovery and disclosure. Numbered PRD
+sections and R references below retain their [earlier meaning](../../../docs/PRD.md#7-passage-to-the-successor).
 
 ## Deliverable Definition — Ontology
 
@@ -50,15 +37,15 @@ Chirality Root holds a private copy of the former evaluator's source as
 starting material under Root's own commitments. That copy is outside this
 deliverable and outside the Library.
 
-- **OUT-004** — The former evaluator, its original contract and its evidence of first use, recoverable from the public repository at the recovery revision. Serves SOW-0035 and OBJ-003, OBJ-005.
-- **OUT-005** — A current Library source that holds no repository-change evaluator and depends on none. Serves SOW-0035 and OBJ-002, OBJ-005.
+- **OUT-004** — The former evaluator, its original contract and its evidence of first use, recoverable from the public repository at the recovery revision. Serves SOW-0026 and OBJ-003, OBJ-005.
+- **OUT-005** — A current Library source that holds no repository-change evaluator and depends on none. Its [registry](../../../tools/REGISTRY.md#evaluation) distinguishes that recovery from the adherence holdings of CLM-006. Serves SOW-0026, SOW-0076 and OBJ-003, OBJ-005, OBJ-009.
 
 The original contract numbered its ids from 001 in each kind. Those numbers
 keep naming its parts and are not reused; the ids here continue after them.
 
 Boundary:
 
-- **CLM-006** — `workflows/evaluation-protocol/`, `workflows/evaluation-report/` and `tools/evaluation/` are the Library's adherence-evaluation holdings; they stay in the Library and are no part of this deliverable. `workflows/audit-agents/` left the Library in the same removal and is no part of it either. Scaffolding, validators, queries and their usage contracts belong to DEL-03-01. The reflective method belongs to DEL-04-02, which carries no evaluation workflow. Recovery routes for the Library's history in general belong to DEL-05-01.
+- **CLM-006** — The public [transfer record](https://github.com/sgttomas/chirality-library/blob/a5357795a0def7b0ee4ae69e45903285807718db/execution/PKG-03/DEL-03-02/Work/EvaluationBasis.md#holding-transfer-and-current-availability) describes retention of `workflows/evaluation-protocol/`, `workflows/evaluation-report/` and `tools/evaluation/` at that revision only. Root requires no continuing retention. DEL-03-05 and Library Agent 0 verify both projects' reconciliation against that record before withdrawal (I4). Each project remains responsible for independent examination without a common report or reader. `workflows/audit-agents/` left with the former evaluator and is outside this scope. DEL-03-01 owns locality tools, DEL-04-02 reflection and DEL-05-01 general recovery routes.
 
 Outside the product: a new importer, measurement, report, case or trial
 comparison, workflow or qualification by actual use; restoring the former
@@ -83,9 +70,13 @@ Choices that define the product:
   quote the original contract.
 - The current source points back to the recovery revision; it never points
   across to Root.
+- Compare the registry and imports with the earlier tree on each affected
+  change. For V5 an independent reviewer repeats the comparisons at the
+  reviewed commit, checks CLM-006 against the transfer tree and exercises
+  the current edition without either the former evaluator or a sibling checkout.
 
 - **VER-007** — Executable check (observes Git objects at the recovery revision in a fresh clone of the public repository) with judgment by a reader who did not write those files (reads them at the revision for the pilot's operational records): run `git merge-base --is-ancestor a000e2f40f724dcda9f1158cf3c4c3ed4378884c origin/main` and `git ls-tree -r --name-only a000e2f40f724dcda9f1158cf3c4c3ed4378884c -- tools/undertaking_evaluation workflows/evaluate-repository-change execution/PKG-03/DEL-03-02`, compare the listed paths with those AC-007 names, and read the listed files at the revision for raw session records, message bodies, session identifiers and private paths.
-- **VER-008** — Executable check (observes the tracked files, the workflow catalog and index, and every tracked line that names the former evaluator) with judgment by a reader who did not write those lines (reads each mention for whether it requires the evaluator, presents it as current or offers Root's copy as a route, and reads the tool registry's passage for the removal and the recovery revision), and an executable check (the credential scan, which observes only the patterns it holds): run `git ls-files tools/undertaking_evaluation workflows/evaluate-repository-change`; read `workflows/catalog.yaml` and `workflows/index.json` for the method name; run `git grep -n -e undertaking_evaluation -e evaluate-repository-change` and read each hit; read the passage on the former evaluator in `tools/REGISTRY.md`; search tracked files for session records and private paths; and run `python3 tools/validation/validate_run_record_leaks.py --base <base> --head <head>` on the change, stating what the scan does not cover.
+- **VER-008** — Executable check (observes the tracked files, the workflow catalog and index, and every tracked line that names the former evaluator) with judgment by a reader who did not write those lines (reads each mention for whether it requires the evaluator, presents it as current or offers Root's copy as a route, and reads the tool registry's passage for the removal and the recovery revision), and an executable check (the credential scan, which observes only the patterns it holds): run `git ls-files tools/undertaking_evaluation workflows/evaluate-repository-change`; read `workflows/catalog.yaml` and `workflows/index.json` for the method name; run `git grep -n -e undertaking_evaluation -e evaluate-repository-change` and read each hit; read the passage on the former evaluator in `tools/REGISTRY.md`; search tracked files for session records and private paths; and run `python3 tools/validation/validate_run_record_leaks.py --base <base> --head <head>` on the change, stating what the scan does not cover. Separately compare the registry's adherence holdings with the public transfer tree in CLM-006. Distinguish retention at transfer from any requirement for continued availability.
 
 ## Governing Values and Decisions — Axiology
 
@@ -95,5 +86,5 @@ Choices that define the product:
 
 | Output | Objective refs | Requirement/claim refs | Acceptance refs | Verification refs | Evidence expectation |
 |---|---|---|---|---|---|
-| OUT-004 | SOW-0035, OBJ-003, OBJ-005 | REQ-010, REQ-012 | AC-007 | VER-007 | What must be recoverable is named by PRD §3.6, and what the public repository may not hold by PRD §2.3 and R17. They are compared with the Git objects of a fresh clone of the public repository, which nothing in the current source writes, and the files at the revision are read by a reader who did not write them. |
-| OUT-005 | SOW-0035, OBJ-002, OBJ-005 | REQ-011, REQ-012, CLM-006 | AC-008 | VER-008 | What must be absent and what may not be required come from PRD §2.2, §2.3, §3.6 and R17. That a route to the recovery revision is documented comes from PRD §3.6 and R15. They are compared with the tracked files, the catalog and index and the tool registry, and each mention is judged by a reader who did not write it. The credential scan is the Library's own tool and covers only the patterns it holds. |
+| OUT-004 | SOW-0026, OBJ-003, OBJ-005 | REQ-010, REQ-012 | AC-007 | VER-007 | Fresh public clone, Git ancestry, inventory and independent reading of the original files for disclosure under LIB-11. |
+| OUT-005 | SOW-0026, SOW-0076, OBJ-003, OBJ-005, OBJ-009 | REQ-011, REQ-012, CLM-006 | AC-008 | VER-008 | Independent comparison of current use, registry, tracked files and discovery with the two public revisions under LIB-08. The scan covers only its patterns. |

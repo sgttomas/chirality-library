@@ -1,0 +1,87 @@
+id: DEL-03-03
+name: Selection from identified sources
+needs:
+- from: DEL-01-01
+  condition: workflows/catalog.yaml declares the workflow catalog's schema and the Library's identity in it,
+    a source and a source root id.
+  when: The resolver resolves a workflow or a source-qualified method
+- from: DEL-01-01
+  condition: The proposed navigation distinguishes active, preserved and retired names, with guide links
+    for the preserved sources. Use a copy for the representation trial before changing production
+    navigation, then check the assembled catalog and packages together.
+  when: Testing a catalog representation or regenerating the index across the transition
+- from: DEL-02-01
+  condition: agents/registry.json declares each role with its instruction file, tools, entry and delegation
+    limits. Role text and registry values agree on eligibility and authority.
+  when: The resolver decides whether a role may select a method
+- from: DEL-02-01
+  condition: Package authoring identifies canonical metadata, the eligible roles and restrictions in
+    execution.json where present, and the resources required for use. The preceding rules remain
+    recoverable and govern their own replacement.
+  when: Validating packages or changing how the generator and resolver read their metadata
+- from: DEL-02-01
+  condition: The maintained document metadata rules and schema identify valid instruction headers
+    and reserved fields, preserving the separate historical formats.
+  when: Checking changes to role, method and guide headers against their authoring contract
+- from: DEL-03-05
+  condition: The withdrawal identifies the exact departing packages, remaining callers and recovery
+    routes. The assembled sources keep the active steps usable and the three lenses retrievable
+    outside discovery. Retired identities have no redirect.
+  when: Checking the reduced selection and direct resolution under Q2 and Q4
+- from: unknown
+  condition: Identify and exercise a reader combining project, user and bundled roots or an independent
+    fixture showing qualified collisions, precedence and blocked fallback from a malformed higher entry.
+    A single-root result leaves combined behaviour unverified.
+  when: Establishing combined discovery under I5 for V1
+- from: DEL-05-01
+  condition: For each affected named consumer, exercise its maintained reader or fixtures at an identified
+    revision against the exact Library candidate. Report missing evidence as unverified. Hold unresolved
+    or incompatible changes until a supported path or coordinated adapter exists, regardless of release claims.
+  when: Changing the registry, package inputs, catalog, index, resolver result or other consumed material,
+    including trial of a representation before production navigation changes
+- from: DEL-03-04
+  condition: The credential and disclosure checks report the selected public inputs, findings,
+    unread material and limits without exposing private data.
+  when: Screening guides, regression fixtures and shareable results
+code_paths:
+# Selection contract and generated output. DEL-01-01 edits navigation and DEL-02-01 sets role values.
+- agents/registry.json
+- agents/AGENT_*.md
+- docs/document-metadata.schema.json
+- workflows/catalog.yaml
+- workflows/catalog.schema.json
+- workflows/index.json
+- workflows/README.md
+- workflows/*/WORKFLOW.md
+- workflows/*/execution.json
+- .agents/skills/*/SKILL.md
+- .agents/skills/*/execution.json
+- tools/validation/build_workflow_index.py
+- tools/validation/validate_agent_instructions.py
+- tools/validation/validate_workflow_metadata.py
+- tools/validation/validate_skill_metadata.py
+- tools/validation/fixtures/method_discovery_v1.json
+- tools/validation/test_document_metadata.py
+- tools/validation/test_validate_agent_instructions.py
+- tools/validation/test_four_role_contract.py
+- tools/validation/test_workflow_catalog.py
+- tools/workflow_runtime/resolve_workflow.py
+- tools/workflow_runtime/normalize_brief.py
+- tools/workflow_runtime/fixtures/method_normalization_cases.json
+- tools/workflow_runtime/test_resolve_workflow.py
+- tools/workflow_runtime/test_normalize_brief.py
+- tools/workflow_runtime/README.md
+- tools/validation/README.md
+- tools/REGISTRY.md
+checks:
+- tools/validation/build_workflow_index.py
+- tools/validation/validate_agent_instructions.py
+- tools/validation/validate_workflow_metadata.py
+- tools/validation/validate_skill_metadata.py
+- tools/validation/test_document_metadata.py
+- tools/validation/test_validate_agent_instructions.py
+- tools/validation/test_four_role_contract.py
+- tools/validation/test_workflow_catalog.py
+- tools/workflow_runtime/test_resolve_workflow.py
+- tools/workflow_runtime/test_normalize_brief.py
+- tools/validation/validate_run_record_leaks.py

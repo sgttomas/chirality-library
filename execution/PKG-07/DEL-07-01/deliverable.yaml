@@ -1,0 +1,69 @@
+id: DEL-07-01
+name: A defensible application specification
+needs:
+  - from: external:application-owner
+    condition: The question, intended decision, non-uses and consequences identify which choices
+      require a ruling. Proposed answers remain open until the responsible person rules.
+    when: Framing a design or revisiting a challenged assumption
+  - from: external:domain-sources
+    condition: Identified source editions, locators and permitted observations support the values,
+      units and rules. Independent verification of extraction needs the original evidence.
+    when: Preparing a domain knowledge pack
+  - from: external:domain-reviewer
+    condition: A competent review identifies the permitted uses of the domain knowledge, resolves
+      or exposes conflicts and makes exclusions clear. Unreviewed claims cannot support reliance.
+    when: Applying a method or parameter to the selected data
+  - from: external:independent-reference
+    condition: A reference independent of the pinned implementation supplies expected results,
+      inputs, precision and provenance for discriminating tests. Unconfirmed values cannot establish correctness.
+    when: Examining a binding or changing an expected answer
+  - from: DEL-03-04
+    condition: The declared Python environment supplies PyYAML and the data-app dependency
+      jsonschema for the embedded tools. The standalone design mutations need a direct invocation.
+    when: Checking the formats, examples and freezer in a selected edition
+  - from: DEL-07-02
+    condition: The builder input contract identifies supported inputs, capability limits and refusal
+      conditions so the designer can distinguish a portable build input from work still needed.
+    when: Choosing the build or decomposition route
+  - from: DEL-06-02
+    condition: Software decomposition can take the accepted portions and constraints as its basis
+      and carry a missing component's interface and known-answer obligations into examinable work.
+    when: A component, data product or builder capability is missing
+  - from: external:application-owner
+    condition: The checkpoint B decision identifies the exact frozen candidate, accepted coverage,
+      constraints and remaining exclusions. A predecessor's acceptance cannot cover a revision.
+    when: Offering an initial or revised specification as an accepted basis
+  - from: DEL-07-02
+    condition: A returned finding identifies the affected element, the ambiguity or failed assumption
+      and its consequence for the observed result. The affected build waits for resolution.
+    when: The suite, build or practitioner exposes a material specification defect
+  - from: DEL-05-01
+    condition: A comparison on the exact candidate identifies the maintained reader or fixtures,
+      consumer revision and limits. Hold an incompatibility for a supported path or coordinated adapter.
+    when: Changing material a named consumer reads, independently of release qualification
+code_paths:
+  - workflows/domain-knowledge-intake/**
+  - workflows/analysis-binding/**
+  - workflows/data-app-spec/WORKFLOW.md
+  - workflows/data-app-spec/execution.json
+  - workflows/data-app-spec/resources/**
+  - workflows/data-app-spec/examples/**
+  # MOD-10 projects the design, catalogue and specification schemas.
+  - workflows/data-app-spec/formats/**
+  - workflows/data-app-spec/tools/project_schema.py
+  # MOD-11 reads those formats and freezes the candidate.
+  - workflows/data-app-spec/tools/check_design.py
+  - workflows/data-app-spec/tools/check_spec.py
+  - workflows/data-app-spec/tools/freeze_candidate.py
+  - workflows/data-app-spec/tools/test_check_design.py
+checks:
+  - workflows/domain-knowledge-intake/resources/checks.md
+  - workflows/analysis-binding/resources/checks.md
+  - workflows/analysis-binding/resources/kat.md
+  - workflows/data-app-spec/resources/checks.md
+  - workflows/data-app-spec/formats/PROJECTION.md
+  - workflows/data-app-spec/tools/project_schema.py
+  - workflows/data-app-spec/tools/check_design.py
+  - workflows/data-app-spec/tools/test_check_design.py
+  - workflows/data-app-spec/tools/check_spec.py
+  - workflows/data-app-spec/tools/freeze_candidate.py

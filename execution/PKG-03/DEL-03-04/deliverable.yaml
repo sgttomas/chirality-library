@@ -1,0 +1,85 @@
+id: DEL-03-04
+name: Working checks and disclosure controls
+needs:
+- from: DEL-02-01
+  condition: The standing verification rules identify the required short check, full runs, reporting
+    duties, review by consequence and the owner's reserved decisions on settings and required checks.
+  when: Changing verification routes, failure handling or the environment that runs them
+- from: external:github-actions
+  condition: The host exposes the event, head, job outcomes and associated issue for an identified
+    run. Missing run or notification evidence leaves that part of delivery unverified.
+  when: Confirming hosted scheduling, required results or failure reporting beyond a simulation
+- from: DEL-03-01
+  condition: The deliverable check reads the candidate's declarations, reports coverage and unknowns
+    and fails on malformed input without writing to the project.
+  when: Running the declaration checks in the short and full hosted routes
+- from: DEL-03-03
+  condition: Role and workflow validators check the registry and package contracts, reject stale
+    generated indexes and distinguish malformed or unavailable inputs from successful validation.
+  when: Running the instruction checks in the short and full hosted routes
+- from: DEL-05-01
+  condition: The maintained manual renderer, its dependency list and the metadata regression under
+    tools/publication remain usable together after removal of unrelated publishing utilities.
+  when: Selecting publication tests, compiling the renderer or installing full-suite dependencies
+- from: DEL-07-01
+  condition: The specification and design tools identify the dependencies, fixtures and separate
+    mutation script needed to exercise them without relying on the tool suite's selection.
+  when: Checking the data-app environment or changing shared dependencies and test coverage
+- from: DEL-03-05
+  condition: The withdrawal identifies the operations, tests and callers that actually depart and the
+    shared uses that survive. Compare the assembled change with the prior independent selector trial.
+  when: Rechecking retained suites and registered commands after a coordinated removal under Q2
+- from: DEL-05-01
+  condition: Each affected named consumer's maintained reader or fixtures are exercised at an identified
+    revision against the exact candidate. Keep gaps unverified and hold unresolved or incompatible changes
+    for a supported path or coordinated adapter even without a release claim.
+  when: A change affects a verification interface or other material a named consumer reads
+code_paths:
+- .github/workflows/governance-harness.yml
+- .github/workflows/nightly-full-suite.yml
+- .github/workflows/report-main-ci-failure.yml
+- pyproject.toml
+- tools/run_affected_tests.py
+- tools/tools-test-routing.json
+# DEL-03-05 withdraws only standalone repository discovery here. Retain the shared profile and callers.
+- tools/software_workflow/**
+- tools/validation/conftest.py
+- tools/validation/check_execution_boundary.py
+- tools/validation/test_execution_boundary.py
+- tools/validation/validate_run_record_leaks.py
+- tools/validation/test_validate_run_record_leaks.py
+- tools/validation/validate_conflict_markers.py
+- tools/validation/test_validate_conflict_markers.py
+- tools/validation/validate_ci_warrants.py
+- tools/validation/test_validate_ci_warrants.py
+- tools/validation/validate_python_comments.py
+- tools/validation/test_validate_python_comments.py
+- tools/validation/validate_candidate_whitespace.py
+- tools/validation/test_validate_candidate_whitespace.py
+- tools/validation/validate_path_anchors.py
+- tools/validation/test_validate_path_anchors.py
+- tools/validation/surface_roles.py
+- tools/validation/test_surface_roles.py
+- tools/validation/discover_test_surfaces.py
+- tools/validation/test_discover_test_surfaces.py
+# Command, dependency and check guidance.
+- tools/validation/README.md
+- tools/REGISTRY.md
+- README.md
+- workflows/project-setup/resources/software-activation.md
+checks:
+- tools/software_workflow/test_tools_test_routing.py
+- tools/software_workflow/test_software_workflow.py
+- tools/software_workflow/test_hosted_ci_workflows.py
+- tools/software_workflow/test_nightly_ci.py
+- tools/validation/test_execution_boundary.py
+- tools/validation/test_validate_run_record_leaks.py
+- tools/validation/test_validate_conflict_markers.py
+- tools/validation/test_validate_ci_warrants.py
+- tools/validation/test_validate_python_comments.py
+- tools/validation/test_validate_candidate_whitespace.py
+- tools/validation/test_validate_path_anchors.py
+- tools/validation/test_surface_roles.py
+- tools/validation/test_discover_test_surfaces.py
+- tools/publication/test_render_manual_metadata.py
+- workflows/data-app-spec/tools/test_check_design.py

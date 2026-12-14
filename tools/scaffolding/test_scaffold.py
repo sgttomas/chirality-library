@@ -29,12 +29,55 @@ def test_created_manifest_and_no_overwrite(tmp_path):
     assert all(Path(p).read_text()=='human content' for p in created)
 
 
+def _historical_folder(root, identity="DEL-01-01"):
+    folder = root / "1_Working" / f"{identity}_Test"
+    folder.mkdir(parents=True)
+    for name in ("_STATUS.md", "_CONTEXT.md", "_REFERENCES.md", "_SEMANTIC.md"):
+        (folder / name).write_text("")
+    if identity.startswith("DEL-"):
+        number = identity.partition("_")[0]
+        (folder / "deliverable.yaml").write_text(f"id: {number}\nneeds: []\n")
+    return folder
+
+
+def _contents(folder):
+    return {
+        p.relative_to(folder): p.readlink() if p.is_symlink() else p.read_bytes() if p.is_file() else None
+        for p in folder.rglob("*")
+    }
+
+
 def _check(folder, accepted_id=None):
     args = ['zsh', str(HERE.parent/'validation/check_min_viable_fileset.sh'), str(folder)]
     if accepted_id:
         args.append(accepted_id)
-    return subprocess.run(args, text=True, capture_output=True,
-                          env=dict(os.environ, PYTHON=sys.executable))
+    before = _contents(folder)
+    result = subprocess.run(args, text=True, capture_output=True,
+                            env=dict(os.environ, PYTHON=sys.executable))
+    assert _contents(folder) == before
+    return result
+
+
+@pytest.mark.parametrize("missing", ["_STATUS.md", "_CONTEXT.md", "_REFERENCES.md", "_SEMANTIC.md", "deliverable.yaml"])
+def test_historical_reader_requires_each_input(tmp_path, missing):
+    folder = _historical_folder(tmp_path)
+    (folder / missing).unlink()
+    result = _check(folder)
+    assert result.returncode == 1 and missing in result.stdout
+
+
+def test_historical_domain_without_a_declaration(tmp_path):
+    folder = _historical_folder(tmp_path, "KTY-01-01")
+    assert _check(folder).returncode == 0
+    (folder / "_SEMANTIC.md").unlink()
+    assert _check(folder).returncode == 1
+
+
+def test_historical_reader_leaves_earlier_dependency_files_in_place(tmp_path):
+    folder = _historical_folder(tmp_path, "DEL-123-02")
+    (folder / "_DEPENDENCIES.md").write_text("Earlier reading")
+    (folder / "Dependencies.csv").write_text("Earlier table")
+    assert _check(folder, "DEL-123-02").returncode == 0
 
 
 def test_existing_dependency_artifacts_and_empty_metadata_are_preserved(tmp_path):
@@ -49,11 +92,16 @@ def test_existing_dependency_artifacts_and_empty_metadata_are_preserved(tmp_path
     assert _check(folder, 'DEL-123-02').returncode == 0
 
 
+@pytest.mark.parametrize("identity", ["DEL-01-01", "DEL-123-02", "DEL-12-03_Accepted-suffix"])
+def test_legacy_creator_binds_the_numeric_identity(tmp_path, identity):
+    subprocess.run(["zsh", HERE / "scaffold_deliverable.sh", tmp_path, identity, "Test"],
+                   check=True, capture_output=True)
+    assert _check(tmp_path / f"{identity}_Test", identity).returncode == 0
+
+
 @pytest.mark.parametrize('identity', ['DEL-01-01', 'DEL-123-02', 'DEL-12-03_Accepted-suffix'])
-def test_native_scaffold_and_identity_binding(tmp_path, identity):
-    result = subprocess.run(['zsh', str(HERE/'scaffold_deliverable.sh'), str(tmp_path), identity, 'Test'], text=True, capture_output=True)
-    assert result.returncode == 0, result.stderr
-    folder = tmp_path/f'{identity}_Test'
+def test_historical_reader_identity_binding(tmp_path, identity):
+    folder = _historical_folder(tmp_path, identity)
     assert _check(folder, identity).returncode == 0
     assert _check(folder, 'DEL-99-99').returncode == 1
     (folder/'deliverable.yaml').write_text('id: DEL-99-99\nneeds: []\n')
@@ -64,16 +112,14 @@ def test_native_scaffold_and_identity_binding(tmp_path, identity):
 
 @pytest.mark.parametrize('contents', ['id: DEL-01-01\nneeds: invalid\n', 'id: DEL-01-01\nid: DEL-01-01\nneeds: []\n', 'id: DEL-01-01\nneeds:\n - from: unknown\n   condition: ""\n'])
 def test_min_fileset_rejects_malformed_native_needs(tmp_path, contents):
-    subprocess.run(['zsh', str(HERE/'scaffold_deliverable.sh'), str(tmp_path), 'DEL-01-01', 'Test'], check=True, capture_output=True)
-    folder = tmp_path/'DEL-01-01_Test'
+    folder = _historical_folder(tmp_path)
     (folder/'deliverable.yaml').write_text(contents)
     assert _check(folder).returncode == 1
 
 
 def test_scope_identity_is_checked_without_requiring_production_completion(tmp_path):
-    subprocess.run(['zsh', str(HERE/'scaffold_deliverable.sh'), str(tmp_path), 'DEL-01-01', 'Test'], check=True, capture_output=True)
-    folder = tmp_path/'DEL-01-01_Test'
-    assert _check(folder).returncode == 0  # Scaffold has no production contract yet.
+    folder = _historical_folder(tmp_path)
+    assert _check(folder).returncode == 0
     (folder/'ScopeOfWork.md').write_text('---\ndeliverable_id: DEL-01-01\n---\n')
     assert _check(folder).returncode == 0  # Only identity is assessed here.
     (folder/'ScopeOfWork.md').write_text('---\ndeliverable_id: DEL-02-01\n---\n')
@@ -87,8 +133,7 @@ def test_scope_identity_is_checked_without_requiring_production_completion(tmp_p
     ('ScopeOfWork.md', '---\ndeliverable_id: DEL-01-01\n---\n'),
 ])
 def test_min_fileset_rejects_external_identity_symlinks(tmp_path, name, contents):
-    subprocess.run(['zsh', str(HERE/'scaffold_deliverable.sh'), str(tmp_path), 'DEL-01-01', 'Test'], check=True, capture_output=True)
-    folder = tmp_path/'DEL-01-01_Test'
+    folder = _historical_folder(tmp_path)
     external = tmp_path/'external_identity'
     external.write_text(contents)
     identity_source = folder/name
@@ -162,6 +207,7 @@ def test_legacy_memory_requires_explicit_consolidation(tmp_path):
     legacy.write_text('retained human context')
     result=subprocess.run(['zsh',str(HERE/'scaffold_deliverable.sh'),str(tmp_path),'DEL-01-01','Test','--memory'],text=True,capture_output=True)
     assert result.returncode==2
+    assert 'Legacy _MEMORY.md exists' in result.stderr and 'consolidate' in result.stderr
     assert legacy.read_text()=='retained human context'
     assert not (target/'MEMORY.md').exists()
     assert set(target.iterdir())=={legacy}

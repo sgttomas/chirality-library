@@ -1,0 +1,84 @@
+id: DEL-06-03
+name: Establishing and changing a locality
+needs:
+- from: DEL-02-01
+  condition: The instructions for revising a method preserve the predecessor, require
+    scrutiny proportionate to consequence and describe the blind comparison for a change
+    in behaviour.
+  when: Revising setup, scope authoring, amendment or closure
+- from: DEL-06-02
+  condition: Both decomposition routes identify the accepted scope, stable identities,
+    responsible contributions, needed inputs and examinations. Where applicable they
+    carry the product structure, interfaces, allocation and treatment of shared changes.
+  when: Establishing what passes to setup and what an amendment must preserve
+- from: DEL-03-01
+  condition: The explicit current helpers and their usage guidance preserve existing
+    files on repeat, refuse conflicting identities without writes and distinguish a
+    prepared locality from an authored one. The empty list conveys no completeness claim.
+  when: Bringing preparation into setup and trying the route without the skill
+- from: DEL-03-01
+  condition: The scope tools and their usage contracts distinguish valid current and
+    historical formats, reject ambiguous input, check the contract and derive its exact
+    checklist without altering the sources. Conversion needs separate authority.
+  when: Exercising scope authoring, verification or revision independently of the review workflow
+- from: DEL-06-01
+  condition: The dependency method shows a consumer how to state actual input conditions
+    after scope, preserve cases and holds, and refresh only changed meaning.
+  when: Forming a locality or propagating an accepted change to its needs
+- from: DEL-03-01
+  condition: The setup comparison identifies the registers, localities and pairs it
+    compared and exposes unread orders or skipped pairs.
+  when: Comparing setup with the accepted selection
+- from: DEL-03-01
+  condition: Bounded queries identify their basis, relevant inputs, consumers, unknowns
+    and partial errors. The query guide explains the direct inspection fallback.
+  when: Finding affected consumers beyond an amendment diff
+- from: DEL-06-01
+  condition: The route guidance and query guide distinguish actual suitability from a
+    structural result and show how to continue one use while another waits.
+  when: Replacing audit-dep-closure in incremental setup or choosing work at package activation
+- from: DEL-04-01
+  condition: The bounded method and its invocation in setup direct factual corrections
+    into the same change and refer changed commitments and unresolved intent to their owner.
+  when: Distinguishing ordinary reconciliation from a scope amendment
+- from: DEL-03-04
+  condition: Check selection and registered commands remain usable without standalone
+    repository discovery and distinguish a plan, a skip and actual execution.
+  when: Testing software activation with the optional orientation method absent
+- from: DEL-04-02
+  condition: The Library's formation decisions, predecessor, accepted amendment and
+    propagation boundaries are recoverable with the exact reviewed sources.
+  when: Using the Library amendment as the case for independent closure
+- from: DEL-03-03
+  condition: Package checks and resolution identify current instructions, eligible roles,
+    command restrictions and required resources, exposing missing or retired selections.
+  when: Trying the retained callers without the retiring workflows and skill
+- from: DEL-02-02
+  condition: The compatibility reference case distinguishes reusable scope definitions
+    from historical or separately adopted lifecycle duties. An unavailable original
+    limits reliance on that clause without making private access a setup prerequisite.
+  when: Interpreting a historical format or lifecycle citation in scope or amendment guidance
+- from: DEL-05-01
+  condition: The affected consumer's maintained reader or fixtures exercise the candidate
+    at a stated revision, including affected resource paths. Incompatibility holds the
+    change until a supported path or coordinated adapter exists.
+  when: Changing material a named consumer reads, including old setup pointers
+code_paths:
+# DEL-04-01 owns reconciliation and its invocation in setup. DEL-03-01 owns
+# the locality commands and their usage in setup and scope authoring.
+# DEL-03-04 supplies the verification commands and limits in software activation.
+- workflows/project-setup/**
+- workflows/scope-of-work/**
+- workflows/scope-change/**
+- workflows/audit-scope-closure/**
+checks:
+- tools/validation/validate_workflow_metadata.py
+- tools/validation/build_workflow_index.py
+- tools/workflow_runtime/resolve_workflow.py
+- tools/validation/check_min_viable_fileset.sh
+- tools/scaffolding/test_current_locality.py
+- tools/scope_of_work/validate_scope_of_work.py
+- tools/scope_of_work/derive_review_checklist.py
+- tools/scope_of_work/check_boundary_owner_resolution.py
+- tools/deliverables/cli.py
+- tools/validation/validate_setup_crosschecks.py

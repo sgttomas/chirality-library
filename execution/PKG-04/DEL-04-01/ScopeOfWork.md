@@ -3,45 +3,43 @@ schema: chirality-deliverable-sow/v1
 deliverable_id: DEL-04-01
 package_id: PKG-04
 decomposition_basis: execution/_Decomposition/PROJECT_DECOMP.md
-project_scope_refs: [SOW-0006, SOW-0007, SOW-0012, SOW-0013, SOW-0014]
-package_objective_refs: [OBJ-001, OBJ-002, OBJ-003, OBJ-004]
+project_scope_refs: [SOW-0006, SOW-0007, SOW-0012, SOW-0013, SOW-0014, SOW-0045, SOW-0063, SOW-0078]
+package_objective_refs: [OBJ-002, OBJ-003, OBJ-004, OBJ-005, OBJ-007, OBJ-008, OBJ-009]
 ---
 
-# DEL-04-01 — Library reconciliation
+# DEL-04-01 — Reconciliation within a change
 
 ## Purpose and Objective Traceability
 
-A change to the Library leaves the affected holdings (the instructions, tools
-and publications that describe the change), scopes, needs and pointers in
-agreement with what was actually made, checked and integrated, or it names the
-disagreement it could not settle and who decides it. This deliverable
-contributes five things to that result: the reconciliation method a
-contributor applies in the pull request that carries the change; the places in
-the Library's instructions from which a contributor reaches that method; the
-reconciliation carried out in actual changes; the Library's own deliverable
-localities with their needs, which are what the method compares a result
-against; and one actual authorised action that shows local progress under PRD
-A3.
+A correction reaches the people relying on the affected work. The change
+integrator can trace it from its authority through the result, the evidence
+and the descriptions people use, and identify anything still held for a
+decision. This contribution carries the OBJ-003 examination across forms
+and uses. It also checks the Library's own setup against the allocation.
 
-Its allocation is the DEL-04-01 card of the
-[accepted decomposition](../../_Decomposition/PROJECT_DECOMP.md), with the
-formation allocation in that document's §8.1 and the interfaces in §9. It
-serves [PRD](../../../docs/PRD.md) objectives O1 to O4.
+Read [§§4–9](../../_Decomposition/PROJECT_DECOMP.md) with the
+[scope ledger](../../_Decomposition/ScopeLedger.csv) and
+[deliverable register](../../_Decomposition/Deliverables.csv), entry
+`DEL-04-01_library-reconciliation`. Earlier R and A references retain
+their [predecessor meanings](../../../docs/PRD.md#7-passage-to-the-successor).
 
 | Scope item | What this deliverable contributes | Objectives | PRD |
 |---|---|---|---|
-| SOW-0006 | Diagnosis of conflicting claims, source meaning and observed behaviour, naming the owning material, the evidence and the repair scope | OBJ-002, OBJ-003 (O2, O3) | R04 "Diagnose and reconcile", R11, A4 |
-| SOW-0007 | Following the inputs, uses and consequences a change touches across instructions, tools, publications and execution, within the authorised undertaking | OBJ-002, OBJ-003 (O2, O3) | R04 "Assess connected change", R11 |
-| SOW-0012 | The Library's own deliverable localities, each holding its scope and its needs and pointers | OBJ-001, OBJ-002, OBJ-004 (O1, O2, O4) | R08, §6.2–6.3, A3, A8 |
-| SOW-0013 | Needs authored by each consumer after its scope exists | OBJ-004 (O4) | R09, A3 |
-| SOW-0014 | Local action chosen from the goal, the evidence and actual input conditions; the route, the understanding and the understood neighbourhood revised when a finding warrants it; unaffected work continued; affected uses checked with one integration owner. This deliverable holds the action and source-reconciliation side; DEL-04-02 holds the examination of goals and framing | OBJ-002, OBJ-003, OBJ-004 (O2, O3, O4) | R10, A3 |
+| SOW-0006 | Diagnose the disagreement and establish the grounds and extent of repair | OBJ-002, OBJ-003 | LIB-05, LIB-07, LIB-13, V4 |
+| SOW-0007 | Follow meaning and use into guidance, tools, publications and derivatives | OBJ-003, OBJ-009 | LIB-05, LIB-13, V4, V7 |
+| SOW-0012 | Examine the actual Library localities against accepted work | OBJ-002, OBJ-004 | LIB-12, V4, V5 |
+| SOW-0013 | Check consumer declarations and the evidence for reliance | OBJ-004, OBJ-007 | LIB-12, V4 |
+| SOW-0014 | Revise the route from real conditions and integrate related contributions | OBJ-004 | LIB-12, V4 |
+| SOW-0045 | Follow a returned counterexample to its source and dependent use | OBJ-003, OBJ-008 | LIB-04, LIB-05, V2 |
+| SOW-0063 | Check the actual corrections against the ruling in the change | OBJ-002, OBJ-003 | LIB-07, LIB-13, V4 |
+| SOW-0078 | Reconcile existing contracts, checks and consumers before departures | OBJ-003, OBJ-005 | §7, LIB-10, LIB-13, V4, V6, Q2 |
 
 ## Deliverable Definition — Ontology
 
-**Reconciliation** is a bounded comparison of a concrete result and its
-verification with the holdings, scopes, needs and pointers that result
-affects, followed by the warranted edits, made in the pull request that
-carries the change. It is the same pre-merge work, not a stage after it.
+**Bounded reconciliation** compares a concrete result and its verification
+with the holdings, scopes, needs and pointers the result affects. The
+implementation owner makes the warranted edits before integration in the
+pull request carrying the change.
 
 A **holding** is an instruction, tool or publication the Library maintains. A
 holding, scope, need or pointer is **affected** when the change makes what it
@@ -49,10 +47,10 @@ says untrue, incomplete or newly relevant. Affected items are found from the
 assignment and the diff, following only the sources needed to establish what
 the commitment or interface means.
 
-The comparison separates three findings. **Missing behaviour**: the commitment
-stands and the work is unfinished. **Stale description**: the text is corrected
-where intended behaviour and boundary are unchanged. **Missing evidence**: the
-claim is reported as unverified.
+**Missing behaviour** leaves a commitment unmet. A **stale description**
+can be corrected where the intent and boundary hold. **Missing evidence**
+leaves a claim unverified. An **unapplied decision** already has authority.
+Trace what it settles into the places where it must take effect.
 
 A **locality** is `execution/PKG-nn/DEL-nn-nn/`: the deliverable's scope in
 `ScopeOfWork.md` and its needs and code and check pointers in
@@ -65,45 +63,49 @@ The **implementation owner** carries reconciliation into its assignments and
 through repairs. The **integration owner** checks the combined result before
 merge.
 
-- **OUT-001** — The reconciliation method, `workflows/bounded-reconciliation/WORKFLOW.md`, and its invocation points: the working cycle and the method pointer in `AGENTS.md`; and the project-setup workflow with its current-project, package-activation and project-entry resources. One method, reached from where a contributor already is; no parallel manual. Serves SOW-0006 and SOW-0007.
-- **OUT-002** — In each change carried under the method, the warranted corrections to the affected holdings (the instructions, tools and publications that describe the change), scopes, needs and code and check pointers, made in the same pull request by the implementation owner, with any unresolved condition stated to its decision owner. A comparison that warrants no edit produces one sentence in the return or pull request and nothing else. Serves SOW-0006 and SOW-0007.
-- **OUT-003** — The seven localities `execution/PKG-01/DEL-01-01/`, `execution/PKG-02/DEL-02-01/`, `execution/PKG-02/DEL-02-02/`, `execution/PKG-03/DEL-03-01/`, `execution/PKG-04/DEL-04-01/`, `execution/PKG-04/DEL-04-02/` and `execution/PKG-05/DEL-05-01/`, formed through the Library's own setup route. Each `ScopeOfWork.md` states the local goal, accepted scope and objective references, outputs, boundaries, acceptance criteria and verification; each `deliverable.yaml` carries the id, name, needs and code and check pointers. Serves SOW-0012.
-- **OUT-004** — The needs declared in those localities, authored after their scopes. Serves SOW-0013.
+- **OUT-001** — The method at `workflows/bounded-reconciliation/WORKFLOW.md`, the working cycle and pointer in `AGENTS.md`, and the invocation passages in project-setup and its current-project, package-activation and project-entry resources. One route from each starting point. Serves SOW-0006, SOW-0007 and SOW-0063.
+- **OUT-002** — In the same pull request, the implementation owner's warranted corrections to the affected holdings, scopes, needs and code and check pointers, including the consequences of a returned challenge. Bring any unresolved condition to its decision owner. A comparison warranting no edit needs only a reason in the return or pull request. Serves SOW-0006, SOW-0007, SOW-0045, SOW-0063 and SOW-0078.
+- **OUT-003** — The seven historical founding localities `execution/PKG-01/DEL-01-01/`, `execution/PKG-02/DEL-02-01/`, `execution/PKG-02/DEL-02-02/`, `execution/PKG-03/DEL-03-01/`, `execution/PKG-04/DEL-04-01/`, `execution/PKG-04/DEL-04-02/` and `execution/PKG-05/DEL-05-01/`, formed through the Library's own setup route. Each `ScopeOfWork.md` states the local goal, accepted scope and objective references, outputs, boundaries, acceptance criteria and verification; each `deliverable.yaml` carries the id, name, needs and code and check pointers. Serves SOW-0012.
+- **OUT-004** — The consumer needs authored after the scopes of those seven localities at formation. Serves SOW-0013.
 - **OUT-005** — An actual authorised action on accepted and set-up scope that shows local progress as PRD A3 describes it: chosen from the local goal, the evidence and a real input or use condition; a finding that changed the route or the understanding; the neighbouring uses examined. This is the action side of A3. Serves SOW-0014.
+- **OUT-006** — The comparison of the actual selected successor localities and their needs with the accepted allocation, including gaps for each contributor to repair. Serves SOW-0012, SOW-0013 and SOW-0014.
 
-The decomposition also allocates DEL-03-02, whose locality
-`execution/PKG-03/DEL-03-02/` exists. That locality's setup is an obligation
-separate from the formation of these seven, so it is outside OUT-003 and
-OUT-004.
-
-Boundary:
+The [founding decision](../../_Decomposition/checkpoint_snapshots/GROUP3-20261101T011431Z/DECISION.md)
+and [formation case](https://github.com/sgttomas/chirality-library/blob/1d536c58b787db14d544783667e0fbe4d8c44cbd/execution/PKG-04/DEL-04-01/Work/FormationAndReconciliation.md#actual-formation)
+identify the subject of OUT-003 and OUT-004. DEL-03-02 was the separate
+eighth locality of the [predecessor](../../_Decomposition/_LATEST_ACCEPTED.md).
+OUT-006 takes its population from the register and authorised selection.
+For §9 that means all 21 localities, eight revisions and thirteen additions.
 
 - **CLM-002** — Each deliverable's contributor owns the content of its own locality through implementation and repairs. This deliverable owns that the set of localities exists, is formed by the Library's route and is checked together. It holds no second copy of any locality and has no authority to edit one centrally.
-- **CLM-003** — Navigation belongs to DEL-01-01. The wider maintenance route, which invokes this method, and recovery and custody belong to DEL-02-01. The content of the shared-reference repair belongs to DEL-02-02. Scaffolding, validators, queries and their usage contracts belong to DEL-03-01. The accepted decomposition and the method that questions goals and framing belong to DEL-04-02. Obtaining, named compatibility and publication belong to DEL-05-01. In shared files this deliverable's part is the passage that tells a contributor to reconcile before integration: in `AGENTS.md`, the working cycle's reconciliation rule and the pointer to the method; in the project-setup files, their reconciliation steps.
+- **CLM-003** — `DEL-01-01` owns navigation. `DEL-02-01` owns maintenance, receipt of contributions, recovery and custody. `DEL-02-02` owns the earlier shared-reference repair and `DEL-02-03` the Program account. `DEL-03-01` owns scaffolding, locality checks and queries, `DEL-03-04` the verification routes and disclosure controls. `DEL-04-02` owns the formation basis and reflection, `DEL-04-03` a selected whole-undertaking comparison. `DEL-05-01` owns obtaining, consumer comparison and publication, `DEL-05-03` the combined transition. `DEL-06-01` owns need and route guidance, `DEL-06-03` the reusable setup, scope and amendment methods. `DEL-08-01` owns teaching uses. Only the reconciliation invocations in OUT-001 belong here in shared files.
 - **CLM-004** — Changes to commitments or acceptance criteria, risk acceptance, explicit holds, protected baselines, acceptance and release belong to the owner. Adoption, policy and release of a consuming product belong to that consumer.
 
-Outside the product: a global audit, a central graph or register of
+Excluded here are a standing global audit, a central graph or register of
 relationships, a routine reconciliation report, an approval step after
 ordinary repair, and any monitoring service or automatic loop.
 
 ## Completion and Reliance Basis — Epistemology
 
-- **REQ-001** — The method compares the affected definitions and relationships, warranted claims, described actions and governing values with the actual result and the uses it touches. It separates missing behaviour, stale description and missing evidence, keeps the repair within the assignment, and exposes a consequential uncertainty instead of widening the commitment. Operating guidance and publications that describe a changed holding are reconciled with it, or name the earlier basis of the edition they retain. Source: PRD R04, R11, R12.
-- **REQ-002** — Reconciliation is carried in the pull request doing the work, before integration. The implementation owner returns the changed locations, checks, findings and open decisions; the integration owner checks that result and declarations agree. A scope is edited only where the thing being made, or its description within the six parts, materially changed; a commitment the result has not met stays as written; unchanged declarations stay unchanged. Historical identities, scoped adopted contracts, accepted evidence and accepted snapshots keep their original meaning; a new result does not rewrite them. The pull request is the change record: no separate assessment stage, receipt or report. Source: PRD R08, R11, A4; decomposition card and §8.1.
-- **REQ-003** — Each locality in OUT-003 is formed through project-setup, scope-of-work and dependency-extract with their tools. A scope is authored from the accepted decomposition and PRD; a scaffold or blank contract is not a scope. Source: SOW-0012; PRD R08, §6.2–6.3; decomposition §8.1.
-- **REQ-004** — Needs are authored by the consumer after its scope exists, from that scope and its sources. Distinct conditions between the same endpoints, preliminary and final uses, reciprocal relationships and technical holds stay distinct. Suitability is judged from evidence; file presence, merge status and a structural pass do not establish it, and no supplier commitment is inferred from a need. Source: SOW-0013; PRD R09.
-- **REQ-005** — The A3 contribution is an actual authorised action on accepted and set-up scope. A synthetic or labelled case, a discussion, or the formed structure alone does not count. Needs and the understood neighbourhood are revised when a finding warrants it; unaffected work continues while a condition is unresolved; one integration owner checks the related contributions. Source: SOW-0014; PRD R10, A3; decomposition §8.1.
-- **REQ-006** — A claim about the method or an application of it is checked against the actual candidate, and missing evidence is reported as unverified. A revision of the method or of an invocation point is made through `workflows/create-workflow/WORKFLOW.md` and reviewed under the text that preceded it. That text stays recoverable until the replacement is verified and adopted; proposed text does not authorise itself. Source: PRD R06, R12, A5.
-- **REQ-007** — The method and its invocation points contain nothing that CLM-003 allocates to another deliverable, and direct no edit of another contributor's locality outside the assignment.
-- **REQ-008** — Neither the method nor an application of it changes a commitment, acceptance criterion, explicit hold, protected baseline or risk disposition, weakens one so that it appears satisfied, or declares or implies acceptance, adoption or release. Such a choice goes to its owner as a concrete choice with its consequence, and unaffected work continues. Source: CLM-004; decomposition card; PRD R10, §5.
-- **REQ-009** — The method text, the changes an application makes and anything published with them hold no credentials, private consumer data or machine-specific private information. Source: PRD R17.
+- **REQ-001** — The method compares the affected definitions and relationships, warranted claims, described actions and governing values with the actual result and the uses it touches. It distinguishes missing behaviour, stale description, unavailable evidence and an unapplied decision, keeps the repair within the assignment, and exposes a consequential uncertainty instead of widening the commitment. Operating guidance and publications that describe a changed holding are reconciled with it, or name the earlier basis of the edition they retain. See LIB-05, LIB-07 and LIB-13.
+- **REQ-002** — Reconciliation is carried in the pull request doing the work, before integration. The implementation owner returns the changed locations, checks, findings and open decisions; the integration owner checks that result and declarations agree. A scope is edited only where the thing being made, or its description within the six parts, materially changed; a commitment the result has not met stays as written; unchanged declarations stay unchanged. Historical identities, scoped adopted contracts, accepted evidence and accepted snapshots keep their original meaning; a new result does not rewrite them. The pull request is the change record: no separate assessment stage, receipt or report. See LIB-12, LIB-13 and the earlier A4.
+- **REQ-003** — Compare OUT-003 with its founding allocation and OUT-006 with the selected register. In each, use project-setup, scope-of-work and dependency-extract with their tools. A locality needs a substantive contract from the accepted allocation and PRD before its consumer authors needs. Keep the implementation, tests and publications in their source locations. See SOW-0012 and LIB-12.
+- **REQ-004** — Needs are authored by the consumer after its scope exists, from that scope and its sources. Distinct conditions between the same endpoints, preliminary and final uses, reciprocal relationships and technical holds stay distinct. Suitability is judged from evidence; file presence, merge status and a structural pass do not establish it, and no supplier commitment is inferred from a need. An empty declaration alone settles nothing about necessary inputs. See SOW-0013 and LIB-12.
+- **REQ-005** — The A3 contribution is an actual authorised action on accepted and set-up scope. A synthetic or labelled case, a discussion, or the formed structure alone does not count. Needs and the understood neighbourhood are revised when a finding warrants it; unaffected work continues while a condition is unresolved; one integration owner checks the related contributions. See SOW-0014 and the earlier R10 and A3.
+- **REQ-006** — A claim about the method or an application of it is checked against the actual candidate, and missing evidence is reported as unverified. A revision of the method or of an invocation point is made through `workflows/create-workflow/WORKFLOW.md` and reviewed under the text that preceded it. That text stays recoverable until the replacement is verified and adopted; proposed text does not authorise itself. See LIB-13 and the earlier A5.
+- **REQ-007** — This deliverable shall perform no act owned by another deliverable under CLM-002 and CLM-003. Leave navigation to `DEL-01-01`, maintenance and custody to `DEL-02-01`, the earlier repair to `DEL-02-02`, the Program account to `DEL-02-03`, locality tools to `DEL-03-01`, verification routes to `DEL-03-04`, formation and reflection to `DEL-04-02`, whole coverage to `DEL-04-03`, publication and compatibility to `DEL-05-01`, transition integration to `DEL-05-03`, need guidance to `DEL-06-01`, setup methods to `DEL-06-03` and teaching to `DEL-08-01`. The method and its invocation points direct no edit of another contributor's locality outside the assignment.
+- **REQ-008** — Neither the method nor an application of it changes a commitment, acceptance criterion, explicit hold, protected baseline or risk disposition, weakens one so that it appears satisfied, or declares or implies acceptance, adoption or release. Such a choice goes to its owner as a concrete choice with its consequence, and unaffected work continues. See CLM-004, LIB-10 and LIB-13.
+- **REQ-009** — The method text, the changes an application makes and anything published with them hold no credentials, private consumer data or machine-specific private information. See LIB-11.
+- **REQ-010** — Test the consequence as well as the correction. Follow a change of meaning, grounds, action or values into a second form or use. Check each actual edit and each authorised no-change case against the ruling, including the effect on the recipient. Before changing required behaviour, reconcile prior allocations, checks, retained callers, recovery and affected consumers. Apply LIB-10 at the change even without a release claim. Hold incompatibility for a supported path or coordinated adapter and continue independent work.
 
-- **AC-001** — A contributor holding an assignment and a diff, starting from any invocation point in OUT-001, reaches the method and from its text can: identify the affected deliverables and holdings; compare their scopes, needs, pointers and descriptions with the result and its verification; tell missing behaviour from stale description from missing evidence; make the warranted edits in the same pull request; and bring a changed commitment or unresolved intent to its owner. Nothing on the route adds a stage, approval or record after ordinary repair. Verify with VER-001.
+- **AC-001** — A contributor holding an assignment and a diff, starting from any invocation point in OUT-001, reaches the method and from its text can: identify the affected deliverables and holdings; compare their scopes, needs, pointers and descriptions with the result and its verification; distinguish missing behaviour, stale description, missing evidence and an unapplied decision; make the warranted edits in the same pull request; and bring a changed commitment or unresolved intent to its owner. Nothing on the route adds a stage, approval or record after ordinary repair. Verify with VER-001.
 - **AC-002** — In an actual change carried under the method, the pull request identifies its candidate and checks. Each affected holding, scope, need and code and check pointer agrees with the integrated result or states an unresolved condition and who decides it; guidance or a publication that describes the changed holding agrees with it or names its earlier basis. Commitments, criteria and holds are unchanged unless their owner decided otherwise, and no commitment is weakened to appear satisfied. Unchanged declarations are untouched, and historical identities and accepted evidence are unaltered. The change passes the credential scan and implies no acceptance, adoption or release. A no-edit conclusion gives its reason. Verify with VER-002.
-- **AC-003** — Each of the seven localities in OUT-003 exists. Each scope passes the scope validator and the authored-locality check and, read against its decomposition card, states the goal, scope and objective references, outputs, boundaries, acceptance criteria and verification the card allocates. Each `deliverable.yaml` carries its id, name, needs, `code_paths` that name the code that is that deliverable's own, with any path shared with another deliverable split or reported, and check pointers that resolve. Verify with VER-003.
+- **AC-003** — Each of the seven localities in OUT-003 exists at the examined historical basis. Each scope passes the scope validator and the authored-locality check and, read against its decomposition card, states the goal, scope and objective references, outputs, boundaries, acceptance criteria and verification the card allocates. Each `deliverable.yaml` carries its id, name, needs, `code_paths` that name the code that is that deliverable's own, with any path shared with another deliverable split or reported, and check pointers that resolve. Verify with VER-003.
 - **AC-004** — Each need declared in those localities states its input, use condition, trigger and source or unresolved binding in its provider's terms; distinct uses between the same endpoints are separate entries; no need makes a whole deliverable's completion its condition; the deliverables check reports no error. Verify with VER-004.
 - **AC-005** — One actual authorised change on accepted and set-up scope shows, in its pull request and changed sources: the local goal traced to product objectives; the action chosen from evidence and a stated input or use condition; a finding that changed the route or understanding; the neighbouring uses that were examined; and what stayed held while other work continued. Verify with VER-005.
 - **AC-006** — The method and its invocation points send every changed commitment, criterion, hold or risk choice to its owner, contain nothing allocated to a sibling deliverable, and pass the credential scan. Verify with VER-006.
+- **AC-007** — Each selected successor ID occurs once with the registered parent, name, scope and objective references. Its authored locality and scope pass their distinct checks. Its goal, outputs, boundaries, criteria and verification carry the allocated work and examinations. Its code and check pointers resolve and represent the actual work, with shared responsibility distinguished. Every necessary input has a consumer declaration meeting REQ-004, including unresolved bindings. The declaration check reports no errors. Both declared orders in §8 have their direct needs. Verify with VER-007.
+- **AC-008** — An actual authorised correction can be followed from objective and finding through the integrated source to the affected caller or publication and its use. Every edit and authorised non-edit agrees with its ruling. The evidence shows what changed for the recipient, what still works, which uses remain held and why. Unverified effects stay explicit. Verify with VER-008.
 
 ## Production and Verification Method — Praxeology
 
@@ -121,12 +123,14 @@ Choices that define the product:
   and Agent 0 through DEL-04-02's reflective method. Reconciliation works
   under the commitments as they stand.
 
-- **VER-001** — A reader who did not write the method starts from each invocation point with a bounded assignment and diff, follows the route, and records whether each step in AC-001 can be taken from the text. Read the route for any added stage, approval or record. For a revision, compare with the preceding text and confirm create-workflow was followed.
+- **VER-001** — Judgment by a reader who did not write the method. Follow each invocation with a bounded assignment and diff through every act in AC-001, including a settled decision left unapplied. Check for added stages, records or approvals. For a revision compare with the preceding text and confirm create-workflow was followed. For intended changes to agent behaviour try the revealing failure and an earlier success with a fresh agent without the author's conclusions.
 - **VER-002** — Judgment by the integration owner, who did not make the edits (reads the pull request, its diff and its checks against the affected text), with an executable check (the credential scan, which observes only the patterns it holds): For the selected change, list the scopes, needs and pointers the diff affects, using `python3 -m tools.deliverables --project . touches <ref>` and `impact <DEL-ID>` where they run, and the instructions, tools and publications that describe what changed, and compare each with the integrated result. Confirm that commitments, criteria and holds are unchanged unless their owner decided otherwise and none was weakened to match the result, that historical identities and accepted evidence are unaltered, that nothing in the pull request implies acceptance, adoption or release, and that source inspection, observed behaviour and unverified claims are told apart. Run `python3 tools/validation/validate_run_record_leaks.py --base <base> --head <head>` on the change and state what the scan does not cover.
-- **VER-003** — Executable checks (the locality check and the scope validator, which observe structure and format only) and judgment by the integration owner (reads each scope against its decomposition card and each pointer against the code): For each locality in OUT-003 run `zsh tools/validation/check_min_viable_fileset.sh --current <locality> <DEL-ID>` and `python3 tools/scope_of_work/validate_scope_of_work.py <locality>/ScopeOfWork.md`. Then read each scope against its decomposition card for the content AC-003 names; read each `code_paths` entry against the code for whether it names that deliverable's own code, and for any path another locality also lists whether a scope states the split; and confirm each check pointer resolves. The structural pass and the content reading are separate findings.
-- **VER-004** — Run `python3 -m tools.deliverables --project . check` and a `neighborhood <DEL-ID>` query for each locality. Read each need against its consumer's scope and against the provider's scope for the criterion that commits the provider to the condition. Judge whether the input is suitable from evidence of the input itself, not from that criterion. State the Git, HEAD and PyYAML basis and what the query did not cover.
-- **VER-005** — Read the selected case end to end in its pull request and changed sources: goal and objective, condition, the evidence that selected the action, the finding, the changed route or understanding, the affected uses, what was held. The reading is done by someone other than the case's implementation owner. A labelled or synthetic case is rejected.
-- **VER-006** — Read the method and each invocation point for where a reserved choice is sent and for content CLM-003 allocates elsewhere. Run `python3 tools/validation/validate_run_record_leaks.py --base <base> --head <head>` on the change and state what the scan does not cover.
+- **VER-003** — Comparison with a named reference (the founding Group 3 cards and §8.1), executable check (authored identity and scope format) and judgment by the integration owner. For each of the seven, recover the authored fileset and scope validation results at the formation basis or run both checks on the corresponding historical locality. Read the scope against its card, resolve check pointers and compare code paths with sources and neighbours for shared ownership. Report any unavailable evidence separately.
+- **VER-004** — Executable check (declaration errors and reported relationships) and judgment by the integration owner. At the formation basis run or recover the deliverables `check` and each `neighborhood` result. Compare actual input uses with the needs and each provider criterion. Judge suitability from the input evidence. State Git, HEAD and PyYAML basis and coverage limits.
+- **VER-005** — Judgment by an examiner independent of the implementation owner. Read the earlier A3 case end to end in the pull request and changed sources for the objective, condition, grounds for action, finding, changed understanding or route, neighbouring uses, continued work and holds. Reject a labelled or synthetic case.
+- **VER-006** — Judgment by an independent reviewer of each invocation and the method against CLM-003 and CLM-004, and executable check of changed public text with the credential scan in VER-002. Identify where each reserved decision goes and what the scan cannot establish.
+- **VER-007** — Comparison with a named reference (the §9 selection, Deliverables.csv, ScopeLedger.csv and Allocation), executable check of structure and judgment by the integration owner. Compare expected IDs with directories, scopes, declarations and IDs actually read in both directions. For each run the authored fileset check, scope validation and `neighborhood`. Run deliverables `check` and the setup cross-check. Trace each of the predecessor's 61 needs to its actual use or authorised disposition. Compare input conditions, content and pointers with the sources, including omissions, distinct triggers and holds. Trace DEL-03-03 to DEL-01-01 and DEL-03-04 to DEL-03-05 at the respective consumers even if the checker skips a pair. Phase hints supply no numeric order. Require separate independent amendment closure for actual consequences beyond the diff.
+- **VER-008** — Judgment by an independent reviewer against the actual ruling and candidate. For V4 trace the change both from the affected use and from the decision, checking every edit, omission, authorised non-edit and hold. Try two uses of one input, reciprocal needs, an unknown source and a technical hold against actual evidence. For V2 follow the returned order case into the tool, caller and teaching example. Retry the failure, a working order and prose with no order. In the [first integrated path](../../_Decomposition/PROJECT_DECOMP.md#the-first-integrated-path) swap the unread pair and check which pairs the recipient can identify when counts agree. For an affected Program claim check V7 attribution and standing. For Q2 check prior obligations, recovery and V6 evidence from each affected maintained reader or fixture on the exact candidate. Report missing comparisons as unverified.
 
 ## Governing Values and Decisions — Axiology
 
@@ -140,7 +144,9 @@ Choices that define the product:
 |---|---|---|---|---|---|
 | OUT-001 | OBJ-002, OBJ-003 | REQ-001, REQ-002, REQ-006 | AC-001 | VER-001 | What the route must cover comes from PRD R04's "Diagnose and reconcile" and "Assess connected change" rows and R11. Whether the text delivers it is judged by a reader who did not write it. |
 | OUT-002 | OBJ-002, OBJ-003 | REQ-001, REQ-002, REQ-008, REQ-009, CLM-002, CLM-004 | AC-002 | VER-002 | What must not change comes from the commitments as accepted, and what must stay unaltered from PRD R11 and A4. What the descriptions must match comes from the change's own candidate and checks. Agreement is judged by the integration owner, who did not make the edits. The credential scan is the Library's own tool and covers only the patterns it holds. |
-| OUT-003 | OBJ-001, OBJ-002, OBJ-004 | REQ-003, CLM-002 | AC-003 | VER-003 | What a locality must contain comes from PRD R08 and each deliverable's decomposition card. Whether a `code_paths` entry names a deliverable's own code is read against the code and the neighbouring scopes. The validator and locality check are the Library's own tools: a pass shows conformance to the format they encode and guards against change. |
-| OUT-004 | OBJ-004 | REQ-004, CLM-002 | AC-004 | VER-004 | The form of a need comes from PRD R09. Whether a provider commits to a condition is read from the provider's scope; whether an input meets it is judged from evidence of that input. The deliverables check is the Library's own tool and shows only that declarations are well formed. |
+| OUT-003 | OBJ-002, OBJ-004 | REQ-003, CLM-002 | AC-003 | VER-003 | Founding cards and seven corresponding locality sources and checks, with each historical limitation retained. |
+| OUT-004 | OBJ-004, OBJ-007 | REQ-004, CLM-002 | AC-004 | VER-004 | Founding declarations against actual uses and available inputs. Query results show only what was declared. |
 | OUT-005 | OBJ-002, OBJ-003, OBJ-004 | REQ-005 | AC-005 | VER-005 | What the case must show comes from PRD A3. The case is an actual pull request, read by someone other than its implementation owner. |
-| OUT-001 | OBJ-002, OBJ-003 | REQ-007, REQ-008, REQ-009, CLM-003, CLM-004 | AC-006 | VER-006 | Reserved choices come from PRD §5 and R10 and the sibling allocation from decomposition §9. The credential scan is the Library's own tool and covers only the patterns it holds. |
+| OUT-001 | OBJ-002, OBJ-003 | REQ-007, REQ-008, REQ-009, CLM-003, CLM-004 | AC-006 | VER-006 | Compare each route with §8 and standing authority. Inspect disclosure beyond the patterns scanned. |
+| OUT-006 | OBJ-002, OBJ-004, OBJ-007 | REQ-003, REQ-004, CLM-002 | AC-007 | VER-007 | Account for every selected locality and actual input, including omissions, independently of checker coverage. Read orders against their distinct use conditions. |
+| OUT-002 | OBJ-002, OBJ-003, OBJ-005, OBJ-008, OBJ-009 | REQ-001, REQ-002, REQ-004, REQ-008, REQ-010 | AC-008 | VER-008 | Compare the authorising decision and intended consequence with integrated behaviour and the dependent reading. Distinguish repaired, still held, unsupported and deliberately unchanged uses. |

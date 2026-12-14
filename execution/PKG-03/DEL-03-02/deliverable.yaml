@@ -1,6 +1,13 @@
 id: DEL-03-02
-name: Inspect repository change and compare its means
-needs: []
-code_paths: []
+name: Recovery of the former evaluator
+needs:
+- from: DEL-03-04
+  condition: The disclosure scan checks changed text between identified revisions and distinguishes
+    findings from unreadable inputs. Independent reading still covers the pilot records it cannot detect.
+  when: Checking current references and recovery guidance for disclosure
+code_paths:
+# The former evaluator's public recovery passage, shared with the withdrawal of adherence tools.
+- tools/REGISTRY.md
 checks:
 - tools/scope_of_work/validate_scope_of_work.py
+- tools/validation/validate_run_record_leaks.py

@@ -1,5 +1,5 @@
 id: DEL-02-01
-name: Carry and recover an authorized holding change
+name: Maintaining a holding
 needs:
 - from: DEL-04-01
   condition: The bounded-reconciliation method, reached from the working cycle in AGENTS.md, compares a
@@ -8,42 +8,79 @@ needs:
     pull request that carries the change.
   when: The maintenance guidance sends a maintainer to diagnose, assess connected change or reconcile
     before integration
+- from: DEL-04-02
+  condition: Reflection with the owner compares the contested practice and the proposed alternative
+    on both a revealing failure and a working case, with the decision, limits and remaining questions.
+  when: A returned finding puts the method's purpose or governing assumptions in question
+- from: DEL-06-03
+  condition: The scope and amendment methods identify what governs an edit, preserve the prior
+    contract and unaffected criteria, and distinguish approval, application and independent closure.
+  when: Routing an execution change to scope authoring, amendment or examination of its consequences
 - from: DEL-03-01
-  condition: tools/deliverables/README.md and the tool policy and command statements in workflows/scope-of-work/
-    state, for every command they show, the invocation, inputs, dependencies, outputs, write effects,
-    failure behaviour and limits, and each command does what is stated.
-  when: The maintenance guidance directs a deliverables query or a scope tool
-- from: unknown
-  condition: tools/validation/build_workflow_index.py regenerates workflows/index.json from workflow package
-    metadata and, with --check, fails on a stale index; tools/validation/validate_workflow_metadata.py
-    checks a workflow package's metadata as create-workflow requires. Which deliverable provides these
-    two tools is not established.
-  when: create-workflow directs registering or checking a bundled workflow package
+  condition: The deliverable query guide and queries agree on invocation, inputs, dependencies,
+    outputs, effects, failures and limits, including the basis and missing coverage.
+  when: Maintenance guidance directs a deliverables query
+- from: DEL-03-01
+  condition: The scope tools match their usage contracts on invocation, inputs, dependencies,
+    outputs, write effects, failure behaviour and limits. Inspection leaves the contract unchanged.
+  when: Using a scope command in a maintenance case
+- from: DEL-03-03
+  condition: Role validation checks registry identities, instruction files, entry and delegation
+    limits. Eligibility checks respect the package's explicit restrictions.
+  when: Comparing a role or registry change with the selection contract
+- from: DEL-03-03
+  condition: tools/validation/validate_workflow_metadata.py checks package identity, description
+    and execution metadata. Catalog checks cover navigation and required resources, including containment.
+  when: Checking a bundled method or its resources under create-workflow
+- from: DEL-03-03
+  condition: tools/validation/build_workflow_index.py generates workflows/index.json from the
+    catalog and canonical package metadata and fails with --check on a missing or stale index.
+  when: Registering or revising a bundled workflow or checking discovery after registration
+- from: DEL-01-01
+  condition: The catalog and guide identify the intended method, origin and navigation under the
+    tested representation. A discoverable name leads to the selected package and resources.
+  when: Registering the accepted bundled package and checking that a reader can find it
 - from: DEL-02-02
-  condition: For the compatibility-format reference that the scope-of-work and scope-change methods cite,
-    the text lets a reader tell which clauses are reusable definitions, which bind only a project that
-    adopted them and which are history.
-  when: A method in the maintenance guidance cites a shared reference as governing
+  condition: The qualified compatibility-format passages distinguish reusable definitions from
+    adopted rules and history. Reliance on a private clause requires confirmation with its holder.
+  when: Examining a maintenance revision that cites an earlier compatibility rule as governing
 - from: DEL-05-01
   condition: README.md gives the consumer guidance for choosing a version and obtaining material and the
     update-inspection procedure, and each edition proposed to the owner has a publication candidate with
     its change account against the prior edition.
   when: The maintenance guidance sends a maintainer to prepare a publication or inspect updates
+- from: DEL-05-01
+  condition: Each affected named consumer's maintained reader or fixtures are exercised against
+    the exact candidate at an identified revision. Missing results stay unverified. Incompatible
+    changes wait for a supported path or coordinated adapter even without a release claim.
+  when: Reviewing a change to a role, method or other material read by a named consumer
+- from: DEL-03-04
+  condition: Check selection and execution identify the actual candidate, checks run, failures,
+    skipped comparisons and disclosure limits, including the credential scan.
+  when: Verifying the change and deciding which evidence can be published
+- from: unknown
+  condition: The actual holder and repository or host mechanism depend on the operation.
+    Establish both, the reserved item and the release or recovery condition before proceeding. Exercise enforcement before relying on it. A simulation cannot
+    establish live exclusion and the last integrated material must remain readable.
+  when: An operation requires exclusive custody or a maintainer must recover interrupted custody
 code_paths:
-# Shared with DEL-01-01 and DEL-04-01. Here: "Maintain holdings and receive contributions", "Holding
-# changes and recovery", "Verification and authority" with the Git grant, and the create-workflow pointer.
+# Standing rules, role meanings, verification, integration and custody. DEL-04-02 maintains
+# the reflective passages in HELP_HUMAN. DEL-03-03 maintains the metadata readers.
 - AGENTS.md
-# Here: how a role is changed. What the role instructions say is allocated to no deliverable, apart
-# from the passages of agents/AGENT_HELP_HUMAN.md on intended outcome, changed questions, commitments
-# and continuity, which are DEL-04-02's.
-- agents/**
+- agents/AGENT_*.md
+- agents/registry.json
 - workflows/create-workflow/**
-- workflows/scope-change/**
-# Shared with DEL-03-01. Here: the method of authoring a scope. The tool policy and the statements of
-# what each tool does are DEL-03-01's.
-- workflows/scope-of-work/**
+- workflows/WORKFLOW_TEMPLATE.md
 - docs/document-metadata.md
 - docs/document-metadata.schema.json
+# The protected source for the byte comparison in CLM-003.
+- tools/pdf2md/PILOT_ORCHESTRATOR_BRIEF.md
 checks:
+- tools/validation/validate_agent_instructions.py
+- tools/validation/test_four_role_contract.py
+- tools/validation/test_document_metadata.py
 - tools/validation/validate_workflow_metadata.py
 - tools/validation/build_workflow_index.py
+- tools/validation/test_workflow_catalog.py
+- tools/workflow_runtime/resolve_workflow.py
+- tools/validation/validate_run_record_leaks.py
