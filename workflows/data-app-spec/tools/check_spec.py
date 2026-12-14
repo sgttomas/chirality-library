@@ -25,12 +25,14 @@ import yaml
 class Yaml12Loader(yaml.SafeLoader):
     """SafeLoader without YAML 1.1 surprises: only true/false are booleans; no timestamps."""
 
+    # Keep the lock writer and other YAML readers on their standard scalar rules.
+    yaml_implicit_resolvers = {
+        ch: [(tag, rx) for tag, rx in resolvers
+             if tag not in ("tag:yaml.org,2002:bool", "tag:yaml.org,2002:timestamp")]
+        for ch, resolvers in yaml.SafeLoader.yaml_implicit_resolvers.items()
+    }
 
-for _ch, _resolvers in list(Yaml12Loader.yaml_implicit_resolvers.items()):
-    Yaml12Loader.yaml_implicit_resolvers[_ch] = [
-        (tag, rx) for tag, rx in _resolvers
-        if tag not in ("tag:yaml.org,2002:bool", "tag:yaml.org,2002:timestamp")
-    ]
+
 Yaml12Loader.add_implicit_resolver(
     "tag:yaml.org,2002:bool", re.compile(r"^(?:true|True|TRUE|false|False|FALSE)$"), list("tTfF"))
 

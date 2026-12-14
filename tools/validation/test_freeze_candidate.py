@@ -51,9 +51,9 @@ def test_nonportable_candidate_refused_before_writing(closure, kind):
     assert original.read_text() == "test resource"
 
 
-def test_relocated_candidate_is_self_contained_without_the_author_tree(closure):
-    member = Path("data") / "observations, station 1.csv"
-    (closure / member).parent.mkdir()
+@pytest.mark.parametrize("member", [Path("data/observations, station 1.csv"), Path("no"), Path("2026-12-14")])
+def test_relocated_candidate_is_self_contained_without_the_author_tree(closure, member):
+    (closure / member).parent.mkdir(exist_ok=True)
     (closure / member).write_text("station,value\n1,0\n")
     result = freeze(closure, member, closure / "candidate")
     assert result.returncode == 0, result.stderr
@@ -61,6 +61,7 @@ def test_relocated_candidate_is_self_contained_without_the_author_tree(closure):
     lock = yaml.safe_load((moved / "candidate/appspec.lock").read_text())
     assert lock["spec"] == "candidate/appspec.json"
     assert {row["path"] for row in lock["members"]} == {lock["spec"], "source.yaml", member.as_posix()}
+    assert isinstance(lock["created"], str)
     for row in lock["members"]:
         path = Path(row["path"])
         assert not path.is_absolute() and ".." not in path.parts
