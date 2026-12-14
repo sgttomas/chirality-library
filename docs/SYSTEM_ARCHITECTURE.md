@@ -104,13 +104,13 @@ sharing project material.
 flowchart TB
     L["Library"] -->|Comparison method| A["App"]
     A -->|Working comparison| E["EPC proposal team"]
-    D["Process engineers"] -->|Range available early| P["Piping engineer with SWBPIPE"]
+    S["Group using Scale"] -->|Proposed roles| E
+    D["Process engineers"] -->|Early range| P["Piping engineer with SWBPIPE"]
     P -->|Affected cases| E
-    S["Group using Scale"] -->|Division of work to try| E
-    E -->|Selected input| H["Agent through Engine"]
-    H -->|Alternative sequence| E
     E -->|Invented case| R["Root"]
-    R -->|Finding about the method| L
+    R -->|Finding| L
+    E -->|Selected input| H["Agent through Engine"]
+    H -->|Sequence to try| E
 ```
 
 Suppose Process can supply a range in Week 3 and a confirmed value in
