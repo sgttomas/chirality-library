@@ -272,9 +272,10 @@ The [scope ledger](ScopeLedger.csv) assigns a single home to every item.
 [Deliverables.csv](Deliverables.csv) gives the contribution, artifact kind,
 expected instances, responsibility, size and reciprocal scope and objective
 references. Read its `CanonicalID` as the project identity. `DeliverableID`
-is its numeric prefix for queries, localities and all tables below. These
-three files are the working package. A snapshot fixes a decision. There
-is no separately maintained view of needs or progress.
+is its numeric prefix for queries, localities and all tables below. This
+document is the working surface. The two CSVs are the authoritative
+companion registers. Snapshots and handoffs fix decisions for recovery.
+There is no derived publication or separate view of needs or progress.
 
 | PackageID | Name | Discipline | ScopeDescription and boundary |
 | --- | --- | --- | --- |
@@ -387,13 +388,13 @@ checks select paths and suites, with consequence judged by effect.
 | MOD-11 | Specification checks. Compare design, specification and frozen inputs. | Semantic rules, gap handling, trace and lock construction | PKG-07 | MOD-10 | Python | workflows/data-app-spec/tools | accepted |
 | MOD-12 | Reading editions. Render a committed text and check correspondence. | Rendering, source identity and embedded resources | PKG-05 | | Python | docs/alignment-manual | accepted |
 | MOD-13 | Archive. Build and examine a complete edition. | Git object selection, member comparison, modes and integrity | PKG-05 | | Python, Git | release | accepted |
-| MOD-14 | Hosted verification. Run the short and full routes and report failure. | Event, run and failure handling across the hosting boundary | PKG-03 | MOD-01, MOD-06, MOD-08, MOD-09 | Actions, shell, Python | .github/workflows, software_workflow | accepted |
+| MOD-14 | Hosted verification. Run the short and full routes and report failure. | Event, run and failure handling across the hosting boundary | PKG-03 | MOD-01, MOD-06, MOD-08, MOD-09, MOD-12 | Actions, shell, Python | .github/workflows, software_workflow | accepted |
 | MOD-15 | Extract pages, drawings and tables | Source geometry, assembly and asset manifests | PKG-03 | | Python, external converters | pdf2md, drawing_extract, reporting | retiring |
 | MOD-16 | Examine source extracts and equations | Review displays, flags, human decisions and their links to extracts | PKG-03 | MOD-15 | Python, browser | source_audit, equation_audit | retiring |
 | MOD-18 | Derive DOMAIN and estimate material | Domain partition, aggregation, coverage and estimate exports | PKG-03 | MOD-02 | Python, shell | aggregation, decomp, domain_extract, diagnostics, reporting, validation | retiring |
 | MOD-17 | Index and retrieve source material | Source database, snapshots and research packets | PKG-03 | MOD-15, MOD-16, MOD-18 | Python | source_catalog, retrieval | retiring |
-| MOD-19 | Produce DBM publications | Assembly, concordance and source supersession | PKG-03 | | Python | publication | retiring |
 | MOD-21 | Operate the earlier review lifecycle | Old control-file transitions and amendment procedures | PKG-03 | MOD-02 | zsh, Python | scaffolding, validation, query, review, coordination | retiring |
+| MOD-19 | Produce DBM publications | Assembly, concordance and source supersession | PKG-03 | MOD-18, MOD-21 | Python | publication | retiring |
 | MOD-20 | Evaluate a project under the former procedures | Historical inventory and scoring inputs | PKG-03 | MOD-01, MOD-02, MOD-21 | Python, shell | evaluation | retiring |
 
 `DependsOn` gives direct reliance on a decision or contract, including
@@ -430,6 +431,21 @@ reads lifecycle controls and the [dependency audit](../../tools/evaluation/audit
 calls the native query. Withdraw callers first or together with their
 dedicated inputs. Preserve the native query, historical inspection and
 reviewed material. These are present dependencies until withdrawal.
+
+Hosted verification compiles the manual renderer and the nightly route
+installs its dependencies. Keep both checks when retiring publication
+tools. DBM publication reads DOMAIN inputs for the section map and the
+cumulative supersession map from coordination. Account for these inputs
+through the last publication use before withdrawing either supplier.
+
+**Present departure from dependency order (Q2).** The separate readiness
+helper under MOD-13 schedules tests at `tools/coordination` (MOD-21) in
+its Python and full profiles. That path is relative to the repository
+being checked. The Library archive builder does not invoke it. Before
+retiring MOD-21, DEL-05-01 must establish where those profiles are used
+and verify a supported route for any surviving use. DEL-03-05 must keep
+the affected operation until its caller is reconciled or withdrawn.
+Exercise both the plan and the receiving repository's check where used.
 
 **Q2 also covers residual operations.** For example, test the
 [manual metadata check](../../tools/publication/test_render_manual_metadata.py)
@@ -765,7 +781,10 @@ structure edits are deferred to setup.
   permission. Keep independent closure and remove the older lifecycle
   procedures from both change methods. Test retained callers without the
   skill, the old parent or the optional orientation method before removal.
-  Include the references to `review` in scope authoring and reconciliation.
+  Replace setup's `audit-dep-closure` call with the bounded query and
+  the interpretation in DEL-06-01. Follow the old setup reference into
+  scope authoring. Include the references to `review` in scope authoring
+  and reconciliation.
   DEL-04-03 must repair the latter before or with withdrawal, even though
   the whole-Library trial follows reduction.
 - **Creation.** DEL-03-01 first substitutes refusal without writes for
