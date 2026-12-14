@@ -1,5 +1,5 @@
 id: DEL-03-01
-name: Support current localities with actual reusable tools
+name: Locality preparation and recognition
 needs:
 - from: DEL-04-01
   condition: Each Library locality selected for the examination holds the ScopeOfWork.md its contributor
@@ -7,83 +7,93 @@ needs:
     present path gives the checks and queries nothing meaningful to examine.
   when: Examining the structural checks, contract validation and the queries against the Library's own
     localities
-- from: DEL-02-01
+- from: DEL-06-03
   condition: The scope-of-work method states the parts a contract has and their order, and the columns of
     its output and evaluation matrix.
   when: Changing what contract validation accepts or rejects
-- from: DEL-01-01
-  condition: workflows/catalog.yaml declares the workflow catalog's schema and the Library's identity in it,
-    a source and a source root id.
-  when: The resolver resolves a workflow or a source-qualified method
-- from: doc:agents/registry.json
-  condition: agents/registry.json declares each role the Library offers with its instruction file and tools,
-    and a workflow package's execution.json names the roles that may select it.
-  when: The resolver decides whether a role may select a method
 - from: DEL-02-01
   condition: The create-workflow method governs creating or revising a reusable workflow, and a replacement is
     reviewed under the text that preceded it while that text stays recoverable.
-  when: Revising a usage contract that lives in a workflow package or in the preparation skill
+  when: Revising a command contract in a workflow or transferring preparation guidance into setup
+- from: DEL-06-03
+  condition: Setup carries the preparation commands and their limits without the skill. It distinguishes
+    structural preparation, authored identity and validation, and treats empty needs as undeclared.
+  when: Exercising current preparation through its caller before withdrawing the skill
+- from: DEL-06-01
+  condition: The dependency method distinguishes separate uses, unknown sources, reciprocal needs and
+    technical holds, and tells a recipient what a query can establish for each use.
+  when: Changing declaration interpretation or trying the recipient's decision after a comparison
+- from: DEL-06-02
+  condition: The two decomposition methods identify the applicable register fields, headings,
+    numeric bindings and notation for orders that the comparisons must recognize.
+  when: Changing what the register and setup checks read
+- from: DEL-04-02
+  condition: The accepted allocation and both registers identify the full selection and each ordered
+    pair independently of the localities or comparisons found.
+  when: Checking the Library's own coverage or varying one of its two orders for V2
+- from: DEL-02-03
+  condition: The three preserved lens packages retain the algebra, examples and original assumptions
+    needed to distinguish a valid historical reading from unsupported current use.
+  when: Checking matrices, registers, dispositions and consistency after a move or a change of reader
+- from: DEL-03-05
+  condition: The affected creation calls, historical uses and recovery routes are identified under Q2.
+    Keep the readers, independent old kits, snapshot checks and helpers needed by surviving callers.
+  when: Withdrawing legacy or DOMAIN creation or its fixtures
+- from: DEL-03-04
+  condition: The affected utility and verification suites are identifiable and runnable on the
+    candidate, including the cases for preservation, refusal and isolation.
+  when: Confirming the regression coverage of a changed utility
+- from: DEL-03-04
+  condition: The disclosure scan identifies its basis, exclusions, findings and any unread inputs.
+  when: Screening public examples and fixtures
 - from: DEL-05-01
-  condition: For the interface to be changed, the named consumer's maintained contract or fixtures are bound
-    at an exact revision and a supported path or coordinated adapter exists. No compatibility claim is
-    selected now; a binding for any interface is unresolved.
-  when: Changing incompatibly the declaration format, the query JSON or the resolver result
-- from: external:root-adherence-result-format
-  condition: Root proposes its machine-readable adherence-result format and the projects agree the output
-    contract, evidence and revision binding. A Library change that lets the method write a result file
-    authorises that one write explicitly and leaves the checked material read-only. No schema, file name or
-    destination is established, and which deliverable answers for evaluation-protocol, evaluation-report
-    and tools/evaluation is not established.
-  when: Adding an agreed adherence-result format to evaluation-protocol's output contract
+  condition: Each affected named consumer's maintained reader or fixtures are exercised at an identified
+    revision against the exact candidate. Missing comparisons remain unverified. Hold unresolved or incompatible changes
+    until a supported path or coordinated adapter exists, even without a release claim.
+  when: Changing a declaration format, query JSON or other interface or material a named consumer reads
 code_paths:
-- .github/workflows/governance-harness.yml
-- .github/workflows/nightly-full-suite.yml
-- .github/workflows/report-main-ci-failure.yml
-- pyproject.toml
-- tools/run_affected_tests.py
-- tools/tools-test-routing.json
-- tools/software_workflow/**
-- tools/validation/validate_agent_instructions.py
-- tools/validation/test_document_metadata.py
 - tools/scaffolding/current_locality.py
 - tools/scaffolding/scaffold_package.sh
 - tools/scaffolding/scaffold_deliverable.sh
 - tools/scaffolding/test_current_locality.py
 - tools/scaffolding/test_scaffold.py
+- tools/scaffolding/create_snapshot_folder.sh
+- tools/scaffolding/update_latest_pointer.sh
 - tools/scope_of_work/**
 - tools/deliverables/**
-- tools/workflow_runtime/README.md
-- tools/workflow_runtime/resolve_workflow.py
-- tools/workflow_runtime/normalize_brief.py
-- tools/workflow_runtime/test_resolve_workflow.py
-- tools/workflow_runtime/test_normalize_brief.py
-- tools/workflow_runtime/fixtures/method_normalization_cases.json
 - tools/validation/check_min_viable_fileset.sh
-# The decomposition and setup cross-checks that current-project.md and the software-decomp contract
-# invoke, with their usage contract in the validators' guide.
+- tools/validation/check_four_documents.sh
 - tools/validation/validate_decomposition_registers.py
 - tools/validation/validate_setup_crosschecks.py
 - tools/validation/test_validate_decomposition_registers.py
 - tools/validation/test_validate_setup_crosschecks.py
-- tools/validation/README.md
 - tools/validation/validate_id_format.sh
 - tools/validation/test_validate_id_format.py
-- tools/validation/validate_ci_warrants.py
-- tools/validation/test_validate_ci_warrants.py
-- tools/validation/validate_python_comments.py
-- tools/validation/test_validate_python_comments.py
-# Shared with DEL-04-01. Here: the statements of the preparation, checking and query commands and of
-# what they create and require. The reconciliation steps are DEL-04-01's.
+- tools/validation/validate_enum.py
+- tools/validation/test_validate_enum.py
+- tools/validation/scan_deliverable_consistency.py
+- tools/validation/validate_semantic_matrix.py
+- tools/validation/validate_lens_register.py
+- tools/validation/validate_semantic_pipeline_scope.py
+- tools/validation/validate_p3_disposition.py
+- tools/validation/test_semantic_artifact_validators.py
+# Command contracts only. DEL-06-03 owns setup and scope authoring, DEL-04-01 reconciliation.
+- tools/REGISTRY.md
+- tools/validation/README.md
 - workflows/project-setup/resources/current-project.md
-- .agents/skills/preparation/**
-# Shared with DEL-02-01. Here: the tool policy and the statements of what each tool does. The method
-# of authoring a scope is DEL-02-01's.
 - workflows/scope-of-work/**
 - workflows/dependency-extract/resources/tools.md
+- workflows/software-decomp/resources/contract.md
+# Source of the usage contract until DEL-03-05 withdraws the skill.
+- .agents/skills/preparation/**
 checks:
-- tools/software_workflow/test_tools_test_routing.py
-- tools/software_workflow/test_hosted_ci_workflows.py
-- tools/validation/test_validate_ci_warrants.py
-- tools/validation/test_validate_python_comments.py
 - tools/scaffolding/test_current_locality.py
+- tools/scaffolding/test_scaffold.py
 - tools/scope_of_work/test_scope_of_work_tools.py
+- tools/deliverables/test_cli.py
+- tools/validation/test_validate_decomposition_registers.py
+- tools/validation/test_validate_setup_crosschecks.py
+- tools/validation/test_validate_id_format.py
+- tools/validation/test_validate_enum.py
+- tools/validation/test_semantic_artifact_validators.py
+- tools/validation/validate_run_record_leaks.py

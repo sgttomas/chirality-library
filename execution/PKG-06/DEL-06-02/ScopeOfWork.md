@@ -1,0 +1,73 @@
+---
+schema: chirality-deliverable-sow/v1
+deliverable_id: DEL-06-02
+package_id: PKG-06
+decomposition_basis: execution/_Decomposition/PROJECT_DECOMP.md
+project_scope_refs: [SOW-0011, SOW-0059, SOW-0060, SOW-0061]
+package_objective_refs: [OBJ-002, OBJ-004, OBJ-007]
+---
+
+# Division of an undertaking
+
+## Purpose and Objective Traceability
+
+A team can divide a study and the software it uses while keeping each
+result open to its own examination. A maintainer can revise the common
+method (OBJ-002), participants can see whose work and which inputs make
+an examination possible (OBJ-004), and a recipient can judge what the
+division leaves unresolved (OBJ-007).
+
+[PRD LIB-07 and V4](../../../docs/PRD.md#lib-07--support-work-from-intent-through-change)
+and the [decomposition](../../_Decomposition/PROJECT_DECOMP.md#8-deliverables-and-formation-obligations)
+settle the division. Under Q1 use project decomposition for the mixed
+undertaking and software examinations for its executable parts.
+
+## Deliverable Definition — Ontology
+
+- **OUT-001** — Common guidance derived from [software-decomp](../../../workflows/software-decomp/WORKFLOW.md), reached through both named methods with their contracts, resources and representative cases (SOW-0011, SOW-0059).
+- **OUT-002** — [project-decomp](../../../workflows/project-decomp/WORKFLOW.md) for accountable disciplines, kinds of work product and individual artifacts (SOW-0060).
+- **OUT-003** — The software specialization, including [product structure](../../../workflows/software-decomp/resources/product-structure.md), allocation, order, depth and examination of a working path (SOW-0061).
+
+The project using a method owns its division and acceptance decisions.
+DEL-04-02 maintains this Library's formation basis. DEL-06-03 receives
+accepted work for setup. DEL-03-01 owns register and order recognition
+and its documented limits, including command descriptions in the software
+contract. Here the question is what the practitioner must examine even
+when every readable row passes.
+
+## Completion and Reliance Basis — Epistemology
+
+- **REQ-001** — Both methods connect accepted purpose and intended improvement to stable scope identities, objectives, bounded contributions, responsibility, needed inputs and a way to examine each result. Preserve exclusions, unknowns and decision authority through independent audit and handoff.
+- **AC-001** — From either entry a reader can recover the accepted portions, constraints and decision, account for each item in one package and trace a contribution back to its source. The recipient at setup can distinguish accepted work from open questions and read the applicable headings, register fields, numeric bindings and order notation.
+- **REQ-002** — Preserve a single accountable design discipline per design package and group design work by the kind of output.
+- **AC-002** — On a project spanning disciplines, a reader separates each discipline's responsibility and distinguishes a drawing set from its individual sheets. Adding another sheet of that kind creates no extra deliverable. The study remains examinable independently of the software.
+- **REQ-003** — In software, distinguish the work from the product. Relate contributions to the modules they change, and required behaviour to the decisions hidden behind interfaces. Examine dependencies, shared edits, order and depth before relying on the division.
+- **AC-003** — A reader can locate each behaviour and invariant, identify module stewards and interface definers, distinguish a use from a change and resolve or expose contention. A missing component retains its interface and known-answer obligations. The reader can detect an examination scheduled before its inputs, a later change that invalidates it and an interface that makes callers repeat an internal decision.
+- **REQ-004** — Connect the proposed examinations to an integrated result. Identify the objective checks, their carriers, the thin end-to-end path where applicable and any core whose members can only be examined together.
+- **AC-004** — On a software case with an integrated path, the receiving team can exercise the path through a real caller and distinguish what it proves from component checks, skipped comparisons and the order in which work was done.
+
+## Production and Verification Method — Praxeology
+
+Start from the [software method](../../../workflows/software-decomp/resources/method.md)
+and compare the [project method](../../../workflows/project-decomp/resources/method.md)
+before sharing guidance. Keep each route's decision evidence usable.
+Try the order question from this division on both cases. What must be
+available to examine the result, and what later change could invalidate it?
+
+- **VER-001** — Judgment by an independent reviewer under V4. Trace shared guidance to the software method. Give a fresh agent at each revised entry a representative task without the author's conclusions. Compare each revision with its predecessor on a contested case and one that worked. Follow one item through both to its responsible contribution, inputs and examination. Check coverage both ways against the accepted scope, decisions and audit, then compare the handoff with what the register and setup checks read.
+- **VER-002** — Comparison with a named reference, the project's design brief, discipline assignments and drawing list. Vary the number of sheets and introduce an interface with another discipline. Check responsibility, output kinds, instances and the separate study decision.
+- **VER-003** — Judgment by an independent software reviewer comparing the proposed allocation with actual imports, callers, interfaces and checks. Try a shared edit, a missing prerequisite, a changed default and a duplicated rule. For the [specification handoff](../../../workflows/data-app-spec/resources/contract.md#handoff-to-software-decomp), follow a missing component to the work that would establish its behaviour. Examine what each caller must know and how findings affect the proposal.
+- **VER-004** — Judgment by the integration owner following a caller's request through the running product to the observed result against the accepted objective. Withhold one required comparison and check whether the recipient can detect the loss. Inspect the shared check for any coupled core.
+
+## Governing Values and Decisions — Axiology
+
+- **AX-001** — Prefer less duplicated guidance and fewer distinctions a caller must learn. Keep every responsibility, specialist judgment and condition needed to examine the result, even when that warrants a separate treatment.
+
+## Output and Evaluation Matrix
+
+| Output | Objective refs | Requirement/claim refs | Acceptance refs | Verification refs | Evidence expectation |
+|---|---|---|---|---|---|
+| OUT-001 | OBJ-002, OBJ-004 | REQ-001 | AC-001 | VER-001 | Both trials preserve the purpose, coverage, ownership, input conditions and means of examination. |
+| OUT-002 | OBJ-004, OBJ-007 | REQ-002 | AC-002 | VER-002 | The discipline and kind explain the division as instances vary. |
+| OUT-003 | OBJ-004, OBJ-007 | REQ-003 | AC-003 | VER-003 | Separate traces of work and behaviour expose order and depth findings and their disposition. |
+| OUT-003 | OBJ-004, OBJ-007 | REQ-004 | AC-004 | VER-004 | Observed end-to-end results and omissions are attributable to the checks and their carriers. |

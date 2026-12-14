@@ -1,0 +1,76 @@
+id: DEL-05-03
+name: The reduced offering
+needs:
+- from: DEL-02-01
+  condition: Shared roles and their registry agree on meaning and authority. Another maintainer can
+    recover an interrupted change, protected material and custody without resuming frozen work.
+  when: Exercising the combined offering and its recovery
+- from: DEL-01-01
+  condition: The entry and guides reach each active package, distinguish the three preserved lenses
+    from current methods and direct readers of retired names to their historical sources.
+  when: Trying the transition through a new recipient's navigation
+- from: DEL-02-03
+  condition: All three lens packages, attributed algebra, resources, examples and earlier setup remain
+    accessible for inquiry with their prerequisites, limits and open questions clear.
+  when: Comparing the Q4 move with the earlier sources
+- from: DEL-03-03
+  condition: The assembled catalog, rebuilt index and resolver agree on identities and resources,
+    exclude preserved packages, reject retired names and support local and historical skills.
+    Combined origins require a separate reader or independent fixture under I5.
+  when: Comparing the combined selection with LIB-07 and LIB-08
+- from: DEL-03-05
+  condition: Each selected removal accounts for actual callers, dedicated tests, recovery and retained
+    uses, including protected evidence and Root's reconciliation against the public transfer state.
+  when: Combining withdrawals with repairs and explaining the migration
+- from: DEL-03-04
+  condition: The selector and registered checks still reach the retained tests without standalone
+    discovery. Rendering and data application dependencies survive and unrun checks remain visible.
+  when: Exercising shared checks on the combined tree
+- from: DEL-03-01
+  condition: Current preparation preserves existing paths and bytes, obsolete creation refuses without
+    writes, historical inspection is read-only and the semantic and recovery tools remain usable.
+  when: Exercising V5 on the combined candidate
+- from: DEL-06-03
+  condition: Current setup, scope authoring, amendment and closure work without withdrawn skills,
+    workflows or lifecycle writes and keep the distinction between empty and examined needs.
+  when: Trying the repaired setup route without the earlier packages
+- from: DEL-04-01
+  condition: Each change reconciles affected scopes, checks and uses with actual authorized edits
+    and distinguishes warranted non-edits and open holds.
+  when: Before integrating a departure from earlier behaviour
+- from: DEL-04-03
+  condition: Whole-undertaking reconciliation examines obligations and retained capabilities in both
+    directions, including untouched paths, ownership responses, actual repairs and remaining gaps.
+  when: Examining the entire reduced Library after assembling the candidate
+- from: DEL-05-01
+  condition: The change account and verified recovery routes distinguish the old and proposed bases,
+    migration, losses and retained choices without changing a consumer's selection.
+  when: Checking the migration passages and recovering prior editions
+- from: DEL-05-01
+  condition: Each affected consumer's maintained reader or fixtures exercise the exact change and final
+    candidate at identified revisions. Missing evidence stays unverified. Hold unresolved or broken
+    compatibility for a supported path or coordinated adapter, even without a selected release claim.
+  when: Combining changed packages and resources, including App's edition-specific selection
+code_paths:
+# Shared selection and migration passages and inputs to the one combined comparison.
+- README.md
+- workflows/README.md
+- tools/REGISTRY.md
+- agents/registry.json
+- workflows/catalog.yaml
+- workflows/index.json
+- workflows/lens-register/**
+- workflows/semantic-lensing/**
+- workflows/semantic-matrix-build/**
+checks:
+- tools/validation/build_workflow_index.py
+- tools/validation/test_workflow_catalog.py
+- tools/workflow_runtime/test_resolve_workflow.py
+- tools/validation/test_semantic_artifact_validators.py
+- tools/scaffolding/test_current_locality.py
+- tools/scaffolding/test_scaffold.py
+- tools/scope_of_work/test_scope_of_work_tools.py
+- tools/software_workflow/test_tools_test_routing.py
+- tools/publication/test_render_manual_metadata.py
+- tools/release/test_build_release_archive.py
+- workflows/data-app-spec/tools/test_check_design.py

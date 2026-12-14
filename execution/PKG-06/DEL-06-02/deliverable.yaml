@@ -1,0 +1,49 @@
+id: DEL-06-02
+name: Division of an undertaking
+needs:
+- from: DEL-02-01
+  condition: The workflow authoring and review instructions preserve the preceding method
+    and specify an uncoached comparison on a contested case and a working one.
+  when: Deriving shared guidance and revising either entry
+- from: DEL-04-02
+  condition: The accepted mixed Library allocation, its audit and shared change treatments
+    identify what each proposed examination needs and which decisions were taken for
+    executable and other work.
+  when: Taking the order questions from this division into the common method trial
+- from: DEL-06-01
+  condition: Each software intent route distinguishes the independently examined and
+    accepted text and constraints from excluded, open or merely observed material.
+  when: Trying software decomposition on new intent or a successor basis
+- from: DEL-07-01
+  condition: The identified specification and acceptance decision delimit the accepted
+    portions and constraints and identify the missing component, its interface,
+    behaviour and known-answer obligations.
+  when: Dividing the work a data application needs before it can be built
+- from: DEL-03-01
+  condition: Register and structure checks identify the scope, objective and allocation
+    entries they can read and expose omitted comparisons, leaving semantic coverage for review.
+  when: Examining the proposed division and its handoff against the register formats
+- from: DEL-03-01
+  condition: The setup checker and its guide identify the order notation read, pairs
+    actually compared and limitations on phase and need comparisons.
+  when: Testing whether a proposed work order can be examined during setup
+- from: DEL-03-03
+  condition: The index and resolver retain both named methods under their own identities
+    with the common guidance, applicable specialist resources and role restrictions reachable.
+  when: Exercising each revised entry from the selected Library
+- from: DEL-05-01
+  condition: The affected consumer's maintained reader or fixtures exercise the exact
+    candidate at a known consumer revision. Incompatibility holds the change until a
+    supported path or coordinated adapter exists.
+  when: A change to either package affects material a named consumer reads
+code_paths:
+- workflows/project-decomp/**
+# DEL-03-01 owns the command descriptions in the software contract.
+- workflows/software-decomp/**
+checks:
+- tools/validation/validate_workflow_metadata.py
+- tools/validation/build_workflow_index.py
+- tools/workflow_runtime/resolve_workflow.py
+- tools/validation/validate_decomposition_registers.py
+- tools/validation/validate_id_format.sh
+- tools/validation/validate_setup_crosschecks.py

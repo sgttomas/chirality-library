@@ -1,5 +1,5 @@
 id: DEL-05-01
-name: Obtain, qualify and inspect identified library material
+name: Independent reuse and publication
 needs:
 - from: DEL-01-01
   condition: Each holding that the README's "Choose what you need" table and the entry route lead to states,
@@ -23,20 +23,40 @@ needs:
     or history retains, or names the earlier basis of the edition it keeps.
   when: The consumer guidance or a change account says what does and does not transfer with copied material
 - from: DEL-03-01
-  condition: '`tools/deliverables/README.md` and `tools/workflow_runtime/README.md` state each command''s
-    invocation, dependencies, outputs, write effects, failure behaviour and limits, including the queries''
-    Git, HEAD and PyYAML requirements and that the resolver launches no agent and enforces no sandbox; the
-    tools they describe need no companion and no undisclosed private or sibling input.'
-  when: The consumer guidance points a reader to a tool
-- from: unknown
+  condition: The query guide states invocation, dependencies including Git, HEAD and PyYAML, outputs,
+    write effects, failure behaviour, recovery and limits. Use needs no companion or private or sibling input.
+  when: The consumer guidance points to deliverable queries
+- from: DEL-03-03
+  condition: The resolver guide states invocation, dependencies, outputs, write effects, failure behaviour,
+    recovery and limits. Selection launches no agent, enforces no sandbox and needs no companion or private
+    or sibling input.
+  when: The consumer guidance points to method selection
+- from: DEL-03-04
   condition: The credential scan `tools/validation/validate_run_record_leaks.py` screens the text added or
-    modified between two revisions for credential patterns, and fails when it finds one or cannot read
-    a revision. Which deliverable provides this tool is not established.
+    modified between two revisions for credential patterns and fails when it finds one or cannot read
+    a revision. It accepts the empty tree as the base for a whole candidate.
   when: Screening public guidance, a publication candidate or published evidence
+- from: DEL-03-04
+  condition: The hosted renderer compilation, pinned dependencies and working route to the manual metadata
+    test survive removal of the dedicated DBM publication tools.
+  when: Checking publication uses before withdrawing adjacent tools and tests
 - from: DEL-03-01
-  condition: No interface a named consumer reads (the declaration format, the query JSON, the resolver
-    result) is changed incompatibly until a supported path or coordinated adapter exists for that consumer.
-  when: An incompatible change to an interface that a named consumer uses is selected
+  condition: A named consumer retains a supported path or coordinated adapter before any incompatible
+    change to the declaration format or query JSON.
+  when: Examining a change to declaration or query use
+- from: DEL-03-03
+  condition: A named consumer retains a supported path or coordinated adapter before any incompatible
+    change to the catalog, index, resolver result or consumed packages.
+  when: Examining a change to selection or the material selected
+- from: external:affected-named-consumers
+  condition: Each affected consumer's maintained reader or fixtures, contract and exact revision permit
+    comparison with the exact Library bytes. Use App's edition-specific route where affected.
+    Missing results remain unverified. Unresolved or broken compatibility holds the change for a supported path or adapter.
+  when: At each interface or consumed-material change and at final candidate examination, even without a release claim
+- from: external:readiness-profile-users
+  condition: Actual users of the python and all profiles identify the receiving tree and provide an
+    authorized way to exercise its coordination checks or supported replacement. A plan alone is insufficient.
+  when: Establishing surviving uses before any coordination test withdrawal
 - from: DEL-03-02
   condition: The former repository-change evaluator and its paired workflow are identified at the public
     revision from which they can be recovered.
@@ -56,7 +76,7 @@ needs:
     f80f1510fb50799764720303b86c36da64b75d19, its recovery note `projects/FROZEN.md`, the holdings removed
     in this repository's migration in its history at or before 05d96f3e11, the objects that original
     consumer pins name, and the releases of the editions published before `library-v2.0.0`.
-  when: Following or verifying a recovery route into pre-migration history
+  when: Confirming pre-migration history with its holder before relying on a recovery route under I2
 code_paths:
 # Shared with DEL-01-01. Here: within "Use the library", choosing a version, obtaining and copying,
 # staying informed and deciding whether to update, and the licence statement. The rest is navigation,
@@ -72,8 +92,20 @@ code_paths:
 - docs/alignment-manual/requirements.txt
 - tools/release/build_release_archive.py
 - tools/release/README.md
+- tools/release/test_build_release_archive.py
+- tools/release/check_release_readiness.py
+- tools/release/test_check_release_readiness.py
+# Rendering inputs and outputs. Content and standing remain with their maintainers.
+- docs/alignment-manual/Chirality_in_Practice_Edition_3.md
+- docs/alignment-manual/Chirality_in_Practice_Edition_3.html
+- docs/alignment-manual/Project_Management_for_Human_Agent_Teams_Consolidated_v9.md
+- docs/alignment-manual/Project_Management_for_Human_Agent_Teams_Consolidated_v9.html
+- docs/alignment-manual/assets/**
+- tools/publication/test_render_manual_metadata.py
 - workflows/compare-library-derivations/**
 checks:
 - tools/validation/validate_run_record_leaks.py
+- docs/alignment-manual/render_manual.py
 - tools/publication/test_render_manual_metadata.py
 - tools/release/test_build_release_archive.py
+- tools/release/test_check_release_readiness.py

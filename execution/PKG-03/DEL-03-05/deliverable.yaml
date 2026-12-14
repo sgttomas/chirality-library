@@ -1,0 +1,199 @@
+id: DEL-03-05
+name: Withdrawal of the retired holdings
+needs:
+- from: DEL-03-04
+  condition: The selector, shared profile and registered commands demonstrably work with standalone
+    repository discovery absent. Compare selection and execution again after the removal.
+  when: Before withdrawing tools/software_workflow/discover_repository.py from MOD-09
+- from: DEL-03-04
+  condition: Routing, dependencies and hosted checks keep every surviving suite reachable, including
+    manual rendering and data application support. Unknown changes still select full coverage.
+  when: With any removal affecting test selection, a shared dependency or a registered command
+- from: DEL-02-01
+  condition: The authorized disposition identifies replacement or historical standing, verified recovery,
+    custody and protected sources, including the unchanged frozen campaign brief.
+  when: Before moving a holding or ending a supported operation
+- from: external:reviewed-material-holders
+  condition: The holder confirms access to original evidence, reviewed equations, inputs and decisions
+    under existing custody. No private material is required in the public tree.
+  when: Before withdrawing extraction, audit or retrieval operations
+- from: DEL-01-01
+  condition: The catalog and guides identify active packages and distinguish preserved lenses and
+    recovery of historical sources without directing current use to retired workflows or skills.
+  when: Integrating the package removals with navigation
+- from: DEL-02-03
+  condition: All three lens packages, algebra, examples and resources remain retrievable with their
+    limits and historical setup identified, outside active use.
+  when: Withdrawing earlier setup and testing that the Q4 exceptions survive
+- from: DEL-03-03
+  condition: The regenerated index and direct resolution reject retired identities without redirection,
+    exclude the preserved lenses and still validate earlier skills and select a supplied local skill.
+  when: Testing the proposed selection and the assembled change
+- from: DEL-03-01
+  condition: Fixed older kits exercise identity, malformed inputs and preservation independently of
+    legacy creation. Queries, semantic checks, historical readers, snapshots and pointers remain usable.
+  when: Before removing earlier procedures, creators or fixtures used by continuing checks
+- from: DEL-06-03
+  condition: Setup works without preparation, project-setup-retained, audit-dep-closure or standalone
+    orientation. Scope authoring works without review. Amendment and closure need no old lifecycle writes.
+  when: Before or with withdrawal of these packages and their operations
+- from: DEL-06-01
+  condition: A working memorandum can still be prepared and changed without DBM publication, and the
+    query guidance explains the limits of a dependency result without the separate audit.
+  when: Removing publication, source processing and dependency audit procedures
+- from: DEL-07-01
+  condition: The retained design and specification tools, fixtures and dependencies still allow direct
+    examination of trace, unresolved rulings and blocking gaps without the retiring DOMAIN procedures.
+  when: Checking shared uses during DOMAIN withdrawal
+- from: DEL-04-03
+  condition: Reconciliation works on current localities without invoking the retiring review workflow.
+  when: Before or with removal of review, ahead of whole-Library reconciliation
+- from: DEL-08-01
+  condition: Historical examples identify a recoverable earlier edition and current teaching steps work
+    without the retired method.
+  when: A lesson relies on a departing holding
+- from: DEL-05-01
+  condition: Each affected named reader or maintained fixture is exercised against the exact change.
+    Missing comparisons stay unverified. Hold unresolved or incompatible changes for a supported path or adapter.
+  when: Before changing a consumed package, location, resource or interface, regardless of release claims
+- from: DEL-05-01
+  condition: Surviving publication uses have verified routes, including manual rendering and metadata.
+    The python and all readiness plans and each receiving repository's actual coordination checks are
+    reconciled or their use withdrawn. Retain the affected operation until then.
+  when: Before removing DBM publication or coordination operations and tests
+- from: DEL-03-02
+  condition: The earlier evaluator remains recoverable at its public source and absent from current use.
+    The public transfer record distinguishes the adherence holdings retained at transfer.
+  when: Reconciling the evaluation registry and withdrawal against I4
+- from: external:sgttomas/chirality
+  condition: Root's own reconciliation confirms that the earlier adherence references describe the
+    transfer state and require no present retention or common report. Verify against the final proposal.
+  when: Before withdrawing evaluation-protocol, evaluation-report and associated evaluation tools
+code_paths:
+# The reviewed withdrawal set. A match directs inspection, never blanket removal.
+- .agents/skills/deliverable-consistency/**
+- .agents/skills/drawing-titleblock-page/**
+- .agents/skills/preparation/**
+- .agents/skills/proposal-format/**
+- .agents/skills/researcher/**
+- workflows/audit-decomp/**
+- workflows/audit-dep-closure/**
+- workflows/audit-epistemic/**
+- workflows/audit-governance/**
+- workflows/audit-hypergraph-closure/**
+- workflows/content-digest/**
+- workflows/dbm-concordance-seed/**
+- workflows/dbm-concordance-verify/**
+- workflows/dbm-draft-review/**
+- workflows/dbm-postauthor-concordance/**
+- workflows/dbm-publish/**
+- workflows/dbm-publisher/**
+- workflows/dbm-section-publish/**
+- workflows/decomposition-package-review/**
+- workflows/domain-decomp/**
+- workflows/domain-documents/**
+- workflows/domain-engine/**
+- workflows/domain-hypergraph/**
+- workflows/domain-prose-validate/**
+- workflows/domain-source-atomize/**
+- workflows/drawing-extract/**
+- workflows/drawing-extract-page/**
+- workflows/drawing-titleblock-page/**
+- workflows/equation-audit/**
+- workflows/equation-bbox-detect/**
+- workflows/equation-flag-interpret/**
+- workflows/equipment-costing-extract/**
+- workflows/equipment-extract/**
+- workflows/estimate-prep/**
+- workflows/estimate-snapshot/**
+- workflows/evaluation-protocol/**
+- workflows/evaluation-report/**
+- workflows/integrated-engineering-estimate-schedule/**
+- workflows/kty-content-remediate/**
+- workflows/kty-metadata-align/**
+- workflows/pdf2md/**
+- workflows/pdf2md-folio-extract/**
+- workflows/pdf2md-orchestration/**
+- workflows/pdf2md-page/**
+- workflows/pdf2md-page-assets/**
+- workflows/pdf2md-page-full/**
+- workflows/project-setup-retained/**
+- workflows/research-orchestration/**
+- workflows/review/**
+- workflows/scope-change-packet/**
+- workflows/software-repository-reconnaissance/**
+# Dedicated operations, guidance and tests. Keep the frozen campaign brief in place.
+- tools/REGISTRY.md
+- tools/EXTERNAL_TOOLS.md
+- tools/software_workflow/discover_repository.py
+- tools/pdf2md/*.py
+- tools/pdf2md/PILOT_ORCHESTRATOR_BRIEF.md
+- tools/drawing_extract/**
+- tools/reporting/**
+- tools/source_audit/**
+- tools/equation_audit/**
+- tools/source_catalog/**
+- tools/retrieval/**
+- tools/aggregation/**
+- tools/decomp/**
+- tools/domain_extract/**
+- tools/diagnostics/**
+- tools/coordination/**
+- tools/query/**
+- tools/review/**
+- tools/evaluation/**
+# DBM operations and their tests only. Manual metadata stays with DEL-05-01.
+- tools/publication/*concordance*.py
+- tools/publication/*section*.py
+- tools/publication/*assemble_publication.py
+- tools/publication/*render_dispatch_briefs.py
+- tools/publication/*validate_source_supersession.py
+- tools/publication/conftest.py
+# Inspect shared uses before retiring any lifecycle support. Preserve historical readers.
+- tools/scaffolding/README.md
+- tools/scaffolding/scaffold_tool_root.sh
+- tools/scaffolding/write_status.sh
+- tools/scaffolding/test_write_status_guard.py
+- tools/validation/*check_amendment_reopen.py
+- tools/validation/*validate_domain_decomposition_integrity.py
+- tools/validation/*validate_kty_remediation_manifest.py
+- tools/validation/*validate_scope_change_packet.py
+# Residual Q2 inspection only. No withdrawal or continuing stewardship is assigned here.
+- tools/workflow_runtime/runtime_telemetry.py
+- tools/workflow_runtime/test_runtime_telemetry.py
+checks:
+# Compare dedicated cases with their uses before withdrawal.
+- tools/coordination/test_*.py
+- tools/decomp/test_*.py
+- tools/drawing_extract/test_*.py
+- tools/equation_audit/test_*.py
+- tools/evaluation/test_*.py
+- tools/pdf2md/test_*.py
+- tools/publication/test_*concordance*.py
+- tools/publication/test_*section*.py
+- tools/publication/test_assemble_publication.py
+- tools/publication/test_render_dispatch_briefs.py
+- tools/publication/test_validate_source_supersession.py
+- tools/reporting/test_*.py
+- tools/retrieval/test_*.py
+- tools/source_audit/test_*.py
+- tools/source_catalog/test_*.py
+- tools/scaffolding/test_write_status_guard.py
+- tools/validation/test_check_amendment_reopen.py
+- tools/validation/test_validate_domain_decomposition_integrity.py
+- tools/validation/test_validate_kty_remediation_manifest.py
+- tools/validation/test_validate_scope_change_packet.py
+# Continuing checks, including the manual test in the shared publication directory.
+- tools/workflow_runtime/test_runtime_telemetry.py
+- tools/validation/test_workflow_catalog.py
+- tools/workflow_runtime/test_resolve_workflow.py
+- tools/software_workflow/test_software_workflow.py
+- tools/software_workflow/test_tools_test_routing.py
+- tools/software_workflow/test_hosted_ci_workflows.py
+- tools/scaffolding/test_scaffold.py
+- tools/scaffolding/test_current_locality.py
+- tools/validation/test_semantic_artifact_validators.py
+- tools/release/test_check_release_readiness.py
+- tools/publication/test_render_manual_metadata.py
+- workflows/data-app-spec/tools/test_check_design.py
+- tools/validation/validate_run_record_leaks.py

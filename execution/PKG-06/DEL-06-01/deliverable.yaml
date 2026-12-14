@@ -1,0 +1,52 @@
+id: DEL-06-01
+name: Defining work from evidence
+needs:
+- from: DEL-02-01
+  condition: The workflow authoring and review instructions identify the governing predecessor
+    and how to compare a behavioural revision blind on both disputed and working cases.
+  when: Revising a work definition method or its examples
+- from: DEL-03-03
+  condition: The package checks and index identify each method, eligible roles and required
+    resources at the selected origin. Resolution exposes missing resources.
+  when: Checking that a revised route can be selected and followed
+- from: DEL-06-02
+  condition: Software decomposition identifies the content, decision, accepted portions and
+    constraints it can take as its basis, keeping supporting observations separate.
+  when: Checking the handoff from either software intent method
+- from: DEL-03-01
+  condition: The declaration reader and queries preserve separate uses, triggers, unknowns,
+    non-gating links and reciprocal needs with their source positions. They expose partial
+    results, prerequisites and the limits of structural checks.
+  when: Teaching a consumer to declare inputs, refresh them or inspect the relevant neighbourhood
+- from: DEL-01-01
+  condition: A reader starting at the public entry can reach the relevant instructions,
+    checker and limitations at an identified revision without the author's help.
+  when: Trying the first integrated path from the recipient's point of view
+- from: DEL-04-02
+  condition: The accepted allocation names both ordered pairs independently of the
+    declarations present and the pairs the checker happens to recognize.
+  when: Varying which of the two orders the caller can read
+- from: DEL-03-01
+  condition: The setup comparison through its caller identifies exactly which intended pairs
+    ran, were missed or could not be read, including when counts match or no pair ran.
+  when: Judging whether order evidence supports a proposed use
+- from: DEL-05-01
+  condition: The named consumer's maintained reader or fixtures have been exercised at an
+    identified revision against the exact candidate. An incompatible change waits for a
+    supported path or coordinated adapter.
+  when: A method or resource change affects material a named consumer reads
+code_paths:
+- workflows/define-work/**
+- workflows/prepare-sources-and-dbm/**
+- workflows/software-prd/**
+- workflows/reverse-engineer-software/**
+- workflows/dependency-extract/**
+- workflows/construct-local-work-graph/**
+# DEL-03-01 owns query behaviour and command usage here and in dependency-extract.
+- tools/deliverables/README.md
+checks:
+- tools/validation/validate_workflow_metadata.py
+- tools/validation/build_workflow_index.py
+- tools/workflow_runtime/resolve_workflow.py
+- tools/deliverables/cli.py
+- tools/validation/validate_setup_crosschecks.py
