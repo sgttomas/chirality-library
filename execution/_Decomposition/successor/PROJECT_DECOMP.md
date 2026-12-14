@@ -365,7 +365,7 @@ checks select paths and suites, with consequence judged by effect.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | MOD-01 | Declarations. Read and query local needs. | YAML interpretation, path matching, graph traversal and revision basis | PKG-03 | | Python, Git | deliverables | proposed |
 | MOD-02 | Scope. Detect and validate a contract and support explicit conversion. | Format discrimination, sections, fence reading and source parity | PKG-03 | | Python | scope_of_work, validation | proposed |
-| MOD-03 | Localities. Prepare and inspect selected paths. | Identity checks, safe writes and refusal | PKG-03 | MOD-01 | zsh, Python | scaffolding, validation | proposed |
+| MOD-03 | Localities. Prepare and inspect selected paths. | Identity checks, safe writes and refusal | PKG-03 | MOD-01, MOD-02 | zsh, Python | scaffolding, validation | proposed |
 | MOD-04 | Coverage. Compare decomposition, scope and declarations. | Markdown order recognition, coverage and exception reporting | PKG-03 | MOD-01, MOD-02 | Python | validation | proposed |
 | MOD-05 | Semantic checks. Read preserved material and examine consistency. | Matrix and register interpretation against the selected format | PKG-03 | MOD-02 | Python, Git | validation | proposed |
 | MOD-06 | Method descriptions. Validate roles and packages and produce the index. | Metadata parsing, eligibility, containment and navigation rules | PKG-03 | | Python | validation, workflows, .agents/skills, agents registry at repository root | proposed |
@@ -379,29 +379,46 @@ checks select paths and suites, with consequence judged by effect.
 | MOD-14 | Hosted verification. Run the short and full routes and report failure. | Event, run and failure handling across the hosting boundary | PKG-03 | MOD-01, MOD-06, MOD-08, MOD-09 | Actions, shell, Python | .github/workflows, software_workflow | proposed |
 | MOD-15 | Extract pages, drawings and tables | Source geometry, assembly and asset manifests | PKG-03 | | Python, external converters | pdf2md, drawing_extract, reporting | retiring |
 | MOD-16 | Examine source extracts and equations | Review displays, flags, human decisions and their links to extracts | PKG-03 | MOD-15 | Python, browser | source_audit, equation_audit | retiring |
-| MOD-17 | Index and retrieve source material | Source database, snapshots and research packets | PKG-03 | | Python | source_catalog, retrieval | retiring |
 | MOD-18 | Derive DOMAIN and estimate material | Domain partition, aggregation, coverage and estimate exports | PKG-03 | MOD-02 | Python, shell | aggregation, decomp, domain_extract, diagnostics, reporting, validation | retiring |
+| MOD-17 | Index and retrieve source material | Source database, snapshots and research packets | PKG-03 | MOD-15, MOD-16, MOD-18 | Python | source_catalog, retrieval | retiring |
 | MOD-19 | Produce DBM publications | Assembly, concordance and source supersession | PKG-03 | | Python | publication | retiring |
-| MOD-20 | Evaluate a project under the former procedures | Historical inventory and scoring inputs | PKG-03 | MOD-01, MOD-02 | Python, shell | evaluation | retiring |
 | MOD-21 | Operate the earlier review lifecycle | Old control-file transitions and amendment procedures | PKG-03 | MOD-02 | zsh, Python | scaffolding, validation, query, review, coordination | retiring |
+| MOD-20 | Evaluate a project under the former procedures | Historical inventory and scoring inputs | PKG-03 | MOD-01, MOD-02, MOD-21 | Python, shell | evaluation | retiring |
 
 `DependsOn` gives direct reliance on a decision or contract, including
-stored formats. The resolver reads the catalog and packages directly.
-It implements the same eligibility and origin contract as the generator.
-Keep their observable decisions together with common valid and malformed
-fixtures. The same goes for the [declaration parser](../../../tools/deliverables/cli.py)
-used by setup and the cross-checks, and the [scope reader](../../../tools/scope_of_work/common.py)
-used by register and semantic checks. A second interpretation of those
-inputs would let a check pass where the operation refuses.
+stored formats. Two current differences matter to this proposal.
+
+- **Local identity.** The [locality helper](../../../tools/scaffolding/current_locality.py)
+  uses the [declaration parser](../../../tools/deliverables/cli.py), as
+  do the setup checks. For scope identity it parses YAML separately.
+  An inline comment on the package ID passed the locality check but
+  failed [scope validation](../../../tools/scope_of_work/common.py).
+  MOD-03 should use MOD-02's interpretation of the common identity fields.
+  Keep preparation, authored identity and full contract checks distinct.
+- **Method identity.** MOD-06 validates a proposed package. MOD-07
+  reads the selected source under one declared root. The generator
+  rejects duplicate roles and an omitted role list in a companion.
+  The resolver can admit both for TASK. Preserve the documented
+  [legacy reading](../../../tools/workflow_runtime/README.md) for omission.
+  Give shared eligibility decisions one definition and compare the two
+  readers with explicit compatibility cases, including duplicates, before
+  changing either. A host combining origins still needs its own trial (I5).
+  Removing only the matrix builder from navigation while leaving the package
+  present fails generation yet allows direct resolution, even without an
+  index. Q4 must cover both routes.
 
 An archive transports the tree as bytes. A test runner transports commands.
 Neither defines the contents it transports. The nightly route reaches the
 other tools through tests and the routing profile. Changing any such input
-requires exercising its caller. No reverse dependency is proposed. Present
-retirement links include the [equation correction](../../../tools/equation_audit/process_flagged.py)
-calling PDF assembly and cleanup, and the [evaluation wrapper](../../../tools/evaluation/audit_dependencies.py)
-calling the native query. Remove the former callers first or together.
-Keep the native query.
+requires exercising its caller. Before withdrawing suppliers, account for their
+remaining readers. The [source database](../../../tools/source_catalog/build_source_database.py)
+reads page text, audit sidecars and DOMAIN ledger fields. The
+[equation correction](../../../tools/equation_audit/process_flagged.py)
+calls PDF assembly and cleanup. The [structure audit](../../../tools/evaluation/audit_structure.py)
+reads lifecycle controls and the [dependency audit](../../../tools/evaluation/audit_dependencies.py)
+calls the native query. Withdraw callers first or together with their
+dedicated inputs. Preserve the native query, historical inspection and
+reviewed material. These are present dependencies until withdrawal.
 
 **Q2 also covers residual operations.** For example, test the
 [manual metadata check](../../../tools/publication/test_render_manual_metadata.py)
@@ -418,8 +435,8 @@ becomes an offering through this map.
 ## Interface Register
 
 All entries describe the intended treatment. A single definer answers for each contract where several implementations
-read it. For the retiring rows DEL-03-05 defines the withdrawal boundary.
-The original contracts stay fixed at their source revisions.
+read it. Retiring rows name the defining sources at the reference revision.
+DEL-03-05 is responsible for withdrawal.
 `in step` binds to the named counterpart. `versioned` preserves earlier
 readings. `frozen` preserves the relied-on record. For a named consumer,
 LIB-10 applies independently of these rules. A check reports its subject,
@@ -430,11 +447,11 @@ cannot supply a passing comparison.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | IF-01 | MOD-01 | stored format | `deliverable.yaml` and shared parser | Numeric binding, distinct needs, unknowns, relative paths, explicit holds and no implicit commitment | DEL-03-01 | in step with the query guide | proposed |
 | IF-02 | MOD-01 | command line | Query JSON and exits | Revision, working inputs, provenance, coverage, partial errors and no writes | DEL-03-01 | in step with maintained readers | proposed |
-| IF-03 | MOD-02 | stored format | Scope, historical kits and format authority | Preserve SOW_V1 and earlier readings. Reject incomplete, ambiguous or unauthorized mixtures. | DEL-03-01 | versioned | proposed |
+| IF-03 | MOD-02 | stored format | Scope, historical kits and format authority | Interpret shared identity fields consistently. Preserve SOW_V1 and earlier readings. Reject incomplete, ambiguous or unauthorized mixtures. | DEL-03-01 | versioned | proposed |
 | IF-04 | MOD-02 | command line | Validate, render, derive checklists or convert | Inspection preserves inputs. Conversion needs separate authority and source parity. | DEL-03-01 | in step with IF-03 | proposed |
 | IF-05 | MOD-03 | command line | Package, deliverable and file checks | Explicit current creation, repeatable preservation, conflicting or old creation refused without writes, historical inspection retained | DEL-03-01 | in step with setup and IF-01 | proposed |
 | IF-06 | MOD-04 | stored format | Decomposition headings, CSV fields and declared orders | Bind numeric IDs and distinguish unread syntax from examined pairs | DEL-03-01 | in step with both decomposition methods | proposed |
-| IF-07 | MOD-04 | command line | Register and setup results | State checks skipped, chains and pairs read and comparison failures through the caller | DEL-03-01 | in step with IF-06 | proposed |
+| IF-07 | MOD-04 | command line | Register and setup results | Identify which pairs ran and show failures, skips and recognition limits through the caller. A count alone cannot identify the pairs. | DEL-03-01 | in step with IF-06 | proposed |
 | IF-08 | MOD-05 | stored format | Preserved matrices, registers and consistency inputs | Preserve original algebra, locations or their supported recovery and limits of current use | DEL-03-01 | in step with the preserved sources | proposed |
 | IF-09 | MOD-06 | stored format | `agents/registry.json` and role descriptors | Identity, authority limits, explicit eligibility and role text agree | DEL-03-03 | versioned | proposed |
 | IF-10 | MOD-06 | extension point | Workflow, skill and resource packages, `execution.json` | Check identities, metadata, eligible roles, command restrictions, contained resources and historical skill formats | DEL-03-03 | in step with package authoring | proposed |
@@ -446,17 +463,17 @@ cannot supply a passing comparison.
 | IF-16 | MOD-09 | process | Selected command invocation and result | Distinguish skipped, failed and executed checks. Profile presence conveys no permission. | DEL-03-04 | in step with IF-15 | proposed |
 | IF-17 | MOD-10 | stored format | Design, pattern and specification schemas | Reproduce all projections from the ontologies. Retain versions, imports and source identities. | DEL-07-01 | versioned | proposed |
 | IF-18 | MOD-11 | command line | Design and specification findings | Distinguish parse, trace, rulings, gaps and buildability even on exit zero | DEL-07-01 | in step with IF-17 | proposed |
-| IF-19 | MOD-11 | stored format | Canonical specification, lock, validation and candidate manifest | Identify immutable members, roles and hashes. Freezing gives no acceptance. Revise as a successor. | DEL-07-01 | frozen | proposed |
+| IF-19 | MOD-11 | stored format | Canonical specification, lock, validation and candidate manifest | Bind members, roles and hashes. Require a verifiable relative layout for build admission or refuse. Preserve the original lock. Revise as a successor. | DEL-07-01 | frozen | proposed |
 | IF-20 | MOD-12 | command line | Self-contained reading edition and comparison | Match committed Markdown, basis and resources. Preserve unaffected editions. | DEL-05-01 | in step with the renderer and edition sources | proposed |
 | IF-21 | MOD-13 | cross-repository | Named archive, notices and checksum | Complete committed paths, bytes, modes, links, licence and identity survive extraction | DEL-05-01 | frozen | proposed |
 | IF-22 | MOD-14 | network | Hosted events, check results and failure notification | Keep required checks and failure handling under standing authority | DEL-03-04 | in step with the configured host | proposed |
-| IF-23 | MOD-15 | stored format | Extracted pages, drawings and assets | Recover earlier manifests and the unchanged campaign brief | DEL-03-05 | frozen | retiring |
-| IF-24 | MOD-16 | stored format | Review pages, sidecars and decisions | Keep human judgments with their holder and identifiable inputs | DEL-03-05 | frozen | retiring |
-| IF-25 | MOD-17 | stored format | Source database, index and research material | Inspect readers and retention before withdrawing the producing route | DEL-03-05 | frozen | retiring |
-| IF-26 | MOD-18 | stored format | DOMAIN records, coverage and estimate exports | Historical inspection survives the end of creation | DEL-03-05 | frozen | retiring |
-| IF-27 | MOD-19 | stored format | DBM sections and concordance material | Recover prior outputs without impairing working memorandum preparation | DEL-03-05 | frozen | retiring |
-| IF-28 | MOD-20 | process | Project evaluation commands and reports | Reconcile Root references and preserve transfer evidence. No successor report is required. | DEL-03-05 | frozen | retiring |
-| IF-29 | MOD-21 | stored format | Earlier lifecycle controls and amendment inputs | Preserve committed decisions and live readers before ending old writes | DEL-03-05 | frozen | retiring |
+| IF-23 | MOD-15 | stored format | Extracted pages, drawings and assets | Recover earlier manifests and the unchanged campaign brief | `workflows/pdf2md/CONTRACT.md` | frozen | retiring |
+| IF-24 | MOD-16 | stored format | Review pages, sidecars and decisions | Keep human judgments with their holder and identifiable inputs | `workflows/equation-audit/CONTRACT.md` | frozen | retiring |
+| IF-25 | MOD-17 | stored format | Source database, index and research material | Inspect readers and retention before withdrawing the producing route | `tools/retrieval/README.md` | frozen | retiring |
+| IF-26 | MOD-18 | stored format | DOMAIN records, coverage and estimate exports | Historical inspection survives the end of creation | `workflows/domain-decomp/resources/contract.md` | frozen | retiring |
+| IF-27 | MOD-19 | stored format | DBM sections and concordance material | Recover prior outputs without impairing working memorandum preparation | `workflows/dbm-publish/CONTRACT.md` | frozen | retiring |
+| IF-28 | MOD-20 | process | Project evaluation commands and reports | Reconcile Root references and preserve transfer evidence. No successor report is required. | `workflows/evaluation-protocol/resources/contract.md` | frozen | retiring |
+| IF-29 | MOD-21 | stored format | Earlier lifecycle controls and amendment inputs | Preserve committed decisions and live readers before ending old writes | `workflows/project-setup-retained/resources/contract.md` | frozen | retiring |
 
 ## Allocation
 
@@ -540,7 +557,7 @@ cases only.
 | DEL-02-03 | Compare a Program claim with a named component's stated intention and actual revision. | V7. A reader separates the author's proposition from a rival account, identifies who can change each and detects an unsupported promise. |
 | DEL-03-01 | Use disposable paths and the declaration fixtures for V2, V4 and V5. Compare paths and bytes after each call. | Test refusal and preservation, valid and invalid earlier kits and the recipient's view of an unread order. Inspect separate uses and coverage in the query results. |
 | DEL-03-02 | Compare the earlier tree at `a000e2f4` with the current registry and imports. | AC-007 and AC-008. Recover the former evaluator in a fresh clone. The current edition runs independently and discloses no private record. |
-| DEL-03-03 | Rebuild an index with no bundled skills, supply a local one, try a missing resource, stale index and wrong origin. | V1, V5. Exercise a combining reader with collisions and malformed higher priority. Test the actual Q4 route and historical skill checks. |
+| DEL-03-03 | Rebuild an index with no bundled skills, supply a local one, try a missing resource, stale index and wrong origin. | V1, V5. Exercise a combining reader with collisions and malformed higher priority. Try both Q4 routes, direct resolution and discovery, and historical skill checks. |
 | DEL-03-04 | Select checks for known, renamed and unknown files. Try failing and unread inputs to the scans. | The maintained short and full routes still reach their intended checks. Inspect actual coverage and failure reporting under standing verification rules. |
 | DEL-03-05 | Compare the previous and proposed trees for a single withdrawal. Run each surviving caller with the removed operation absent. | V5. Retired names fail as unknown. Verify historical sources, protected bytes and custody. No remaining use requires a missing command. |
 | DEL-04-01 | Compare a change with its authority, affected localities and declarations. | V4. An actual correction reaches the dependent use. Check each resulting edit and each authorized no-change case against the ruling. |
@@ -551,7 +568,7 @@ cases only.
 | DEL-06-01 | Try a short brief, a changed source for a working memorandum and two uses of one input. | Exercise both software intent routes including independent examination. Use reciprocal needs, an unknown source and a technical hold to justify continuing one use while another waits. |
 | DEL-06-02 | Follow one item through both methods to the proposed examination. | V4. Try each revised entry with an uncoached agent. Separate discipline, output kind and instances on a project, then work, product, order, depth and a running path in software. |
 | DEL-06-03 | Form a locality without the preparation skill. Try the old empty-needs inference and read-only orientation. | V4, V5. Exercise an actual amendment. An independent closure check detects an accepted but unapplied consequence beyond the diff. |
-| DEL-07-01 | Re-project schemas, check design and specification separately and try a plausible wrong binding against independent answers. | V3. Trace a new question to a buildable specification, grounded calculations and an accepted closure. A complete trace with an unresolved choice cannot pass as buildable. |
+| DEL-07-01 | Re-project schemas, check design and specification separately and try a plausible wrong binding against independent answers. | V3. Trace a new question to a buildable specification, grounded calculations and an accepted closure. Refuse a putative build on incomplete grounds. Exercise the relocated lock without its original directory. |
 | DEL-07-02 | Exercise the frozen suite and trace one displayed result back to coverage, sources and assumptions. | V3. A separate author derives and an independent examiner checks the suite before the build. Challenge a correct but inapplicable result. Rebuild against independently revised tests and examine what the next user can tell. |
 | DEL-08-01 | Try a lesson with a counterexample outside the original domain. | V2. The learner identifies what the earlier rule misses and explains what to do next without the author's answer. |
 | DEL-08-02 | Rehearse the comparison with public material and check equivalent conditions. | I3. Examine fresh work and a later use with willing participants. Report costs, rival explanations, missing observations and who gained or lost a choice. |
@@ -573,7 +590,12 @@ through the instruction or caller that will present its answer. Compare
 a complete order, a missing last need and an order it cannot read. Include
 `>`, `→`, `⇒` and prose without an order. Ask a recipient which pairs were
 compared and whether a preliminary use or a later commitment can proceed.
-A green indication concealing zero pairs fails the exercise.
+A green indication concealing zero pairs fails the exercise. Also try
+the two orders in Allocation on a copy with both needs present. Write
+one order with `⇒`, then swap which one. Both reports can show one pair
+examined and no findings. Withhold the need for the unread pair.
+The recipient must be able to identify exactly what was checked before
+deciding what to rely on.
 
 DEL-01-01 supplies the route, DEL-03-01 the observation and DEL-06-01
 the judgment about reliance. Let the recipient try a local change and
@@ -586,18 +608,26 @@ another team's use can supply the evidence of transfer.
 The separate V3 path can start with the [well design](../../../workflows/data-app-spec/examples/gw-review.design.yaml).
 At the reference revision its trace is complete, yet the design checker
 reports unresolved rulings and the specification checker reports six
-blocking gaps. Both exit zero. Use this as the negative case. Take a
-new, accepted example through the build and revision. Where a component
-is missing, take its specification and known-answer obligation to
-software decomposition first. A displayed zero must allow the recipient
+blocking gaps. Both commands exit zero. Use this as the negative
+case. Run the standalone [design mutations](../../../workflows/data-app-spec/tools/test_check_design.py)
+directly. The routing profile does not invoke their
+script. Also try a normative file outside the closure root. The
+[freezer](../../../workflows/data-app-spec/tools/freeze_candidate.py)
+can verify an absolute path that fails on relocation. Before freezing
+the suite, DEL-07-02 must be able to copy the admitted members at the
+[locked relative paths](../../../workflows/data-app-build/resources/method.md)
+and verify their hashes without access to the author's tree. Return a
+nonportable candidate to DEL-07-01. Take a new, accepted example
+through the build and revision. Where a component is missing, take its
+specification and known-answer obligation to software decomposition first. A displayed zero must allow the recipient
 to distinguish no results from tested below the limit.
 
 No coupled core is proposed. The checker can be tried against fixed
 declarations, a builder against a settled specification, and selection
 against disposable packages. Q4 holds a production change while experiments
 remain possible. Retest those uses when an earlier input changes, including
-a change to a default, a shared fixture or a generated file. A missing
-reader, a new participant and a full release candidate are real costs.
+a change to a default, a shared fixture or a generated file. Obtaining a maintained reader, finding a willing participant and
+qualifying a release candidate each take additional work.
 The cheap comparisons above cannot stand in for them.
 
 ## 9. What changes and when
@@ -625,8 +655,14 @@ governs propagation. No PRD edit is proposed.
    contributions are explicit in the ledger. The 45 additional items,
    four additional objectives, product structure and examinations extend
    the earlier allocation. None confers acceptance of an implementation.
-3. Through this decision the only working edits are the three files in
-   `execution/_Decomposition/successor/`. On approval, freeze those files
+3. The working decomposition edits are the three files in
+   `execution/_Decomposition/successor/`. Under the current DEL-03-01,
+   classify these declarative registers, their snapshot inputs and
+   destination paths in [the local test profile](../../../tools/tools-test-routing.json)
+   and exercise the classifications and unknown fallback in
+   [its tests](../../../tools/software_workflow/test_tools_test_routing.py).
+   These supporting edits keep the existing structural route and required
+   checks. On approval, freeze the three decomposition files
    with the decision, manifest and handoff under that directory's
    `checkpoint_snapshots/` and set its `_LATEST_GROUP2.md`. Keep all
    earlier snapshots and live pointers intact.
@@ -676,9 +712,16 @@ paths and checks with their uses, including the in-workflow tools and
 publication sources. Take each of the existing 61 needs to its actual
 reader. Keep distinct triggers, unknowns, technical holds and custody.
 Replace I1 bindings only where the new supplier's scope warrants them.
-Check all changed localities, references, coverage and orders, query
-their neighbours and follow actual consequences with an independent
-`audit-scope-closure`. A successful query cannot resolve I2–I4.
+The two orders in Allocation require distinct needs. DEL-01-01 needs
+the tested representation from DEL-03-03 for a catalog edit. DEL-03-05
+needs evidence from DEL-03-04 that the surviving commands will still
+work when repository discovery goes. Check all changed localities,
+references, coverage and orders, query their neighbours and follow
+actual consequences with an independent `audit-scope-closure`. Compare
+the IDs read with the full selection. The checker can skip a pair
+whose receiving declaration is missing. Phase hints name occasions,
+so the checker cannot infer a numeric sequence from them. A successful
+query cannot resolve I2 through I5.
 
 At setup place the accepted Product Structure, Interface Register and
 Allocation in `execution/PRODUCT_STRUCTURE.md`. DEL-04-02 carries the
@@ -697,12 +740,20 @@ structure edits are deferred to setup.
   permission. Keep independent closure and remove the older lifecycle
   procedures from both change methods. Test retained callers without the
   skill, the old parent or the optional orientation method before removal.
+  Include the references to `review` in scope authoring and reconciliation.
+  DEL-04-03 must repair the latter before or with withdrawal, even though
+  the whole-Library trial follows reduction.
 - **Creation.** DEL-03-01 first substitutes refusal without writes for
   the legacy creation requirement and its matching criterion. Apply the
   new examination to both empty and occupied destinations, comparing
   directories and file bytes. Only then change behaviour. Keep `--current`
   explicit, check repeated calls, including empty files, and preserve
   historical readers, including earlier skill checks at DEL-03-03.
+  Preserve independent historical fixtures before removing their creator.
+  The [reader tests](../../../tools/scaffolding/test_scaffold.py)
+  currently call that creator. Show equivalent identity, malformed-input
+  and preservation coverage on fixed older kits. Retain the snapshot
+  checks in the same suite.
   A failed check between the decision and implementation is an open
   departure. No conversion follows from a read.
 - **Authority and evidence.** Before evaluation retirement DEL-03-05 and
@@ -743,12 +794,20 @@ structure edits are deferred to setup.
 | ContextEnvelopeCounts | Two S, three M, 16 L and zero XL. Each L is worked by its stated case or operation, with the integration examination retained. No separate context register. |
 | ModuleCount and InterfaceCount | 21 modules, 29 interfaces including seven retiring boundaries. Zero ModulesWithoutSteward and zero InterfacesWithoutOneDefiner. |
 | ContendedModules | MOD-06 and MOD-09, both treated in Allocation. Zero ContendedModulesWithoutTreatment. |
-| OpenIssuesByType | Four product questions Q1–Q4, one allocation question I1, two evidence questions I2 and I3, one coordination question I4. |
+| OpenIssuesByType | Four product questions Q1–Q4, one allocation question I1, three evidence questions I2, I3 and I5, one coordination question I4. |
+
+**I5 · Combined discovery (SOW-0065).** The [discovery contract](../../../workflows/README.md)
+specifies precedence across roots. A single project root can index
+and resolve a supplied skill with none bundled. That trial cannot show
+how a combining reader handles two sources. DEL-03-03 must identify and
+exercise that reader or an independent fixture for V1. DEL-05-01 must
+still exercise each affected consumer's maintained reader or fixture
+under LIB-10. Until then, leave combined behaviour unverified.
 
 **Decision requested.** Accept or revise this division, the examinations,
 the amendment and propagation plan, including Q1's mixed treatment and
 I1's proposed homes. Q2 and Q4 still constrain the transition. Q3 authorizes
-no further interface. I2, I3 and I4 still limit the uses identified above.
+no further interface. I2 through I5 still limit the uses identified above.
 The next decision follows an independent audit of the whole. No current
 scope, consumer obligation, required check, adoption or release changes
 at this checkpoint.
