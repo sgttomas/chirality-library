@@ -164,6 +164,8 @@ def test_no_selected_suites_does_not_invoke_pytest(monkeypatch):
     '.github/workflows/new-workflow.yml', 'new-prose/unknown.md',
     'docs/new-contract.json',
     'execution/new-input.bin',
+    'execution/_Decomposition/successor/unrecognized.csv',
+    'execution/_Decomposition/successor/checkpoint_snapshots/example/unrecognized.csv',
 ])
 def test_unknown_input_anywhere_selects_full_coverage(path):
     selection = _dry_run('--paths', path)
@@ -299,6 +301,14 @@ def test_specification_cleanup_selects_structure_without_behavior_suites():
 @pytest.mark.parametrize('path', [
     'execution/PKG-05/DEL-05-01/deliverable.yaml',
     'execution/_Coordination/PUBLICATION_ROADMAP.md',
+    'execution/PRODUCT_STRUCTURE.md',
+    'execution/_Decomposition/Deliverables.csv',
+    'execution/_Decomposition/ScopeLedger.csv',
+    'execution/_Decomposition/successor/Deliverables.csv',
+    'execution/_Decomposition/successor/ScopeLedger.csv',
+    'execution/_Decomposition/successor/checkpoint_snapshots/example/ACCEPTED_MANIFEST.csv',
+    'execution/_Decomposition/successor/checkpoint_snapshots/example/Deliverables.csv',
+    'execution/_Decomposition/successor/checkpoint_snapshots/example/ScopeLedger.csv',
     'execution/_Decomposition/checkpoint_snapshots/GROUP1-20261031T231127Z/ACCEPTED_MANIFEST.csv',
     'execution/_ScopeChange/SCA-20261101-UNDERTAKING-EVALUATION/candidate-bindings.json',
     'execution/_ScopeChange/SCA-20261101-UNDERTAKING-EVALUATION/amendment.patch',

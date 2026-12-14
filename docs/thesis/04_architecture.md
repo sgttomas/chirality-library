@@ -300,8 +300,14 @@ deliverables concerned
 Package activation then follows the treatments that apply before deciding which
 deliverables may be worked together
 ([package activation](../../workflows/project-setup/resources/package-activation.md)).
-The Library's own decomposition states no product structure, so it keeps no
-such file; the structure serves projects that produce software.
+The [Library's earlier allocation](https://github.com/sgttomas/chirality-library/blob/2fb826235e1d7c859f2498bc3f6e21c31214a7b0/execution/_Decomposition/PROJECT_DECOMP.md)
+described the work without a product structure. Its
+[successor](../../execution/_Decomposition/PROJECT_DECOMP.md#product-structure)
+also identifies the software decisions behind the Library's tools.
+For example, locality preparation and scope validation both interpret
+scope identity. The allocation identifies who answers for agreement
+between the two.
+Check the project's actual setup and tools before relying on it.
 
 The structure answers a question the dependency graph cannot. Section 4.3.4
 noted that two deliverables with no recorded dependency may still share a file
