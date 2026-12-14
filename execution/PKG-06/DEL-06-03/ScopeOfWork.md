@@ -73,6 +73,8 @@ to `review` in whole-undertaking reconciliation.
 - **VER-005** — Comparison with a named reference, the actual amendment's three decisions, predecessor and approved write boundary. Follow conditional edits, additions through `INIT` and a deferred revision through `REVISE` and `VERIFY`. Check that a factual correction under unchanged commitments takes the ordinary reconciliation route.
 - **VER-006** — Judgment by a closure examiner who neither authored nor applied the amendment. Trace each action into actual consumers and reruns against the changed inputs. In a copy with an omitted consequence outside the diff, require the examiner to locate it and withhold full closure.
 
+- **VER-007** — Comparison with a named reference under DEL-05-01/REQ-002. When changing setup, authoring, activation or amendment guidance and their resources, identify affected named consumers from actual uses, even without a selected release claim. An independent examiner runs each affected consumer's maintained reader or fixtures at an identified revision against the exact candidate. Report missing comparisons as unverified. Hold unresolved or incompatible changes until a supported path or coordinated adapter exists.
+
 ## Governing Values and Decisions — Axiology
 
 - **AX-001** — Prefer fewer steps and fewer duplicated rules between acceptance and usable work. Preserve existing work, explicit authority and the independent evidence needed to discover an omitted consequence.
@@ -81,9 +83,9 @@ to `review` in whole-undertaking reconciliation.
 
 | Output | Objective refs | Requirement/claim refs | Acceptance refs | Verification refs | Evidence expectation |
 |---|---|---|---|---|---|
-| OUT-001 | OBJ-002, OBJ-004 | REQ-001 | AC-001 | VER-001 | Preserved contents, separate structural results and a justified reading of the empty list. |
-| OUT-002 | OBJ-002, OBJ-004 | REQ-002 | AC-002 | VER-002 | Complete trace and exact checklist, with the inadequate examination exposed. |
-| OUT-001 | OBJ-002, OBJ-004 | REQ-003 | AC-003 | VER-003 | Actual declarations and input evidence account for the chosen route and uncovered pairs. |
-| OUT-003 | OBJ-002, OBJ-004 | REQ-004 | AC-004 | VER-004 | Bounded observations and a separate demonstration of prevention or detection and its limits. |
-| OUT-004 | OBJ-002, OBJ-003 | REQ-005 | AC-005 | VER-005 | Actual edits and preserved content match the decisions, with pending work identified. |
-| OUT-004 | OBJ-002, OBJ-003 | REQ-006 | AC-006 | VER-006 | The independent finding identifies the unfulfilled action and the evidence still needed. |
+| OUT-001 | OBJ-002, OBJ-004 | REQ-001 | AC-001 | VER-001, VER-007 | Preserved contents, separate structural results and a justified reading of the empty list. |
+| OUT-002 | OBJ-002, OBJ-004 | REQ-002 | AC-002 | VER-002, VER-007 | Complete trace and exact checklist, with the inadequate examination exposed. |
+| OUT-001 | OBJ-002, OBJ-004 | REQ-003 | AC-003 | VER-003, VER-007 | Actual declarations and input evidence account for the chosen route and uncovered pairs. |
+| OUT-003 | OBJ-002, OBJ-004 | REQ-004 | AC-004 | VER-004, VER-007 | Bounded observations and a separate demonstration of prevention or detection and its limits. |
+| OUT-004 | OBJ-002, OBJ-003 | REQ-005 | AC-005 | VER-005, VER-007 | Actual edits and preserved content match the decisions, with pending work identified. |
+| OUT-004 | OBJ-002, OBJ-003 | REQ-006 | AC-006 | VER-006, VER-007 | The independent finding identifies the unfulfilled action and the evidence still needed. |

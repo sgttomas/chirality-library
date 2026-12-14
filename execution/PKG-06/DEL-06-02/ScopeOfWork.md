@@ -59,6 +59,8 @@ available to examine the result, and what later change could invalidate it?
 - **VER-003** — Judgment by an independent software reviewer comparing the proposed allocation with actual imports, callers, interfaces and checks. Try a shared edit, a missing prerequisite, a changed default and a duplicated rule. For the [specification handoff](../../../workflows/data-app-spec/resources/contract.md#handoff-to-software-decomp), follow a missing component to the work that would establish its behaviour. Examine what each caller must know and how findings affect the proposal.
 - **VER-004** — Judgment by the integration owner following a caller's request through the running product to the observed result against the accepted objective. Withhold one required comparison and check whether the recipient can detect the loss. Inspect the shared check for any coupled core.
 
+- **VER-005** — Comparison with a named reference under DEL-05-01/REQ-002. When changing either decomposition entry, shared guidance or register contracts, identify affected named consumers from actual uses, even without a selected release claim. An independent examiner runs each affected consumer's maintained reader or fixtures at an identified revision against the exact candidate. Report missing comparisons as unverified. Hold unresolved or incompatible changes until a supported path or coordinated adapter exists.
+
 ## Governing Values and Decisions — Axiology
 
 - **AX-001** — Prefer less duplicated guidance and fewer distinctions a caller must learn. Keep every responsibility, specialist judgment and condition needed to examine the result, even when that warrants a separate treatment.
@@ -67,7 +69,7 @@ available to examine the result, and what later change could invalidate it?
 
 | Output | Objective refs | Requirement/claim refs | Acceptance refs | Verification refs | Evidence expectation |
 |---|---|---|---|---|---|
-| OUT-001 | OBJ-002, OBJ-004 | REQ-001 | AC-001 | VER-001 | Both trials preserve the purpose, coverage, ownership, input conditions and means of examination. |
-| OUT-002 | OBJ-004, OBJ-007 | REQ-002 | AC-002 | VER-002 | The discipline and kind explain the division as instances vary. |
-| OUT-003 | OBJ-004, OBJ-007 | REQ-003 | AC-003 | VER-003 | Separate traces of work and behaviour expose order and depth findings and their disposition. |
-| OUT-003 | OBJ-004, OBJ-007 | REQ-004 | AC-004 | VER-004 | Observed end-to-end results and omissions are attributable to the checks and their carriers. |
+| OUT-001 | OBJ-002, OBJ-004 | REQ-001 | AC-001 | VER-001, VER-005 | Both trials preserve the purpose, coverage, ownership, input conditions and means of examination. |
+| OUT-002 | OBJ-004, OBJ-007 | REQ-002 | AC-002 | VER-002, VER-005 | The discipline and kind explain the division as instances vary. |
+| OUT-003 | OBJ-004, OBJ-007 | REQ-003 | AC-003 | VER-003, VER-005 | Separate traces of work and behaviour expose order and depth findings and their disposition. |
+| OUT-003 | OBJ-004, OBJ-007 | REQ-004 | AC-004 | VER-004, VER-005 | Observed end-to-end results and omissions are attributable to the checks and their carriers. |

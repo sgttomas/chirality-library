@@ -13,7 +13,7 @@ package_objective_refs: [OBJ-002, OBJ-003, OBJ-005, OBJ-007, OBJ-008, OBJ-009]
 
 A new recipient can find and use the selected methods together, recognize
 what has left active use and recover an earlier choice. Library Agent 0
-integrates and examines that result once under [PRD](../../../docs/PRD.md)
+integrates the result for independent examination under [PRD](../../../docs/PRD.md)
 LIB-07 to LIB-11, LIB-13 and V5, with the V4 and V6 comparisons in the
 [allocation](../../_Decomposition/PROJECT_DECOMP.md#9-what-changes-and-when).
 

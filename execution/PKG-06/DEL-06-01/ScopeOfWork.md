@@ -62,6 +62,8 @@ Compare the decisions and their grounds under both versions.
 - **VER-004** — Comparison with a named reference, the receiving scope and source evidence for the V4 trial. Follow two uses of one input, a reciprocal need, an unknown source and a technical hold through authoring, refresh and a bounded query. Compare each known supplier's commitments with the condition in its own product terms.
 - **VER-005** — Judgment by the receiving practitioner on the [first integrated path](../../_Decomposition/PROJECT_DECOMP.md#the-first-integrated-path). With `audit-dep-closure` absent, compare intended pairs with those visible through the caller for a complete order, a missing last need, an unread order and prose with none. Swap which pair is unread while the counts match. Apply the V4 cases, change the evidence and trace both decisions through integration.
 
+- **VER-006** — Comparison with a named reference under DEL-05-01/REQ-002. When changing the methods or resources for defining work or interpreting a need, identify affected named consumers from actual uses, even without a selected release claim. An independent examiner runs each affected consumer's maintained reader or fixtures at an identified revision against the exact candidate. Report missing comparisons as unverified. Hold unresolved or incompatible changes until a supported path or coordinated adapter exists.
+
 ## Governing Values and Decisions — Axiology
 
 - **AX-001** — Prefer fewer records and fewer activities waiting on unrelated inputs. Preserve the grounds for each decision, the recipient's discretion and every technical hold even when a shorter route is available.
@@ -70,8 +72,8 @@ Compare the decisions and their grounds under both versions.
 
 | Output | Objective refs | Requirement/claim refs | Acceptance refs | Verification refs | Evidence expectation |
 |---|---|---|---|---|---|
-| OUT-001 | OBJ-004, OBJ-007 | REQ-001 | AC-001 | VER-001 | The original brief suffices until the conflict changes a specific use. |
-| OUT-002 | OBJ-007 | REQ-002 | AC-002 | VER-002 | Source coverage, revised claims and an explicit limit on reliance. |
-| OUT-003 | OBJ-004, OBJ-007 | REQ-003 | AC-003 | VER-003 | Two independently examined bases with decisions bound to the content passed on. |
-| OUT-004 | OBJ-004, OBJ-007 | REQ-004 | AC-004 | VER-004 | Separate conditions survive refresh and remain attributable to their consumers. |
-| OUT-005 | OBJ-004 | REQ-005 | AC-005 | VER-005 | The actual comparisons and input quality explain what changed, what continued and what waited. |
+| OUT-001 | OBJ-004, OBJ-007 | REQ-001 | AC-001 | VER-001, VER-006 | The original brief suffices until the conflict changes a specific use. |
+| OUT-002 | OBJ-007 | REQ-002 | AC-002 | VER-002, VER-006 | Source coverage, revised claims and an explicit limit on reliance. |
+| OUT-003 | OBJ-004, OBJ-007 | REQ-003 | AC-003 | VER-003, VER-006 | Two independently examined bases with decisions bound to the content passed on. |
+| OUT-004 | OBJ-004, OBJ-007 | REQ-004 | AC-004 | VER-004, VER-006 | Separate conditions survive refresh and remain attributable to their consumers. |
+| OUT-005 | OBJ-004 | REQ-005 | AC-005 | VER-005, VER-006 | The actual comparisons and input quality explain what changed, what continued and what waited. |

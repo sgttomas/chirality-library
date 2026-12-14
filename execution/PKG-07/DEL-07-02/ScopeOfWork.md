@@ -49,6 +49,8 @@ requires a successor specification.
 - **VER-004** — Judgment by a practitioner using only the delivered result and its accessible sources. Present the two zeros, then change the intended use while keeping observations fixed. Ask what action the evidence supports and why.
 - **VER-005** — Comparison with a named reference, the original build and the practitioner's challenge. Repeat admission, suite examination, conformance and independent review on the successor. Judgment by another user on both results without the designer's explanation.
 
+- **VER-006** — Comparison with a named reference under DEL-05-01/REQ-002. When changing build guidance, supplied cases or how the builder reads the locked specification, identify affected named consumers from actual uses, even without a selected release claim. An independent examiner runs each affected consumer's maintained reader or fixtures at an identified revision against the exact candidate. Report missing comparisons as unverified. Hold unresolved or incompatible changes until a supported path or coordinated adapter exists.
+
 ## Governing Values and Decisions — Axiology
 
 - **AX-001** — Shorten the route from a displayed number to its grounds without hiding missing observations, weakening independent tests or taking the decision from the practitioner.
@@ -57,8 +59,8 @@ requires a successor specification.
 
 | Output | Objective refs | Requirement/claim refs | Acceptance refs | Verification refs | Evidence expectation |
 |---|---|---|---|---|---|
-| OUT-001 | OBJ-005, OBJ-007 | REQ-001, CLM-001 | AC-001 | VER-001 | Relocated inputs, refusal reasons and the returned decision |
-| OUT-001 | OBJ-007 | REQ-002 | AC-002 | VER-002 | Independent derivation and review against accepted coverage before the frozen suite was used |
-| OUT-002 | OBJ-007 | REQ-002 | AC-003 | VER-003 | Tree and suite identities, rerun, mutation failures and examined discrepancies |
-| OUT-002 | OBJ-006, OBJ-007 | REQ-003, CLM-001 | AC-004 | VER-004 | The recipient's interpretation against actual sampling coverage and the changed use |
-| OUT-002 | OBJ-007, OBJ-008 | REQ-001, REQ-002, REQ-003 | AC-005 | VER-005 | Successor tests and results tied to the change and the next user's account |
+| OUT-001 | OBJ-005, OBJ-007 | REQ-001, CLM-001 | AC-001 | VER-001, VER-006 | Relocated inputs, refusal reasons and the returned decision |
+| OUT-001 | OBJ-007 | REQ-002 | AC-002 | VER-002, VER-006 | Independent derivation and review against accepted coverage before the frozen suite was used |
+| OUT-002 | OBJ-007 | REQ-002 | AC-003 | VER-003, VER-006 | Tree and suite identities, rerun, mutation failures and examined discrepancies |
+| OUT-002 | OBJ-006, OBJ-007 | REQ-003, CLM-001 | AC-004 | VER-004, VER-006 | The recipient's interpretation against actual sampling coverage and the changed use |
+| OUT-002 | OBJ-007, OBJ-008 | REQ-001, REQ-002, REQ-003 | AC-005 | VER-005, VER-006 | Successor tests and results tied to the change and the next user's account |

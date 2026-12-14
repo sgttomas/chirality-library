@@ -72,6 +72,8 @@ separate from permission to repair.
 - **VER-005** — Comparison with a named reference (the authorised repair and non-edit decisions, preserved discovery basis and final sources). An examiner independent of the repairs re-extracts changed claims, compares exact identities and multiplicities in both directions, checks non-edits, held and deferred cases separately and repeats affected examinations. Try a missing key, duplicate, extra edit and stale input in the relevant populations. Require detection even where counts agree.
 - **VER-006** — Judgment by an independent examiner applying V4 to the reduced Library at the identified candidate. Compare the accepted selection and allocations with actual holdings, resources and uses independently of the diff and declared paths. Trace both directions and check the ownership inquiries, conflicts, rulings and repaired state under VER-002 through VER-005. Identify omissions and unverified reliance for DEL-05-03. A sample cannot settle this comparison.
 
+- **VER-007** — Comparison with a named reference under DEL-05-01/REQ-002. When changing the reconciliation method or the resources it directs a reader to use, identify affected named consumers from actual uses, even without a selected release claim. An independent examiner runs each affected consumer's maintained reader or fixtures at an identified revision against the exact candidate. Report missing comparisons as unverified. Hold unresolved or incompatible changes until a supported path or coordinated adapter exists.
+
 ## Governing Values and Decisions — Axiology
 
 - **AX-001** — Prefer fewer unsupported claims and unowned capabilities. Never improve the count by narrowing the agreed selection, assuming consent or hiding an unresolved use.
@@ -81,9 +83,9 @@ separate from permission to repair.
 
 | Output | Objective refs | Requirement/claim refs | Acceptance refs | Verification refs | Evidence expectation |
 |---|---|---|---|---|---|
-| OUT-001 | OBJ-002 | REQ-001, REQ-006, CLM-001, CLM-002 | AC-001 | VER-001 | A blind trial and direct inspection show what a maintainer can do after withdrawal and what controls still apply. |
-| OUT-002 | OBJ-003 | REQ-002 | AC-002 | VER-002 | Compare full obligation and capability populations with findings independently. Account for exceptions and missed paths. |
-| OUT-002 | OBJ-003 | REQ-003, CLM-002 | AC-003 | VER-003 | Actual contact and authority evidence support each ownership disposition. Unavailable evidence limits the conclusion. |
-| OUT-002 | OBJ-002, OBJ-003 | REQ-004, CLM-001, CLM-002 | AC-004 | VER-004 | Compare each proposed action and its limits with the decision, commitment and observed discrepancy. |
-| OUT-002 | OBJ-002, OBJ-003 | REQ-005, CLM-002 | AC-005 | VER-005 | Match each repair and protected non-edit to the ruling and actual effects. Check controls that expose omissions and substitutions. |
-| OUT-002 | OBJ-002, OBJ-003 | REQ-001, REQ-002, REQ-003, REQ-004, REQ-005 | AC-006 | VER-006 | Independent examination of the combined candidate shows actual coverage and residual gaps for the transition decision. |
+| OUT-001 | OBJ-002 | REQ-001, REQ-006, CLM-001, CLM-002 | AC-001 | VER-001, VER-007 | A blind trial and direct inspection show what a maintainer can do after withdrawal and what controls still apply. |
+| OUT-002 | OBJ-003 | REQ-002 | AC-002 | VER-002, VER-007 | Compare full obligation and capability populations with findings independently. Account for exceptions and missed paths. |
+| OUT-002 | OBJ-003 | REQ-003, CLM-002 | AC-003 | VER-003, VER-007 | Actual contact and authority evidence support each ownership disposition. Unavailable evidence limits the conclusion. |
+| OUT-002 | OBJ-002, OBJ-003 | REQ-004, CLM-001, CLM-002 | AC-004 | VER-004, VER-007 | Compare each proposed action and its limits with the decision, commitment and observed discrepancy. |
+| OUT-002 | OBJ-002, OBJ-003 | REQ-005, CLM-002 | AC-005 | VER-005, VER-007 | Match each repair and protected non-edit to the ruling and actual effects. Check controls that expose omissions and substitutions. |
+| OUT-002 | OBJ-002, OBJ-003 | REQ-001, REQ-002, REQ-003, REQ-004, REQ-005 | AC-006 | VER-006, VER-007 | Independent examination of the combined candidate shows actual coverage and residual gaps for the transition decision. |

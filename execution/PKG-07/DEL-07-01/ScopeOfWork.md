@@ -51,6 +51,8 @@ actual human decisions separately from the records the tools can read.
 - **VER-005** — Comparison with a named reference, the independently examined specification and its checkpoint B decision. Derive required members from the specification, revalidate the frozen JSON, verify roles and hashes, then relocate and recheck without the source tree. Try a missing member, changed bytes and a normative file outside the root.
 - **VER-006** — Comparison with a named reference, the accepted predecessor and the practitioner's challenge. Follow the change through fresh checks and a new decision into the handoff to DEL-07-02. Recheck predecessor hashes.
 
+- **VER-007** — Comparison with a named reference under DEL-05-01/REQ-002. When changing design and binding resources, schemas, checker results or locked inputs under IF-17 through IF-19, identify affected named consumers from actual uses, even without a selected release claim. An independent examiner runs each affected consumer's maintained reader or fixtures at an identified revision against the exact candidate. Report missing comparisons as unverified. Hold unresolved or incompatible changes until a supported path or coordinated adapter exists.
+
 ## Governing Values and Decisions — Axiology
 
 - **AX-001** — Prefer fewer places to state a rule by deriving schemas from their sources. Never lose the grounds, uncertainty or authority behind a choice to simplify the handoff.
@@ -59,9 +61,9 @@ actual human decisions separately from the records the tools can read.
 
 | Output | Objective refs | Requirement/claim refs | Acceptance refs | Verification refs | Evidence expectation |
 |---|---|---|---|---|---|
-| OUT-001 | OBJ-006, OBJ-007 | REQ-001, REQ-002 | AC-001 | VER-001 | Source comparisons, review of suitability and gaps by use |
-| OUT-001 | OBJ-007 | REQ-002 | AC-002 | VER-002 | Independent values, observed discrepancies and missing component work |
-| OUT-002 | OBJ-001, OBJ-002, OBJ-005, OBJ-007 | REQ-003 | AC-003 | VER-003 | Reproduced schemas, import identities and observed tool behaviour |
-| OUT-002 | OBJ-007 | REQ-003 | AC-004 | VER-004 | Verdicts and coverage against known omissions and mutations |
-| OUT-003 | OBJ-005, OBJ-007 | REQ-004, CLM-001 | AC-005 | VER-005 | Verified relocated closure and specific reasons for refusal |
-| OUT-003 | OBJ-007, OBJ-008 | REQ-004, CLM-001 | AC-006 | VER-006 | Both accepted bases, changed use and affected resources |
+| OUT-001 | OBJ-006, OBJ-007 | REQ-001, REQ-002 | AC-001 | VER-001, VER-007 | Source comparisons, review of suitability and gaps by use |
+| OUT-001 | OBJ-007 | REQ-002 | AC-002 | VER-002, VER-007 | Independent values, observed discrepancies and missing component work |
+| OUT-002 | OBJ-001, OBJ-002, OBJ-005, OBJ-007 | REQ-003 | AC-003 | VER-003, VER-007 | Reproduced schemas, import identities and observed tool behaviour |
+| OUT-002 | OBJ-007 | REQ-003 | AC-004 | VER-004, VER-007 | Verdicts and coverage against known omissions and mutations |
+| OUT-003 | OBJ-005, OBJ-007 | REQ-004, CLM-001 | AC-005 | VER-005, VER-007 | Verified relocated closure and specific reasons for refusal |
+| OUT-003 | OBJ-007, OBJ-008 | REQ-004, CLM-001 | AC-006 | VER-006, VER-007 | Both accepted bases, changed use and affected resources |
