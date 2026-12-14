@@ -170,10 +170,11 @@ establish at the time. That can differ from what a later reader can recover.
 
 ### A workflow from Library to App to Engine
 
-At App revision `ed438a871`, the developers use Library 3.11.0 for project
-work. The desktop build selects Library 3.8.0 for its bundle and Engine
-`3c044f2bf` for its agent connection. Updating the team's working methods
-can therefore leave a user's choice of methods exactly as it was.
+At App revision `ed438a871`, the development instructions select Library
+3.11.0 for project work. The desktop build selects Library 3.8.0 for its
+bundle and Engine `3c044f2bf` for its agent connection. Updating the
+team's working methods can therefore leave a user's choice of methods
+exactly as it was.
 [Development basis][app-basis] · [Bundle selection][app-bundle] ·
 [Engine dependency][app-engine]
 
@@ -346,11 +347,13 @@ Library methods. One new question for a reviewer was which wrong result
 could pass the proposed check.
 [Learning across projects](alignment-manual/Chirality_in_Practice_Edition_3.md#learning-across-projects)
 
-A subsequent trial of the setup checker found that changing the separator
-between deliverable IDs from `>` to `→` could make an order disappear
-from the examination. Two cases produced no findings. In one the checker
-examined both pairs. In the other it examined neither. The revised
-checker warns when it recognizes an order declaration it cannot read.
+In a subsequent trial, three deliverables had to be worked in order.
+With `>` between their IDs, the setup checker examined both adjacent
+pairs. When the last deliverable's need for the second was removed, the
+checker caught it. Changing just the separator to `→` hid the omission.
+The checker examined zero pairs and reported the same absence of findings
+as it had for the complete case. The revised checker warns when it
+recognizes an order declaration it cannot read.
 [Original comparison](thesis/08_implementation.md#857-an-experiment-with-the-means-of-examination) ·
 [Regression case][regression]
 
