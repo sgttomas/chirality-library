@@ -140,11 +140,12 @@ coordination tests. The Library archive builder does not invoke it.
 The [manual renderer](../docs/alignment-manual/README.md) also produces
 the [course reading editions](../docs/human-team-courses/MAINTAINING.md).
 
-## Runtime telemetry
+## Historical runtime telemetry
 
-| Name | Language | Purpose | Inputs | Outputs |
-|------|----------|---------|--------|---------|
-| `workflow_runtime/runtime_telemetry.py` | Python 3 | Append concurrency-safe, run-contained session/check/retry/remediation events and summarize durations, failure categories, reason codes, and native context-occupancy availability without inferring missing telemetry | `record` or `summarize`, `--run-root`, stable event/session/instance IDs, event type/outcome, optional package/member/attempt/reason/token fields | `RUNTIME_EVENTS.jsonl`, `RUNTIME_SUMMARY.json`; exit 0 complete / 1 incomplete session pairs / 2 invalid or operational input |
+Library 4.0.0 removes the local session event recorder and summarizer.
+For existing event files, use the [3.11.0 command](https://github.com/sgttomas/chirality-library/blob/library-v3.11.0/tools/workflow_runtime/runtime_telemetry.py)
+and its [dedicated tests](https://github.com/sgttomas/chirality-library/blob/library-v3.11.0/tools/workflow_runtime/test_runtime_telemetry.py)
+from that edition. Keep the original event files with their holder.
 
 ## Evaluation
 

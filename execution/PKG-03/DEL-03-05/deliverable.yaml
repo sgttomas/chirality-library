@@ -78,12 +78,8 @@ code_paths:
 - workflows/catalog.yaml
 - workflows/index.json
 - preserved/workflows/README.md
-# Shared operations examined at withdrawal.
-- tools/workflow_runtime/runtime_telemetry.py
-- tools/workflow_runtime/test_runtime_telemetry.py
 checks:
 # Continuing checks, including the manual test in the shared publication directory.
-- tools/workflow_runtime/test_runtime_telemetry.py
 - tools/validation/test_workflow_catalog.py
 - tools/workflow_runtime/test_resolve_workflow.py
 - tools/software_workflow/test_software_workflow.py
