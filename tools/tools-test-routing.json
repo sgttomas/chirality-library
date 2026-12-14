@@ -427,8 +427,16 @@
       "description": "Retained decomposition and amendment inputs receive structural checks; no behavior test consumes their checked-in bodies.",
       "paths": [
         "execution/_Coordination/PUBLICATION_ROADMAP.md",
+        "execution/PRODUCT_STRUCTURE.md",
         "execution/_Decomposition/*.md",
+        "execution/_Decomposition/Deliverables.csv",
+        "execution/_Decomposition/ScopeLedger.csv",
         "execution/_Decomposition/checkpoint_snapshots/*",
+        "execution/_Decomposition/successor/Deliverables.csv",
+        "execution/_Decomposition/successor/ScopeLedger.csv",
+        "execution/_Decomposition/successor/checkpoint_snapshots/*/ACCEPTED_MANIFEST.csv",
+        "execution/_Decomposition/successor/checkpoint_snapshots/*/Deliverables.csv",
+        "execution/_Decomposition/successor/checkpoint_snapshots/*/ScopeLedger.csv",
         "execution/_ScopeChange/SCA-20261101-UNDERTAKING-EVALUATION.md",
         "execution/_ScopeChange/SCA-20261101-UNDERTAKING-EVALUATION/*"
       ],
