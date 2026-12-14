@@ -1,420 +1,435 @@
 ---
 name: chirality-program-system-architecture
-description: How people and agents work across the Chirality Program, what each component owns and how a discovery can change the means of working.
+description: How independent applications embed Chirality Engine, how people and agents develop their instruments and organizations, and how experience travels between projects.
 metadata:
   kind: explanation
   surface: reference
 ---
 # System architecture of the Chirality Program
 
-In the Chirality Program, people and artificial agents develop software
-and carry out projects together. They can change their instruments, their
-understanding of the work and the way they organize while a decision is
-still open. What they discover can give another team the means to
-undertake something neither team had anticipated.
+Chirality helps people and agents develop **the work and the means of
+doing it** together. An engineer can change a design, invent an instrument
+for comparing designs and change who gets to question the comparison.
+Any of those discoveries can give someone else a way to begin a new
+undertaking.
 
-## What a change of date sets in motion
+**Chirality Engine connects applications and agents in both directions.**
+An application can direct an agent through Engine. The agent can call
+operations the application offers. Engine supplies ways for the person
+and the agent to examine the same work and act on it together.
 
-An engineering lead brings the forecast finish forward from Week 13.4 to
-Week 12. The extra $4,800 fits the client's fee limit. Moving the work has
-also moved a deadline for someone else. The process engineers would have
-to confirm suction conditions by the end of Week 3 instead of Week 5.
-**Who can now offer what to whom?** [Project Init, a fictional EPC proposal](https://chirality.ai/project-init)
+## How the components connect
 
-The planner can vary the sequence. Process decides what it can supply.
-The piping engineer judges which studies can proceed on that basis.
-The lead decides what the team can promise. The calculation can be right
-while the offer is still open.
-
-**The relationship between contributions can itself become a subject of
-work.** The team can change the timing and terms of the exchange while
-each discipline retains authority over its own contribution.
-
-This account describes the [parts](#the-surfaces-of-the-program),
-[what they exchange](#what-crosses-a-boundary), a [software
-path](#how-interaction-works-in-software) and [how experience can change
-the architecture](#how-the-program-changes-its-own-practice). Each
-project defines its own requirements, implementation and releases.
-
-## The surfaces of the Program
-
-A **surface** is what a participant can point to, examine and act upon.
-An engineer points to a bar on a schedule. Given access to the underlying
-activity, an agent can try another sequence and point back to the input
-that now governs the finish. If the comparison conceals that input, either
-participant can suggest changing the comparison itself.
-
-| Component and domain | Surface | Experiment |
-| --- | --- | --- |
-| **Library** · understanding | A distinction expressed in an argument, example, lesson, method or executable check | Find a case where a stated need has been mistaken for a supplier's promise. Revise how the distinction is taught and tested. |
-| **App** · production | The material someone is working on and the instruments they use to shape it | Put the two schedules side by side. Make a control that shows which inputs would have to arrive earlier. |
-| **Engine** · interaction | The connection between a conversation, the work indicated and the operations a participant can reach | Let a person indicate a particular activity and an agent point back to its driving input. Change the harness and examine what still works. |
-| **Scale** · collective agency | Who counts on whom, for what, on which terms and with what room to intervene | Let the checker approach Process directly. Try the next job when the person who usually arranges the exchange is unavailable. |
-| **Root** · learning from experience | The relationship between an intended improvement, the work actually done and its consequences | Follow a revised check into use. Find out whether it exposed a missed input in time and who now carries the work of checking. |
-| **EPC** · capital projects | The design basis, work, estimate, resources and sequence of an engineering, procurement and construction project | Vary the availability of an input and see which dates and costs move. Keep the basis of the original offer. |
-| **SWBPIPE** · piping engineering | A physical arrangement, its analytical model, load cases, results and criteria for use | Change a support condition and trace the effect to an equipment connection. Ask which condition actually holds in the plant. |
-
-The first five concerns recur inside the last two. A piping engineer
-can develop an instrument, organize a review and teach a colleague what
-to look for, all in the course of investigating a line. The ability to
-do this can come from several programs working together. SWBPIPE can
-concentrate on what gives a piping result its engineering meaning.
-
-These components are peers as subjects of development. Their software
-dependencies are directional. App embeds Engine. Another host can embed
-Engine without App. A team can use a Library method with its own tools.
-A planner and an engineer can work from an exported table. No central
-service, shared project database or installation of all seven components
-is required for these exchanges.
-
-The Library, App, Engine and SWBPIPE have public sources. App's first
-instrument is Workflow. Its broader scratchpad is a design direction.
-SWBPIPE's requirements describe a rebuild. Project Init illustrates EPC
-work. Root is a private practice and toolset for examining Chirality's own
-work. Chirality at Scale is a private application in early development.
-[Public project guide](https://chirality.ai/tools) · [App's product intentions][app-intent] ·
-[SWBPIPE's scope][pipe-scope]
-
-### Who acts and who answers for the result?
-
-Agency shows up in what a participant can originate, try, question or
-decline. An agent can notice a constraint the lead overlooked, construct
-a rival schedule and test it within its assignment. The lead can change
-the question, work on the schedule directly or entrust further work to
-the agent. The people who undertake a commitment answer for it. Software
-can make the grounds for their judgment accessible. The record of a
-decision tells us little by itself about the quality of that judgment.
-[Agency and delegation](thesis/CHIRALITY_FRAMEWORK.md#25-agency-delegation-and-accountability)
-
-In the development of Chirality itself, a project's Agent 0 works with
-the owner to keep purpose and commitments in view. An agent can carry a
-finding to the people responsible for another project. They decide what
-to do about it there. This is one way of organizing the work. A person
-opening a Library book or using a piping calculation can choose their
-own arrangement. [Roles in the Library](thesis/04_architecture.md#45-roles-and-responsibility)
-
-### One possible composition
-
-In this extension of the fictional proposal, the arrows show what people
-could exchange. Some exchanges can happen in conversation. For Root's
-inquiry the team invents a case that reproduces the difficulty without
-sharing project material.
+A **host** is an application that embeds Engine. A **harness** is the
+supplier's runtime for an agent. A host can offer several harnesses and
+choose which of its own operations to make available to them. The host
+decides what people can do directly with the agent closed.
 
 ```mermaid
 flowchart TB
-    L["Library"] -->|Comparison method| A["App"]
-    A -->|Working comparison| E["EPC proposal team"]
-    S["Group using Scale"] -->|Proposed roles| E
-    D["Process engineers"] -->|Early range| P["Piping engineer with SWBPIPE"]
-    P -->|Affected cases| E
-    E -->|Invented case| R["Root"]
-    R -->|Finding| L
-    E -->|Selected input| H["Agent through Engine"]
-    H -->|Sequence to try| E
+    subgraph Hosts["Independent applications"]
+        App["Chirality App<br/>Instruments"]
+        Scale["Chirality at Scale<br/>Organizations"]
+        EPC["EPC Project<br/>Capital projects"]
+        Pipe["SWBPIPE<br/>Piping systems"]
+    end
+    App --- Engine
+    Scale -.- Engine
+    EPC --- Engine
+    Pipe --- Engine
+    Engine{{"Chirality Engine<br/>Agent interaction"}}
+    Engine --- Codex["Codex"]
+    Engine --- Claude["Claude Code"]
+    Engine --- Anti["Antigravity"]
+    Library["Library"] <-->|Methods and examples| Hosts
+    Root["Root"] <-->|Evidence and findings| Hosts
 ```
 
-Suppose Process can supply a range in Week 3 and a confirmed value in
-Week 5. The stress engineer can ask whether the range suffices to compare
-layouts and which cases must be run again before issue. The planner can
-now try separating those two uses. The lead may discover that the
-valuable new capability is **finding the smallest part of a future result
-that could change a decision in time**.
+**Solid lines through Engine show software connections.** Each
+host embeds the Engine parts it needs at a revision it chooses. The
+diagram shows the shared design once. Two applications on the same
+machine can run different versions. Each owns its work, permissions and
+release. A new application can embed Engine directly. There is no central
+Engine service or requirement to install Chirality App.
 
-**App and Scale work on different aspects of that discovery.** In App a
-planner might make an instrument for splitting a delivery into an early
-finding and a later report. In Scale the participants could try different
-arrangements for requesting, checking and supplying the early finding.
-If the checker is already fully occupied, the team may need a way to
-compare demands across jobs. Trying an organization has changed what
-the instrument needs to show.
+The dotted line is a **proposal** for Scale. The [Engine design](#how-interaction-works-in-software)
+supports all three harnesses. Which ones a person can use depends on
+the host, the revision and the installation.
 
-The same arrangement can be turned on the Program. People could use App
-to devise the first instrument for trying an organization, and use that
-organization to develop App. Engine could serve both as a dependency of
-Scale and as a way for people in other applications to participate.
-Those possibilities leave each host free to decide which exchanges to
-support.
+The arrows show **what people can exchange across projects**. A team
+can take up a Library method, find an exception and offer the case back.
+Root can examine an authorized example and bring a finding to the project
+that can act on it. These exchanges can also involve Engine, Library and
+Root themselves. They require neither a shared database nor automatic
+reporting by any application.
 
-## What crosses a boundary
+This is the [Library's account of the Program](PRD.md#lib-06--keep-the-contributions-distinct-and-usable-together).
+Each project decides what it undertakes. The [public project guide](https://chirality.ai/tools#engine)
+places App, the EPC demonstration and SWBPIPE over Engine. The
+[App configuration][app-config] and [SWBPIPE dependency][pipe-pin]
+show two integrations in source. SWBPIPE's [requirements][pipe-scope]
+describe a rebuild. App's wider scratchpad is a [design direction][app-intent].
+For EPC Project the public evidence here is a [demonstration][proposal].
+[Root and Scale][practice] are private. Their descriptions below distinguish
+current practice from proposed uses.
 
-A **surface** gives someone a way to work. An **interface** states what
-one party makes available to another and what can be relied on across the
-boundary. One surface can draw on several interfaces. A drawing, a
-spreadsheet and an agent tool can all expose the same operation.
+## The surfaces of the Program
 
-The same questions arise over a file handed across a desk and a live
-call. How much needs to travel depends on the intended use.
+A **surface** is something a participant can point to, examine and change.
+It might be a pipe support, a way to compare results or an agreement
+about who will check them. A component's identity comes from what people
+can work on there and which distinctions they can rely on it to preserve.
 
-| Question | Where the answer comes from | A failure the distinction exposes |
+| Component | What people and agents develop | A question it helps them ask |
 | --- | --- | --- |
-| Which thing? | The source identifies the subject, context and revision or run. The recipient establishes the match to its own subject. | Two projects use the same tag for different equipment. A single model revision can have several solves. |
-| Adequate for what? | The provider states what the contribution establishes and its limits. The recipient states the condition for this use. | A preliminary dimension supports layout. A decision to issue still needs certified loads. |
-| Who may act? | A person or institution delegates authority. The host checks the caller, target and current terms where it controls the operation. | Selecting a cell to discuss it is mistaken for permission to overwrite it. |
-| What took effect? | The system that performed the operation can supply evidence of its effect. The recipient can establish what reached them. | A reply is lost after a booking is made. Retrying could book the crew twice. |
-| Who counted on it? | The receiving work, its history and the people involved show actual use and outstanding commitments. | A corrected source is available while a proposal still quotes the earlier result. |
+| [App][app-intent] | A general-purpose scratchpad for developing instruments and new applications. Workflow is the first instrument. | Could we turn the comparison we just made into a control we can use again? |
+| [Scale][scale] | A proposed scratchpad for developing relationships, organizations and collective agency. | Could the people affected challenge the decision in time, even if the usual coordinator is away? |
+| [EPC Project][proposal] | A capital project and the means to engineer it, including its scope, estimate, resources and schedule. | Which assumption about engineering work makes this completion date possible? |
+| [SWBPIPE][pipe-scope] | A piping design, its analytical model and the means to evaluate it. | Which support, load case and model state does this force belong to? |
+| [Engine][engine-intent] | Reusable ways for people and agents to interact over work in a host application. | Can an agent act on the item the person indicated and show what took effect? |
+| [Library](PRD.md) | Understanding expressed in roles, methods, checks, examples, teaching materials and the Program's account of itself. | Can another team use the method, recognize a limit and teach us something we missed? |
+| [Root][practice] | Chirality's capacity to choose undertakings, carry them out and learn from their consequences. | Who actually used the change and what could they do differently as a result? |
 
-An export may carry the entire exchange. A permitted query may disclose
-only a finding and its basis. The source sets terms for discovery, use,
-retention and onward disclosure. What it can enforce depends on the route.
-Even a match count can disclose the existence of protected material. If a
-necessary restriction cannot be kept, that exchange may have to end with
-the question open. [Exchanging limited contributions][exchange]
+### Who acts and who answers for the result?
 
-Consider what happens if the client moves a decision from Friday to
-Wednesday. An unchanged Thursday delivery may still be useful for design
-and arrive too late to inform the offer. Reconstructing an earlier
-decision calls for the deadline in force then and what the lead could
-establish at the time. That can differ from what a later reader can recover.
+A host owns the meaning of its objects and the effects it will permit.
+Engine can carry a request to change a support. SWBPIPE defines a valid
+edit, computes the resulting movement and relates the answer to the
+model. The engineer judges whether that model represents the plant and
+whether the result is adequate for the decision. The engineer can also
+work with the assistant closed.
+
+Agents can originate questions, construct alternatives and act within
+their assignments. People remain answerable for the commitments they
+undertake. A role, a diagram or the ability to call a tool gives nobody
+authority to commit another participant.
+[Agency and delegation](thesis/CHIRALITY_FRAMEWORK.md#25-agency-delegation-and-accountability) ·
+[Application responsibilities](thesis/04_architecture.md#which-part-supplies-which-capability)
+
+In the development of Chirality itself, each project's [Agent 0](thesis/04_architecture.md#45-roles-and-responsibility)
+keeps the whole project in view with its owner. An agent can bring a
+finding to another project. The people responsible there decide what
+to do with it. Taking up a Library method leaves another team free to
+organize its work differently.
 
 ## How interaction works in software
 
+### Ports and adapters inside Engine
+
+Engine is a [Rust library][engine-intent]. A host can use its typed API
+directly or compose the Tauri adapter and selected interface components
+into its own workspace. The core manages projects, threads, turns,
+workflows, questions, approvals and a stream of events.
+
+In [ports and adapters architecture][hexagonal], the core defines the
+operations it needs at a boundary. That contract is a **port**. An
+**adapter** implements it for a particular supplier. The following view
+shows two ports at Engine revision [`99b36a5`][assembly]. The lines below
+the ports connect them to their implementations.
+
+```mermaid
+flowchart TB
+    Host["Host application"] -->|Typed Rust API| Core{{"Engine core"}}
+    Core -->|Uses| Sessions["HarnessAdapter<br/>Sessions and requests"]
+    Core -->|Uses| Installs["HarnessInstalls<br/>Install and update"]
+    Sessions --- Codex["CodexAdapter<br/>Codex"]
+    Sessions --- Native["NativeAdapter<br/>Claude Code and Antigravity"]
+    Installs --- Manager["InstallsPort<br/>Managed installations"]
+```
+
+When a host calls [`start_thread`][open], the core checks the message
+against the chosen harness's capabilities and calls `open` through
+[`HarnessAdapter`][ports]. The assembly supplies a Codex adapter and a
+separate instance of the native adapter for each of the other two
+harnesses. Events flow back to the core. A [substitution test][substitution]
+replaces all three with recording adapters and checks which settings
+each receives. Installation and updates go through a [separate port][installs]
+with its own [implementation][install-adapter].
+This separation lets the core use a new supplier without learning its
+protocol. The adapter still has to establish which actions it supports.
+
+### The host and the agent can each initiate an exchange
+
+| Initiator | Route | Who decides what happens? |
+| --- | --- | --- |
+| A person starts a turn | Host → Engine API → harness adapter → supplier runtime | The host offers the interaction. Engine checks the selected harness's capabilities. The person answers requests for approval. |
+| An agent calls an application tool | Harness → Engine's Model Context Protocol (MCP) bridge → host's [tool handler][handler] | Engine checks the active turn and identifies the project, thread and turn. The host checks the operation and target, performs or refuses it and accounts for the outcome. |
+| A person edits the work directly | Host control → application operation | The application applies the rules for that person and that operation. No agent turn is needed. |
+
+**Stop and Undo answer different questions.** Stopping a turn withdraws
+its authority for further calls through the bridge. An edit the host
+already admitted might have taken effect even if the reply never
+arrived. Check the host's state before retrying. A direct external tool
+server in a standard session has its own access and cancellation rules.
+A contained host supplies its own launch, isolation and transport and
+limits the session to one catalog.
+[Application tools][host-tools] · [Control and its limits][engine-boundary] ·
+[Contained hosts][contained]
+
 ### A workflow from Library to App to Engine
 
-At App revision `ed438a871`, the development instructions select Library
-3.11.0 for project work. The desktop build selects Library 3.8.0 for its
-bundle and Engine `3c044f2bf` for its agent connection. Updating the
-team's working methods can therefore leave a user's choice of methods
-exactly as it was.
-[Development basis][app-basis] · [Bundle selection][app-bundle] ·
-[Engine dependency][app-engine]
+Follow a different revision here, the one **App actually selects**.
+At App [`ae0485d`][app-basis] the team uses Library 3.11.0 for development.
+The [desktop build][app-bundle] selects Library 4.0.0 and pins
+[Engine `3c044f2`][app-engine]. The default configuration gives Engine the
+bundled workflows directory. A project can supply its own methods too.
 
-The sequence follows the source for a new thread. App's desktop test
-supplies two methods called `estimate`, one in a project and one in a
-simulated bundle. A person can read both before choosing one.
+App's [workflow choice test][app-choice] supplies two methods named
+`estimate`, one in a project and one in a simulated bundle. The name is
+part of the fixture. Here is the path for a new thread, following the
+test into the pinned Engine source.
 
 ```mermaid
 sequenceDiagram
     actor Person
     participant App as App desktop
-    participant Engine as Engine
+    participant Engine
     participant Files as Workflow files
     participant Harness as Codex
-    Person->>App: Preview each estimate method
-    App->>Engine: Read by selected path
-    Engine->>Files: Resolve in configured roots or the project
+    Person->>App: Preview both
+    App->>Engine: Read by path
+    Engine->>Files: Locate the method
     Files-->>Engine: Name and body
-    Engine-->>App: Document with source and path
-    Person->>App: Choose one method and send
-    App->>Engine: Project, message and chosen path
-    Engine->>Files: Read the selected workflow for this turn
+    Engine-->>App: Text, source, path
+    Person->>App: Choose and send
+    App->>Engine: Project, message, path
+    Engine->>Files: Read again for turn
     Files-->>Engine: Name and body
-    Engine->>Harness: Turn input with workflow name, path and text
+    Engine->>Harness: Message with workflow name, path and text
 ```
 
-The App test checks which path the client sends and that preview alone
-sends no turn. Engine's source shows the subsequent read and how it
-prepares the supplier input. The history view recovers a workflow path.
-Suppose someone replaces the file between preview and send, then
-restores it. The preview, the later file and the path can agree while
-the instructions supplied for the turn differ. Reconstructing what the
-agent received would require evidence of the text supplied at the time.
-[App test and its limits][app-test] ·
-[Turn preparation][turn] · [Message and history mapping][mapping]
+The [App replay][app-test] at that revision sent no turn on preview.
+The outgoing request carried the chosen path in both list orders.
+[Engine reads the workflow][turn] and [prepares the input][mapping].
+Neither source establishes what a live supplier received on a particular
+occasion. Replace the file between preview and send, then restore it.
+The preview, the history path and today's file can all agree while the
+text sent for the turn differs. Recovering that text would require
+evidence from the turn itself.
 
-### The host and the agent can each initiate an exchange
-
-At Engine revision `d55b5d3`, an application can embed Engine and drive
-an agent harness (the supplier's runtime) through a typed Rust API.
-During a turn the agent can call an operation the application offers
-through Engine's tool bridge. The host knows what a valid edit to its
-model means. Engine knows which project, thread and turn made the call.
-
-Engine uses a property of [hexagonal architecture][hexagonal] here.
-The core defines a **port**, the operations it needs from a harness.
-For example, when a host calls `start_thread`, the core checks the
-message against the harness's declared capabilities and calls `open`
-through the port. An **adapter** translates between that contract and
-a supplier's protocol. The assembly supplies adapters for Codex, Claude
-Code and Antigravity. The core depends on the port and can run against a
-recording adapter without a desktop or live supplier.
-[Starting a thread][open] · [Core ports][ports] · [Assembly][assembly] ·
-[Substitution tests][substitution]
-
-Look from the host's side and the agent connection is itself one route
-into the application's operations. A button and a tool call can reach
-the same calculation. The owner of the calculation can change its
-implementation behind that boundary. A different route still has to
-preserve the intended target, units, limits and effects. A route available
-to a person may be closed to an agent. [Host operations][host-tools]
-
-The participants can also develop a new operation. To show the cost of
-one day's delay they might compose existing reads. To price a different
-overtime rule they may have to change the calculation itself. An agent
-could try it in a copy. Adding it to a shared product brings a decision
-for the host's owner about the rule, the interpretation of earlier
-estimates and the new ways a caller could change the work.
-[Where the catalogue ends](thesis/04_architecture.md#where-the-catalogue-ends)
-
-The boundary matters most when the exchange changes course. Stopping a
-turn withdraws its authority for further calls through the bridge. The
-host remains responsible for work it already admitted. If a reply goes
-missing, the host's state may settle the outcome. Where it cannot, the
-outcome remains unknown. A direct connection to an external server has
-its own access and revocation rules. A contained host supplies its own
-launch, isolation and transport. [Engine's authority boundaries][engine-boundary]
-
-### Does the other participant see the same work?
-
-Imagine moving the Process input from Week 5 to Week 3, previewing the
-schedule and asking an agent, *Why did this move?* A reference to the
-right cell can still lead to the saved Week 5 value. The unsaved value and
-the other inputs used in the preview matter. A useful exchange could
-pass the alternative explicitly, save a separate case or tell the person
-which version the agent can inspect.
-
-Try the exchange again while switching to a second case with the same
-finish date but a different crew. Let the first answer arrive last.
-Which case does the explanation concern? What could the person copy into
-an offer while waiting? An application can display the right date
-throughout and still lead someone to promise the wrong crew.
-[Proposed live interaction trials][live] · [Examining a composition](thesis/07_se_design_analysis.md#765-examining-a-composition)
+The [4.0.0 edition of this account][earlier] followed an earlier App
+revision that selected Library 3.8.0 for its bundle. The selection
+changed in App. Publishing a Library edition alone leaves existing
+applications on their chosen versions.
 
 ## How independently developed work fits together
 
-**Decomposition** asks what an undertaking consists of and what each part
-needs. **Composition** asks what can be accomplished by bringing selected
-contributions together, including uses their authors never envisaged.
-Experience with a composition can give a team reason to divide the work
-differently.
+**Decomposition** asks what an undertaking consists of and what each
+part needs. **Composition** asks what those contributions could make
+possible together. One discovery during composition can change how
+someone divides the work.
 
-For a team changing how a piping result travels, three structures matter.
+Consider [two crews working on the same pipe][pipe-case]. Each crew
+plans to remove a different axial restraint temporarily. Each study
+counts on the restraint the other crew would remove. Both restraints
+carry zero load in the original case. Removing both can leave the line
+free to slide. A planner looking only at the two separate studies could
+miss the one case that matters to the schedule.
 
-| Structure | What it describes | Example |
+Three different structures meet here.
+
+| Structure | Question | Where the answer belongs |
 | --- | --- | --- |
-| The work of developing a product | Its purpose, deliverables, needs and examinations | A developer must preserve the identity of a result after the model changes. |
-| The product | Modules, the decisions they hide and the interfaces they offer | A result reader identifies the model state and the particular solve behind a support load. |
-| Work undertaken with the product | The participants' own objects, conditions and responsibilities | A piping engineer decides which load case applies. A planner establishes which activity depends on that support. |
+| Work to develop SWBPIPE | Who will ensure that a result retains its identity after an edit? | The software project's requirements, division of work and checks |
+| SWBPIPE itself | Which support, case and solve produced this reading? | The application's model, operations and result interfaces |
+| Work carried out with SWBPIPE | When will the first restraint be back in service? | The people planning and carrying out the jobs, with evidence from the plant |
 
-Where a project uses the Library's methods, its requirements and
-decomposition lead to a deliverable's `ScopeOfWork.md` and
-`deliverable.yaml`. The scope says what would be adequate. The declaration
-identifies inputs for particular uses and points to relevant work and
-checks. Reverse queries find declared consumers. **A need commits nobody
-to supply it.** Two projects can both have a `DEL-01-01`. Relating them
-takes evidence about their contributions. A person can also offer an
-ordinary worksheet without adopting this layout.
-[Deliverable queries](../tools/deliverables/README.md) ·
-[Product structure](../workflows/software-decomp/resources/product-structure.md)
+Where a project uses the Library's methods, a deliverable's
+`ScopeOfWork.md` says what its contribution must achieve. Its
+`deliverable.yaml` names inputs for particular uses. [Reverse
+queries](../tools/deliverables/README.md) help find other contributions
+that rely on it. Two projects can both have a `DEL-01-01`. Establishing
+a relationship between them takes evidence about their work.
+[A product's structure](../workflows/software-decomp/resources/product-structure.md)
+answers a different question from the organization of its development.
 
-Consider two crews, each temporarily removing a different axial restraint
-from the same pipe. Each separate study counted on the restraint the other
-crew will remove. Both restraints originally carried zero load. With both
-gone the line may be free to slide. The circumstance that needs
-examination belongs to the **combination**. The piping engineer can model
-it. The planner can try a different sequence. The people at the plant can
-establish what will actually be in service. [SWBPIPE's worked question][pipe-case]
+### What crosses a boundary
 
-An organization can hide a similar dependency. Every feasible sequence
-may assume the same lead will work late. One evening's help can explain
-why the team expects it again. Only the lead can say what they are
-offering now. A commitment can expand what others can undertake. A
-mistaken presumption can consume the lead's freedom to do anything else.
-[Collective agency and the cost of participation][scale]
+An engineer can send the planner a table. That can be the entire
+interface between the two applications. For the planner to use it,
+the engineer needs to identify the restraint and the condition studied.
+The planner needs to match it to an activity and a time interval.
+The people at the plant can challenge both readings.
 
-One test for Scale would be to let the group try another division of
-work and offer its combined contribution to someone else. Now replace
-the coordinator. Can the newcomer discover what the group undertook,
-challenge an assumption and reach the person relying on it before the
-decision? If the group disbands, someone may still be relying on its
-earlier promise. Membership, authority to speak for the group and
-outstanding obligations can change independently.
+| Ask about the exchange | What might go wrong |
+| --- | --- |
+| Which thing, in which state? | Two jobs use the same tag for different supports. A result belongs to an earlier solve. |
+| Adequate for which use? | A preliminary range supports comparing layouts. Issuing one may require a confirmed value. |
+| Who can act? | Selecting a cell for discussion is mistaken for permission to overwrite it. |
+| What took effect? | A booking succeeds but the reply is lost. Retrying could book the crew twice. |
+| Who relied on it, and when? | A correction reaches the source while the receiving plan still uses the old value. |
+
+A source might offer only a finding and its basis. Even revealing that
+a match exists can disclose protected information. The source owner
+sets the terms for access, retention and further use. When the available
+route cannot keep those terms, the question may have to stay open.
+[Exchanging limited contributions][exchange]
+
+### App and Scale as complementary scratchpads
+
+A **scratchpad** gives someone room to try an idea, change the way they
+are trying it and discard either. In App the person might develop an
+instrument that lays the two studies over a schedule. In Scale the
+participants could try different arrangements for checking overlaps.
+Who can raise a conflict? Can they reach the person who can still change
+the sequence? What happens when the usual coordinator is away?
+
+The same distinction applies inside a specialist application. In
+[App's layout example][layout], an engineer turns a sizing worksheet
+into a program that draws equipment arrangements. Two units fit
+because they share a maintenance corridor. Who will arrange for them to
+take turns using it, and for how long? A change to the design has
+created a continuing job. A planner could develop the means to estimate
+that job inside EPC Project, independently of App.
+
+A group could use App to make its first instrument for experimenting
+with an organization. It could then try that organization on the work of
+developing App. In the proposed design Scale could host agents through
+Engine. People working in another host could also participate from
+there, if both applications supported the exchange. Sharing Engine
+alone establishes no such connection.
+[Scale design inquiry][scale] · [What belongs where][allocation]
+
+## One possible composition
+
+### What a change of date sets in motion
+
+[Project Init][proposal] is a fictional engineering, procurement and
+construction (EPC) proposal. The proposal team is the group using the
+instruments in this example. **EPC Project** is the application concerned
+with planning and estimating capital projects.
+
+In the demonstration, overlapping work brings the forecast finish
+from Week 13.4 to Week 12. The additional $4,800 fits the client's fee
+limit. The change also moves the date for confirming suction conditions
+from the end of Week 5 to the end of Week 3.
+
+**Can the lead offer Week 12?** If the Week 3 date records a need in
+the schedule, the lead has a question for the process engineers. If
+they have agreed to supply confirmed conditions by then, the lead has
+grounds to count on that contribution, subject to the terms of the
+agreement. The schedule can look identical in both cases. Look for the
+supplier's undertaking and what it covers. **A need commits nobody to
+supply it.**
+
+Now extend the case. Suppose Process can supply a range in Week 3 and a
+confirmed value in Week 5. The piping engineer can identify which studies
+could start from the range and which cases would need repeating. The
+planner can try separating those uses. The lead can compare the earlier
+start with its demand for a second review. If the same reviewer is
+needed elsewhere, which other decision would have to wait?
+
+That question can change the instrument. Let the planner select any
+promised report and ask **which part of it could change a decision in
+time**. It can also change the organization. The checker might ask the
+supplier directly for an earlier finding. Either proposal can be tried
+independently. No live connection between the applications is assumed.
+
+### Does the other participant see the same work?
+
+Imagine changing Week 5 to Week 3 in a preview and asking an agent,
+*Why did the finish move?* A reference to the correct cell can still
+lead to the saved Week 5 value. The host could pass the preview explicitly,
+save a separate case or explain which version the agent can inspect.
+
+Switch to a case with the same finish date but a different crew. Let the
+first reply arrive last. Can the lead tell which crew the explanation
+concerns before making the offer? This is a proposed test for an
+interaction that could serve several applications.
+[Live interaction trials][live] · [Examining a composition](thesis/07_se_design_analysis.md#765-examining-a-composition)
 
 ## How the Program changes its own practice
 
 ### Who takes up a discovery?
 
-A discovery can start anywhere. If two solves become indistinguishable
-in a piping export, the exporter needs attention. If the receiving
-worksheet discarded the distinction,
-the repair belongs there. If different hosts keep losing the target of a
-question when focus changes, there may be an interaction worth developing
-in Engine. A method for finding the error may be worth teaching through
-the Library. Each owner decides which change to take up.
+The answer depends on where a distinction was lost. If a piping export
+makes two solves indistinguishable, examine the exporter. If the
+worksheet dropped a column, examine the worksheet. If several hosts
+lose the target when a person switches views, the Engine team has a
+reason to investigate a reusable interaction. A useful way to recognize
+the mistake could become a Library exercise. Each owner decides what to
+change and maintain.
 
-In App's design example a photographer puts two accounts of a picture
-side by side after a neighbour disputes where it was taken. A historian
-takes up the interaction to preserve disagreement between witnesses.
-What the photographer made becomes an
-**application kernel** when someone grows another practice and its tools
-from it. The interaction might survive a complete rewrite. Whether anyone
-undertakes to maintain a product is a separate question.
-[App's example][app-kernel]
+A discovery can also grow into a new application. In [App's example][app-kernel]
+a photographer puts two accounts of a picture side by side. A historian
+develops that interaction into a way of preserving disagreement between
+witnesses. The comparison becomes an **application kernel** when someone
+grows a new practice and its instruments from it. The interaction could
+survive a complete rewrite. The new application could embed Engine itself.
 
 ### Did the improvement arrive?
 
 Experience with Engine's decomposition and setup informed changes to
-Library methods. One new question for a reviewer was which wrong result
-could pass the proposed check.
+Library methods. One question for reviewers was *Which wrong result
+could pass this check?*
 [Learning across projects](alignment-manual/Chirality_in_Practice_Edition_3.md#learning-across-projects)
 
-In a subsequent trial, three deliverables had to be worked in order.
-With `>` between their IDs, the setup checker examined both adjacent
-pairs. When the last deliverable's need for the second was removed, the
-checker caught it. Changing just the separator to `→` hid the omission.
-The checker examined zero pairs and reported the same absence of findings
-as it had for the complete case. The revised checker warns when it
-recognizes an order declaration it cannot read.
-[Original comparison](thesis/08_implementation.md#857-an-experiment-with-the-means-of-examination) ·
-[Regression case][regression]
+A [Library experiment](thesis/08_implementation.md#857-an-experiment-with-the-means-of-examination)
+found that changing `>` to `→` could hide a missing dependency. The
+checker examined zero pairs and reported the same absence of findings
+as it had for a complete case. Warning about that arrow helped. A
+different separator, `⇒`, exposed a further limit. Even two runs that
+each check one pair can have checked **different pairs**.
+[The regression test][regression]
+swaps the unread separator between two orders and checks that the
+report identifies the pair examined and the one skipped.
 
-The repair raises a question of the kind Root examines. Did the next team
-select the revision, run the check on the relevant material, notice the
-warning and do something useful with it? A team may have another way to
-find the problem. Having to investigate irrelevant warnings can consume
-the time a reviewer needed to pursue it. The effect on practice needs
-evidence where people do the work.
-
-The Library can preserve the question, an explanation, a counterexample
-and a way to try it. Its own methods are open to the same examination.
-Publication makes a revision available. Each project chooses what to
-adopt, and a practitioner can take up the idea in a different form.
-This is how an experience in one undertaking can change what the next
-person has an opportunity to notice.
+Root can pursue the question further with evidence it has permission
+to examine. Which revision did the next team select? What did the check
+actually examine? Did anyone notice the omission in time to act? An
+unrelated review could have found the same omission. Too many irrelevant
+warnings could cost the team more than the change saved. Establishing
+an improvement takes evidence from subsequent work.
 
 ### What would give us reason to redraw a boundary?
 
 The [four perspectives](thesis/CHIRALITY_FRAMEWORK.md#32-the-four-perspectives)
-apply to the architecture itself. In the proposal, treating a range and
-a confirmed value as one delivery hid a choice (**ontology**). Asking
-which studies each could support exposed the need for evidence
-(**epistemology**). Trying a different sequence exposed the demand for
-early review (**praxeology**). Whether the earlier finish justified
-displacing another job brought the people affected into the choice
-(**axiology**). Their answer could change what the team counts as a
-delivery in the first place.
+can change one another in the course of a single decision. In the
+proposal, distinguishing an early range from a confirmed value changes
+what counts as a delivery (**ontology**). Asking which studies the
+range supports exposes a need for evidence (**epistemology**). Trying
+a different sequence reveals a second review (**praxeology**). Asking
+whose work that review displaces can change whether the earlier finish
+is worth pursuing (**axiology**).
 
-This is one way agency can develop through its exercise. A practitioner
-can discover a possibility by changing an instrument. A group can change
-how it discovers possibilities. When the inquiry reaches the very means
-by which the group judges a change, it becomes recursive. A stronger
-claim, that the group has improved, rests on what happens in subsequent
-work, including failures the revised examination might miss.
+The same inquiry applies to Chirality. A team can question the instrument
+it uses, the arrangement through which it questions that instrument, and
+the method it uses to judge the change. A practical test comes on the
+next unfamiliar job. Can someone who missed the original conversation
+discover where the method breaks down and change it without its author?
 [Thesis](thesis/INTRODUCTION.md) · [The Framework's account of recursion](thesis/CHIRALITY_FRAMEWORK.md#6-the-axiom)
 
-For the proposal lead, the immediate test is whether someone could still
-change the offer when the Week 3 assumption came to light. For the
-Program, a further test comes on an unfamiliar job. Can someone who
-missed the original conversation discover where the earlier method
-breaks down and change it without its author?
-
-[app-kernel]: https://github.com/sgttomas/chirality-app/blob/ed438a871b14d88dec4de630c64a89e959cc16b7/docs/PRD.md#where-a-new-application-begins
-[app-intent]: https://github.com/sgttomas/chirality-app/blob/ed438a871b14d88dec4de630c64a89e959cc16b7/docs/PRD.md#5-product-intentions
-[app-basis]: https://github.com/sgttomas/chirality-app/blob/ed438a871b14d88dec4de630c64a89e959cc16b7/AGENTS.md#library-source-for-the-work
-[app-bundle]: https://github.com/sgttomas/chirality-app/blob/ed438a871b14d88dec4de630c64a89e959cc16b7/apps/desktop/library.json
-[app-engine]: https://github.com/sgttomas/chirality-app/blob/ed438a871b14d88dec4de630c64a89e959cc16b7/apps/desktop/src-tauri/Cargo.toml#L19
-[app-test]: https://github.com/sgttomas/chirality-app/blob/ed438a871b14d88dec4de630c64a89e959cc16b7/apps/desktop/README.md#check-a-workflow-choice
+[layout]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/docs/PRD.md#how-much-space-should-we-leave
+[app-kernel]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/docs/PRD.md#where-a-new-application-begins
+[app-intent]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/docs/PRD.md#5-product-intentions
+[app-basis]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/AGENTS.md#library-source-for-the-work
+[app-bundle]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/apps/desktop/library.json
+[app-config]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/apps/desktop/src-tauri/src/lib.rs#L16
+[app-engine]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/apps/desktop/src-tauri/Cargo.toml#L19
+[app-choice]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/apps/desktop/src/workflow-choice.test.tsx#L46-L99
+[app-test]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/apps/desktop/README.md#check-a-workflow-choice
 [turn]: https://github.com/sgttomas/chirality-engine/blob/3c044f2bf11b642311bef577eda82c4abae3b5a7/crates/engine/src/turns.rs#L157
 [mapping]: https://github.com/sgttomas/chirality-engine/blob/3c044f2bf11b642311bef577eda82c4abae3b5a7/crates/engine/src/mapping.rs#L30
 [hexagonal]: https://alistair.cockburn.us/hexagonal-architecture/
-[open]: https://github.com/sgttomas/chirality-engine/blob/d55b5d3b51d7e2e381c4edc24d0d4b0011f95837/crates/core/src/engine.rs#L323
-[ports]: https://github.com/sgttomas/chirality-engine/blob/d55b5d3b51d7e2e381c4edc24d0d4b0011f95837/crates/core/src/ports.rs#L82
-[assembly]: https://github.com/sgttomas/chirality-engine/blob/d55b5d3b51d7e2e381c4edc24d0d4b0011f95837/crates/engine/src/lib.rs#L115
-[substitution]: https://github.com/sgttomas/chirality-engine/blob/d55b5d3b51d7e2e381c4edc24d0d4b0011f95837/crates/core/src/engine_neutral_tests.rs#L106
-[host-tools]: https://github.com/sgttomas/chirality-engine/blob/d55b5d3b51d7e2e381c4edc24d0d4b0011f95837/docs/harnesses.md#application-tools
-[engine-boundary]: https://github.com/sgttomas/chirality-engine/blob/d55b5d3b51d7e2e381c4edc24d0d4b0011f95837/docs/PRD.md#interaction-and-control-in-other-applications
-[live]: https://github.com/sgttomas/chirality-engine/blob/d55b5d3b51d7e2e381c4edc24d0d4b0011f95837/docs/PRD.md#exp-02--what-changes-when-the-work-is-live
-[exchange]: https://github.com/sgttomas/chirality-engine/blob/d55b5d3b51d7e2e381c4edc24d0d4b0011f95837/docs/chirality-at-scale.md#07-what-crosses-the-boundary
-[scale]: https://github.com/sgttomas/chirality-engine/blob/d55b5d3b51d7e2e381c4edc24d0d4b0011f95837/docs/chirality-at-scale.md#02-what-grows-when-a-group-grows
-[pipe-scope]: https://github.com/sgttomas/SWBPIPE/blob/ee99bb2ec35e2d5143e38e663d7dbb2fa2f9022b/docs/PRD.md#swbpipe-and-other-applications
-[pipe-case]: https://github.com/sgttomas/SWBPIPE/blob/ee99bb2ec35e2d5143e38e663d7dbb2fa2f9022b/docs/PRD.md#what-is-holding-the-line-in-place
-[regression]: https://github.com/sgttomas/chirality-library/blob/26a84c10b31227b9242c52c2a41636499c1772b4/tools/validation/test_validate_setup_crosschecks.py#L487
+[engine-intent]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/PRD.md#1-purpose-and-scope
+[open]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/crates/core/src/engine.rs#L323
+[ports]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/crates/core/src/ports.rs#L82
+[installs]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/crates/core/src/ports.rs#L236
+[install-adapter]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/crates/install/src/port.rs#L24
+[assembly]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/crates/engine/src/lib.rs#L115-L137
+[substitution]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/crates/core/src/engine_neutral_tests.rs#L106-L130
+[host-tools]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/harnesses.md#application-tools
+[handler]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/crates/core/src/api/app_tools.rs#L283
+[engine-boundary]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/PRD.md#interaction-and-control-in-other-applications
+[contained]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/PRD.md#contained-hosts
+[live]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/PRD.md#exp-02--what-changes-when-the-work-is-live
+[exchange]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/chirality-at-scale.md#07-what-crosses-the-boundary
+[scale]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/chirality-at-scale.md#02-what-grows-when-a-group-grows
+[allocation]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/chirality-at-scale.md#18-what-belongs-where
+[pipe-scope]: https://github.com/sgttomas/SWBPIPE/blob/be1b3b06c3a910708e75cae9a4e10688c074a430/docs/PRD.md#swbpipe-and-other-applications
+[pipe-case]: https://github.com/sgttomas/SWBPIPE/blob/be1b3b06c3a910708e75cae9a4e10688c074a430/docs/PRD.md#what-is-holding-the-line-in-place
+[pipe-pin]: https://github.com/sgttomas/SWBPIPE/blob/be1b3b06c3a910708e75cae9a4e10688c074a430/apps/desktop/src-tauri/Cargo.toml#L22
+[proposal]: https://chirality.ai/project-init
+[practice]: https://chirality.ai/tools#practice
+[earlier]: https://github.com/sgttomas/chirality-library/blob/7dc549a87776d7963b3c512811d9d033262d0db9/docs/SYSTEM_ARCHITECTURE.md#a-workflow-from-library-to-app-to-engine
+[regression]: https://github.com/sgttomas/chirality-library/blob/7dc549a87776d7963b3c512811d9d033262d0db9/tools/validation/test_validate_setup_crosschecks.py#L726-L765
