@@ -243,7 +243,8 @@ access.
 ## 7. Open issues
 
 The [PRD questions](../../docs/PRD.md#questions-to-carry-into-the-work)
-retain their original identifiers. Group 2 settled Q1 and I1. The additional issues
+retain their original identifiers. Group 2 settled Q1 and I1. The owner then chose the preservation route in Q4.
+The additional issues
 below concern allocation or evidence. A missing answer limits the
 dependent use. It does not turn an accepted outcome into optional work.
 
@@ -252,11 +253,12 @@ dependent use. It does not turn an accepted outcome into optional work.
 | Q1 | Mixed work, SOW-0011 and SOW-0059 | Use project decomposition for the whole and the software examinations for executable parts. Carry the outcome of this trial to DEL-06-02. |
 | Q2 | Transition paths, including SOW-0020 and SOW-0066 | Before removal, the integrator establishes actual callers, shared uses and required recovery. Each affected project decides its adaptation. The owner settles changed commitments. |
 | Q3 | Further means of encounter, SOW-0033 | Before investing, the owner and prospective users compare with ordinary files and direct use. No additional application is selected. |
-| Q4 | Preserved lenses, SOW-0075 | Before catalog reduction or relocation, the owner chooses a distinguishable route after examining discovery, resolution and affected readers. The present superseded category requires a replacement. No such replacement is established. |
+| Q4 | Preserved lenses, SOW-0075 | The owner chose `preserved/workflows/` with guide links and no active discovery. Keep supporting tools in place. Verify preservation, resolution and affected readers before withdrawal under Q2. |
 | I1 | Responsibility for shared work, SOW-0003, SOW-0025 and SOW-0065 | DEL-03-03 answers for the index builder and metadata validation. DEL-03-04 answers for disclosure checks. Section 8 assigns the account, roles and methods. Confirm actual bindings at setup. |
 | I2 | Historical access, SOW-0026 | The two private-history references in the needs of DEL-02-02 and DEL-05-01 must be checked with the relevant holder before relying on them. Keep ordinary public use independent of that access. |
 | I3 | Evidence in use, SOW-0047 to SOW-0050 and SOW-0079 | Identify a willing recipient, practical comparison and clearance before the trial. The integrator reports coverage and gaps. The owner judges adequacy at product acceptance. Declining an invitation is different from trying the method and finding no benefit. |
 | I4 | Prior evaluation terms, SOW-0076 | Before withdrawal, the Library and Root must reconcile their respective references to the retained holdings. The external need in DEL-03-01 concerns a common format no longer required. Preserve the original transfer evidence. |
+| I5 | Combined discovery, SOW-0065 | DEL-03-03 needs evidence from a reader combining origins. See [the examination limits](#10-coverage-and-decision-boundary). |
 
 ## 8. Deliverables and formation obligations
 
@@ -299,10 +301,16 @@ resources. An operation embedded in guidance still has a tool maintainer.
 | DEL-02-01 | `create-workflow`, shared roles and maintenance instructions | Role meanings, contribution, stewardship, predecessor review, recovery and custody. |
 | DEL-02-02 | The three historical references and their use in the thesis and manual | Preserve qualifications and protections wherever a passage relies on this particular case. |
 | DEL-02-03 | [Architecture](../../docs/SYSTEM_ARCHITECTURE.md), [Framework](../../docs/thesis/CHIRALITY_FRAMEWORK.md), thesis and attributed lens material | Keep the Program's account open to correction and preserve the lens algebra, examples and questions. |
+| DEL-03-01 | Localities, contract readers, declaration queries and checks | Preserve inputs and show the coverage of a structural comparison. The receiving practitioner decides whether an input is adequate. |
+| DEL-03-02 | Former evaluator | Verify historical recovery and present absence. The separate adherence tools fall under the coordinated withdrawal. |
+| DEL-03-03 | Metadata, generated index and resolver | Implement the discovery contract. DEL-01-01 chooses navigation and a host decides how to present its selection. |
+| DEL-03-04 | Verification routes and disclosure checks | Maintain selection, execution and failure reporting. Changes to required checks remain with the owner. |
+| DEL-03-05 | Retiring packages and dedicated operations | Remove only after accounting for callers and recovery. Continuing maintainers own the shared operations. |
 | DEL-04-01 | `bounded-reconciliation` | A change and what it affects, including the Library's actual localities. |
 | DEL-04-02 | `reflect-on-work`, *Chirality in Practice*, Library formation | How experience can change a goal or practice and where a decision took effect. |
 | DEL-04-03 | `reconciliation` | A chosen undertaking examined in both directions, including capabilities missing from every scope. |
 | DEL-05-01 | `compare-library-derivations`, consumer and publication guidance | Compare an adaptation with its source. Preserve deliberate differences and choices about adoption. |
+| DEL-05-02 | Transition to the reduced offering | Examine the combined selection and end this work after reconciliation. DEL-05-01 retains publication and recovery. |
 | DEL-06-01 | `define-work`, `prepare-sources-and-dbm`, `software-prd`, `reverse-engineer-software`, `dependency-extract`, `construct-local-work-graph` | What is being undertaken and on what conditions. A brief can suffice. Choose the memorandum or software route only where it fits. Preserve the limits of dependency evidence in the methods and query guide. |
 | DEL-06-02 | `project-decomp`, `software-decomp` | Derive the common method from the software text. Keep discipline, artifact kind and instance in one specialization and separate work and product examinations in the other. |
 | DEL-06-03 | `project-setup`, `scope-of-work`, `scope-change`, `audit-scope-closure` | Establish and revise one working locality. The separate closure examination goes to someone who neither authored nor applied the amendment. |
@@ -458,7 +466,7 @@ cannot supply a passing comparison.
 | IF-08 | MOD-05 | stored format | Preserved matrices, registers and consistency inputs | Preserve original algebra, locations or their supported recovery and limits of current use | DEL-03-01 | in step with the preserved sources | accepted |
 | IF-09 | MOD-06 | stored format | `agents/registry.json` and role descriptors | Identity, authority limits, explicit eligibility and role text agree | DEL-03-03 | versioned | accepted |
 | IF-10 | MOD-06 | extension point | Workflow, skill and resource packages, `execution.json` | Check identities, metadata, eligible roles, command restrictions, contained resources and historical skill formats | DEL-03-03 | in step with package authoring | accepted |
-| IF-11 | MOD-06 | stored format | Catalog, schema and generated index | Stable source, qualified names and discovery rules. Regenerate from sources. Q4 holds any change to lens representation. | DEL-03-03 | versioned | accepted |
+| IF-11 | MOD-06 | stored format | Catalog, schema and generated index | Stable source, qualified names and discovery rules. Regenerate from sources. Keep the preserved lenses outside active discovery under Q4. | DEL-03-03 | versioned | accepted |
 | IF-12 | MOD-07 | command line | Brief, policy, resolver JSON, selected sources and digests | Reject wrong origin, missing resource and retired package. Respect restrictions. Host retains enforcement. | DEL-03-03 | in step with IF-09 to IF-11 | accepted |
 | IF-13 | MOD-07 | cross-repository | Selection across project, user and bundled origins | Expose collisions. Malformed higher priority blocks fallback. Test the combining reader separately. | DEL-03-03 | in step with the discovery contract | accepted |
 | IF-14 | MOD-08 | command line | Read-only boundary and disclosure findings | Use identified inputs and failures. Keep sensitive material out of public results. | DEL-03-04 | in step with standing checks | accepted |
@@ -627,7 +635,7 @@ to distinguish no results from tested below the limit.
 
 No coupled core is proposed. The checker can be tried against fixed
 declarations, a builder against a settled specification, and selection
-against disposable packages. Q4 holds a production change while experiments
+against disposable packages. Q2 holds an incompatible production change while experiments
 remain possible. Retest those uses when an earlier input changes, including
 a change to a default, a shared fixture or a generated file. Obtaining a maintained reader, finding a willing participant and
 qualifying a release candidate each take additional work.
@@ -695,6 +703,11 @@ governs propagation. No PRD edit is proposed.
    basis and preserve the earlier editions and their citations.
 
 ### Propagation after final acceptance
+
+For the eight earlier scopes, resolve old cards and section references
+against the [previous allocation](https://github.com/sgttomas/chirality-library/blob/2fb826235e1d7c859f2498bc3f6e21c31214a7b0/execution/_Decomposition/PROJECT_DECOMP.md)
+until revised. A new entry in the register may have no locality yet.
+Use the register for the allocation and check the actual files for setup.
 
 Agent 0 routes the following work to the named local owners under
 [current setup](../../workflows/project-setup/resources/current-project.md).
@@ -776,8 +789,8 @@ structure edits are deferred to setup.
   brief byte for byte, establish custody of reviewed equations and verify
   access to prior evidence. Preserve snapshot and pointer helpers while
   any accepted route, including this one, uses them.
-- **Selection.** DEL-03-05 needs Q2 for each operation and Q4 before any
-  catalog reduction or lens move. Compare with the 70 starting workflow
+- **Selection.** DEL-03-05 applies Q2 to each operation and the Q4
+  decision to the catalog and lens move. Compare with the 70 starting workflow
   identities. Retain the 21 above and preserve `semantic-matrix-build`,
   `lens-register` and `semantic-lensing` together with their resources,
   algebra and tools outside active setup. Retire precisely the other 46
@@ -806,7 +819,7 @@ structure edits are deferred to setup.
 | ContextEnvelopeCounts | Two S, three M, 16 L and zero XL. Each L is worked by its stated case or operation, with the integration examination retained. No separate context register. |
 | ModuleCount and InterfaceCount | 21 modules, 29 interfaces including seven retiring boundaries. Zero ModulesWithoutSteward and zero InterfacesWithoutOneDefiner. |
 | ContendedModules | MOD-06 and MOD-09, both treated in Allocation. Zero ContendedModulesWithoutTreatment. |
-| OpenIssuesByType | Three product questions Q2–Q4, three evidence questions I2, I3 and I5, one coordination question I4. Q1 and I1 are settled. |
+| OpenIssuesByType | Two product questions Q2 and Q3, three evidence questions I2, I3 and I5, one coordination question I4. Q1, Q4 and I1 are settled. |
 
 **I5 · Combined discovery (SOW-0065).** The [discovery contract](../../workflows/README.md)
 specifies precedence across roots. A single project root can index
@@ -817,7 +830,7 @@ still exercise each affected consumer's maintained reader or fixture
 under LIB-10. Until then, leave combined behaviour unverified.
 
 **Downstream use.** The [final decision](_LATEST_ACCEPTED.md) controls
-handoff to setup. Q2 and Q4 still constrain the transition. Q3 authorizes
+handoff to setup. Q2 still constrains the transition. Q3 authorizes
 no further interface. I2 through I5 limit the stated uses. This division
 does not establish that the product has been implemented, verified,
 accepted, released or adopted.
