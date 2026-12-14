@@ -29,14 +29,18 @@ sequence outside the notation the checker read. It examined **neither link**.
 Both runs returned an empty list of findings.
 
 The [revised checker](../tools/validation/README.md#setup-cross-checks-xsu)
-warns when it recognizes an order declaration it cannot read. A developer
-who never reads the thesis can encounter the distinction in time to act.
-They can inspect the declaration, correct it and find the missing dependency.
+warns about `→`. A developer who never reads the thesis can inspect the
+declaration, correct it and find the missing dependency. But substituting
+`⇒` in the same example at [the revision examined](https://github.com/sgttomas/chirality-library/blob/031716443c329e8a412071674da62bbc48703a5e/tools/validation/validate_setup_crosschecks.py)
+produced no warning. The count of pairs examined was still zero.
+The question **what did it examine?** travels further than the fix for
+one arrow.
 
-Now the checker reads both links. **Can the work begin?** The answer still
-depends on what someone needs to do. A preliminary range may let a team
-compare alternatives today. Issuing the design may require a confirmed
-value. Recording that need commits nobody to supply it.
+Suppose the team restores the missing dependency and checks both links.
+**Can the work begin?** The answer still depends on what someone needs
+to do. A preliminary range may let a team compare alternatives today.
+Issuing the design may require a confirmed value. Recording that need
+commits nobody to supply it.
 
 An agent could propose splitting the work. A practitioner could turn the
 distinction into a lesson. Another team could discover that every plan
@@ -58,6 +62,7 @@ Library makes available for use or reference, from an authored work to a
 command a project runs. Its obligations follow what it offers and what
 people are invited to rely on. The examples illustrate choices of form.
 [Section 6](#6-how-to-examine-the-result) describes how to judge the result.
+For references from existing scopes, see [the earlier basis and transition](#7-passage-to-the-successor).
 
 ### LIB-01 · Find a way into the work
 
@@ -193,6 +198,10 @@ alternatives and act within delegated authority. A role, a saved method
 or a shared name confers no permission. Keep App v3 and Runtime frozen.
 Recovery of their historical sources does not reactivate development.
 
+The Library excludes standing global audits, a central relationship graph,
+a subscriber registry, automated project management and any compulsory
+companion. A project can develop its own arrangements for using the Library.
+
 ### LIB-07 · Support work from intent through change
 
 Provide the shared [roles](../agents/registry.json), working methods and
@@ -260,8 +269,9 @@ Keep ordinary reconciliation within the change doing the work.
 Preserve `semantic-matrix-build`, `lens-register` and `semantic-lensing`
 with their [semantic algebra](../workflows/semantic-matrix-build/WORKFLOW.md#semantic-algebra),
 examples and supporting tools for future inquiry. Keep them outside ordinary
-setup and distinguish them from the active offering. Their existing sequence
-relies on older inputs, including `_CONTEXT.md`, absent from current setup.
+setup and distinguish them from the active offering. Preserve the earlier
+setup instructions with the historical edition when `project-setup-retained`
+retires. The matrix builder requires `_CONTEXT.md`, absent from current setup.
 Preservation makes no claim that the sequence runs on a current project.
 Whether a short phrase at a particular matrix, row and column helps someone
 see their work differently, and how best to construct the matrices, remain
@@ -316,7 +326,8 @@ queries. Ordinary use must work without private inputs, credentials, a
 sibling checkout, a mandatory application or an online service.
 
 Maintain the catalog, index, role definitions and method resolution used
-by consumers. Keep an identified selection distinct from a local adaptation
+by consumers. Regenerate and check derived indexes from their owning
+sources. Keep an identified selection distinct from a local adaptation
 and from the edition an application bundles. Preserve the identity of the
 source actually used even when names collide. A project can try, decline or
 adopt a change independently. Let it compare a local adaptation with both
@@ -340,8 +351,8 @@ the difference in meaning or use, reason, dependencies, migration and known
 limits. Keep [inspection of releases and changes](../README.md#inspect-changes-before-adopting-them)
 available through ordinary polling and comparison. Report a failed or
 partial comparison as such. Publication is separate from integration,
-and each consumer chooses its edition. A project may explicitly select a
-development revision.
+and each consumer chooses its edition. A named release is the default.
+A project may explicitly select a development revision.
 
 ### LIB-11 · Preserve authorship, privacy and authority
 
@@ -373,11 +384,13 @@ publications in their source locations and the pointers accurate.
 
 State what each input must support, for which use and when. Preserve
 separate uses of the same input, reciprocal needs, technical holds and
-unresolved sources. Derive relationships on demand. Use the actual
-conditions to choose what can proceed and what must wait. Reconsider
-the route as evidence changes. Keep one owner responsible for integrating
-the contributions. A project can use this approach without maintaining a
-global graph or progress register.
+unresolved sources. A need creates no supplier commitment or automatic
+order of work. Neither a declared relationship nor a passing structural
+check establishes suitability. Examine the actual input against the
+condition for this use. Derive relationships on demand and decide what
+can proceed and what must wait. Reconsider the route as evidence changes.
+Keep one owner responsible for integrating the contributions. A project
+can use this approach without maintaining a global graph or progress register.
 
 Establish the working environment early. Where recurring errors can be
 prevented by design or caught by an executable check, make the tools and
@@ -409,8 +422,8 @@ usable result, checks, outstanding decisions and next action from the
 work and review. Establish the effect of an uncertain operation before
 repeating it. Where exclusive custody matters, identify the holder, item,
 operation, actual enforcement and release or recovery condition. Keep the
-last integrated material available. Elapsed time gives no authority to
-discard another person's work.
+last integrated material available. A past record creates no assignment
+to resume the work. Elapsed time gives no authority to discard it.
 
 ## 6. How to examine the result
 
@@ -430,6 +443,7 @@ support different conclusions.
 | **V4 · Change the Library** (LIB-05, LIB-07, LIB-12, LIB-13) | Take an actual change through the applicable project or software method. Trace an objective to the work, the conditions for starting it and the evidence of its effect. Try a conflict across contributions and a capability that no scope covers. Revise a maintenance method under its predecessor and exercise the revision on further work. Check the repair against what was authorized. |
 | **V5 · Reduce and recover** (LIB-07 to LIB-11, LIB-13) | Compare the agreed selection with what a fresh recipient can discover and use. Try a retired name, a historical edition, a preserved lens and a retained method that depended on removed material. Check that shared resources survive. Attempt legacy creation and repeat current preparation over existing work. Verify refusal or preservation against the original bytes. Interrupt a change and have another maintainer recover it, including custody where applicable. |
 | **V6 · Offer and adopt** (LIB-06, LIB-09 to LIB-11) | Prepare and extract a release candidate, verify its contents and inspect the changes from an earlier edition. Exercise each selected compatibility claim with its actual reader or maintained fixtures. Leave one consumer on its prior choice. Check that the change account lets another preserve a deliberate adaptation and that the public material discloses only what was cleared. |
+| **V7 · Attribute a claim** (LIB-02, LIB-06, LIB-11) | Choose a passage about another component. Compare its promise with its owner's requirements and what can be observed at the cited revision. Offer a different interpretation. A reader can identify the original author, the grounds for each account and who can change the maintained text. A proposal leaves the original intact. |
 
 For product acceptance, show that the selected uses work together, that
 the requirements have been examined and that each material gap has been
@@ -493,11 +507,15 @@ evidence at their original revisions.
 
 Acceptance sets direction for the next decomposition. Reconcile the
 existing allocation, consumers and checks before implementing departures
-from their contracts. In particular, settle the effect of retiring the
-evaluation methods with Root and change the requirement to keep creating
-the old layout before withdrawing that behaviour. Keep the current
-interface protections throughout. A PRD decision alone changes no
-installation, retires no files and publishes no edition.
+from their contracts. In particular, coordinate the evaluation retirement
+with Root and reconcile the [earlier retention clause](../execution/PKG-03/DEL-03-02/ScopeOfWork.md#deliverable-definition--ontology).
+Update the [home of preparation guidance](../execution/PKG-03/DEL-03-01/ScopeOfWork.md#deliverable-definition--ontology)
+and replace the [legacy creation criterion](../execution/PKG-03/DEL-03-01/ScopeOfWork.md#completion-and-reliance-basis--epistemology)
+with a check for refusal without writes before withdrawing the old behaviour.
+Keep the [frozen campaign brief](../execution/PKG-02/DEL-02-01/ScopeOfWork.md#deliverable-definition--ontology)
+byte-for-byte when retiring the PDF tools. Keep interface protections throughout.
+A PRD decision alone changes no installation, retires no files and publishes
+no edition.
 
 ### Questions to carry into the work
 
