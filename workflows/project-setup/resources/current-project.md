@@ -1,10 +1,16 @@
+---
+name: project-setup-current-project
+description: Prepare and check current localities from accepted scope and authorized amendments.
+metadata:
+  kind: instruction
+  surface: reference
+---
 # Current PROJECT/SOFTWARE setup
 
 Use this route for the adopted `execution/PKG-nn/DEL-nn-nn/` locality. The project
 owns its commitments, paths and authority. Preserve any existing accepted layout
-until a move is explicitly authorized; do not infer conversion from reading this
-method. The phase/control-file and DOMAIN routes are the separate, explicitly
-selected `project-setup-retained` workflow.
+until a move is explicitly authorized. Resolve the commands below from the
+selected Library root with actual paths and names, quoting them as needed.
 
 ## Basis and selection
 
@@ -17,6 +23,10 @@ and Allocation with each contended Module's treatment. Apply already-authorized 
 commitment needs its actual owner decision before dependent setup; a formal
 scope-change project uses its accepted amendment as that source. Do not manufacture
 an amendment or lifecycle gate for ordinary factual reconciliation.
+
+For unfamiliar software, start with [read-only orientation](software-activation.md#read-only-orientation).
+Establish the [development environment](software-activation.md#initiating-the-development-environment)
+before work depends on it.
 
 Where the decomposition states a product structure, keep it as structure and
 never as a deliverable's output. Place its sections, in the form the
@@ -48,19 +58,20 @@ Module and that dependencies run in the accepted order, with the recorded
 departures excepted. Prefer native build and compiler metadata (workspace
 manifests, crate or package graphs, visibility rules, package `files` and
 `exports`) over a parsed Markdown mini-language, keeping `PRODUCT_STRUCTURE.md`
-to coarse Module roots and structure native tooling cannot express. For a
-software project standing up or operating its post-setup development
-environment (boundary and comment controls, fast diff-routed PR gate,
-anti-vacuity coverage/mutation checks, and adversarial gate-attack suite),
-follow [software activation](software-activation.md). A decomposition
-accepted without these sections needs none of this.
+to coarse Module roots and structure native tooling cannot express. These
+structure-specific steps apply only where the decomposition has those sections.
 
 Inspect the relevant existing localities before writing. Classify each as absent,
 structurally prepared, authored, or inconsistent from its actual files; these are
 observations for this operation, not persisted lifecycle states. An existing empty
 file is existing work. Preserve unrelated files, accepted evidence and explicit
 holds. A conflicting identity or source stops the affected operation; continue
-unaffected work where its inputs permit it.
+unaffected work where its inputs permit it. Inspect historical layouts in
+place. Use the [historical fileset and four-document checks](../../../tools/scaffolding/README.md#inspect-a-locality)
+for the applicable layout. For a four-document kit or a possible mix of
+formats, [resolve the production format](../../scope-of-work/resources/tools.md#inspect-the-format)
+before any write. Neither check authorizes creating, moving or converting a
+legacy project. Legacy and DOMAIN creation are unsupported.
 
 ## Entry instructions when selected
 
@@ -71,7 +82,10 @@ actual owner grants.
 
 ## Structural preparation
 
-Apply the selected library's `preparation` instructions. Current helper calls are:
+Use zsh, Python 3 and PyYAML (`PYTHON` may select the interpreter for the
+shell helpers). Start at the existing, authorized execution root. Check the
+accepted package and deliverable names, numeric IDs, parent and destination
+before creating anything. Use only the needed operations, in order.
 
 ```sh
 zsh tools/scaffolding/scaffold_package.sh --current <execution-root> <PKG-ID> <accepted-name>
@@ -79,25 +93,33 @@ zsh tools/scaffolding/scaffold_deliverable.sh --current <package-path> <accepted
 zsh tools/validation/check_min_viable_fileset.sh --current --prepared <DEL-path> <accepted-DEL-ID>
 ```
 
-Use actual values rather than the illustrative placeholders. Python 3/PyYAML
-are required; `PYTHON` selects an interpreter with those dependencies.
+The package helper creates only the numeric package folder. The deliverable
+helper creates the numeric folder and initial `deliverable.yaml` with the
+numeric ID, accepted name and `needs: []`. Preserve widths and keep descriptive
+ID suffixes in the decomposition. Never add a blank scope, control file,
+phase folder, memory or receipt. Check each `CREATED_PATH` and compare the
+actual names and paths with the accepted source. Repeating preparation must
+preserve every existing file, including empty files and authored needs.
 
-The package helper creates only the numeric package folder. The deliverable helper
-creates its numeric folder and an initial `deliverable.yaml` with the
-accepted identity/name and `needs: []`. It preserves existing content and reports
-only paths it created. A suffix-bearing accepted description remains in the
-decomposition; it does not create another directory level or duplicate suffix.
+The prepared check requires the matching folder and declaration with a
+nonempty name. Compare that name with the source yourself. The check also
+examines scope identity if present. A conflicting identity, malformed declaration,
+substituted link or wrong file type calls for refusal without writes. Leave
+the target intact and report the disagreement. Creation returns 0 on success
+and 2 on failure. The fileset checks return 0 for the selected stage, 1 for
+a finding or operational failure and 2 for usage errors. After interruption
+or an operational failure inspect any partial creation before resuming.
+Return created and preserved paths and remaining conditions to the coordinator.
+Never delete existing work as rollback.
 
-These helpers create no `_STATUS.md`, `_CONTEXT.md`, `_REFERENCES.md`, `_SEMANTIC.md`,
-phase directories, memory file or blank `ScopeOfWork.md`. No need completeness,
-readiness, lifecycle or acceptance follows from an empty needs list or a pass.
+`needs: []` means no needs declared yet. Examine the scope, sources and
+intended uses before concluding that no input is required.
 
 ## Production authoring and needs
 
 For a missing contract, use `scope-of-work` `MODE=INIT` with accepted decomposition,
 scope/objective references, allowed writes and `STATUS_POLICY: NO_STATUS_TOUCH`.
-Author the real `ScopeOfWork.md` directly, then validate its format and content
-with the method's tools. Within a coupled core whose members integrate through
+Author the real `ScopeOfWork.md` directly. Within a coupled core whose members integrate through
 a joint pull request, scope each member's boundary exclusions to that member's
 own contribution rather than forbidding partner acts required in the joint
 integration, and judge the joint diff against the union of the coupled members'
@@ -124,8 +146,8 @@ establish a named written acceptance criterion or contract requirement. This
 is proportionate examination under the project's
 own rules. It is not a setup gate and names no standing reviewer.
 
-After authoring, check the current locality without `--prepared`; this checks
-presence and identity, separately from substantive ScopeOfWork validation:
+After authoring, the fileset check without `--prepared` also requires a scope
+with matching schema, package and deliverable. Validate the contract separately.
 
 ```sh
 zsh tools/validation/check_min_viable_fileset.sh --current <DEL-path> <accepted-DEL-ID>
@@ -134,30 +156,46 @@ python3 tools/scope_of_work/validate_scope_of_work.py <DEL-path>/ScopeOfWork.md 
 
 `--require-verification-kind` is for a contract setup authored; leave it off
 for one setup did not author
-([usage](../../scope-of-work/resources/tools.md#stated-kind-check)).
+([usage](../../scope-of-work/resources/tools.md#stated-kind-check)). Neither
+structural result establishes that the criteria or their examinations are
+adequate. Follow the scope method through its checklist and substantive review.
 
 Once local scope exists, use `dependency-extract` to author actual inputs/use
 conditions in each consumer's `deliverable.yaml`, retaining source references,
 cases, unknown bindings and technical holds. Preserve unchanged needs. Update
-code/check pointers when their useful bindings change. Queries derive reverse
-links and relevant neighborhoods; there is no second dependency register.
+code and check pointers separately within the authorized change when their
+bindings change. Queries derive reverse links on demand.
 
-Use `python3 -m tools.deliverables --project <project> check` and a bounded
-`neighborhood`, `impact` or `touches` query where applicable. The current query
-CLI requires Git/HEAD and PyYAML. If unavailable, inspect sources directly and
-state the limit. A successful query cannot decide suitability or acceptance.
+## Check the selection and orders
 
-Once authoring and needs are in place, run the setup cross-check once:
+First identify the expected scope and declaration IDs from the accepted
+selection. List each ordered pair from the governing text, including every
+adjacent pair of a longer order. Include shared files and any orders in a
+single Module's Product Structure. Once scopes and needs are in place, run
+the setup comparison with Python 3 and PyYAML within the allowed read scope.
 
 ```sh
 python3 tools/validation/validate_setup_crosschecks.py <execution-root> --main-document <main decomposition document>
 ```
 
-Its [usage contract](../../../tools/validation/README.md#setup-cross-checks-xsu)
-states what it reads, what it leaves uncompared and how it exits. It finds the
-main document and its Allocation section as the decomposition's structure
-checks do (family `STR`, with its own
-[usage contract](../../../tools/validation/README.md#decomposition-structure-checks-str)).
+Use the [setup check's coverage and limits](../../../tools/validation/README.md#setup-cross-checks-xsu).
+Compare the register, locality IDs and exact pairs actually examined with
+those expected. Identify each earlier result and later consumer even when
+counts match. Distinguish a missing need in a declaration read, an indirect
+link, an absent receiving declaration, an unread order and prose stating no
+order. The checker reads `>` and `->` in Allocation orders. An order using
+`→` or `⇒` is unchecked. A nonnumeric phase hint supplies no numeric comparison. Neither
+zero findings nor a count alone establishes coverage. Inspect gaps directly
+where authorized and report skipped or unavailable comparisons separately.
+
+Use `python3 -m tools.deliverables --project <project> check`. Replace
+`check` with `neighborhood <DEL-ID>` or `impact <DEL-ID>` for the affected
+work. Follow the [query prerequisites and read boundary](../../dependency-extract/resources/tools.md)
+and [observation limits](../../../tools/deliverables/README.md#observation-limits).
+Even a local question reads declarations across the project. If unavailable,
+unauthorized or incomplete, inspect permitted sources directly and state
+what could not be checked. Preserve errors and partial results. Examine the
+actual input for each use before deciding [what can proceed](../../construct-local-work-graph/WORKFLOW.md).
 
 ## Reconciliation before integration
 
@@ -190,20 +228,21 @@ to continue work, publish or release.
 
 ## Accepted scope amendments
 
-When `scope-change` hands an accepted current-project amendment back, this is
-the incremental setup route; the `INCREMENTAL` control-file profile of
-`project-setup-retained` is not selected implicitly. Bind the exact group-3 accepted amendment and its
-propagation decisions before setup. Prepare only accepted ADD localities, then
-use `scope-of-work INIT` for their missing contracts. For deferred MODIFY or
-scope-changing RECLASSIFY contract edits, use current-project `REVISE` with the
-accepted named actions, prior valid contract/hash and exact revision scope.
-If the amendment already made the contract edit, verify it rather than repeat it.
+Bind the exact [group 3 decision](../../scope-change/resources/current-project.md#group-3--independently-examined-poststate)
+and its propagation plan before incremental setup. Prepare only authorized
+additions and use `scope-of-work MODE=INIT` for their missing contracts. For
+deferred MODIFY or scope-changing RECLASSIFY edits to an existing contract,
+use [REVISE](../../scope-of-work/WORKFLOW.md#revision-under-an-accepted-amendment)
+with the accepted named actions, prior valid contract and hash, and exact
+revision scope. Finish with `VERIFY`. If the amendment already made the
+contract edit, verify the result without repeating it.
 
 For retirement or remapping, preserve the accepted historical source and IDs,
 check affected consumers, and implement only the accepted disposition. Do not
-create status/control files or infer a reopening from an issued library edition.
-Use `dependency-extract` for affected native needs and `audit-dep-closure` for a
-bounded query over the resulting declarations. For implementation and
-propagation closure, use the current-project route of `audit-scope-closure`.
-Report remaining obligations explicitly. Obtain the required product acceptance
-and release decisions separately, and keep changes within the authorized scope.
+drop a need merely because its source was retired. Once the affected scope
+exists, refresh changed needs with `dependency-extract`, then
+[check the selection and orders](#check-the-selection-and-orders), including
+the bounded query and actual consumer conditions. Reconcile in the same
+change. An [independent examiner](../../audit-scope-closure/WORKFLOW.md)
+follows implementation and propagation into the receiving work. Report
+outstanding actions. Product acceptance and release remain separate decisions.

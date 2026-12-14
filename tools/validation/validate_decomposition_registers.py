@@ -632,6 +632,7 @@ def check_structure(
     document: str,
     path: str,
     findings: list[Finding],
+    coverage: dict,
 ) -> None:
     """STR family — the main document's structure sections against the register."""
     product_structure = read_section(document, PRODUCT_STRUCTURE)
@@ -642,17 +643,23 @@ def check_structure(
         findings.append(Finding("STR-004", path, f"{check} was not made: {reason}",
                                 line=line, row_id=row_id))
 
-    for code, title, section in (("STR-001", ALLOCATION, allocation),
-                                 ("STR-002", EXAMINATION, examination)):
+    for code, key, title, section in (("STR-001", "allocation", ALLOCATION, allocation),
+                                      ("STR-002", "examination", EXAMINATION, examination)):
+        coverage[key] = None
         if deliverable_ids is None:
             not_made(code, "Deliverables.csv is absent from the register folder")
             continue
         if section is None:
             not_made(code, f"the main document has no {title} section")
             continue
-        named = {identifier for entry in read_entries(section) for identifier in entry["ids"]}
-        for deliverable_id in deliverable_ids:
-            if deliverable_id not in named:
+        lines = {identifier: [] for identifier in deliverable_ids}
+        for entry in read_entries(section):
+            for identifier in entry["ids"]:
+                if identifier in lines:
+                    lines[identifier].append(entry["line"])
+        coverage[key] = lines
+        for deliverable_id, locations in lines.items():
+            if not locations:
                 findings.append(
                     Finding(code, path, f"{deliverable_id} has no entry in the {title} section",
                             row_id=deliverable_id)
@@ -719,13 +726,15 @@ def run(
     } if deliverables_path.is_file() else {}
     findings: list[Finding] = []
     skipped: list[str] = []
+    ledger = None
     if "XRG" in families:
         if deliverables_path.is_file() and ledger_path.is_file():
             context_qa = read_register(context_qa_path) if context_qa_path.is_file() else None
             if context_qa is None:
                 skipped.append("XRG ContextBudgetQA checks (ContextBudgetQA.csv absent)")
+            ledger = read_register(ledger_path)
             check_cross_register(
-                deliverables, read_register(ledger_path), context_qa,
+                deliverables, ledger, context_qa,
                 {"deliverables": os.path.relpath(deliverables_path, execution_root),
                  "ledger": os.path.relpath(ledger_path, execution_root),
                  "context_qa": os.path.relpath(context_qa_path, execution_root)},
@@ -733,15 +742,24 @@ def run(
             )
         else:
             skipped.append("XRG family (Deliverables.csv and/or ScopeLedger.csv absent)")
-    structure: dict[str, str] = {}
+    structure = {}
     if "STR" in families:
         document_path = resolve_main_document(decomposition, main_document)
         structure["main_document"] = str(document_path)
+        # The XRG-only report has a fixed interface. The structure comparison
+        # exposes the rows it used, including the ledger when XRG ran too.
+        ids = list(deliverables) if deliverables_path.is_file() else None
+        coverage = {"register_ids": ids}
+        if "XRG" in families:
+            coverage["scope_item_ids"] = ([(row.get("ScopeItemID") or "").strip() for row in ledger]
+                                          if ledger is not None else None)
+        structure["coverage"] = coverage
         check_structure(
-            list(deliverables) if deliverables_path.is_file() else None,
+            ids,
             read_document(document_path),
             os.path.relpath(document_path, execution_root),
             findings,
+            coverage,
         )
     by_code: dict[str, int] = {}
     for finding in findings:
@@ -765,6 +783,23 @@ def print_report(report: dict, max_per_code: int) -> None:
     print(f"  Deliverables declared: {report['deliverables_declared']}")
     for note in report["skipped"]:
         print(f"  SKIPPED: {note}")
+
+    if "coverage" in report:
+        coverage = report["coverage"]
+        print(f"\nRegister coverage — {report['registers_dir']}")
+        ids = coverage["register_ids"]
+        print("  Deliverables.csv — " + ("absent" if ids is None else ", ".join(ids) or "no IDs"))
+        if "scope_item_ids" in coverage:
+            items = coverage["scope_item_ids"]
+            print("  ScopeLedger.csv — " + ("SKIPPED" if items is None else ", ".join(items) or "no IDs"))
+        for key, title in (("allocation", ALLOCATION), ("examination", EXAMINATION)):
+            lines = coverage[key]
+            if lines is None:
+                print(f"  {title} — SKIPPED")
+                continue
+            entries = [f"{identifier} ({', '.join(map(str, numbers)) or 'missing'})"
+                       for identifier, numbers in lines.items()]
+            print(f"  {title} (lines) — " + (", ".join(entries) or "no IDs to compare"))
 
     if report["findings"]:
         print("\nFindings")

@@ -7,9 +7,10 @@ metadata:
 ---
 # Declare local needs
 
-Use this method during setup or when an undertaking changes the inputs a
-Deliverable needs. The consumer's responsible contributor states what an input
-must support. This includes useful needs formulated from accepted scope and
+Use this method after the consumer's scope exists, during setup or when
+an undertaking changes the inputs a Deliverable needs. The consumer's
+responsible contributor states what an input must support. Include needs
+formulated from accepted scope and
 design, not just phrases that a text scan can extract. A declaration does not
 create a producer commitment, supplier appointment, approval or technical waiver.
 
@@ -34,6 +35,9 @@ passages needed for this work. Use an identified accepted decomposition or refer
 needed to confirm identity or resolve a source; do not choose authority by file
 mtime. Read another locality or external source only within the authorized read
 scope. Do not perform a project-wide census to refresh one consumer.
+If the consumer's scope is missing, return that gap before authoring needs.
+An initial `needs: []` says only that none have been declared. Check the
+actual intended uses and their sources before concluding none are required.
 
 If the local file is missing, create it only when the assignment authorizes that
 write and the stable identity is established. Otherwise return that gap. If the
@@ -90,7 +94,12 @@ producer/receiver and routing in the condition. Do not turn allocated supplier
 work into native work. Report a discovered need at another native consumer to
 that consumer's coordinator rather than writing outside the local boundary.
 
-For example, these are two uses of one source, not duplicate endpoints:
+When two contributors need results from each other, retain both directions
+at their respective consumers. Distinguish the stages and conditions that
+make each input usable. [Plan from that evidence](../construct-local-work-graph/WORKFLOW.md)
+without imposing an order solely because the declarations form a cycle.
+
+For example, these two uses of one source require different evidence.
 
 ```yaml
 id: DEL-01-02

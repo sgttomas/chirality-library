@@ -8,28 +8,28 @@ metadata:
 
 # software-decomp
 
-Organize software intent into cohesive work domains and implementable bounded contexts.
-
-WORKING_ITEMS coordinates this undertaking and assigns bounded contributions to TASK.
-
-This package implements the grouped-checkpoint Chirality v3 edition of
-`sgttomas/chirality:docs/COMPATIBILITY_FORMATS.md#historical-decomposition-contract` (private archive) (commit `9b005c23a`, 2026-09-09; a prospective
-amendment, see the standard's status note), as amended by D-GOV-47
-(2026-09-26: optional combined review for a small, reversible undertaking) and
-D-GOV-48 (2026-09-26: every scope item, whether IN, OUT or TBD, has one Package
-home, superseding D-GOV-47's IN-only rule). That citation is provenance:
-conformance is determined from this package's own contract and method, which
-state the rules that apply. This edition adds the product structure (Modules,
-Interfaces and Allocation), which that standard does not contain. An in-flight
-project keeps the edition it adopted; nothing is retrofitted.
+Use this workflow to divide accepted software intent into bounded work
+and to examine the product structure beside it. A team can trace a proposed
+change to the Modules where it lands and a required behaviour to the
+decisions and Interfaces that make it possible.
 
 ## Method
 
-1. Record the accepted basis identity and accepted portions, then extract atomic scope, objectives and unresolved decisions from that accepted software intent, with what it says about the product's structure. Carry actual needed inputs with their responsible consumer, intended use/condition and source; leave unknown bindings explicit for local need authoring in setup.
-2. Define flat Packages and Deliverables, judging semantic coupling and verification demands. Beside them, propose the product's Modules and their Interfaces, allocate each Deliverable to the Modules its work lands in, and give every contended Module a treatment. State how each Deliverable will be known to be done and how each Objective will be checked, name the thin end-to-end path where the undertaking has an integrated path, and record any coupled core.
-3. Specify each Context Envelope, artifact, interface, acceptance condition, and source mapping, and prepare checks before each grouped human checkpoint. Before the second, have the proposal examined, normally by a reader that did not prepare it, for the order its Deliverables can be worked in and for the depth of its Modules, and revise it.
-4. Preserve stable IDs through three checkpoint groups: basis; proposed structure with findings; and audited final acceptance for downstream use. For a small, reversible undertaking the human may choose to decide all three in one sitting after the independent audit.
+WORKING_ITEMS coordinates the work and integrates bounded contributions
+from TASK. Follow the [shared method](resources/method.md) with the
+[software contract](resources/contract.md). Establish the accepted basis,
+propose the division with its examinations, then have the final candidate
+independently audited before the human decides on downstream use.
+
+For a larger project that includes software, start with `project-decomp`
+for the whole. Apply the software examinations here to the executable
+parts within that division.
 
 ## Resources
 
-Load [inputs, modes, and output contracts](resources/contract.md) when framing the assignment. Use [the detailed method](resources/method.md) for the current stage. Load [the product structure](resources/product-structure.md) for group 2 preparation and the handoff. Resolve tool commands against the declared tool root.
+Keep the complete package together. If a resource is missing, identify
+the affected step and recover the file from the selected origin and
+revision. Load [product structure](resources/product-structure.md)
+when preparing group 2, auditing the proposal or handing it to setup.
+Resolve tool commands against the declared tool root. An in-flight project
+keeps its adopted edition. See [recovery](resources/method.md#recovery).

@@ -5,20 +5,23 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 
 import yaml
 
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from tools.validation.method_eligibility import (
+    KNOWN_ROLES, LEGACY_DEFAULT_ROLES, SOURCE_ROOT_ID, SOURCES,
+    contained as _contained_file, eligible_roles, parse_command, parse_json,
+    parse_yaml_mapping as parse_yaml_mapping, read_execution, resolve_tool,
+)
+
 CATALOG_SCHEMA = "chirality-workflow-catalog/v1"
 INDEX_SCHEMA = "chirality-method-index/v1"
 NAME_RE = re.compile(r"^(?=.{1,64}$)[a-z0-9]+(?:-[a-z0-9]+)*$")
-SOURCES = ("project", "user", "bundled")
-# Role IDs a package may name in compatible_roles.
-KNOWN_ROLES = ("HELP_HUMAN", "HELPS_HUMANS", "WORKING_ITEMS", "TASK", "INTERLOCUTOR")
-# Roles that inherit a package without an execution companion. This legacy
-# default keeps existing eligibility unchanged; INTERLOCUTOR is selectable for
-# a method only when its compatible_roles name it explicitly.
-LEGACY_DEFAULT_ROLES = ("HELP_HUMAN", "HELPS_HUMANS", "WORKING_ITEMS", "TASK")
 ROLES = KNOWN_ROLES  # retained name for existing importers
 CENTRAL = (
     "create-workflow",
@@ -46,26 +49,10 @@ NAVIGATION_CATEGORIES = ("core", "specialist", "superseded")
 NAVIGATION_TIERS = ("primary", "supporting")
 
 
-def _contained_file(root: Path, relative: str) -> Path:
-    if not isinstance(relative, str) or not relative or Path(relative).is_absolute():
-        raise ValueError(f"invalid resource path: {relative!r}")
-    path = (root / relative).resolve()
-    if not path.is_relative_to(root.resolve()) or not path.is_file():
-        raise ValueError(f"missing or escaping resource: {relative}")
-    return path
-
-
-def _load_json(path: Path) -> dict:
-    value = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(value, dict):
-        raise ValueError(f"{path.name} must contain an object")
-    return value
-
-
 def _load_catalog(path: Path) -> dict:
     # JSON is a YAML 1.2 subset. The Library emits that strict subset so authoring and
     # validation require no second YAML parser implementation.
-    value = json.loads(path.read_text(encoding="utf-8"))
+    value = parse_json(path.read_text(encoding="utf-8"))
     if not isinstance(value, dict):
         raise ValueError("catalog must contain a mapping")
     return value
@@ -124,7 +111,7 @@ def parse_navigation(navigation: object) -> dict[str, dict]:
         name = _navigation_name(item.get("name"), "core")
         core_names.append(name)
         expected_display = CORE_DISPLAY_NAMES.get(name)
-        if item.get("displayName") != expected_display:
+        if item.get("displayName") != expected_display or ("displayName" in item and expected_display is None):
             raise ValueError(f"navigation core displayName for {name} must be {expected_display!r}")
         descriptor = {"category": "core", "tier": "primary", "order": order}
         if expected_display is not None:
@@ -174,41 +161,11 @@ def parse_navigation(navigation: object) -> dict[str, dict]:
     return placements
 
 
-class _UniqueKeyLoader(yaml.SafeLoader):
-    pass
-
-
-def _construct_unique_mapping(loader, node, deep=False):
-    mapping = {}
-    for key_node, value_node in node.value:
-        key = loader.construct_object(key_node, deep=deep)
-        if key in mapping:
-            raise yaml.constructor.ConstructorError(
-                "while constructing a mapping", node.start_mark,
-                f"found duplicate key {key!r}", key_node.start_mark,
-            )
-        mapping[key] = loader.construct_object(value_node, deep=deep)
-    return mapping
-
-
-_UniqueKeyLoader.add_constructor(
-    yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG,
-    _construct_unique_mapping,
-)
-
-
-def parse_yaml_mapping(raw: str, label: str) -> dict:
-    value = yaml.load(raw, Loader=_UniqueKeyLoader)
-    if not isinstance(value, dict):
-        raise ValueError(f"{label}: YAML metadata must be a mapping")
-    return value
-
-
 def _frontmatter(path: Path) -> dict:
     text = path.read_text(encoding="utf-8")
     lines = text.splitlines()
     if not lines or lines[0] != "---":
-        raise ValueError(f"{path}: WORKFLOW.md must start with YAML frontmatter")
+        raise ValueError(f"{path}: expected YAML frontmatter")
     try:
         delimiter = lines.index("---", 1)
     except ValueError:
@@ -218,47 +175,46 @@ def _frontmatter(path: Path) -> dict:
         raise ValueError(f"{path}: frontmatter requires a non-empty name")
     if not isinstance(values.get("description"), str) or not values["description"].strip():
         raise ValueError(f"{path}: frontmatter requires a non-empty description")
+    if "metadata" in values and not isinstance(values["metadata"], dict):
+        raise ValueError(f"{path}: frontmatter metadata must be a mapping")
     return values
 
 
+def package_resources(folder: Path) -> list[str]:
+    """Check resolved links before reading a package, including dangling links."""
+    resources = []
+    for path in folder.rglob("*"):
+        if path.is_symlink() and (not path.exists() or not path.resolve().is_relative_to(folder.resolve())):
+            raise ValueError(f"missing or escaping resource: {path.relative_to(folder)}")
+        relative = path.relative_to(folder)
+        if "__pycache__" in relative.parts and path.suffix == ".pyc":
+            continue
+        if path.is_file():
+            resources.append(relative.as_posix())
+    return sorted(resources)
+
+
 def parse_execution(package_root: Path, repo_root: Path, required: bool) -> dict | None:
-    path = package_root / "execution.json"
-    if not path.is_file():
+    execution = read_execution(package_root)
+    if execution is None:
         if required:
             raise ValueError(f"missing execution.json: {package_root.name}")
         return None
-    execution = _load_json(_contained_file(package_root, "execution.json"))
-    if set(execution) - {"schema_version", "compatible_roles", "tools"}:
-        raise ValueError(f"unknown execution.json fields: {package_root.name}")
-    roles = execution.get("compatible_roles")
-    if execution.get("schema_version") != 1 or not isinstance(roles, list):
-        raise ValueError(f"malformed execution.json: {package_root.name}")
-    if any(not isinstance(role, str) or role not in KNOWN_ROLES for role in roles) or len(roles) != len(set(roles)):
-        raise ValueError(f"malformed compatible_roles: {package_root.name}")
-    tools = execution.get("tools")
-    if tools is not None:
-        if not isinstance(tools, dict) or set(tools) - {"capabilities", "commands"}:
-            raise ValueError(f"malformed execution tools: {package_root.name}")
-        if any(not isinstance(values, list) or any(not isinstance(item, str) for item in values) for values in tools.values()):
-            raise ValueError(f"malformed execution tool lists: {package_root.name}")
-        for expression in tools.get("commands", []):
-            parts = expression.rsplit(":", 1)
-            if len(parts) != 2 or not parts[1] or len(parts[0].split()) != 2:
-                raise ValueError(f"malformed command restriction: {package_root.name}")
-            tool = parts[0].split()[1]
-            resolved = (repo_root / tool).resolve()
-            if not tool.startswith("tools/") or not resolved.is_relative_to((repo_root / "tools").resolve()) or not resolved.is_file():
-                raise ValueError(f"command tool is missing or escaping: {tool}")
-    normalized = {"schemaVersion": 1, "compatibleRoles": roles}
-    if tools is not None:
-        normalized["tools"] = tools
+    normalized = {"schemaVersion": 1, "compatibleRoles": eligible_roles(execution)}
+    if "tools" in execution:
+        for expression in execution["tools"].get("commands", []):
+            _, tool, _ = parse_command(expression)
+            resolve_tool(repo_root, tool)
+        normalized["tools"] = execution["tools"]
     return normalized
 
 
 def validate_and_build(root: Path) -> dict:
     root = root.resolve()
     workflows = root / "workflows"
-    catalog = _load_catalog(workflows / "catalog.yaml")
+    if not workflows.resolve().is_relative_to(root):
+        raise ValueError("workflow collection escapes declared library root")
+    catalog = _load_catalog(_contained_file(workflows, "catalog.yaml"))
     if catalog.get("schema") != CATALOG_SCHEMA:
         raise ValueError(f"catalog schema must be {CATALOG_SCHEMA}")
     if set(catalog) != {"schema", "library", "centralWorkflowNames", "navigation"}:
@@ -266,7 +222,7 @@ def validate_and_build(root: Path) -> dict:
     library = catalog["library"]
     if not isinstance(library, dict) or set(library) != {"source", "sourceRootId"}:
         raise ValueError("library must contain only source and sourceRootId")
-    if library["source"] not in SOURCES or not isinstance(library["sourceRootId"], str) or not library["sourceRootId"]:
+    if library["source"] not in SOURCES or not isinstance(library["sourceRootId"], str) or not SOURCE_ROOT_ID.fullmatch(library["sourceRootId"]):
         raise ValueError("invalid library identity")
     central_names = catalog["centralWorkflowNames"]
     if not isinstance(central_names, list) or tuple(central_names) != CENTRAL:
@@ -278,11 +234,12 @@ def validate_and_build(root: Path) -> dict:
     missing_entrypoints = [p.name for p in package_dirs if not (p / "WORKFLOW.md").is_file()]
     if missing_entrypoints:
         raise ValueError(f"workflow package directories missing WORKFLOW.md: {sorted(missing_entrypoints)}")
-    folders = package_dirs
-    for folder in sorted(folders):
+    for folder in sorted(package_dirs):
+        if not folder.resolve().is_relative_to(workflows.resolve()):
+            raise ValueError(f"missing or escaping workflow package: {folder.name}")
+        resources = package_resources(folder)
         metadata = _frontmatter(folder / "WORKFLOW.md")
         execution = parse_execution(folder, root, required=False)
-        resources = sorted(path.relative_to(folder).as_posix() for path in folder.rglob("*") if path.is_file())
         placement = navigation.get(folder.name)
         entry = {
             "kind": "workflow",
@@ -294,8 +251,6 @@ def validate_and_build(root: Path) -> dict:
         }
         package_metadata = metadata.get("metadata")
         if package_metadata is not None:
-            if not isinstance(package_metadata, dict):
-                raise ValueError(f"frontmatter metadata must be a mapping: {folder.name}")
             entry["metadata"] = package_metadata
         if execution is not None:
             entry["execution"] = execution
@@ -318,11 +273,6 @@ def validate_and_build(root: Path) -> dict:
             raise ValueError(f"invalid executionRoleIds: {name}")
         if not isinstance(resources, list) or "WORKFLOW.md" not in resources or any(not isinstance(x, str) for x in resources) or len(resources) != len(set(resources)):
             raise ValueError(f"invalid resources: {name}")
-        package_root = folder.resolve()
-        if not package_root.is_relative_to(workflows.resolve()) or not package_root.is_dir():
-            raise ValueError(f"missing or escaping workflow package: {name}")
-        for resource in resources:
-            _contained_file(package_root, resource)
         descriptors.append(_descriptor(entry, library, name in central_names, placement))
     folders = {p.name for p in workflows.iterdir() if p.is_dir() and (p / "WORKFLOW.md").is_file()}
     names = {item["name"] for item in descriptors}
@@ -352,12 +302,10 @@ def validate_and_build(root: Path) -> dict:
             package_root = folder.resolve()
             if not package_root.is_relative_to(skills_root.resolve()) or not package_root.is_dir():
                 raise ValueError(f"missing or escaping skill package: {folder.name}")
+            resources = package_resources(folder)
             metadata = _frontmatter(folder / "SKILL.md")
             if metadata["name"] != folder.name or not NAME_RE.fullmatch(folder.name):
                 raise ValueError(f"invalid bundled skill identity: {folder.name}")
-            resources = sorted(path.relative_to(folder).as_posix() for path in folder.rglob("*") if path.is_file())
-            for resource in resources:
-                _contained_file(package_root, resource)
             execution = parse_execution(package_root, root, required=False)
             descriptor = {
                 "kind": "skill", "name": folder.name,

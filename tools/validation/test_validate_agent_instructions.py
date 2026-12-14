@@ -7,6 +7,7 @@ Registry shape and delegation rules are exercised in test_four_role_contract.py.
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -29,6 +30,19 @@ def test_live_registry_has_no_errors() -> None:
     assert report["files_checked"] == 5
 
 
+def test_registry_rejects_ambiguous_fields_and_boolean_versions(tmp_path: Path) -> None:
+    shutil.copytree(ROOT / "agents", tmp_path / "agents")
+    path = tmp_path / "agents/registry.json"
+    original = path.read_text()
+    path.write_text('{"roles": {},' + original.lstrip()[1:])
+    duplicate = run("--repo-root", str(tmp_path))
+    assert duplicate.returncode == 2
+    assert "duplicate key: roles" in duplicate.stderr
+    path.write_text(json.dumps({**json.loads(original), "schema_version": True}))
+    boolean = run("--repo-root", str(tmp_path))
+    assert boolean.returncode == 1 and "ROLE_REGISTRY" in boolean.stdout
+
+
 def test_live_help_human_declares_narrow_agent0_direct_agent2_metadata() -> None:
     role = json.loads((ROOT / "agents/registry.json").read_text())["roles"]["HELP_HUMAN"]
     assert "TASK" in role["delegates_to"]
@@ -45,7 +59,6 @@ def test_repository_without_registry_is_an_input_failure(tmp_path: Path) -> None
 
 
 def test_role_frontmatter_does_not_weaken_role_or_delegation_checks(tmp_path):
-    import shutil
     shutil.copytree(ROOT / 'agents', tmp_path / 'agents')
     path = tmp_path / 'agents/AGENT_INTERLOCUTOR.md'
     path.write_text(path.read_text().replace('surface: role', 'surface: workflow'))

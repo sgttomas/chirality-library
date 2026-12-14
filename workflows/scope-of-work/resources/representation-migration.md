@@ -1,8 +1,16 @@
+---
+name: scope-of-work-representation-migration
+description: Coordinate separately authorized conversion and independent verification of a package.
+metadata:
+  kind: instruction
+  surface: reference
+---
 # Package representation migration
 
 WORKING_ITEMS selects this profile only for an explicitly authorized LEGACY_FOUR_DOC to SOW_V1 conversion. The method retains the accepted operating limits and member-level evidence requirements from the frozen pre-overhaul WORKING_ITEMS package.
 
-This profile governs production batching. Reconciliation verification of the same migration is governed by `reconciliation`'s own representation-migration profile.
+This profile governs production batching. For reconciliation of the same
+conversion, use the [independent comparison](../../reconciliation/resources/representation-migration.md).
 
 - **Bounded representation-migration batches.** For related four-document to
   `SOW_V1` conversion work, use one package-wide author Agent 2 followed by one
@@ -21,13 +29,10 @@ This profile governs production batching. Reconciliation verification of the sam
   and must not repair author outputs; a defect returns to a fresh author run or
   an explicitly authorized bounded remediation node.
 
-- **Target versus execution.** `ScopeOfWork.md` is the stable `SOW_V1` target
-  contract. For loops that adopt the local-graph arrangement, the graph carries
-  selected execution and candidate-bound evidence accounts for the applicable
-  production obligations; no Remaining entry is required. Legacy programs retain
-  `_STATUS.md ## Remaining` as their executable residual surface only while their
-  accepted method basis requires it. Tests are evidence against `AC-*`; they do
-  not create scope or acceptance criteria.
+- **Target and evidence.** Preserve all four sources, status bytes, outstanding
+  obligations and the evidence for each member. `ScopeOfWork.md` is the
+  `SOW_V1` target. Tests supply evidence against existing criteria and cannot
+  create scope or criteria.
 - **Single-file integration ownership.** Agent 2 children may prepare disjoint
   proposals and evidence concurrently, but only one declared integration owner
   writes a conversion-candidate `ScopeOfWork.md` for a deliverable. That

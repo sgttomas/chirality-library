@@ -1,71 +1,11 @@
 #!/bin/zsh
-# --current selects PKG-nn/ with no phase folders. Unflagged calls retain the
-# legacy interface below. The accepted label is not appended to current paths.
-if [[ "${1:-}" == "--current" ]]; then
-  shift
-  exec "${PYTHON:-python3}" "${0:A:h}/current_locality.py" package "$@"
-fi
-# scaffold_package.sh
-# Creates a package folder with all 9 lifecycle subfolders per SPEC.md Section 1.1.
-#
-# Usage: ./scaffold_package.sh <EXECUTION_ROOT> <PKG_ID> <PkgLabel>
-#
-# Inputs:
-#   EXECUTION_ROOT — Path to project execution root
-#   PKG_ID         — Package identifier (e.g., PKG-001)
-#   PkgLabel       — Human-readable label (e.g., "Architectural Design")
-#
-# Outputs:
-#   Package folder with 9 subfolders. Reports created vs already-existed.
-#
-# Example:
-#   ./scaffold_package.sh ./execution PKG-001 "Architectural Design"
-
-EXROOT="${1:?Usage: $0 <EXECUTION_ROOT> <PKG_ID> <PkgLabel>}"
-PKG_ID="${2:?Usage: $0 <EXECUTION_ROOT> <PKG_ID> <PkgLabel>}"
-PKG_LABEL="${3:?Usage: $0 <EXECUTION_ROOT> <PKG_ID> <PkgLabel>}"
-
-set -e
-if [[ "$PKG_ID" == */* || "$PKG_LABEL" == */* ]]; then
-  print -u2 "Identifier and label must be path components"
+if [[ ${1:-} != --current || ${3:-} == (CAT|KTY)-* || ${5:-} == --memory ]]; then
+  print -u2 "Legacy and DOMAIN creation is unsupported. Use --current EXECUTION_ROOT PKG_ID NAME for a current package."
   exit 2
 fi
-PKG_DIR="$EXROOT/${PKG_ID}_${PKG_LABEL}"
-
-SUBDIRS=(
-  "0_References"
-  "0_References/_Archive"
-  "1_Working"
-  "1_Working/_Archive"
-  "2_Checking"
-  "2_Checking/From"
-  "2_Checking/To"
-  "3_Issued"
-  "3_Issued/_Archive"
-)
-
-if [[ ! -d "$EXROOT" ]]; then
-  print -u2 "Execution root must already exist: $EXROOT"
+shift
+if ! command -v -- "${PYTHON:-python3}" >/dev/null; then
+  print -u2 "FAIL: Python 3 unavailable. Set PYTHON to an interpreter with PyYAML."
   exit 2
 fi
-if [[ ! -d "$PKG_DIR" ]]; then
-  mkdir "$PKG_DIR"
-  echo "CREATED_PATH: $PKG_DIR"
-fi
-created=0
-existed=0
-
-for sub in "${SUBDIRS[@]}"; do
-  target="$PKG_DIR/$sub"
-  if [ -d "$target" ]; then
-    existed=$((existed + 1))
-  else
-    mkdir -p "$target"
-    echo "CREATED_PATH: $target"
-    created=$((created + 1))
-  fi
-done
-
-echo "Package: $PKG_DIR"
-echo "Created: $created subfolders"
-echo "Already existed: $existed subfolders"
+exec "${PYTHON:-python3}" -B "${0:A:h}/current_locality.py" package "$@"

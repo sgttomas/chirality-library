@@ -1,3 +1,10 @@
+---
+name: software-decomposition-contract
+description: Allocate bounded work to software Modules and examine the proposed structure, work order and integrated result.
+metadata:
+  kind: instruction
+  surface: reference
+---
 # software-decomp — contract
 
 ## Precedence (conflict resolution)
@@ -19,19 +26,51 @@ conflict as a contradiction and request the human's resolution.
 
 ## Inputs and outputs
 
-Inputs:
+### Group 1 sources
 
-- The accepted software intent (for example, a PRD handed off by
-  `software-prd`, a successor PRD handed off by `reverse-engineer-software`, or
-  an accepted specification handed off by `data-app-spec`), identified by path,
-  commit SHA (or content hash where an upstream producer supplies one), and
-  acceptance decision record (the pull request quoting the owner's words, or
-  decision file where an upstream producer supplies one), together with its
-  accepted portions and shared constraints. Material outside the accepted
-  portions is not accepted scope; see Group 1 preparation in the
-  [method](method.md).
-- Supporting requirements, tickets, notes, architecture, constraints, and prior
-  decompositions named in the brief.
+Begin with independently examined and accepted software intent. Record
+its identity, acceptance decision and limits in the decomposition before
+normalizing scope. A draft, an examination alone or a returned proposal
+cannot supply that decision. For partial acceptance, only the covered
+portions can be `IN`. Give excluded material `OUT` and the unaccepted
+remainder `TBD`, each with its own `SourceRef`.
+
+- **A new or successor PRD.** For `software-prd` or
+  `reverse-engineer-software`, use the merged PRD and any normative
+  annexes at their paths and merge commit SHA. Read the owner's checkpoint
+  B words, accepted portions and shared constraints in the merged pull
+  request. Check the content against the decision.
+- **An accepted specification.** For `data-app-spec`, follow
+  `checkpoint_snapshots/_LATEST_ACCEPTED.md` in the specification run
+  to the accepted B snapshot. Read its separate `DECISION.md`,
+  `ACCEPTED_MANIFEST.csv` and `HANDOFF_STATE.md`. Verify the frozen
+  candidate's `appspec.json` and `appspec.lock` by path and SHA-256
+  against the manifest and check the candidate identity and acceptance
+  boundary against the decision. Preserve intended use and non-uses,
+  fidelity rulings, consequence tier, domain-pack acceptance and open
+  gaps with their owners. Identify the missing capabilities and their
+  [verification obligations](#group-2-examinations) within the accepted
+  portions before proposing scope. Leave the upstream snapshot intact.
+  A design record, mutable authoring file or successful validation
+  cannot replace the accepted specification.
+- **Other accepted intent.** Establish the same basis by path, commit
+  SHA or supplied content hash, separate decision, accepted portions and
+  shared constraints. If any basis cannot be established, identify the
+  affected work and return the gap before relying on it.
+
+Gather supporting requirements, tickets, notes, architecture, constraints,
+platforms, rollout expectations and earlier decompositions. Record what
+the intent says about runtimes, processes, trust boundaries, public
+contracts, stored formats, dependency constraints, externally owned parts
+and existing structure. Note what is missing for group 2 to propose.
+
+An account of observed structure at a named revision supplies signals
+with a `SourceRef` only. Include present parts, dependencies against a
+one-way order, past collisions and duplicated responsibilities. These
+observations create no Scope Items of any status. Only constraints in
+the accepted intent bind the proposal.
+
+### Working package
 
 Outputs are written under `DECOMP_ROOT`, the `_Decomposition/` folder of the
 project's `EXECUTION_ROOT` (often `execution/`):
@@ -44,17 +83,8 @@ project's `EXECUTION_ROOT` (often `execution/`):
 | `ContextBudgetQA.csv` | authoritative companion register, when registers are kept as files |
 | `Companion_Inventory.csv` | optional file backing the main document's required companion-inventory section (filename, package role, description for every companion) |
 
-Git commits and pull requests hold checkpoint records: the pull request head
-commit is the examined candidate, the pull request description quotes the
-owner's decisions for each accepted checkpoint group against that commit SHA,
-the merge commit SHA is the content-addressed acceptance (once verified that
-the merged decomposition files match the audited commit byte for byte), and
-`DECOMP_ROOT` on the integration branch (`main`) is the current accepted
-decomposition. Do not write `checkpoint_snapshots/` folders or `_LATEST_GROUP*`
-/ `_LATEST_ACCEPTED.md` pointer files for `software-decomp`; existing
-historical snapshot folders in older repositories stay untouched as history,
-and an in-flight decomposition already using snapshots may finish on that
-route.
+Use the [Git decisions and integration procedure](method.md#output-target).
+For an in-flight undertaking follow its [adopted edition](method.md#recovery).
 
 When registers are kept as companion files, use these headers, because the
 register validator reads these names (list cells are separated by `;`):
@@ -70,38 +100,113 @@ is the `PackageID` column, and a Scope Item's `DeliverableID(s)` and
 (`tools/validation/validate_setup_crosschecks.py`) compares phases only where
 it opens with a number (`2 - after the coupled core`).
 
-Before checkpoint groups 2 and 3, check the registers with
+Before checkpoint groups 2 and 3, check the registers from the declared
+Library root with Python 3. Supply the project's execution root to
 `python3 tools/validation/validate_decomposition_registers.py <EXECUTION_ROOT> --families XRG`
-(report-only; XRG cross-checks `Deliverables.csv`, `ScopeLedger.csv`, and
-`ContextBudgetQA.csv` independently of dependency storage or locality layout;
-`--list-checks` lists the scope/objective/context checks).
-Findings route repair or are presented as exceptions; they do not add a
-checkpoint. Where the main document holds the structure sections, select
+to compare `Deliverables.csv`, `ScopeLedger.csv` and, when present,
+`ContextBudgetQA.csv` under `_Decomposition/`. Use `--list-checks` to
+list the checks. Where the main document holds the structure sections, select
 `--families XRG,STR --main-document <main document>`. STR reports a Deliverable
 of `Deliverables.csv` with no entry of its own (a table row or list item it
 opens) in the Allocation section or the Examination and Integrated Path
 section, and a Module whose Standing is `proposed` or `accepted` that no such
-entry marks `adds` or `changes`; a check it could not make is reported as not
-made ([usage](../../../tools/validation/README.md#decomposition-structure-checks-str)).
-STR shows that a row exists, not that it is complete. The rest is
-checked by reading, against [Validity](#validity): that each Allocation row
-names every Module the Deliverable's work lands in, one steward for each
-Module, one definer for each Interface, a treatment for each contended Module,
-and everything the Interface Register holds.
+entry marks `adds` or `changes`. As shown, the command prints findings
+and skips without editing the inputs. Exit 0 permits warnings and skipped
+comparisons. Exit 1 reports errors and exit 2 an unusable input or
+invocation. If the tools, registers or sections are unavailable, report
+which comparisons did not run and check the corresponding material
+directly. Repair findings or present them as exceptions.
+
+STR tests for entries. Check their substance by reading against
+[Validity](#validity), including every Module the work lands in, stewardship,
+definers, treatments and the contents of the Interface Register. Use
+numeric `DeliverableID` values at the start of the first table cell or as
+list labels in Allocation and Examination and Integrated Path. Give the
+Product Structure table a `Standing` column and open each row with the
+Module ID. A readable landing pairs a Module and a mark, for example
+`MOD-02 changes`.
 
 The accepted package is consumed downstream by `project-setup`, then by
 `scope-of-work` with `MODE=INIT` for each deliverable's production contract.
 
 ---
 
+## Group 2 examinations
+
+Derive flat work domains from accepted intent. Size each Deliverable for
+one cohesive verification context. Apply the [ContextEnvelope rubric](#contextenvelope-rubric-guidance-used-in-qa),
+prepare Context Budget QA and propose a split or an explicit exception
+with the risk for each `XL` item.
+
+Beside that division propose the [product structure](product-structure.md#what-to-propose)
+in the [applicable form](product-structure.md#proportion). Show where
+each Deliverable defines an Interface, adds, changes or removes code,
+or lands in no Module. Distinguish a use from a change. Check stewardship,
+dependency order, Interface definers, builders and treatments of shared edits.
+
+**From a specification.** Trace each missing component (`bundle_tbd`),
+upstream data product and unsupported view, transform or renderer to
+the accepted use it serves. Preserve the required behaviour, Interface,
+known-answer tests, property tests and generated checks where specified.
+Identify which work will supply the missing capability and which
+examination will use the answers. Defining an Interface leaves its
+implementation to be accounted for. Assign Package and Deliverable IDs
+here. Do not assume buildability, alter the accepted closure or start a
+build. Carry the closure identity into the corresponding assignments.
+
+State the [Examination and Integrated Path](#9-examination-and-integrated-path)
+entries. For an integrated product name the real caller, input and
+observable result the carrier can compare with the Objective. The route
+can cross Packages. Plan it here. When the product runs, its carrier
+exercises the path and compares the result reaching the caller with the
+intended outcome. Distinguish those observations from component checks,
+skipped comparisons and unavailable evidence. A missing comparison
+limits the conclusion even if every check run passed.
+
+**Example.** A specification calls for the fraction of scheduled readings
+returned. The component bundle is missing. Its Interface must distinguish
+one of two readings returned (one half), none of two (zero) and no schedule
+(no fraction). Give the calculation a builder and a check against those
+answers. Follow a request through the application to the displayed result.
+If a later default replaces a missing schedule with zero, repeat the
+comparison through the caller. If two views each decide when a fraction
+exists, examine whether the calculation can make that decision once and
+publish the distinction to both.
+
+List unobserved assumptions about the operating system, a supplier's
+program or other tools that affect the structure or order at the version
+in use. Try the inexpensive ones. Expose any untried assumption that would
+change the proposal if false. Before the decision have the proposal
+[examined for order and depth](product-structure.md#examine-the-proposal-before-the-checkpoint).
+Revise and rerun the affected checks. Present the proposed product
+structure and treatments alongside the work, including remaining order
+and depth findings, costs and exceptions.
+
+## Group 3 audit
+
+Audit the structure in the form group 2 accepted. Check one steward per
+Module, dependency order and departures, one definer per Interface, a
+builder for every unbuilt Module, all landings and treatments of contended
+Modules and other shared edits. Verify the Interface Register names no
+consuming Deliverables. Check the Context Budget QA and examinations,
+including the carrier of each Objective's check, the integrated path and
+any coupled core. Apply the [register comparisons](#working-package).
+
+Where the product exists, sample by risk against the actual code,
+imports, callers and checks. Try each planned change to an existing check
+where feasible. Say which could not be tried. Register agreement alone
+does not establish any of these results.
+
 ## Dependency handoff to setup
 
-Carry source-grounded needed inputs with the responsible consuming Deliverable,
-the actual intended use/condition, relevant case or trigger, and the source
-location. Keep an unknown producer/source explicitly unresolved. These are
-inputs to the consumer's later local authoring, not producer commitments or a
-complete execution network. Do not expand a general interface into every
-producer/consumer pair or merge distinct uses because endpoints match.
+Follow the [common handoff](method.md#integration-and-handoff) and the
+[product structure handoff](product-structure.md#handoff-to-setup).
+Use the same numeric ID in the registers, locality, `deliverable_id`
+and declaration `id`. Setup draws on each proposed examination when
+authoring verification entries. Preserve the objective checks, path
+and cores with their carriers. Each member of a core still declares its
+actual needs, reciprocal ones included. Its integration owner settles
+the order inside the core. Never edit away a need to remove a cycle.
 
 The Interface Register is not a dependency network. It lists what each
 Module publishes, under its provider, and names no consuming Deliverable. A
@@ -109,41 +214,29 @@ Module's `DependsOn` orders the parts of the product and creates no need
 between Deliverables. Allocation says where work lands; setup turns its
 treatments into needs.
 
-After scope exists, `project-setup` uses `dependency-extract` to author actual
-needs in each consumer's `deliverable.yaml` from scope and sources. Reverse links and undertaking-specific graphs are derived on demand.
-Do not create an authoritative dependency graph or dependency CSV/Markdown
-companions in decomposition. Existing scope, objective, coverage and context
-registers retain their decomposition roles; technical holds and acceptance
-remain with their actual authorities.
-
 ---
 
 ## Non-negotiable invariants
 
-- **Human-validated scope.** The agent prepares proposals and checks before
-  three grouped human checkpoints: (1) basis, normalized scope, vocabulary,
-  objectives, and structure signals; (2) proposed Packages and Deliverables
-  with the product structure, coverage findings and exceptions; and (3) the audited final decomposition for downstream use.
-  Internal analysis and repair evidence does not add prompts.
-  For a small, reversible undertaking the human may choose to decide all three
-  groups in one sitting; the independent audit still precedes the decision
-  and the pull request records all three decisions against that audited commit
-  before merge (see the method).
-- **Checkpoint records in Git.** Each accepted group records the owner's actual
-  words and the reviewed commit SHA on the pull request, and each later group
-  consumes that accepted commit rather than unreviewed mutable edits (except in
-  a combined review sitting, where all three decisions bind one audited commit
-  before merge). After checkpoint group 3, check that merging leaves the
-  decomposition files byte-identical to the audited commit before merging to
-  the integration branch (`main`); if `main` changed any decomposition file
-  concurrently, update on a new commit and re-audit/re-confirm affected groups
-  rather than transferring an old acceptance to changed bytes.
-- **No invention.** Do not create scope items, objectives, packages, deliverables, or artifacts beyond what the user’s intent supports. If unknown, mark `TBD` and surface as an open issue. For a software project establishing a development and verification environment, group 2 may propose enabling-foundation Deliverables (such as Module/dependency boundary enforcement, fast diff-routed PR gate and comment/hygiene checks, thin-path runner, and adversarial gate-attack suite — typed `CI_CD_CHANGE` / `TEST_SUITE`, placed in an appropriate Package and sequenced ahead of dependent product Deliverables via `PhaseHint` or stated order, checked by the Order examination) for explicit human acceptance; they stay proposed until accepted at checkpoint group 2, justify no invented product Scope Item, and before locality formation must trace either to an accepted verification/environment Scope Item and Objective already in the decomposition or to an enabling Scope Item (in `ScopeLedger.csv`) and Objective explicitly accepted by the human at checkpoint group 2 so both `validate_decomposition_registers.py` (`XRG`) and `validate_scope_of_work.py` pass cleanly.
+- **Human decisions and coverage.** Apply the [three groups](method.md#preparation-and-checkpoint-groups)
+  and [Git handoff](method.md#integration-and-handoff). Analysis and
+  repair checks add no checkpoint.
+- **Work to establish a development and verification environment.** Group 2
+  may propose Deliverables for Module and dependency checks, a fast
+  diff-routed pull request gate, comment and hygiene checks, a thin-path
+  runner or a suite that challenges the gate. Use `CI_CD_CHANGE` or
+  `TEST_SUITE` in the appropriate Package. Use `PhaseHint` or a stated
+  order to put them ahead of dependent work and examine that order.
+  They remain proposals until the human explicitly accepts them at
+  group 2. Invent no product scope to support them. Before locality
+  formation trace each to an accepted environment or verification Scope
+  Item and Objective, or to an enabling Scope Item in `ScopeLedger.csv`
+  and Objective explicitly accepted at group 2. Both
+  `validate_decomposition_registers.py` (`XRG`) and `validate_scope_of_work.py`
+  must pass cleanly on their respective inputs.
 - **Two breakdowns.** Packages and Deliverables divide the work; Modules divide the product; Allocation relates them. A Module or an Interface is a design proposal, accepted by the human at checkpoint group 2. It is not scope and justifies no Scope Item.
 - **The product structure is not a Deliverable.** No Deliverable has the Product Structure, the Interface Register or Allocation as its output, and none can be deferred as one. They are part of the accepted decomposition and are carried to setup as structure the project keeps.
 - **One steward, one definer, one implementation.** Every Module has exactly one steward Package (except under the pre-decomposition brownfield form in [product-structure.md](product-structure.md#proportion) until scope decomposition names product Packages). Every Interface has exactly one definer. Each responsibility has one Module; a second implementation kept on purpose is recorded with its parity check and its end condition.
-- **Packages are flat.** Do not create sub-packages.
-- **No overlap / no gaps at the package level.** Every SSOW scope item, whether `IN`, `OUT` or `TBD`, must be assigned to exactly one Package as its accountable home (forced decision if ambiguous; human resolves at checkpoint group 2). Only IN items map to Deliverables; an OUT or TBD item keeps its Package home and `SourceRef` for traceability and needs no production mapping.
 - **Deliverables are the smallest unit.** There is no task sub-level inside a deliverable. Therefore deliverables MUST be sized to be executable by a Type 2 specialist with bounded context. A Module is not a unit of production: work is assigned by Deliverable, and a Deliverable may land in several Modules.
 - **Stable identifiers.** Once assigned, IDs must remain stable across revisions unless the human explicitly requests renumbering.
 - **Identifier format.**
@@ -155,7 +248,17 @@ remain with their actual authorities.
   - Interfaces: `IF-NN`
   - Identifiers use hyphen separators (`DEL-01-01`, not `DEL-01.01`). `tools/validation/validate_id_format.sh` also accepts `SOW-` with four digits and an optional lowercase letter; that acceptance does not establish conformance, so check against the patterns above.
   - If other instruction sets or legacy materials require a different width (e.g., `PKG-XXX`), the agent MUST surface the mismatch as a contradiction and request a human ruling before proceeding.
-  - Check ID format and coupling against these patterns. `tools/validation/validate_id_format.sh <ID_TYPE> <ID_VALUE>` checks all six, with `<ID_TYPE>` one of `PKG`, `DEL`, `SOW`, `OBJ`, `MOD` or `IF`. For `MOD` and `IF` it accepts exactly `MOD-NN` and `IF-NN` (two digits). For Packages and Deliverables it also accepts 3-digit widths, so it does not flag `PKG-001` or enforce the 2-digit width; check that width against the patterns above. A rejection of a conforming ID by any checker is a tool defect to report, not a decomposition finding. Pass one concrete identifier at a time to `validate_id_format.sh` — prose may use concrete IDs or ranges (for example `DEL-01-01`–`DEL-01-04`), never glob patterns such as `DEL-01-0*`, and neither globs nor literal range strings pass `validate_id_format.sh`.
+  - From the Library root, with zsh and grep, run
+    `tools/validation/validate_id_format.sh <ID_TYPE> <ID_VALUE>` on one
+    concrete ID at a time. Use `PKG`, `DEL`, `SOW`, `OBJ`, `MOD` or `IF`.
+    The command prints a verdict without writing files. It exits 0 on
+    a match and 1 for an invalid value or unknown type. It checks exactly
+    two digits for `MOD` and `IF` but also accepts three-digit Package and
+    Deliverable segments. Check width and coupling against the patterns
+    above, and check by reading if the helper is unavailable. Report a
+    rejection of a conforming ID as a tool defect. Prose may use ranges
+    such as `DEL-01-01`–`DEL-01-04`, never globs. Neither a range string
+    nor a glob passes the helper.
 - **Deterministic DeliverableID ↔ PackageID coupling.**
   - The first `XX` in `DEL-XX-YY` MUST equal the package numeric portion.
   - The `YY` is a sequential counter unique within that package (`01`, `02`, …).
@@ -192,7 +295,7 @@ The output of `software-decomp` is a canonical working package, not a single mon
 
 - one concise main decomposition document (the working surface)
 - authoritative companion registers when heavy machine-truth warrants separate files (e.g., Scope Ledger CSV, Context Budget QA, coverage telemetry)
-- `_ScopeChange/_LATEST.md` and the active amendment snapshot (when the project has been amended)
+- the applicable accepted amendment by reference, preserving any earlier pointers and snapshots
 
 ### Preventing monolithic drift
 
@@ -516,7 +619,11 @@ product of one Module. Minimum content:
   an order declared so against the needs setup authors, and warns where a
   declared element is not a whole DeliverableID or the arrow `→` joins
   them. An order stated otherwise, or inside a blockquote, fenced code or a
-  heading, is checked by reading.
+  heading, is checked by reading. Compare the actual adjacent pairs
+  examined with those intended. Other arrows, such as `⇒`, also leave
+  the order unchecked. Check for missing receiving declarations,
+  unread pairs and phase comparisons without numeric hints. A count
+  alone cannot identify the comparisons.
 
 Allocation says where work lands. It is not a dependency record: what a
 Deliverable relies on is a need, authored at setup.

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Normalize structured inline/file briefs; no returned field grants host permissions."""
+from importlib.util import find_spec
 from pathlib import Path
 
 PATH_FIELDS=('ScopePath','DeliverablePath','InitTaskPath','INIT_TASK_PATH','WorkingRoot','WORKING_ROOT')
@@ -74,7 +75,8 @@ def normalize(inline, repo_root, instruction_root, file_values=None):
 
 def load_brief(inline, repo_root, instruction_root):
     """Read JSON or YAML structured INIT-TASK input, filling omitted inline fields."""
-    import yaml
+    if find_spec("yaml") is None:
+        raise ValueError("structured briefs require Python with PyYAML installed")
     bindings={'REPO_ROOT':Path(repo_root).resolve(),'INSTRUCTION_ROOT':Path(instruction_root).resolve()}
     working=inline.get('WorkingRoot',inline.get('WORKING_ROOT'))
     bindings['WORKING_ROOT']=(Path(repo_root)/expand(working,bindings)).resolve() if working else Path(repo_root).resolve()
@@ -90,10 +92,13 @@ def load_brief(inline, repo_root, instruction_root):
                 if trial.is_file():candidate=trial;break
     file_values=None
     if candidate:
-        raw=candidate.read_text()
-        if raw.startswith('---\n'):raw=raw.split('---',2)[1]
-        file_values=yaml.safe_load(raw)
-        if not isinstance(file_values,dict):raise ValueError('file brief requires a structured YAML mapping or YAML frontmatter')
+        from tools.validation.method_eligibility import parse_yaml_mapping
+
+        raw = candidate.read_text(encoding="utf-8")
+        lines = raw.splitlines()
+        if lines and lines[0] == "---" and "---" in lines[1:]:
+            raw = "\n".join(lines[1:lines.index("---", 1)])
+        file_values = parse_yaml_mapping(raw, str(candidate))
     result=normalize(inline,repo_root,instruction_root,file_values)
     result['file_brief']=str(candidate) if candidate else None
     return result

@@ -398,3 +398,62 @@ def test_resolver_eligibility_agrees_with_published_index():
                     raise
                 eligible = 'unbound' in str(exc)
             assert eligible is (role in method['executionRoleIds']), (method['name'], role)
+
+
+def test_cli_denial_binding_conflict_and_duplicate_inputs(root):
+    """IF-12. Denial is reported without invoking a command. Ambiguity fails before selection."""
+    import subprocess
+    import sys
+
+    (root / "tools/run.py").write_text("from pathlib import Path\nPath('executed').touch()\n")
+    brief = root / "brief.json"
+    policy_path = root / "policy.json"
+    brief.write_text(json.dumps({"ScopePath": str(root), "Workflow": "example"}))
+    policy_path.write_text('{"host":{"commands":[]}}')
+    command = [sys.executable, str(Path(__file__).with_name("resolve_workflow.py")),
+               "--root", str(root), "--role", "TASK", "--repo-root", str(root),
+               "--brief", str(brief), "--policy", str(policy_path)]
+
+    def run():
+        return subprocess.run(command, cwd=root, capture_output=True, text=True)
+
+    proc = run()
+    assert proc.returncode == 0, proc.stderr
+    result = json.loads(proc.stdout)
+    constraints = result["effective_tools"]["commands"]
+    assert constraints["all_of"] == [[], [f"python3 tools/run.py:{root}/**"]]
+    assert not command_allowed(constraints, "python3", "tools/run.py", [str(root / "target")])
+    assert result["resolved_commands"][0]["tool"] == str(root / "tools/run.py")
+    assert not (root / "executed").exists()
+    policy_path.write_text('{"bindings":{"scope_path":"elsewhere"}}')
+    proc = run()
+    assert proc.returncode == 2 and "disagree on binding" in proc.stderr
+    policy_path.write_text('{"host":{"commands":[],"commands":["python3 tools/run.py:*"]}}')
+    proc = run()
+    assert proc.returncode == 2 and "duplicate key" in proc.stderr
+    policy_path.write_text("{}")
+    brief.write_text('{"ScopePath":".","Workflow":"unknown","Workflow":"example"}')
+    proc = run()
+    assert proc.returncode == 2 and "duplicate key" in proc.stderr
+
+
+def test_ordered_repeats_survive_workflow_compatibility_field(root):
+    methods = [{"kind": "workflow", "name": "example"}, {"kind": "skill", "name": "example-skill"}]
+    requested = [*methods, methods[0]]
+    result = resolve(root, "TASK", workflow="example", methods=requested, policy=policy())
+    selection = result["method_selection"]
+    assert selection["original_inputs"] == {"Workflow": "example", "methods": requested}
+    assert selection["normalized_methods"] == requested
+    assert [item["name"] for item in result["methods"]] == ["example", "example-skill", "example"]
+    assert [item["method"] for item in result["method_executions"]] == result["methods"]
+
+
+@pytest.mark.parametrize(("filename", "field"), [
+    ("agents/registry.json", "roles"),
+    ("workflows/catalog.yaml", "library"),
+])
+def test_duplicate_identity_fields_fail_before_selection(root, filename, field):
+    path = root / filename
+    path.write_text('{"' + field + '": {},' + path.read_text()[1:])
+    with pytest.raises(ValueError, match=f"duplicate key: {field}"):
+        resolve(root, "TASK", workflow="example", policy=policy())

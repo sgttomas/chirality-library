@@ -65,6 +65,7 @@ code_paths:
 # Command, dependency and check guidance.
 - tools/validation/README.md
 - tools/REGISTRY.md
+- tools/EXTERNAL_TOOLS.md
 - README.md
 - workflows/project-setup/resources/software-activation.md
 checks:

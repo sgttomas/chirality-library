@@ -40,10 +40,9 @@ from pathlib import Path
 
 import yaml
 
-from build_workflow_index import _frontmatter, parse_execution
+from build_workflow_index import NAME_RE, _frontmatter, package_resources, parse_execution, resolve_tool
 
 
-NAME_RE = re.compile(r"^(?=.{1,64}$)[a-z0-9]+(?:-[a-z0-9]+)*$")
 PROFILE_RE = re.compile(r"^[A-Z][A-Z0-9_]*$")
 TOP_LEVEL_KEY_RE = re.compile(r"^([A-Za-z0-9_-]+):(?:\s*(.*))?$")
 
@@ -79,7 +78,7 @@ def strip_matching_quotes(value: str) -> str:
 def parse_allowed_tools(raw_value: str, repo_root: Path) -> list[str]:
     issues: list[str] = []
 
-    if not raw_value:
+    if not raw_value.strip() or "\n" in raw_value:
         return ["allowed-tools must be omitted or a non-empty scalar"]
 
     if "," in raw_value and ", " not in raw_value:
@@ -116,15 +115,10 @@ def parse_allowed_tools(raw_value: str, repo_root: Path) -> list[str]:
             issues.append(f"allowed-tools tool path must start with tools/: {tool_path}")
             continue
 
-        resolved_path = (repo_root / tool_path).resolve()
         try:
-            resolved_path.relative_to((repo_root / "tools").resolve())
-        except ValueError:
-            issues.append(f"allowed-tools tool path must resolve under tools/: {tool_path}")
-            continue
-
-        if not resolved_path.is_file():
-            issues.append(f"allowed-tools tool path does not exist: {tool_path}")
+            resolve_tool(repo_root, tool_path)
+        except ValueError as error:
+            issues.append(f"invalid allowed-tools tool path: {error}")
 
     return issues
 
@@ -132,13 +126,20 @@ def parse_allowed_tools(raw_value: str, repo_root: Path) -> list[str]:
 def extract_frontmatter(skill_md: Path) -> tuple[dict[str, object], list[str]]:
     try:
         return _frontmatter(skill_md), []
-    except (OSError, ValueError, yaml.YAMLError) as error:
+    except (OSError, ValueError, TypeError, yaml.YAMLError) as error:
         return {}, [str(error)]
 
 
 def validate_skill_dir(skill_dir: Path, repo_root: Path, legacy_task_contract: bool = False) -> dict:
     issues: list[str] = []
     skill_md = skill_dir / "SKILL.md"
+
+    try:
+        if not skill_dir.resolve().is_relative_to(skill_dir.parent.resolve()) or not skill_dir.resolve().is_relative_to(repo_root.resolve()):
+            raise ValueError("escaping skill package")
+        package_resources(skill_dir)
+    except (OSError, ValueError) as error:
+        return {"skill_dir": skill_dir.name, "valid": False, "issues": [str(error)]}
 
     if not skill_md.is_file():
         return {
@@ -148,6 +149,8 @@ def validate_skill_dir(skill_dir: Path, repo_root: Path, legacy_task_contract: b
         }
 
     if legacy_task_contract:
+        if (skill_dir / "execution.json").exists():
+            issues.append("execution.json conflicts with the legacy TASK skill contract")
         for filename in ("BRIEF_SCHEMA.md", "TOOL_POLICY.md", "QA_CHECKS.md"):
             if not (skill_dir / filename).is_file():
                 issues.append(f"{filename} is missing (required by legacy TASK skill contract)")
@@ -177,7 +180,7 @@ def validate_skill_dir(skill_dir: Path, repo_root: Path, legacy_task_contract: b
     elif legacy_task_contract and "\n" in description:
         issues.append("description must be single-line under the legacy TASK contract")
 
-    if legacy_task_contract and allowed_tools is not None:
+    if legacy_task_contract and "allowed-tools" in data:
         if not isinstance(allowed_tools, str):
             issues.append("allowed-tools must be a single-line scalar when present")
         else:
@@ -189,7 +192,7 @@ def validate_skill_dir(skill_dir: Path, repo_root: Path, legacy_task_contract: b
             metadata = {}
 
         skill_version = metadata.get("chirality-skill-version")
-        if not isinstance(skill_version, str) or skill_version == "":
+        if not isinstance(skill_version, str) or not skill_version.strip():
             issues.append("metadata.chirality-skill-version must be present as a non-empty scalar")
 
         task_profile = metadata.get("chirality-task-profile")
@@ -216,11 +219,14 @@ def main() -> int:
     if len(sys.argv) == 1 or (len(sys.argv) == 2 and sys.argv[1] == '--json') or any(Path(arg).name == 'workflows' for arg in sys.argv[1:]):
         from validate_workflow_metadata import main as workflow_main
         return workflow_main()
-    # Explicit historical skills/ input keeps the former validation contract.
+    # Explicit directories use the canonical reader unless the caller requests the legacy contract.
     args = parse_args()
-    skills_root = Path(args.skills_root).expanduser().resolve()
+    skills_root = Path(args.skills_root).expanduser().absolute()
     repo_root = skills_root.parent.parent if skills_root.parent.name == ".agents" else skills_root.parent
 
+    if not skills_root.resolve().is_relative_to(repo_root.resolve()):
+        print(f"ERROR: skills root escapes the declared repository: {skills_root}", file=sys.stderr)
+        return 1
     if not skills_root.exists():
         print(f"ERROR: skills root does not exist: {skills_root}", file=sys.stderr)
         return 1
@@ -228,7 +234,11 @@ def main() -> int:
         print(f"ERROR: skills root is not a directory: {skills_root}", file=sys.stderr)
         return 1
 
+    skills_root = skills_root.resolve()
     skill_dirs = sorted([path for path in skills_root.iterdir() if path.is_dir()])
+    if args.legacy_task_contract and not skill_dirs:
+        print(f"ERROR: no historical skill packages found: {skills_root}", file=sys.stderr)
+        return 1
     results = [validate_skill_dir(skill_dir, repo_root, args.legacy_task_contract) for skill_dir in skill_dirs]
 
     valid_count = sum(1 for item in results if item["valid"])

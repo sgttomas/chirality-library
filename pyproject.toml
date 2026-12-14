@@ -3,8 +3,9 @@
 # (`python3 tools/...` or `python3 -m tools....`), and installing this project
 # installs only their third-party dependencies.
 #
-#   python3 -m pip install ".[ci]"     # what CI installs
-#   python3 -m pip install ".[all]"    # every optional tool dependency
+#   python3 -m pip install ".[ci]"     # test and lint tools
+#   python3 -m pip install ".[all]"    # also include the data-app checks
+#   python3 -m pip install -r docs/alignment-manual/requirements.txt  # renderer and its tests
 
 [build-system]
 requires = ["setuptools>=69"]
@@ -30,18 +31,10 @@ test = [
 ]
 # Python lint gate (pyflakes and bare suppression rules; see [tool.ruff.lint]).
 lint = ["ruff>=0.6"]
-# tools/retrieval source index.
-retrieval = ["numpy>=1.26"]
-# tools/pdf2md table export, page-asset images and PDF rasterization.
-pdf = [
-    "openpyxl>=3.1",
-    "pillow>=10.0",
-    "pymupdf>=1.24",
-]
 # workflows/data-app-spec/tools specification and design checks.
 data-app = ["jsonschema>=4.18"]
-ci = ["chirality-library-tools[test,retrieval,lint]"]
-all = ["chirality-library-tools[test,retrieval,pdf,data-app,lint]"]
+ci = ["chirality-library-tools[test,lint]"]
+all = ["chirality-library-tools[ci,data-app]"]
 
 [tool.setuptools]
 # Tools run from the checkout; install no packages, only dependencies.

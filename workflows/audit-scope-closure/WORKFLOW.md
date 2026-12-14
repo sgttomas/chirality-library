@@ -8,25 +8,13 @@ metadata:
 
 # audit-scope-closure
 
-Follow an accepted amendment through implementation, reruns, and remaining closure obligations.
+Use the [closure examination](resources/current-project.md) to follow an
+accepted PROJECT or SOFTWARE amendment through implementation and into use.
+Assign it to a TASK that neither authored nor applied the amendment. If you
+took part in either, return the assignment for independent examination.
 
-TASK executes this bounded contribution and returns evidence to its caller.
-
-## Select the project route
-
-Use [current-project closure](resources/current-project.md) for an amendment
-selected under the current ScopeOfWork/native-needs convention. It checks
-actual obligations without legacy lifecycle/control-file requirements. Use the
-retained resources below only for DOMAIN or an explicitly adopted legacy route;
-file presence alone does not select that route.
-
-## Retained-route method
-
-1. Bind each amendment action to its recorded implementation evidence and affected scope.
-2. Verify downstream reruns against the amended input basis and matching scope, then inspect retired references, supersession, and KTY remediation.
-3. Reconcile readiness claims with unresolved findings, human dispositions, and derivative status.
-4. Return one closure verdict with severity and uncertainty recorded separately, plus precise rerun requirements.
-
-## Resources
-
-Load [inputs, modes, and output contracts](resources/contract.md) when framing the assignment. Use [the detailed method](resources/method.md) for the current stage. Resolve tool commands against the declared tool root.
+Work read-only. Start with all accepted actions and propagation decisions.
+Trace consequences into consumers, checks and derivatives even where the diff
+shows no change. Return evidence for what was authorized, what was applied and
+what reached its intended use. Name each outstanding action or missing check.
+Withhold full closure while any required consequence remains unverified.

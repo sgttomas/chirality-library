@@ -8,17 +8,26 @@ metadata:
 
 # project-decomp
 
-Turn a project scope into cohesive Packages and bounded Deliverables with explicit objectives and boundaries.
-
-WORKING_ITEMS coordinates this undertaking and assigns bounded contributions to TASK.
+Use this workflow to divide a project, including a study that depends on
+software. Identify who answers for each contribution and how the project
+will judge its result. Keep the study decision separate from acceptance
+of the instrument it uses.
 
 ## Method
 
-1. Extract and reconcile the atomic scope ledger, objectives, assumptions and unresolved decisions. Carry actual needed inputs with their responsible consumer, intended use/condition and source; leave unknown bindings explicit for local need authoring in setup.
-2. Partition the work into flat Packages, then define Deliverables within each Package and their anticipated artifacts.
-3. Prepare coverage, responsibility, interface, boundary, and exception checks before each grouped human checkpoint.
-4. Preserve stable IDs and source mappings through three checkpoint groups: basis; proposed structure with findings; and audited final acceptance for downstream use. For a small, reversible undertaking the human may choose to decide all three in one sitting after the independent audit.
+WORKING_ITEMS coordinates the work and integrates bounded contributions
+from TASK. Follow the [shared method](resources/method.md) with the
+[project contract](resources/contract.md). Start with the intended use and
+the basis the human can confirm. For design work, distinguish the accountable
+discipline, the kind of output and each individual artifact.
+
+For mixed work, keep one project division. Apply the
+[additional examinations for executable parts](resources/contract.md#mixed-undertakings)
+where the product boundary matters.
 
 ## Resources
 
-Load [inputs, modes, and output contracts](resources/contract.md) when framing the assignment. Use [the detailed method](resources/method.md) for the current stage. Resolve tool commands against the declared tool root.
+Keep the complete package together. If a resource is missing, identify
+the affected step and recover the file from the selected origin and
+revision. See [handoff](resources/method.md#integration-and-handoff) and
+[recovery of earlier snapshot runs](resources/method.md#recovery).

@@ -1,4 +1,35 @@
+---
+name: scope-of-work-tools
+description: Inspect scope formats, validate contracts and derive exact checklists.
+metadata:
+  kind: instruction
+  surface: reference
+---
 # TOOL POLICY — scope-of-work
+
+## Inspect the format
+
+Use Python 3 from the selected Library root, substituting actual paths.
+Inspect the deliverable directory before editing or deriving anything.
+
+```sh
+python3 tools/scope_of_work/validate_scope_of_work.py <DEL-path> --json
+```
+
+Read `format`, `valid` and `issues`. The command writes nothing. Exit 0
+can mean either a valid `SOW_V1` scope or a complete `LEGACY_FOUR_DOC`
+kit alone (`Datasheet.md`, `Specification.md`, `Procedure.md` and
+`Guidance.md`). The latter establishes the presence of the four members.
+It supplies no current scope or permission to convert.
+
+Exit 1 reports a failed check. Missing production content, an incomplete
+kit or a malformed contract is invalid. Only `INIT` may start from confirmed
+absence of all production files, with accepted inputs and write authority.
+Both forms together are ambiguous unless the separately authorized isolated
+conversion supplies `--isolated-migration` and the exact `--migration-authority`
+reference bound in the valid candidate. Even then `MIGRATION_DUAL` is
+temporary. Preserve historical inputs unchanged. If the reader cannot run,
+report the unavailable check and withhold work that relies on validation.
 
 ## Required order
 
@@ -34,17 +65,33 @@
    contract as input in every mode; only how it was produced differs. Under
    `INIT`, add `--require-verification-kind`
    ([usage](#stated-kind-check)).
-7. Run `derive_review_checklist.py` against that production contract; preserve
-   its exact `AC-*` order, text, source binding, and matrix linkage.
+7. [Derive the checklist](#derive-the-checklist) from that production contract.
 8. Run `render_scope_of_work.py` only from that production contract and only
    when a derivative was requested.
-9. Run `check_boundary_owner_resolution.py` against the production contract for
-   QA item 21, writing any JSON report to a run-local path. It is read-only and
+9. Run `python3 tools/scope_of_work/check_boundary_owner_resolution.py <ScopeOfWork.md> --show-not-checkable`
+   for QA item 21. Use `--json <path>` only for an authorized report. The
+   check is read-only on the contract and
    mode-agnostic. `UNRESOLVED_OWNER` and `UNDEFINED_CLAIM` are failures.
    `NOT_CHECKABLE` (a per-act exclusion clause) and `NO_CITED_CLAIM` (a
    whole-requirement exclusion citing no claim) are neither passes nor
    failures: both route that requirement to the workflow's own boundary-owner QA
    method. `NOT_APPLICABLE` marks a contract outside the `REQ-NNN` grammar.
+
+## Derive the checklist
+
+```sh
+python3 tools/scope_of_work/derive_review_checklist.py <ScopeOfWork.md>
+```
+
+The command reads the validated production contract and prints JSON on
+success (exit 0). Use `--output <path>` only for an authorized derivative
+outside the inspected inputs. Compare the hash, source lines, every criterion
+exactly once in source order and its full text, output and verification
+links against the contract. A matrix row assigns **all** its methods to
+each criterion in that row. Split rows whose method sets differ when
+authorized to edit. An empty review status says nothing about adequacy.
+On failure (exit 1) inspect the format, one-line definitions and matrix
+links. Never use an old output as the result of a failed invocation.
 
 ## Stated-kind check
 

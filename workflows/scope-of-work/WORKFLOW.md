@@ -12,27 +12,39 @@ metadata:
 
 A scope gives its deliverable an identity and the criteria to achieve. It is
 the local objective the code is measured against, not a description of the
-code. The six parts are kept, and every part states what contribution is
-intended, under what conditions, and what would establish that it is adequate.
+code. Each part says what is intended, under what conditions and what
+would establish adequacy. In frontmatter use `schema: chirality-deliverable-sow/v1`,
+the accepted numeric `deliverable_id` and `package_id`, the
+`decomposition_basis` path and the accepted `project_scope_refs` and
+`package_objective_refs` as inline lists. Keep comments on separate lines.
+Use these six level-two headings in order.
 
-- **Purpose and traceability:** the result this deliverable contributes, in
-  words, linked to its decomposition and PRD objective and, where the project
-  has one, the release-target result it serves, stated in words.
-- **Ontology:** outputs, the terms that define the product, the boundary.
-- **Epistemology:** requirements and acceptance criteria as observable
-  properties of the product.
-- **Praxeology:** method choices that define the product, and how each
-  criterion is examined.
-- **Axiology:** the values that govern trade-offs, including one or two
-  sentences on which way is better, each naming the measure that improves and
-  what it may never trade away. Because acceptance criteria are additive,
-  include simplicity or low reader load where relevant — preferring less code,
-  deletion and native-toolchain enforcement over bespoke machinery without
-  trading away criteria or `MustHold` invariants; refactoring deliverables
-  state the simplification or reader-load reduction that justifies the diff. A
-  new capability is not a direction; it enters by scope change.
-- **Matrix:** output → objective → requirement → acceptance → verification →
-  evidence expectation.
+1. **Purpose and Objective Traceability** — Describe the contribution in
+   words and link it to its decomposition and PRD objective. Where applicable,
+   state the release target it serves.
+2. **Deliverable Definition — Ontology** — Identify the outputs, terms and
+   boundaries that define the product.
+3. **Completion and Reliance Basis — Epistemology** — State requirements
+   and acceptance criteria as observable properties of the product.
+4. **Production and Verification Method — Praxeology** — Explain method
+   choices that define the product and how each criterion is examined.
+5. **Governing Values and Decisions — Axiology** — State the values that
+   govern trade-offs. In one or two sentences, name the measure to improve
+   and what it may never trade away. Criteria are additive. Where relevant,
+   prefer less code, deletion and native tooling to reduce reader effort
+   while preserving criteria and `MustHold` invariants. For refactoring,
+   identify the simplification or reduction in reader effort that justifies
+   the change. A new capability enters through scope change.
+6. **Output and Evaluation Matrix** — Trace each output through its criteria
+   to the evidence needed. Use these columns in order.
+
+```markdown
+| Output | Objective refs | Requirement/claim refs | Acceptance refs | Verification refs | Evidence expectation |
+|---|---|---|---|---|---|
+```
+
+Use stable local IDs as in `- **AC-001** — …`. Keep each criterion and each
+verification definition on one line so the checklist carries its full text.
 
 **The scope leads.** Objectives and criteria come from the PRD, the
 decomposition, the release target and the owner's decisions, never from the
@@ -89,12 +101,13 @@ must preserve current obligations, boundaries and action restrictions. If a
 requirement appears wrong, explain the problem and proposed correction rather
 than changing the objective merely to fit the implementation.
 
-**Independent review keeps the text honest; tests do not.** A reviewer who did
-not write the text, and does not see the writer's reasoning, reads the scope
-against the PRD and decomposition, the code it represents and neighbouring
-scopes, and asks: is the text honest; and could an agent holding this scope and
-the code identify a justified next step and the evidence needed to stop?
-Numerical and runtime checks remain the way product correctness is examined.
+**Independent examination.** A reviewer who did not write the text reads it
+without the writer's reasoning, against the PRD, decomposition, neighbouring
+scopes and actual work. Trace each criterion to its grounds and examination.
+What wrong result could pass? Could a contributor identify a justified next
+step and the evidence needed to stop? Report an inadequate examination even
+when the format validates. Numerical and runtime claims still need product
+checks.
 
 ## Purpose
 
@@ -124,14 +137,9 @@ description corrections into the formal amendment route below. `MODE=REVISE`
 remains the route when an accepted scope-change amendment selects it; `CONVERT`
 retains its isolated historical source-preservation requirements.
 
-For `REVISE`, select the project profile from its governing instructions and
-accepted amendment. In the current profile, use the accepted named amendment,
-prior valid contract/hash and exact revision scope; `SOURCE_STATE: not used` is
-valid when no lifecycle is adopted. Existing legacy files remain untouched and
-alone select no lifecycle. An actual project hold or acceptance condition still
-applies. The retained lifecycle preconditions below apply only where that
-lifecycle is explicitly adopted; missing required lifecycle evidence is then a
-failure, not permission to switch profiles.
+Once the scope exists, the consumer uses
+[dependency-extract](../dependency-extract/WORKFLOW.md) for its needs in
+`deliverable.yaml`. This is a separate write from scope authoring.
 
 ## Suitable agent shell
 
@@ -141,20 +149,20 @@ failure, not permission to switch profiles.
 
 1. Confirm `MODE`, exact deliverable path, accepted decomposition basis,
    objective references, format state, and disjoint write targets.
-2. Resolve the production format fail-closed. `INIT` requires no production
-   contract; `CONVERT` requires complete `LEGACY_FOUR_DOC` plus exact isolated
-   migration authority; `REVISE` requires a valid `SOW_V1` contract and an accepted amendment;
-   an adopted legacy lifecycle additionally requires `INITIALIZED`,
-   `SEMANTIC_READY` or `IN_PROGRESS`
-   (see [Revision under an accepted amendment](#revision-under-an-accepted-amendment));
-   `VERIFY` requires `SOW_V1` or authorized `MIGRATION_DUAL`. Missing,
-   partial, invalid, or unauthorized dual input fails before output.
+2. [Inspect the format](resources/tools.md#inspect-the-format) before any
+   write. `INIT` requires confirmed absence of a contract and of legacy kit
+   members. `CONVERT` requires complete `LEGACY_FOUR_DOC` and exact isolated
+   migration authority. For `REVISE`, follow
+   [revision under an accepted amendment](#revision-under-an-accepted-amendment).
+   `VERIFY` reads `SOW_V1` or authorized `MIGRATION_DUAL` without editing.
+   Except for confirmed absence under `INIT`, stop before output on missing,
+   partial, invalid, ambiguous or unauthorized inputs.
 3. For `INIT`, ground every definition in accepted decomposition/source
    evidence. For `CONVERT`, hash the four sources and `_STATUS.md`, then use
    the deterministic converter to create a lossless scaffold. Tests may
    implement verification but never create scope or acceptance criteria.
-4. Refine the working contract. Define stable IDs, complete the
-   output/evaluation matrix, preserve epistemic labels, and mark substantive
+4. For `INIT` or `CONVERT`, refine the working contract. Define stable IDs,
+   complete the matrix, preserve epistemic labels, and mark substantive
    ambiguity `CONFLICT`. When citing an upstream local ID — whether from
    another deliverable (`DEL-NN-NN/REQ-NNN`) or from an upstream PRD or
    specification (`PRD/REQ-NNN`) — use the slash-qualified form or a carve-out
@@ -178,9 +186,9 @@ failure, not permission to switch profiles.
    runs no mapping, parity, or finalization, and authors the production
    contract directly. `REVISE` follows its own steps below and produces no
    evidence candidate.
-6. Validate and derive the WORKING_ITEMS (workflow: review) checklist from the production contract, and
-   optionally render HTML from it. Under `CONVERT` the production contract is
-   the clean finalized artifact and no other.
+6. Validate the contract and [derive its exact checklist](resources/tools.md#derive-the-checklist)
+   for independent examination. Render HTML only if requested. Under
+   `CONVERT` use only the clean finalized contract for these outputs.
 7. Return the production contract path and hash, validation result, checklist,
    conflicts, and preservation of `_STATUS.md` if it exists (otherwise report
    that no lifecycle source is used). A separately authorized status act belongs
@@ -227,32 +235,24 @@ not classify.
 
 ## Revision under an accepted amendment
 
-Current projects use the exact accepted amendment/review binding from the current
-`scope-change` profile; an immutable snapshot/register is required only where
-the selected route uses it. Both profiles require group-3 acceptance before
-this deferred revision runs. If the accepted amendment itself already changed
-the contract, verify that result rather than applying the revision twice.
-
-`MODE=REVISE` applies when an accepted `scope-change` amendment (checkpoint
-group 3 accepted) names this deliverable with action `MODIFY` or `RECLASSIFY`
-and did not itself change `ScopeOfWork.md` within its write boundary. The
-usual dispatcher is `project-setup`'s current-project incremental route or,
-where explicitly adopted, `project-setup-retained` in `INCREMENTAL` mode.
+`MODE=REVISE` applies to a deferred contract revision only after
+[group 3 acceptance](../scope-change/resources/current-project.md#group-3--independently-examined-poststate)
+names this deliverable for `MODIFY` or scope-changing `RECLASSIFY`.
+[Incremental setup](../project-setup/resources/current-project.md#accepted-scope-amendments)
+dispatches the revision. If the amendment itself changed the contract,
+verify that result without repeating the edit.
 
 1. Bind the inputs: the accepted amendment and its ID, the accepted
    actions naming this deliverable bound to their reviewed revision/content
    (register hash where that route uses one), the amended
    decomposition basis, the `REVISION_SCOPE` (the parts of the contract the
    amendment changes), and the prior contract's hash.
-2. Under an explicitly adopted legacy lifecycle, refuse before output when
-   the lifecycle state is `CHECKING` or `ISSUED`,
-   and return `UNSUPPORTED_STATE` so the deliverable is held for the human.
-   `CHECKING` changes only after a human reversal to `IN_PROGRESS`; `ISSUED`
-   only after the human records `ISSUED → IN_PROGRESS` under the accepted
-   amendment. Also refuse `LEGACY_FOUR_DOC`,
-   `MIGRATION_DUAL`, and a contract that does not validate before revision.
-   For the current profile, inspect actual holds and authority without inventing
-   lifecycle state. Both profiles reject invalid or ambiguous input formats.
+2. Require the prior hash to match and the contract to validate as `SOW_V1`.
+   Check actual authority and holds. `SOURCE_STATE: not used` is valid where
+   no lifecycle is adopted. Where a project explicitly requires historical
+   state evidence, retain the [brief's restrictions](resources/brief.md#required-fields)
+   and refuse missing or unsupported evidence before writing. Existing files
+   alone select no lifecycle.
 3. Revise only the parts the amendment names: the affected definitions,
    matrix rows and references, and the `decomposition_basis`,
    `project_scope_refs` or `package_objective_refs` values the amendment
@@ -266,8 +266,9 @@ where explicitly adopted, `project-setup-retained` in `INCREMENTAL` mode.
    the prior and revised contracts for the independent check that nothing
    outside `REVISION_SCOPE` changed.
 
-`REVISE` never changes lifecycle state: it runs only under `NO_STATUS_TOUCH`,
-and recording any later transition is a separate authorized act.
+`REVISE` runs only under `NO_STATUS_TOUCH`. After an interruption compare
+the actual file with the bound predecessor and the authorized diff. Preserve
+partial work and resolve any unexplained mismatch before retrying an edit.
 
 ## Non-negotiable constraints
 
@@ -315,8 +316,8 @@ and recording any later transition is a separate authorized act.
   four source hashes, `_STATUS.md` hash, and accepted basis. Preparation never
   authorizes integration or reissuance; H1 remains a later human gate.
 - Preserve `LEGACY_FOUR_DOC` compatibility; this workflow does not retire it.
-- Do not manually re-extract, summarize, reorder, or renumber `AC-*` records
-  for WORKING_ITEMS (workflow: review); use the registered deterministic checklist artifact.
+- Use the derived checklist. Never manually re-extract, summarize, reorder
+  or renumber its `AC-*` records.
 - For each boundary-exclusion requirement, enumerate the acts it excludes and
   name an owner for each, citing the claim that carries that owner. Enumerating
   the acts in a sentence is semantic work and belongs to this method; the

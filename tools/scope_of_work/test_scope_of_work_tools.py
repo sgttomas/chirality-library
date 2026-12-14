@@ -253,6 +253,26 @@ def test_format_resolution_fails_ambiguous_without_authority(tmp_path: Path) -> 
     assert "does not bind" in " ".join(json.loads(mismatched_marker.stdout)["issues"])
 
 
+@pytest.mark.parametrize("name", ["Datasheet.md", "Specification.md", "Procedure.md", "Guidance.md"])
+def test_legacy_members_must_be_regular_files(tmp_path: Path, name: str) -> None:
+    folder = fixture(tmp_path)
+    member = folder / name
+    source = tmp_path / "original.md"
+    original = member.read_bytes()
+    member.rename(source)
+    member.symlink_to(source)
+    result = run(VALIDATE, folder, "--json")
+    assert result.returncode == 1 and json.loads(result.stdout)["format"] == "INVALID"
+    assert source.read_bytes() == original and member.is_symlink()
+
+    current = authored(tmp_path)
+    orphan = current / name
+    orphan.symlink_to(tmp_path / "absent")
+    result = run(VALIDATE, current, "--json")
+    assert result.returncode == 1 and json.loads(result.stdout)["format"] == "INVALID"
+    assert orphan.is_symlink() and not orphan.exists()
+
+
 def test_legacy_and_sow_only_formats_are_valid_but_partial_legacy_is_not(tmp_path: Path) -> None:
     deliverable = fixture(tmp_path)
     legacy = run(VALIDATE, deliverable, "--json")
@@ -975,6 +995,38 @@ def authored(tmp_path: Path, text: str = AUTHORED_SOW) -> Path:
     deliverable.mkdir(parents=True, exist_ok=True)
     (deliverable / "ScopeOfWork.md").write_text(text, encoding="utf-8")
     return deliverable
+
+
+@pytest.mark.parametrize("field,value", [
+    ("package_id: PKG-07", "PKG-08"),
+    ("package_id: PKG-07", "PKG-07 # comment"),
+    ("deliverable_id: DEL-07-06", "DEL-07-０６"),
+])
+def test_scope_identity_must_use_matching_numeric_ids(tmp_path: Path, field: str, value: str) -> None:
+    key = field.split(":")[0]
+    deliverable = authored(tmp_path, AUTHORED_SOW.replace(field, f"{key}: {value}"))
+    result = run(VALIDATE, deliverable, "--json")
+    assert result.returncode == 1
+    report = json.loads(result.stdout)
+    assert report["format"] == "INVALID" and any(key in issue for issue in report["issues"])
+
+
+def test_linked_scope_neither_supplies_identity_nor_counts_as_absent(tmp_path: Path) -> None:
+    deliverable = authored(tmp_path)
+    scope = deliverable / "ScopeOfWork.md"
+    source = tmp_path / "original.md"
+    scope.rename(source)
+    scope.symlink_to(source)
+    linked = run(VALIDATE, deliverable, "--json")
+    assert linked.returncode == 1 and json.loads(linked.stdout)["format"] == "INVALID"
+    assert source.read_text() == AUTHORED_SOW and scope.is_symlink()
+
+    historical = fixture(tmp_path)
+    missing = tmp_path / "absent.md"
+    (historical / "ScopeOfWork.md").symlink_to(missing)
+    dangling = run(VALIDATE, historical, "--json")
+    assert dangling.returncode == 1 and json.loads(dangling.stdout)["format"] == "INVALID"
+    assert not missing.exists() and (historical / "ScopeOfWork.md").is_symlink()
 
 
 def kind_issue(ver_id: str) -> str:

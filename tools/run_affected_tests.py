@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Run the tools/ test suites affected by a change set.
+"""Run the tools/ pytest suites affected by a change set.
 
 Selection is delegated to the ratified selector
 (tools/software_workflow/select_affected_checks.py) driven by the routing
 profile tools/tools-test-routing.json: suites run when their inputs change;
-unknown inputs anywhere conservatively run the full estate. The selection JSON (checks + per-check matched paths)
-is printed before the run so every invocation records why each suite ran.
+unknown inputs anywhere select all tool suites. The selection JSON reports
+matched paths and identifies repository checks for separate execution.
 
 Change set = committed diff against --base (three-dot merge-base diff)
 plus working-tree changes (staged, unstaged, untracked). If the base ref
@@ -15,7 +15,7 @@ must fail open, never silently skip.
 Usage:
   python3 tools/run_affected_tests.py                 # vs origin/main
   python3 tools/run_affected_tests.py --base <ref>    # vs another ref
-  python3 tools/run_affected_tests.py --all           # full estate
+  python3 tools/run_affected_tests.py --all           # all tools/ pytest suites
   python3 tools/run_affected_tests.py --dry-run       # selection only
   python3 tools/run_affected_tests.py --paths P [P..] # explicit change set
 """
@@ -32,6 +32,8 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PROFILE = REPO_ROOT / "tools" / "tools-test-routing.json"
 SELECTOR = REPO_ROOT / "tools" / "software_workflow" / "select_affected_checks.py"
+DATA_APP_NOTE = ("Run data-app design mutations separately with "
+                 "python3 -I workflows/data-app-spec/tools/test_check_design.py")
 
 
 def _git(*args: str) -> str:
@@ -96,8 +98,7 @@ def workflow_outputs(selection: dict) -> dict[str, bool]:
             "instructions": 'instructions' in selection['repository_checks'],
             "deliverables": 'deliverables' in selection['repository_checks'],
             "needs_zsh": 'scaffolding' in checks,
-            "manual": 'publication' in checks,
-            "pdf": 'pdf2md' in checks}
+            "manual": 'publication' in checks}
 
 
 def pytest_dirs(check_ids: list[str]) -> list[str]:
@@ -110,7 +111,7 @@ def pytest_dirs(check_ids: list[str]) -> list[str]:
 
 def run_pytest(dirs: list[str]) -> int:
     if not dirs:
-        print('[run-affected] not selected: no tool inputs changed', flush=True)
+        print('[run-affected] no pytest suites selected', flush=True)
         return 0
     cmd = [sys.executable, "-m", "pytest", "-q"]
     if find_spec("xdist") is not None:
@@ -121,11 +122,11 @@ def run_pytest(dirs: list[str]) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0], epilog=DATA_APP_NOTE)
     parser.add_argument("--base", default="origin/main",
                         help="ref to diff against (default: origin/main)")
     parser.add_argument("--all", action="store_true",
-                        help="run the full tools/ estate")
+                        help="run every pytest suite under tools/")
     parser.add_argument("--dry-run", action="store_true",
                         help="print the selection and exit without running")
     parser.add_argument("--paths", nargs="+", default=None,
@@ -138,7 +139,7 @@ def main() -> int:
         paths = args.paths if args.paths is not None else changed_paths(args.base)
         if paths is None:
             print(f"[run-affected] base {args.base!r} not resolvable; "
-                  "failing open to the full estate", flush=True)
+                  "selecting all tool suites", flush=True)
             selection = full_selection('base-unresolvable', [])
         else:
             selection = select_checks(paths)
@@ -146,13 +147,18 @@ def main() -> int:
     print(json.dumps(selection, indent=2, sort_keys=True), flush=True)
     dirs = pytest_dirs(selection["checks"])
     skipped = sorted(set(load_profile()["checks"]) - set(selection["checks"]))
-    print(f"[run-affected] running {len(selection['checks'])} suite(s); "
+    print(f"[run-affected] selected {len(selection['checks'])} pytest suite(s), "
           f"skipping {len(skipped)}: {', '.join(skipped) or '(none)'}", flush=True)
+    if selection["repository_checks"]:
+        print("[run-affected] repository checks are listed only", flush=True)
+    if not skipped or any(path.startswith("workflows/data-app-spec/") for path in selection["paths"]):
+        print(f"[run-affected] {DATA_APP_NOTE}", flush=True)
     if os.getenv('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
             for key, enabled in workflow_outputs(selection).items():
                 output.write(f"{key}={str(enabled).lower()}\n")
     if args.dry_run:
+        print("[run-affected] dry run, no suites executed", flush=True)
         return 0
     return run_pytest(dirs)
 

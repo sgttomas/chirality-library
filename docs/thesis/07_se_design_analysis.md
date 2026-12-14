@@ -424,7 +424,7 @@ replace it.
 
 #### When an estimate becomes a plan
 
-The [integrated estimate and schedule method](../../workflows/integrated-engineering-estimate-schedule/WORKFLOW.md)
+The [integrated estimate and schedule method in Library 3.11.0](https://github.com/sgttomas/chirality-library/blob/library-v3.11.0/workflows/integrated-engineering-estimate-schedule/WORKFLOW.md)
 asks for one account of the work from which different readers can examine
 hours, price, handoffs and resource use. A missing rate can leave an
 estimable number of hours unpriced. Dropping those hours from the schedule

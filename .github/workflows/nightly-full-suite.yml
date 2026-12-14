@@ -105,8 +105,8 @@ jobs:
         with:
           path: ~/zsh-debs
           key: zsh-debs-${{ runner.arch }}-${{ steps.ubuntu.outputs.codename }}-v1
-      # Setup: ensure zsh is installed for the write_status.sh guard test.
-      - name: Install zsh (write_status.sh guard is a zsh script)
+      # Setup: scaffolding and snapshot tests invoke zsh.
+      - name: Install zsh for scaffolding and snapshot tests
         timeout-minutes: 3
         shell: bash
         run: |

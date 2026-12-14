@@ -52,6 +52,7 @@ needs:
     until a supported path or coordinated adapter exists, even without a release claim.
   when: Changing a declaration format, query JSON or other interface or material a named consumer reads
 code_paths:
+- tools/scaffolding/README.md
 - tools/scaffolding/current_locality.py
 - tools/scaffolding/scaffold_package.sh
 - tools/scaffolding/scaffold_deliverable.sh
@@ -84,8 +85,6 @@ code_paths:
 - workflows/scope-of-work/**
 - workflows/dependency-extract/resources/tools.md
 - workflows/software-decomp/resources/contract.md
-# Source of the usage contract until DEL-03-05 withdraws the skill.
-- .agents/skills/preparation/**
 checks:
 - tools/scaffolding/test_current_locality.py
 - tools/scaffolding/test_scaffold.py
