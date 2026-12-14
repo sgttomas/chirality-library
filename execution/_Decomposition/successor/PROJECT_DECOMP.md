@@ -1,24 +1,25 @@
 ---
 name: library-successor-decomposition
-description: Allocate the Library's accepted scope and propose how to examine the contributions together.
+description: Allocate the Library's scope and identify how to examine the contributions together.
 metadata:
-  kind: proposal
+  kind: instruction
   surface: requirements
 ---
 # Chirality Library — Successor decomposition
 
-**Group 2 for the owner's decision.** Who answers for what a reader
+**What can someone rely on?** Who answers for what a reader
 can learn from the Library, what its software actually does and what
 another person can tell from the result? Start with [the division of
 work](#8-deliverables-and-formation-obligations), [one way to try it](#examination-and-integrated-path)
 and [the amendment](#9-what-changes-and-when).
 
-The owner [accepted Group 1](_LATEST_GROUP1.md) at `4f25d54`.
-Sections 1–7 carry its basis, vocabulary, objectives, scope and impact.
-The [predecessor](../PROJECT_DECOMP.md) and its [acceptance](../_LATEST_ACCEPTED.md)
-still govern the eight existing deliverables. This decision proposes
-responsibility, examinations and the limits of subsequent changes.
-It leaves the active scopes, tools, checks and offering in place.
+The owner accepted [Group 1](successor/_LATEST_GROUP1.md) at `4f25d54`
+and [Group 2](successor/_LATEST_GROUP2.md) at `cd3d682`. The
+[acceptance pointer](_LATEST_ACCEPTED.md) identifies the governing
+revision, independent examination and preceding allocation. This text
+takes effect only on final acceptance. Until each scope is amended,
+its earlier commitments, checks and meaning under the
+[predecessor](https://github.com/sgttomas/chirality-library/blob/2fb826235e1d7c859f2498bc3f6e21c31214a7b0/execution/_Decomposition/PROJECT_DECOMP.md) continue to govern that work.
 
 ## 1. One question through several forms
 
@@ -33,14 +34,14 @@ A person wants to decide which wells to sample next year.
 | Someone else's work | Teach the distinction. Try the check on a case in which a different comparison goes unread. | The lesson works only for someone who knows the original example. |
 | A return to the Library | Show the failure to a maintainer. Try a revision on both a missed case and a case the earlier method handled well. | Fixing one example narrows what the next user can notice. |
 
-The [two wells](../../../docs/PRD.md#lib-07--support-work-from-intent-through-change)
-are illustrative. The [order checker](../../../docs/PRD.md#1-what-did-the-check-examine)
+The [two wells](../../docs/PRD.md#lib-07--support-work-from-intent-through-change)
+are illustrative. The [order checker](../../docs/PRD.md#1-what-did-the-check-examine)
 offers a different instance of the distinction. In both, a caller can
 lose information between the thing examined and the person deciding.
 The Library can provide a method, a reliable operation and a test of that
 loss. The practitioner decides what the evidence warrants in the field.
 
-This is a way to test the proposed division of work. If every part
+This is a way to test the division of work. If every part
 could succeed while the recipient still cannot tell the two cases apart,
 we have missed a responsibility or a connection between contributions.
 
@@ -48,11 +49,11 @@ we have missed a responsibility or a connection between contributions.
 
 | Source | What it settles |
 | --- | --- |
-| [Accepted product requirements](../../../docs/PRD.md) at [the merge of PR 86](https://github.com/sgttomas/chirality-library/commit/2fb826235e1d7c859f2498bc3f6e21c31214a7b0) | The owner accepted the whole document at reviewed head `42e6848e5ffb2f2138791ed166c6c5213351feca` and directed decomposition. [The decision](https://github.com/sgttomas/chirality-library/pull/86) covers LIB-01 through LIB-13, the transition and section 6 with Q1–Q4 open. No annex or exclusion from that document. |
-| [Program architecture](../../../docs/SYSTEM_ARCHITECTURE.md#the-surfaces-of-the-program), [Framework](../../../docs/thesis/CHIRALITY_FRAMEWORK.md#whose-capability-is-extended) and the examples | Grounds for interpretation. A description of a possible exchange cannot commit another project to supply it. |
-| [Predecessor](https://github.com/sgttomas/chirality-library/blob/031716443c329e8a412071674da62bbc48703a5e/docs/PRD.md), [earlier allocation](../PROJECT_DECOMP.md#4-scope-ledger-reconciled-to-the-owner-direction), existing scopes and declarations | Source of inherited identities, obligations and departures. Earlier O, R and A references keep their earlier meanings. Older uses of Root can mean the Library. The historical evidence remains at its own revision. |
-| [Project method](../../../workflows/project-decomp/resources/method.md#preparation-and-checkpoint-groups) and [contract](../../../workflows/project-decomp/resources/contract.md) | `chirality-root:bundled:workflow:project-decomp` governs this mixed undertaking. The work uses the existing method while its successor is still to be developed. |
-| [Software examination](../../../workflows/software-decomp/resources/method.md#group-1-preparation--basis-normalized-scope-vocabulary-objectives) and [current scope change](../../../workflows/scope-change/resources/current-project.md#group-1--change-and-impact) | The former informs the software observations below. The latter governs the effects on accepted work. Review change and impact with this first decision, then examine exact changes and their consequences with the structural proposal. |
+| [Accepted product requirements](../../docs/PRD.md) at [the merge of PR 86](https://github.com/sgttomas/chirality-library/commit/2fb826235e1d7c859f2498bc3f6e21c31214a7b0) | The owner accepted the whole document at reviewed head `42e6848e5ffb2f2138791ed166c6c5213351feca` and directed decomposition. [The decision](https://github.com/sgttomas/chirality-library/pull/86) covers LIB-01 through LIB-13, the transition and section 6 with Q1–Q4 open. No annex or exclusion from that document. |
+| [Program architecture](../../docs/SYSTEM_ARCHITECTURE.md#the-surfaces-of-the-program), [Framework](../../docs/thesis/CHIRALITY_FRAMEWORK.md#whose-capability-is-extended) and the examples | Grounds for interpretation. A description of a possible exchange cannot commit another project to supply it. |
+| [Predecessor](https://github.com/sgttomas/chirality-library/blob/031716443c329e8a412071674da62bbc48703a5e/docs/PRD.md), [earlier allocation](https://github.com/sgttomas/chirality-library/blob/2fb826235e1d7c859f2498bc3f6e21c31214a7b0/execution/_Decomposition/PROJECT_DECOMP.md#4-scope-ledger-reconciled-to-the-owner-direction), existing scopes and declarations | Source of inherited identities, obligations and departures. Earlier O, R and A references keep their earlier meanings. Older uses of Root can mean the Library. The historical evidence remains at its own revision. |
+| [Project method](../../workflows/project-decomp/resources/method.md#preparation-and-checkpoint-groups) and [contract](../../workflows/project-decomp/resources/contract.md) | `chirality-root:bundled:workflow:project-decomp` governs this mixed undertaking. The work uses the existing method while its successor is still to be developed. |
+| [Software examination](../../workflows/software-decomp/resources/method.md#group-1-preparation--basis-normalized-scope-vocabulary-objectives) and [current scope change](../../workflows/scope-change/resources/current-project.md#group-1--change-and-impact) | The former informs the software observations below. The latter governs the effects on accepted work. Review change and impact with this first decision, then examine exact changes and their consequences with the structural proposal. |
 
 The reference revision for existing material is
 `2fb826235e1d7c859f2498bc3f6e21c31214a7b0`. The accepted PRD has SHA-256
@@ -63,7 +64,7 @@ the revision a particular project uses can differ from both.
 
 **Shared constraints.** Preserve authorship, privacy, the authority to
 decide, historical recovery, independent use and adoption, and the
-protections on consumer interfaces. The [standing instructions](../../../AGENTS.md)
+protections on consumer interfaces. The [standing instructions](../../AGENTS.md)
 continue to govern the Library. Neither a proposed method nor a decision
 in another project changes them. Existing scopes and checks govern their
 respective work until their amendments take effect.
@@ -90,7 +91,7 @@ respective work until their amendments take effect.
 ## 4. Objectives and their examinations
 
 The first four rows ask what the Library is for. The other five retain
-the meanings of the [existing objectives](../PROJECT_DECOMP.md#3-accepted-objectives).
+the meanings of the [existing objectives](https://github.com/sgttomas/chirality-library/blob/2fb826235e1d7c859f2498bc3f6e21c31214a7b0/execution/_Decomposition/PROJECT_DECOMP.md#3-accepted-objectives).
 All nine apply together. A benefit to a recipient cannot waive a
 protection on the way the work is done.
 
@@ -114,14 +115,14 @@ before judging the benefit. An unavailable comparison stays unverified.
 ## 5. Structured scope of work
 
 [ScopeLedger.csv](ScopeLedger.csv) is the sole item-level scope table for
-this proposal. Read `SourceRef` against the accepted PRD. `LIB` entries
+this allocation. Read `SourceRef` against the accepted PRD. `LIB` entries
 identify requirements, `V` entries identify the seven examination cases
 and `Q` entries identify open decisions. Section 6 references distinguish
 the product acceptance judgment from validation in someone else's work.
 `ObjectiveIDs` identifies the outcome an item supports or protects.
 The scope statements and qualifications belong together.
 
-| Where to look in the ledger | Question to ask of the proposed scope |
+| Where to look in the ledger | Question to ask of the scope |
 | --- | --- |
 | SOW-0036 through SOW-0050 | Where can a reader challenge a claim, a caller expose a limitation, a learner try an alternative and a maintainer receive a correction? How will we examine what happened? |
 | SOW-0051 through SOW-0065 and SOW-0080 | What must remain usable across the selected methods, including data applications, workflow creation, decomposition and reconciliation? |
@@ -157,7 +158,7 @@ The scope statements and qualifications belong together.
 ## 6. What changes for the existing work
 
 These are the Group 1 impacts on the current contracts.
-Section 9 proposes the resulting amendments. The source links identify the live scopes at the
+Section 9 specifies the resulting amendments. The source links identify the live scopes at the
 reference revision. The eight declarations contain 61 needs. Of the six
 reported as unknown, three lack an identified supplier within the Library,
 two refer to external history and one concerns an obsolete reporting
@@ -165,38 +166,38 @@ proposal. I1, I2 and I4 below distinguish their consequences.
 
 | Existing scope | What to carry forward or reconcile before changing it |
 | --- | --- |
-| [DEL-01-01 · Discovery](../../PKG-01/DEL-01-01/ScopeOfWork.md) | AC-001 to AC-005. Entry, named sources, working links and missing-resource behaviour must survive a smaller offering. Check what a recipient can find when a lens is preserved or a name retired. |
-| [DEL-02-01 · Maintenance](../../PKG-02/DEL-02-01/ScopeOfWork.md) | Use the prior method for its replacement. Keep the frozen PDF campaign brief in CLM-003 byte-identical through removal of the surrounding machinery. Keep review and custody protections. |
-| [DEL-02-02 · Shared meaning](../../PKG-02/DEL-02-02/ScopeOfWork.md) | AC-001 to AC-004. Retain the earlier sources' original standing. Examine new identity claims against public evidence. The three historical references in OUT-001 are held elsewhere. No new private prerequisite follows. |
-| [DEL-03-01 · Tools](../../PKG-03/DEL-03-01/ScopeOfWork.md) | OUT-003 still names the preparation skill. REQ-001 and AC-001 still require legacy creation. Move guidance, replace that criterion with refusal without writes and retain AC-002's live readers. Keep affected-interface protection. Reconcile the obsolete external report condition. |
-| [DEL-03-02 · Former evaluator](../../PKG-03/DEL-03-02/ScopeOfWork.md) | Preserve AC-007 and AC-008 on historical recovery and present absence. CLM-006 separately says the later evaluation methods stay. That is the clause affected by the new retirement. |
-| [DEL-04-01 · Reconciliation](../../PKG-04/DEL-04-01/ScopeOfWork.md) | Retain same-change reconciliation. AC-003 concerns the seven founding localities. The later eighth locality has its own history. Test whole-undertaking coverage against the actual selected population. |
-| [DEL-04-02 · Reflection and formation](../../PKG-04/DEL-04-02/ScopeOfWork.md) | Preserve AC-001's accepted decisions, audit and snapshot identities. Keep the book's examples qualified. Examine whether the next team can question a method, beyond the fact of an earlier reflection. |
-| [DEL-05-01 · Independent use](../../PKG-05/DEL-05-01/ScopeOfWork.md) | Keep the release, inspection and recovery routes. The absence of a selected release claim in CLM-005 leaves REQ-002's protection for changed material in force. A consumer's choice remains its own. |
+| [DEL-01-01 · Discovery](../PKG-01/DEL-01-01/ScopeOfWork.md) | AC-001 to AC-005. Entry, named sources, working links and missing-resource behaviour must survive a smaller offering. Check what a recipient can find when a lens is preserved or a name retired. |
+| [DEL-02-01 · Maintenance](../PKG-02/DEL-02-01/ScopeOfWork.md) | Use the prior method for its replacement. Keep the frozen PDF campaign brief in CLM-003 byte-identical through removal of the surrounding machinery. Keep review and custody protections. |
+| [DEL-02-02 · Shared meaning](../PKG-02/DEL-02-02/ScopeOfWork.md) | AC-001 to AC-004. Retain the earlier sources' original standing. Examine new identity claims against public evidence. The three historical references in OUT-001 are held elsewhere. No new private prerequisite follows. |
+| [DEL-03-01 · Tools](../PKG-03/DEL-03-01/ScopeOfWork.md) | OUT-003 still names the preparation skill. REQ-001 and AC-001 still require legacy creation. Move guidance, replace that criterion with refusal without writes and retain AC-002's live readers. Keep affected-interface protection. Reconcile the obsolete external report condition. |
+| [DEL-03-02 · Former evaluator](../PKG-03/DEL-03-02/ScopeOfWork.md) | Preserve AC-007 and AC-008 on historical recovery and present absence. CLM-006 separately says the later evaluation methods stay. That is the clause affected by the new retirement. |
+| [DEL-04-01 · Reconciliation](../PKG-04/DEL-04-01/ScopeOfWork.md) | Retain same-change reconciliation. AC-003 concerns the seven founding localities. The later eighth locality has its own history. Test whole-undertaking coverage against the actual selected population. |
+| [DEL-04-02 · Reflection and formation](../PKG-04/DEL-04-02/ScopeOfWork.md) | Preserve AC-001's accepted decisions, audit and snapshot identities. Keep the book's examples qualified. Examine whether the next team can question a method, beyond the fact of an earlier reflection. |
+| [DEL-05-01 · Independent use](../PKG-05/DEL-05-01/ScopeOfWork.md) | Keep the release, inspection and recovery routes. The absence of a selected release claim in CLM-005 leaves REQ-002's protection for changed material in force. A consumer's choice remains its own. |
 
 ### What the executable parts tell us
 
-- **Selection.** The [catalog](../../../workflows/catalog.yaml) and
-  [index builder](../../../tools/validation/build_workflow_index.py)
-  connect method packages to discovery. The [resolver](../../../tools/workflow_runtime/README.md)
+- **Selection.** The [catalog](../../workflows/catalog.yaml) and
+  [index builder](../../tools/validation/build_workflow_index.py)
+  connect method packages to discovery. The [resolver](../../tools/workflow_runtime/README.md)
   selects from a declared root. App has its [own initial list](https://github.com/sgttomas/chirality-app/blob/aff41d6d0beeae58353b29f9a97e837e9d2a56fd/apps/desktop/src/workflows.ts)
   and [edition](https://github.com/sgttomas/chirality-app/blob/aff41d6d0beeae58353b29f9a97e837e9d2a56fd/apps/desktop/library.json)
   at that revision. Its list names `project-setup-retained` and `review`.
   Removing them here changes what a later adoption could supply. Their
   presence on a list says nothing about frequency of use.
-- **Preparation.** [Current setup](../../../workflows/project-setup/resources/current-project.md#structural-preparation)
+- **Preparation.** [Current setup](../../workflows/project-setup/resources/current-project.md#structural-preparation)
   calls `preparation` and the shell helpers. The same entry points can
-  still create the older layout. The [current helper](../../../tools/scaffolding/current_locality.py)
-  and [setup checks](../../../tools/validation/validate_setup_crosschecks.py)
-  use the [declaration reader](../../../tools/deliverables/README.md).
+  still create the older layout. The [current helper](../../tools/scaffolding/current_locality.py)
+  and [setup checks](../../tools/validation/validate_setup_crosschecks.py)
+  use the [declaration reader](../../tools/deliverables/README.md).
   A change here can affect both writing and reading. The data application
-  checkers and formats live [with the workflow](../../../workflows/data-app-spec/WORKFLOW.md).
+  checkers and formats live [with the workflow](../../workflows/data-app-spec/WORKFLOW.md).
   They survive the withdrawal of the separate DOMAIN procedures.
-- **Continuing uses.** [Test selection](../../../tools/run_affected_tests.py)
-  still calls the software check selector. The [manual rendering test](../../../tools/publication/test_render_manual_metadata.py)
+- **Continuing uses.** [Test selection](../../tools/run_affected_tests.py)
+  still calls the software check selector. The [manual rendering test](../../tools/publication/test_render_manual_metadata.py)
   sits with publication utilities. Removing directories on name alone
   could disable checks needed to verify the next change. The [release
-  route](../../../tools/release/README.md) uses the committed sources.
+  route](../../tools/release/README.md) uses the committed sources.
   A local adaptation or an application's packaged copy may be on another
   revision.
 - **Evidence from change.** In the [PRD's source comparison](https://github.com/sgttomas/chirality-library/pull/86),
@@ -241,18 +242,18 @@ access.
 
 ## 7. Open issues
 
-The four [PRD questions](../../../docs/PRD.md#questions-to-carry-into-the-work)
-remain open at the points the owner specified. The additional issues
+The [PRD questions](../../docs/PRD.md#questions-to-carry-into-the-work)
+retain their original identifiers. Group 2 settled Q1 and I1. The additional issues
 below concern allocation or evidence. A missing answer limits the
 dependent use. It does not turn an accepted outcome into optional work.
 
-| ID | What is open | Who needs to settle what, and when |
+| ID | Subject | Decision or remaining condition |
 | --- | --- | --- |
-| Q1 | Mixed work, SOW-0011 and SOW-0059 | Before accepting the division, the owner examines where the software questions help and where they would obscure responsibility for a publication or method. Try D2 on the proposed boundaries. |
+| Q1 | Mixed work, SOW-0011 and SOW-0059 | Use project decomposition for the whole and the software examinations for executable parts. Carry the outcome of this trial to DEL-06-02. |
 | Q2 | Transition paths, including SOW-0020 and SOW-0066 | Before removal, the integrator establishes actual callers, shared uses and required recovery. Each affected project decides its adaptation. The owner settles changed commitments. |
 | Q3 | Further means of encounter, SOW-0033 | Before investing, the owner and prospective users compare with ordinary files and direct use. No additional application is selected. |
 | Q4 | Preserved lenses, SOW-0075 | Before catalog reduction or relocation, the owner chooses a distinguishable route after examining discovery, resolution and affected readers. The present superseded category requires a replacement. No such replacement is established. |
-| I1 | Responsibility for shared work, SOW-0003, SOW-0025 and SOW-0065 | In group 2, identify who answers for the index builder, workflow validator and public disclosure scan. Three current needs leave their source unknown. Also examine coverage of the architecture, roles and method families. Path coverage alone establishes no ownership. |
+| I1 | Responsibility for shared work, SOW-0003, SOW-0025 and SOW-0065 | DEL-03-03 answers for the index builder and metadata validation. DEL-03-04 answers for disclosure checks. Section 8 assigns the account, roles and methods. Confirm actual bindings at setup. |
 | I2 | Historical access, SOW-0026 | The two private-history references in the needs of DEL-02-02 and DEL-05-01 must be checked with the relevant holder before relying on them. Keep ordinary public use independent of that access. |
 | I3 | Evidence in use, SOW-0047 to SOW-0050 and SOW-0079 | Identify a willing recipient, practical comparison and clearance before the trial. The integrator reports coverage and gaps. The owner judges adequacy at product acceptance. Declining an invitation is different from trying the method and finding no benefit. |
 | I4 | Prior evaluation terms, SOW-0076 | Before withdrawal, the Library and Root must reconcile their respective references to the retained holdings. The external need in DEL-03-01 concerns a common format no longer required. Preserve the original transfer evidence. |
@@ -297,7 +298,7 @@ resources. An operation embedded in guidance still has a tool maintainer.
 | DEL-01-01 | Entry, publication indexes and catalog navigation | Readers can identify which source they have and follow it. |
 | DEL-02-01 | `create-workflow`, shared roles and maintenance instructions | Role meanings, contribution, stewardship, predecessor review, recovery and custody. |
 | DEL-02-02 | The three historical references and their use in the thesis and manual | Preserve qualifications and protections wherever a passage relies on this particular case. |
-| DEL-02-03 | [Architecture](../../../docs/SYSTEM_ARCHITECTURE.md), [Framework](../../../docs/thesis/CHIRALITY_FRAMEWORK.md), thesis and attributed lens material | Keep the Program's account open to correction and preserve the lens algebra, examples and questions. |
+| DEL-02-03 | [Architecture](../../docs/SYSTEM_ARCHITECTURE.md), [Framework](../../docs/thesis/CHIRALITY_FRAMEWORK.md), thesis and attributed lens material | Keep the Program's account open to correction and preserve the lens algebra, examples and questions. |
 | DEL-04-01 | `bounded-reconciliation` | A change and what it affects, including the Library's actual localities. |
 | DEL-04-02 | `reflect-on-work`, *Chirality in Practice*, Library formation | How experience can change a goal or practice and where a decision took effect. |
 | DEL-04-03 | `reconciliation` | A chosen undertaking examined in both directions, including capabilities missing from every scope. |
@@ -307,7 +308,7 @@ resources. An operation embedded in guidance still has a tool maintainer.
 | DEL-06-03 | `project-setup`, `scope-of-work`, `scope-change`, `audit-scope-closure` | Establish and revise one working locality. The separate closure examination goes to someone who neither authored nor applied the amendment. |
 | DEL-07-01 | `domain-knowledge-intake`, `analysis-binding`, `data-app-spec` | Domain grounds, assumptions, applicable method, independently known answers, specification, component bindings and identified resources. |
 | DEL-07-02 | `data-app-build` | The builder gets the accepted specification and what its lock identifies. A missing decision goes back for revision. |
-| DEL-08-01 | [Courses](../../../docs/human-team-courses/README.md), teaching passages and cases | A learner can try a judgment and its limits. Historical manuals retain their edition. |
+| DEL-08-01 | [Courses](../../docs/human-team-courses/README.md), teaching passages and cases | A learner can try a judgment and its limits. Historical manuals retain their edition. |
 | DEL-08-02 | Comparison on another team's question | What reached the recipient, who could act or object, what it cost and what a second team could do. |
 
 ### Reasons for the boundaries
@@ -320,7 +321,7 @@ resources. An operation embedded in guidance still has a tool maintainer.
 - **D6 · Preserve useful divisions.** A missing need, a preparation error
   and an unread order can all be examined on one locality. Keep their
   tools together under DEL-03-01. A wrong method origin and a missed
-  verification route need different evidence. The [current toolkit boundary](../../PKG-03/DEL-03-01/ScopeOfWork.md#deliverable-definition--ontology)
+  verification route need different evidence. The [current toolkit boundary](../PKG-03/DEL-03-01/ScopeOfWork.md#deliverable-definition--ontology)
   lists foundations whose selection and validation it leaves unspecified.
   DEL-03-03 and DEL-03-04 take those responsibilities. The catalog's
   editorial decisions stay with DEL-01-01.
@@ -329,8 +330,8 @@ resources. An operation embedded in guidance still has a tool maintainer.
   DEL-06-03 keeps the reusable instructions. DEL-04-01 examines the actual
   Library localities. Each contributor owns their own scope and needs.
   One memorandum, one case or one run is an instance under its method.
-- **D8 · Cut at the accepted specification.** [Binding](../../../workflows/analysis-binding/WORKFLOW.md)
-  supplies what a specification needs. A [builder](../../../workflows/data-app-build/WORKFLOW.md)
+- **D8 · Cut at the accepted specification.** [Binding](../../workflows/analysis-binding/WORKFLOW.md)
+  supplies what a specification needs. A [builder](../../workflows/data-app-build/WORKFLOW.md)
   who has to consult design notes has exposed a defect in that handoff.
   Design adequacy, computational validity, conformance and fitness for a
   particular use each require their own evidence. Keep the two contributions
@@ -345,14 +346,16 @@ resources. An operation embedded in guidance still has a tool maintainer.
 
 ## Product Structure
 
-**Q1 · Proposed for the executable parts.** The Library ships several
+**Q1 · Accepted for the executable parts.** The Library ships several
 independently invoked tools, with common readers and contracts used in
 other repositories. Show the full division and allocation here. A thesis,
 a method, a course and the applications people build with them have no
 Module by virtue of being in the Library. Where an authored file is also
 an input contract, distinguish its content from the software that reads it.
 
-All continuing rows are proposed boundaries over existing software.
+The continuing rows describe accepted boundaries over existing tools.
+`accepted` records the design decision. The existing operations still
+need examination against the intended contracts.
 `retiring` means only the operations dedicated to retiring uses, subject
 to Q2. The rows do not authorize removal of a directory. Locations are
 relative to the repository, with `tools/` implied except for paths starting
@@ -363,20 +366,20 @@ checks select paths and suites, with consequence judged by effect.
 
 | ModuleID | Name and responsibility | Hides | StewardPackageID | DependsOn | Runtime | Locations | Standing |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| MOD-01 | Declarations. Read and query local needs. | YAML interpretation, path matching, graph traversal and revision basis | PKG-03 | | Python, Git | deliverables | proposed |
-| MOD-02 | Scope. Detect and validate a contract and support explicit conversion. | Format discrimination, sections, fence reading and source parity | PKG-03 | | Python | scope_of_work, validation | proposed |
-| MOD-03 | Localities. Prepare and inspect selected paths. | Identity checks, safe writes and refusal | PKG-03 | MOD-01, MOD-02 | zsh, Python | scaffolding, validation | proposed |
-| MOD-04 | Coverage. Compare decomposition, scope and declarations. | Markdown order recognition, coverage and exception reporting | PKG-03 | MOD-01, MOD-02 | Python | validation | proposed |
-| MOD-05 | Semantic checks. Read preserved material and examine consistency. | Matrix and register interpretation against the selected format | PKG-03 | MOD-02 | Python, Git | validation | proposed |
-| MOD-06 | Method descriptions. Validate roles and packages and produce the index. | Metadata parsing, eligibility, containment and navigation rules | PKG-03 | | Python | validation, workflows, .agents/skills, agents registry at repository root | proposed |
-| MOD-07 | Selection. Resolve a declared origin, brief and resources. | Reference normalization and intersection of restrictions | PKG-03 | MOD-06 | Python | workflow_runtime | proposed |
-| MOD-08 | Publication boundaries. Check proposed inputs and changed material. | Revision selection, disclosure and structural checks | PKG-03 | | Python, Git | validation | proposed |
-| MOD-09 | Check selection. Choose and invoke applicable checks. | Profile matching, fallback and execution of selected commands | PKG-03 | | Python, Git | software_workflow, tools root for runner and profile | proposed |
-| MOD-10 | Design formats. Project the supported ontology into schemas. | LinkML subset, imports and schema projection | PKG-07 | | Python | workflows/data-app-spec/formats and its sibling tools | proposed |
-| MOD-11 | Specification checks. Compare design, specification and frozen inputs. | Semantic rules, gap handling, trace and lock construction | PKG-07 | MOD-10 | Python | workflows/data-app-spec/tools | proposed |
-| MOD-12 | Reading editions. Render a committed text and check correspondence. | Rendering, source identity and embedded resources | PKG-05 | | Python | docs/alignment-manual | proposed |
-| MOD-13 | Archive. Build and examine a complete edition. | Git object selection, member comparison, modes and integrity | PKG-05 | | Python, Git | release | proposed |
-| MOD-14 | Hosted verification. Run the short and full routes and report failure. | Event, run and failure handling across the hosting boundary | PKG-03 | MOD-01, MOD-06, MOD-08, MOD-09 | Actions, shell, Python | .github/workflows, software_workflow | proposed |
+| MOD-01 | Declarations. Read and query local needs. | YAML interpretation, path matching, graph traversal and revision basis | PKG-03 | | Python, Git | deliverables | accepted |
+| MOD-02 | Scope. Detect and validate a contract and support explicit conversion. | Format discrimination, sections, fence reading and source parity | PKG-03 | | Python | scope_of_work, validation | accepted |
+| MOD-03 | Localities. Prepare and inspect selected paths. | Identity checks, safe writes and refusal | PKG-03 | MOD-01, MOD-02 | zsh, Python | scaffolding, validation | accepted |
+| MOD-04 | Coverage. Compare decomposition, scope and declarations. | Markdown order recognition, coverage and exception reporting | PKG-03 | MOD-01, MOD-02 | Python | validation | accepted |
+| MOD-05 | Semantic checks. Read preserved material and examine consistency. | Matrix and register interpretation against the selected format | PKG-03 | MOD-02 | Python, Git | validation | accepted |
+| MOD-06 | Method descriptions. Validate roles and packages and produce the index. | Metadata parsing, eligibility, containment and navigation rules | PKG-03 | | Python | validation, workflows, .agents/skills, agents registry at repository root | accepted |
+| MOD-07 | Selection. Resolve a declared origin, brief and resources. | Reference normalization and intersection of restrictions | PKG-03 | MOD-06 | Python | workflow_runtime | accepted |
+| MOD-08 | Publication boundaries. Check proposed inputs and changed material. | Revision selection, disclosure and structural checks | PKG-03 | | Python, Git | validation | accepted |
+| MOD-09 | Check selection. Choose and invoke applicable checks. | Profile matching, fallback and execution of selected commands | PKG-03 | | Python, Git | software_workflow, tools root for runner and profile | accepted |
+| MOD-10 | Design formats. Project the supported ontology into schemas. | LinkML subset, imports and schema projection | PKG-07 | | Python | workflows/data-app-spec/formats and its sibling tools | accepted |
+| MOD-11 | Specification checks. Compare design, specification and frozen inputs. | Semantic rules, gap handling, trace and lock construction | PKG-07 | MOD-10 | Python | workflows/data-app-spec/tools | accepted |
+| MOD-12 | Reading editions. Render a committed text and check correspondence. | Rendering, source identity and embedded resources | PKG-05 | | Python | docs/alignment-manual | accepted |
+| MOD-13 | Archive. Build and examine a complete edition. | Git object selection, member comparison, modes and integrity | PKG-05 | | Python, Git | release | accepted |
+| MOD-14 | Hosted verification. Run the short and full routes and report failure. | Event, run and failure handling across the hosting boundary | PKG-03 | MOD-01, MOD-06, MOD-08, MOD-09 | Actions, shell, Python | .github/workflows, software_workflow | accepted |
 | MOD-15 | Extract pages, drawings and tables | Source geometry, assembly and asset manifests | PKG-03 | | Python, external converters | pdf2md, drawing_extract, reporting | retiring |
 | MOD-16 | Examine source extracts and equations | Review displays, flags, human decisions and their links to extracts | PKG-03 | MOD-15 | Python, browser | source_audit, equation_audit | retiring |
 | MOD-18 | Derive DOMAIN and estimate material | Domain partition, aggregation, coverage and estimate exports | PKG-03 | MOD-02 | Python, shell | aggregation, decomp, domain_extract, diagnostics, reporting, validation | retiring |
@@ -386,20 +389,20 @@ checks select paths and suites, with consequence judged by effect.
 | MOD-20 | Evaluate a project under the former procedures | Historical inventory and scoring inputs | PKG-03 | MOD-01, MOD-02, MOD-21 | Python, shell | evaluation | retiring |
 
 `DependsOn` gives direct reliance on a decision or contract, including
-stored formats. Two current differences matter to this proposal.
+stored formats. Two current differences matter to this allocation.
 
-- **Local identity.** The [locality helper](../../../tools/scaffolding/current_locality.py)
-  uses the [declaration parser](../../../tools/deliverables/cli.py), as
+- **Local identity.** The [locality helper](../../tools/scaffolding/current_locality.py)
+  uses the [declaration parser](../../tools/deliverables/cli.py), as
   do the setup checks. For scope identity it parses YAML separately.
   An inline comment on the package ID passed the locality check but
-  failed [scope validation](../../../tools/scope_of_work/common.py).
+  failed [scope validation](../../tools/scope_of_work/common.py).
   MOD-03 should use MOD-02's interpretation of the common identity fields.
   Keep preparation, authored identity and full contract checks distinct.
 - **Method identity.** MOD-06 validates a proposed package. MOD-07
   reads the selected source under one declared root. The generator
   rejects duplicate roles and an omitted role list in a companion.
   The resolver can admit both for TASK. Preserve the documented
-  [legacy reading](../../../tools/workflow_runtime/README.md) for omission.
+  [legacy reading](../../tools/workflow_runtime/README.md) for omission.
   Give shared eligibility decisions one definition and compare the two
   readers with explicit compatibility cases, including duplicates, before
   changing either. A host combining origins still needs its own trial (I5).
@@ -411,19 +414,19 @@ An archive transports the tree as bytes. A test runner transports commands.
 Neither defines the contents it transports. The nightly route reaches the
 other tools through tests and the routing profile. Changing any such input
 requires exercising its caller. Before withdrawing suppliers, account for their
-remaining readers. The [source database](../../../tools/source_catalog/build_source_database.py)
+remaining readers. The [source database](../../tools/source_catalog/build_source_database.py)
 reads page text, audit sidecars and DOMAIN ledger fields. The
-[equation correction](../../../tools/equation_audit/process_flagged.py)
-calls PDF assembly and cleanup. The [structure audit](../../../tools/evaluation/audit_structure.py)
-reads lifecycle controls and the [dependency audit](../../../tools/evaluation/audit_dependencies.py)
+[equation correction](../../tools/equation_audit/process_flagged.py)
+calls PDF assembly and cleanup. The [structure audit](../../tools/evaluation/audit_structure.py)
+reads lifecycle controls and the [dependency audit](../../tools/evaluation/audit_dependencies.py)
 calls the native query. Withdraw callers first or together with their
 dedicated inputs. Preserve the native query, historical inspection and
 reviewed material. These are present dependencies until withdrawal.
 
 **Q2 also covers residual operations.** For example, test the
-[manual metadata check](../../../tools/publication/test_render_manual_metadata.py)
+[manual metadata check](../../tools/publication/test_render_manual_metadata.py)
 under MOD-12 even if its neighbours in MOD-19 disappear. The separate
-[readiness helper](../../../tools/release/README.md#check_release_readinesspy),
+[readiness helper](../../tools/release/README.md#check_release_readinesspy),
 optional telemetry in `workflow_runtime`, profile helpers and tools with
 uses outside their apparent family retain their present standing pending
 a check of actual reliance. DEL-03-04 examines verification uses and
@@ -445,28 +448,28 @@ cannot supply a passing comparison.
 
 | InterfaceID | ProviderModuleID | Kind | Offers | MustHold | DefinedBy | ChangeRule | Standing |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| IF-01 | MOD-01 | stored format | `deliverable.yaml` and shared parser | Numeric binding, distinct needs, unknowns, relative paths, explicit holds and no implicit commitment | DEL-03-01 | in step with the query guide | proposed |
-| IF-02 | MOD-01 | command line | Query JSON and exits | Revision, working inputs, provenance, coverage, partial errors and no writes | DEL-03-01 | in step with maintained readers | proposed |
-| IF-03 | MOD-02 | stored format | Scope, historical kits and format authority | Interpret shared identity fields consistently. Preserve SOW_V1 and earlier readings. Reject incomplete, ambiguous or unauthorized mixtures. | DEL-03-01 | versioned | proposed |
-| IF-04 | MOD-02 | command line | Validate, render, derive checklists or convert | Inspection preserves inputs. Conversion needs separate authority and source parity. | DEL-03-01 | in step with IF-03 | proposed |
-| IF-05 | MOD-03 | command line | Package, deliverable and file checks | Explicit current creation, repeatable preservation, conflicting or old creation refused without writes, historical inspection retained | DEL-03-01 | in step with setup and IF-01 | proposed |
-| IF-06 | MOD-04 | stored format | Decomposition headings, CSV fields and declared orders | Bind numeric IDs and distinguish unread syntax from examined pairs | DEL-03-01 | in step with both decomposition methods | proposed |
-| IF-07 | MOD-04 | command line | Register and setup results | Identify which pairs ran and show failures, skips and recognition limits through the caller. A count alone cannot identify the pairs. | DEL-03-01 | in step with IF-06 | proposed |
-| IF-08 | MOD-05 | stored format | Preserved matrices, registers and consistency inputs | Preserve original algebra, locations or their supported recovery and limits of current use | DEL-03-01 | in step with the preserved sources | proposed |
-| IF-09 | MOD-06 | stored format | `agents/registry.json` and role descriptors | Identity, authority limits, explicit eligibility and role text agree | DEL-03-03 | versioned | proposed |
-| IF-10 | MOD-06 | extension point | Workflow, skill and resource packages, `execution.json` | Check identities, metadata, eligible roles, command restrictions, contained resources and historical skill formats | DEL-03-03 | in step with package authoring | proposed |
-| IF-11 | MOD-06 | stored format | Catalog, schema and generated index | Stable source, qualified names and discovery rules. Regenerate from sources. Q4 holds any change to lens representation. | DEL-03-03 | versioned | proposed |
-| IF-12 | MOD-07 | command line | Brief, policy, resolver JSON, selected sources and digests | Reject wrong origin, missing resource and retired package. Respect restrictions. Host retains enforcement. | DEL-03-03 | in step with IF-09 to IF-11 | proposed |
-| IF-13 | MOD-07 | cross-repository | Selection across project, user and bundled origins | Expose collisions. Malformed higher priority blocks fallback. Test the combining reader separately. | DEL-03-03 | in step with the discovery contract | proposed |
-| IF-14 | MOD-08 | command line | Read-only boundary and disclosure findings | Use identified inputs and failures. Keep sensitive material out of public results. | DEL-03-04 | in step with standing checks | proposed |
-| IF-15 | MOD-09 | extension point | Check profile and suite registration | Keep supported selections, reasons and conservative fallback on unknown changes | DEL-03-04 | versioned | proposed |
-| IF-16 | MOD-09 | process | Selected command invocation and result | Distinguish skipped, failed and executed checks. Profile presence conveys no permission. | DEL-03-04 | in step with IF-15 | proposed |
-| IF-17 | MOD-10 | stored format | Design, pattern and specification schemas | Reproduce all projections from the ontologies. Retain versions, imports and source identities. | DEL-07-01 | versioned | proposed |
-| IF-18 | MOD-11 | command line | Design and specification findings | Distinguish parse, trace, rulings, gaps and buildability even on exit zero | DEL-07-01 | in step with IF-17 | proposed |
-| IF-19 | MOD-11 | stored format | Canonical specification, lock, validation and candidate manifest | Bind members, roles and hashes. Require a verifiable relative layout for build admission or refuse. Preserve the original lock. Revise as a successor. | DEL-07-01 | frozen | proposed |
-| IF-20 | MOD-12 | command line | Self-contained reading edition and comparison | Match committed Markdown, basis and resources. Preserve unaffected editions. | DEL-05-01 | in step with the renderer and edition sources | proposed |
-| IF-21 | MOD-13 | cross-repository | Named archive, notices and checksum | Complete committed paths, bytes, modes, links, licence and identity survive extraction | DEL-05-01 | frozen | proposed |
-| IF-22 | MOD-14 | network | Hosted events, check results and failure notification | Keep required checks and failure handling under standing authority | DEL-03-04 | in step with the configured host | proposed |
+| IF-01 | MOD-01 | stored format | `deliverable.yaml` and shared parser | Numeric binding, distinct needs, unknowns, relative paths, explicit holds and no implicit commitment | DEL-03-01 | in step with the query guide | accepted |
+| IF-02 | MOD-01 | command line | Query JSON and exits | Revision, working inputs, provenance, coverage, partial errors and no writes | DEL-03-01 | in step with maintained readers | accepted |
+| IF-03 | MOD-02 | stored format | Scope, historical kits and format authority | Interpret shared identity fields consistently. Preserve SOW_V1 and earlier readings. Reject incomplete, ambiguous or unauthorized mixtures. | DEL-03-01 | versioned | accepted |
+| IF-04 | MOD-02 | command line | Validate, render, derive checklists or convert | Inspection preserves inputs. Conversion needs separate authority and source parity. | DEL-03-01 | in step with IF-03 | accepted |
+| IF-05 | MOD-03 | command line | Package, deliverable and file checks | Explicit current creation, repeatable preservation, conflicting or old creation refused without writes, historical inspection retained | DEL-03-01 | in step with setup and IF-01 | accepted |
+| IF-06 | MOD-04 | stored format | Decomposition headings, CSV fields and declared orders | Bind numeric IDs and distinguish unread syntax from examined pairs | DEL-03-01 | in step with both decomposition methods | accepted |
+| IF-07 | MOD-04 | command line | Register and setup results | Identify which pairs ran and show failures, skips and recognition limits through the caller. A count alone cannot identify the pairs. | DEL-03-01 | in step with IF-06 | accepted |
+| IF-08 | MOD-05 | stored format | Preserved matrices, registers and consistency inputs | Preserve original algebra, locations or their supported recovery and limits of current use | DEL-03-01 | in step with the preserved sources | accepted |
+| IF-09 | MOD-06 | stored format | `agents/registry.json` and role descriptors | Identity, authority limits, explicit eligibility and role text agree | DEL-03-03 | versioned | accepted |
+| IF-10 | MOD-06 | extension point | Workflow, skill and resource packages, `execution.json` | Check identities, metadata, eligible roles, command restrictions, contained resources and historical skill formats | DEL-03-03 | in step with package authoring | accepted |
+| IF-11 | MOD-06 | stored format | Catalog, schema and generated index | Stable source, qualified names and discovery rules. Regenerate from sources. Q4 holds any change to lens representation. | DEL-03-03 | versioned | accepted |
+| IF-12 | MOD-07 | command line | Brief, policy, resolver JSON, selected sources and digests | Reject wrong origin, missing resource and retired package. Respect restrictions. Host retains enforcement. | DEL-03-03 | in step with IF-09 to IF-11 | accepted |
+| IF-13 | MOD-07 | cross-repository | Selection across project, user and bundled origins | Expose collisions. Malformed higher priority blocks fallback. Test the combining reader separately. | DEL-03-03 | in step with the discovery contract | accepted |
+| IF-14 | MOD-08 | command line | Read-only boundary and disclosure findings | Use identified inputs and failures. Keep sensitive material out of public results. | DEL-03-04 | in step with standing checks | accepted |
+| IF-15 | MOD-09 | extension point | Check profile and suite registration | Keep supported selections, reasons and conservative fallback on unknown changes | DEL-03-04 | versioned | accepted |
+| IF-16 | MOD-09 | process | Selected command invocation and result | Distinguish skipped, failed and executed checks. Profile presence conveys no permission. | DEL-03-04 | in step with IF-15 | accepted |
+| IF-17 | MOD-10 | stored format | Design, pattern and specification schemas | Reproduce all projections from the ontologies. Retain versions, imports and source identities. | DEL-07-01 | versioned | accepted |
+| IF-18 | MOD-11 | command line | Design and specification findings | Distinguish parse, trace, rulings, gaps and buildability even on exit zero | DEL-07-01 | in step with IF-17 | accepted |
+| IF-19 | MOD-11 | stored format | Canonical specification, lock, validation and candidate manifest | Bind members, roles and hashes. Require a verifiable relative layout for build admission or refuse. Preserve the original lock. Revise as a successor. | DEL-07-01 | frozen | accepted |
+| IF-20 | MOD-12 | command line | Self-contained reading edition and comparison | Match committed Markdown, basis and resources. Preserve unaffected editions. | DEL-05-01 | in step with the renderer and edition sources | accepted |
+| IF-21 | MOD-13 | cross-repository | Named archive, notices and checksum | Complete committed paths, bytes, modes, links, licence and identity survive extraction | DEL-05-01 | frozen | accepted |
+| IF-22 | MOD-14 | network | Hosted events, check results and failure notification | Keep required checks and failure handling under standing authority | DEL-03-04 | in step with the configured host | accepted |
 | IF-23 | MOD-15 | stored format | Extracted pages, drawings and assets | Recover earlier manifests and the unchanged campaign brief | `workflows/pdf2md/CONTRACT.md` | frozen | retiring |
 | IF-24 | MOD-16 | stored format | Review pages, sidecars and decisions | Keep human judgments with their holder and identifiable inputs | `workflows/equation-audit/CONTRACT.md` | frozen | retiring |
 | IF-25 | MOD-17 | stored format | Source database, index and research material | Inspect readers and retention before withdrawing the producing route | `tools/retrieval/README.md` | frozen | retiring |
@@ -542,8 +545,8 @@ Hold an incompatible change for a supported path or adapter.
 
 ## Examination and Integrated Path
 
-Use [V1–V7 and the comparison in use](../../../docs/PRD.md#6-how-to-examine-the-result)
-at the selected revision. These are proposed examinations for scope
+Use [V1–V7 and the comparison in use](../../docs/PRD.md#6-how-to-examine-the-result)
+at the selected revision. These are planned examinations for scope
 authoring. **Repeat** identifies the part inexpensive enough to exercise
 during work. **At decision** identifies the observation still needed for
 the particular claim. The earlier evidence in section 6 supplies starting
@@ -585,7 +588,7 @@ Agent 0 brings the combined observations, gaps and costs to the owner.
 
 Agent 0 can show the first result **before withdrawing a single package**.
 Start from the public entry and a small declared sequence. Use the
-[setup checker](../../../tools/validation/README.md#setup-cross-checks-xsu)
+[setup checker](../../tools/validation/README.md#setup-cross-checks-xsu)
 through the instruction or caller that will present its answer. Compare
 a complete order, a missing last need and an order it cannot read. Include
 `>`, `→`, `⇒` and prose without an order. Ask a recipient which pairs were
@@ -605,17 +608,17 @@ Retry the working and failing cases. DEL-08-02 seeks a later question
 the authors did not choose. A rehearsal can reveal a failure. Only
 another team's use can supply the evidence of transfer.
 
-The separate V3 path can start with the [well design](../../../workflows/data-app-spec/examples/gw-review.design.yaml).
+The separate V3 path can start with the [well design](../../workflows/data-app-spec/examples/gw-review.design.yaml).
 At the reference revision its trace is complete, yet the design checker
 reports unresolved rulings and the specification checker reports six
 blocking gaps. Both commands exit zero. Use this as the negative
-case. Run the standalone [design mutations](../../../workflows/data-app-spec/tools/test_check_design.py)
+case. Run the standalone [design mutations](../../workflows/data-app-spec/tools/test_check_design.py)
 directly. The routing profile does not invoke their
 script. Also try a normative file outside the closure root. The
-[freezer](../../../workflows/data-app-spec/tools/freeze_candidate.py)
+[freezer](../../workflows/data-app-spec/tools/freeze_candidate.py)
 can verify an absolute path that fails on relocation. Before freezing
 the suite, DEL-07-02 must be able to copy the admitted members at the
-[locked relative paths](../../../workflows/data-app-build/resources/method.md)
+[locked relative paths](../../workflows/data-app-build/resources/method.md)
 and verify their hashes without access to the author's tree. Return a
 nonportable candidate to DEL-07-01. Take a new, accepted example
 through the build and revision. Where a component is missing, take its
@@ -634,8 +637,8 @@ The cheap comparisons above cannot stand in for them.
 
 **Amendment SCA-20261214-LIBRARY-SUCCESSOR.** [PR 87](https://github.com/sgttomas/chirality-library/pull/87)
 carries the decisions and reviewed revisions. The accepted requirements
-and [Group 1 manifest](checkpoint_snapshots/GROUP1-20261214T063535Z/ACCEPTED_MANIFEST.csv)
-bound this proposal. The [current amendment procedure](../../../workflows/scope-change/resources/current-project.md)
+and [Group 1 manifest](successor/checkpoint_snapshots/GROUP1-20261214T063535Z/ACCEPTED_MANIFEST.csv)
+bound this amendment. The [current amendment procedure](../../workflows/scope-change/resources/current-project.md)
 governs propagation. No PRD edit is proposed.
 
 ### Exact amendment
@@ -649,7 +652,7 @@ governs propagation. No PRD edit is proposed.
    of a locality.
 2. Replace the predecessor's objective and scope tables with sections
    4 and 5 and the two companion files. Keep D1–D4. Relative to the
-   [preceding ledger](../PROJECT_DECOMP.md#4-scope-ledger-reconciled-to-the-owner-direction),
+   [preceding ledger](https://github.com/sgttomas/chirality-library/blob/2fb826235e1d7c859f2498bc3f6e21c31214a7b0/execution/_Decomposition/PROJECT_DECOMP.md#4-scope-ledger-reconciled-to-the-owner-direction),
    all 35 earlier items retain their package homes. Remove the production
    links for SOW-0034 and SOW-0035. The remaining links and new supporting
    contributions are explicit in the ledger. The 45 additional items,
@@ -658,9 +661,9 @@ governs propagation. No PRD edit is proposed.
 3. The working decomposition edits are the three files in
    `execution/_Decomposition/successor/`. Under the current DEL-03-01,
    classify these declarative registers, their snapshot inputs and
-   destination paths in [the local test profile](../../../tools/tools-test-routing.json)
+   destination paths in [the local test profile](../../tools/tools-test-routing.json)
    and exercise the classifications and unknown fallback in
-   [its tests](../../../tools/software_workflow/test_tools_test_routing.py).
+   [its tests](../../tools/software_workflow/test_tools_test_routing.py).
    These supporting edits keep the existing structural route and required
    checks. On approval, freeze the three decomposition files
    with the decision, manifest and handoff under that directory's
@@ -682,8 +685,8 @@ governs propagation. No PRD edit is proposed.
    pointers and the original amendment records retain their historical
    subjects. No additional publication or setup is part of this edit.
 6. With that change of basis, Agent 0 and the maintainer of DEL-02-03
-   reconcile the sentence about the Library in [thesis §4.3.6](../../../docs/thesis/04_architecture.md#436-product-structure-beside-the-work-breakdown)
-   and the [glossary](../../../docs/thesis/glossary.md) entry for product
+   reconcile the sentence about the Library in [thesis §4.3.6](../../docs/thesis/04_architecture.md#436-product-structure-beside-the-work-breakdown)
+   and the [glossary](../../docs/thesis/glossary.md) entry for product
    structure. Both currently say the Library has none. Attribute that
    fact to the preceding allocation. Point to the successor's executable
    parts and distinguish their accepted design from what setup has
@@ -694,7 +697,7 @@ governs propagation. No PRD edit is proposed.
 ### Propagation after final acceptance
 
 Agent 0 routes the following work to the named local owners under
-[current setup](../../../workflows/project-setup/resources/current-project.md).
+[current setup](../../workflows/project-setup/resources/current-project.md).
 For each of the eight entries below use `scope-of-work` in `REVISE` mode.
 The later writes for a locality are its `ScopeOfWork.md` and
 `deliverable.yaml` only. Align basis, objective and scope references with
@@ -759,7 +762,7 @@ structure edits are deferred to setup.
   explicit, check repeated calls, including empty files, and preserve
   historical readers, including earlier skill checks at DEL-03-03.
   Preserve independent historical fixtures before removing their creator.
-  The [reader tests](../../../tools/scaffolding/test_scaffold.py)
+  The [reader tests](../../tools/scaffolding/test_scaffold.py)
   currently call that creator. Show equivalent identity, malformed-input
   and preservation coverage on fixed older kits. Retain the snapshot
   checks in the same suite.
@@ -793,9 +796,9 @@ structure edits are deferred to setup.
 
 ## 10. Coverage and decision boundary
 
-| Field | Group 2 proposal |
+| Field | Final allocation |
 | --- | --- |
-| Revision | 2026-12-14, SCA-20261214-LIBRARY-SUCCESSOR, Group 2 on the accepted Group 1 at `4f25d54` |
+| Revision | 2026-12-14, SCA-20261214-LIBRARY-SUCCESSOR, Group 3 on the accepted Group 2 at `cd3d682` |
 | ScopeItemCount | 80 comprising 70 IN, nine OUT and one TBD. All 13 requirements and V1–V7 have in-scope references. |
 | PackageCount and DeliverableCount | Eight flat packages. 21 deliverables including eight prior identities and 13 additions. Two of the additions end with the transition. |
 | ObjectiveCount and UnmappedObjectives | Nine objectives, zero unmapped. |
@@ -803,9 +806,9 @@ structure edits are deferred to setup.
 | ContextEnvelopeCounts | Two S, three M, 16 L and zero XL. Each L is worked by its stated case or operation, with the integration examination retained. No separate context register. |
 | ModuleCount and InterfaceCount | 21 modules, 29 interfaces including seven retiring boundaries. Zero ModulesWithoutSteward and zero InterfacesWithoutOneDefiner. |
 | ContendedModules | MOD-06 and MOD-09, both treated in Allocation. Zero ContendedModulesWithoutTreatment. |
-| OpenIssuesByType | Four product questions Q1–Q4, one allocation question I1, three evidence questions I2, I3 and I5, one coordination question I4. |
+| OpenIssuesByType | Three product questions Q2–Q4, three evidence questions I2, I3 and I5, one coordination question I4. Q1 and I1 are settled. |
 
-**I5 · Combined discovery (SOW-0065).** The [discovery contract](../../../workflows/README.md)
+**I5 · Combined discovery (SOW-0065).** The [discovery contract](../../workflows/README.md)
 specifies precedence across roots. A single project root can index
 and resolve a supplied skill with none bundled. That trial cannot show
 how a combining reader handles two sources. DEL-03-03 must identify and
@@ -813,10 +816,8 @@ exercise that reader or an independent fixture for V1. DEL-05-01 must
 still exercise each affected consumer's maintained reader or fixture
 under LIB-10. Until then, leave combined behaviour unverified.
 
-**Decision requested.** Accept or revise this division, the examinations,
-the amendment and propagation plan, including Q1's mixed treatment and
-I1's proposed homes. Q2 and Q4 still constrain the transition. Q3 authorizes
-no further interface. I2 through I5 still limit the uses identified above.
-The next decision follows an independent audit of the whole. No current
-scope, consumer obligation, required check, adoption or release changes
-at this checkpoint.
+**Downstream use.** The [final decision](_LATEST_ACCEPTED.md) controls
+handoff to setup. Q2 and Q4 still constrain the transition. Q3 authorizes
+no further interface. I2 through I5 limit the stated uses. This division
+does not establish that the product has been implemented, verified,
+accepted, released or adopted.
