@@ -33,10 +33,10 @@ flowchart TB
         EPC["EPC Project<br/>Capital projects"]
         Pipe["SWBPIPE<br/>Piping systems"]
     end
-    App --- Engine
-    Scale -.- Engine
-    EPC --- Engine
-    Pipe --- Engine
+    App ---|Source| Engine
+    Scale -.-|Proposed| Engine
+    EPC ---|Public guide| Engine
+    Pipe ---|Source| Engine
     Engine{{"Chirality Engine<br/>Agent interaction"}}
     Engine --- Codex["Codex"]
     Engine --- Claude["Claude Code"]
@@ -45,19 +45,22 @@ flowchart TB
     Root["Root"] <-->|Evidence and findings| Hosts
 ```
 
-**Solid lines through Engine show the software architecture.** Each
+**The lines to Engine show how applications use it.** Each
 host embeds the Engine parts it needs at a revision it chooses. The
 diagram shows that design once. Two applications on the same machine
 can run different versions. A [new host][standalone] can run an agent
 with Engine and a supported harness, independently of App, Library,
 Root and Scale. No central Engine service is required.
 
-The [App configuration][app-config] and [SWBPIPE dependency][pipe-pin]
-show two integrations in source. The EPC line follows the
-[public project guide](https://chirality.ai/tools#engine), which places
-Project Init over Engine. The [demonstration][proposal] illustrates the
-planning work. It identifies no Engine revision. The dotted line shows
-a [possible role for Scale](#app-and-scale-as-complementary-scratchpads).
+The labels distinguish three kinds of evidence.
+
+- **Source.** The [App configuration][app-config] and [SWBPIPE dependency][pipe-pin]
+  identify integrations we can inspect in public code.
+- **Public guide.** The [Program guide](https://chirality.ai/tools#engine)
+  places Project Init over Engine. The [demonstration][proposal] illustrates
+  the planning work. Neither provides a source revision for the EPC
+  application or identifies the version of Engine it uses.
+- **Proposed.** The dotted line shows [one way Scale could participate](#app-and-scale-as-complementary-scratchpads).
 
 The arrows show **what people can exchange across projects**. A team
 can take up a Library method, find an exception and offer the case back.
@@ -69,7 +72,8 @@ reporting by any application.
 This is the [Library's account of the Program](PRD.md#lib-06--keep-the-contributions-distinct-and-usable-together).
 Each project decides what it undertakes, permits and releases. SWBPIPE's
 [requirements][pipe-scope] describe a rebuild. App's wider scratchpad is a
-[design direction][app-intent]. [Root and Scale][practice] are private.
+[design direction][app-intent]. [Root is an active internal practice and
+Scale is in early development][practice]. Both are private.
 
 ## The surfaces of the Program
 
@@ -125,11 +129,6 @@ operations it needs at a boundary. That contract is a **port**. An
 shows two ports at Engine revision [`99b36a5`][assembly]. The lines below
 the ports connect them to their implementations.
 
-The [App][app-engine] and [SWBPIPE][pipe-pin] revisions cited here select
-versions of Engine that predate this separation of the core. Which
-harnesses a person can use depends on the host, its version of Engine
-and the installation.
-
 ```mermaid
 flowchart TB
     Host["Host application"] -->|Typed Rust API| Core{{"Engine core"}}
@@ -151,12 +150,28 @@ with its own [implementation][install-adapter].
 This separation lets the core use a new supplier without learning its
 protocol. The adapter still has to establish which actions it supports.
 
+### Which version does a host use?
+
+Both hosts below select Engine revisions that predate the ports and
+adapters shown above. A capability added to Engine reaches a host only
+when the host adopts a version that supplies it.
+
+| Host source | Engine selected there | What that establishes |
+| --- | --- | --- |
+| [App `ae0485d`][app-engine] | [`3c044f2` · v0.3.0][app-runtime] | This desktop uses Codex alone. Its [configuration][app-config] sets `tools: None`. It supplies workflow roots and registers no application tools. |
+| [SWBPIPE `be1b3b0`][pipe-pin] | `chirality-engine-embedded` at [`9f2e390`][embedded] | The selected crate uses a [Codex-only transport][transport]. The [first-release requirements][pipe-first] call for all three harnesses. That support cannot be inferred from this dependency. |
+
+Engine later [replaced the separate embedded crate][replacement] with
+contained sessions built on the shared adapters. The core ports,
+managed installation and Model Context Protocol (MCP) bridge belong to the
+`99b36a5` design. Adopting them is a decision for each host.
+
 ### The host and the agent can each initiate an exchange
 
 | Initiator | Route | Who decides what happens? |
 | --- | --- | --- |
 | A person starts a turn | Host → Engine API → harness adapter → supplier runtime | The host offers the interaction. Engine checks the selected harness's capabilities. The person answers requests for approval. |
-| An agent calls an application tool | Harness → Engine's Model Context Protocol (MCP) bridge → host's [tool handler][handler] | Engine checks the active turn and identifies the project, thread and turn. The host checks the operation and target, performs or refuses it and accounts for the outcome. |
+| An agent calls an application tool | Harness → Engine's MCP bridge → host's [tool handler][handler] | Engine checks the active turn and identifies the project, thread and turn. The host checks the operation and target, performs or refuses it and accounts for the outcome. |
 | A person edits the work directly | Host control → application operation | The application applies the rules for that person and that operation. No agent turn is needed. |
 
 **Stop and Undo answer different questions.** Stopping a turn withdraws
@@ -171,17 +186,16 @@ limits the session to one catalog.
 
 ### A workflow from Library to App to Engine
 
-Follow a different revision here, the one **App actually selects**.
 At App [`ae0485d`][app-basis] the team uses Library 3.11.0 for development.
-The [desktop build][app-bundle] selects Library 4.0.0 and pins
-[Engine `3c044f2`][app-engine], which [runs Codex][app-runtime] alone.
+The [desktop build][app-bundle] selects Library 4.0.0.
 The default configuration gives Engine the bundled workflows directory.
 A project can supply its own methods too.
 
 App's [workflow choice test][app-choice] supplies two methods named
 `estimate`, one in a project and one in a simulated bundle. The name is
-part of the fixture. Here is the path for a new thread, following the
-test into the pinned Engine source.
+part of the fixture. The test uses a simulated Engine and observes
+App's outgoing requests. The Engine steps below follow the Rust source
+at [`3c044f2`][app-engine]. The replay does not execute them.
 
 ```mermaid
 sequenceDiagram
@@ -191,27 +205,27 @@ sequenceDiagram
     participant Files as Workflow files
     participant Harness as Codex
     Person->>App: Preview both
-    App->>Engine: Read by path
+    App->>Engine: Project and path
     Engine->>Files: Locate the method
-    Files-->>Engine: Name and body
+    Files-->>Engine: Workflow text
     Engine-->>App: Text, source, path
     Person->>App: Choose and send
     App->>Engine: Project, message, path
     Engine->>Files: Check the chosen path
-    Files-->>Engine: Name and body
+    Files-->>Engine: Workflow text
     Engine->>Harness: Start thread
     Harness-->>Engine: Thread
     Engine->>Files: Read again for turn
-    Files-->>Engine: Name and body
+    Files-->>Engine: Workflow text
     Engine->>Harness: Message with workflow name, path and text
 ```
 
 The [App replay][app-test] at that revision sent no turn on preview.
 The outgoing request carried the chosen path in both list orders.
-The pinned Engine [checks the workflow before starting the thread][thread],
-then [reads it again][turn] to [prepare the turn input][mapping].
-The replay observes the client request. It cannot establish what a
-live supplier received.
+Engine [reads the file and extracts the name][workflow-read]. It
+[checks the workflow before starting the thread][thread], then
+[reads it again][turn] to [prepare the turn input][mapping]. Establishing
+what a live supplier received requires evidence from that exchange.
 
 Suppose someone replaces the file between preview and send, then restores
 it. The preview, the history path and today's file can all agree while
@@ -420,11 +434,12 @@ discover where the method breaks down and change it without its author?
 [app-intent]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/docs/PRD.md#5-product-intentions
 [app-basis]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/AGENTS.md#library-source-for-the-work
 [app-bundle]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/apps/desktop/library.json
-[app-config]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/apps/desktop/src-tauri/src/lib.rs#L16
+[app-config]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/apps/desktop/src-tauri/src/lib.rs#L13-L51
 [app-engine]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/apps/desktop/src-tauri/Cargo.toml#L19
-[app-choice]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/apps/desktop/src/workflow-choice.test.tsx#L46-L99
+[app-choice]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/apps/desktop/src/workflow-choice.test.tsx#L43-L101
 [app-test]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/apps/desktop/README.md#check-a-workflow-choice
 [app-runtime]: https://github.com/sgttomas/chirality-engine/blob/3c044f2bf11b642311bef577eda82c4abae3b5a7/README.md
+[workflow-read]: https://github.com/sgttomas/chirality-engine/blob/3c044f2bf11b642311bef577eda82c4abae3b5a7/crates/engine/src/workflows.rs#L66-L81
 [thread]: https://github.com/sgttomas/chirality-engine/blob/3c044f2bf11b642311bef577eda82c4abae3b5a7/crates/engine/src/threads.rs#L169-L192
 [turn]: https://github.com/sgttomas/chirality-engine/blob/3c044f2bf11b642311bef577eda82c4abae3b5a7/crates/engine/src/turns.rs#L157
 [mapping]: https://github.com/sgttomas/chirality-engine/blob/3c044f2bf11b642311bef577eda82c4abae3b5a7/crates/engine/src/mapping.rs#L30
@@ -449,7 +464,11 @@ discover where the method breaks down and change it without its author?
 [pipe-scope]: https://github.com/sgttomas/SWBPIPE/blob/be1b3b06c3a910708e75cae9a4e10688c074a430/docs/PRD.md#swbpipe-and-other-applications
 [pipe-case]: https://github.com/sgttomas/SWBPIPE/blob/be1b3b06c3a910708e75cae9a4e10688c074a430/docs/PRD.md#what-is-holding-the-line-in-place
 [pipe-pin]: https://github.com/sgttomas/SWBPIPE/blob/be1b3b06c3a910708e75cae9a4e10688c074a430/apps/desktop/src-tauri/Cargo.toml#L22
+[pipe-first]: https://github.com/sgttomas/SWBPIPE/blob/be1b3b06c3a910708e75cae9a4e10688c074a430/docs/PRD.md#L690-L697
+[embedded]: https://github.com/sgttomas/chirality-engine/blob/9f2e3906628793b84bc79c06a1f4ad7e28ea328c/crates/embedded/src/lib.rs#L1-L3
+[transport]: https://github.com/sgttomas/chirality-engine/blob/9f2e3906628793b84bc79c06a1f4ad7e28ea328c/crates/embedded/src/types.rs#L23-L26
+[replacement]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/embedding.md#L3-L11
 [proposal]: https://chirality.ai/project-init
 [practice]: https://chirality.ai/tools#practice
 [earlier]: https://github.com/sgttomas/chirality-library/blob/7dc549a87776d7963b3c512811d9d033262d0db9/docs/SYSTEM_ARCHITECTURE.md#a-workflow-from-library-to-app-to-engine
-[regression]: https://github.com/sgttomas/chirality-library/blob/7dc549a87776d7963b3c512811d9d033262d0db9/tools/validation/test_validate_setup_crosschecks.py#L726-L765
+[regression]: https://github.com/sgttomas/chirality-library/blob/7dc549a87776d7963b3c512811d9d033262d0db9/tools/validation/test_validate_setup_crosschecks.py#L724-L762
