@@ -56,7 +56,9 @@ code_paths:
   - workflows/data-app-spec/tools/check_spec.py
   - workflows/data-app-spec/tools/freeze_candidate.py
   - workflows/data-app-spec/tools/test_check_design.py
+  - tools/validation/test_freeze_candidate.py
 checks:
+  - tools/validation/test_freeze_candidate.py
   - workflows/domain-knowledge-intake/resources/checks.md
   - workflows/analysis-binding/resources/checks.md
   - workflows/analysis-binding/resources/kat.md

@@ -33,7 +33,7 @@
       },
       {
         "name": "reconciliation",
-        "displayName": "Run corpus concordance program"
+        "displayName": "Reconcile a whole undertaking"
       }
     ],
     "specialist": [

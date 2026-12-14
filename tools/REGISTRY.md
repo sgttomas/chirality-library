@@ -58,6 +58,18 @@ Profile-driven deterministic support for WORKING_ITEMS software activations. `to
 | `compare_structured.py` | Python 3 | Compare JSON API, schema, or migration artifacts by flattened value path | before, after | JSON added/removed/changed report |
 | `verify_generated_manifest.py` | Python 3 | Verify generated files against a path-to-SHA-256 manifest | root, manifest | JSON PASS/FAIL drift report |
 
+Run these commands from `tools/software_workflow/` with UTF-8 JSON inputs.
+Both reject duplicate keys and exit 2 for invalid input.
+
+- `python3 compare_structured.py BEFORE AFTER` exits 0 when the comparison
+  completes, even with differences. Inspect all three lists. Empty containers
+  count, booleans differ from numbers and quoted keys distinguish a literal
+  dot from nesting. Fractional numbers use Python float precision.
+- `python3 verify_generated_manifest.py ROOT MANIFEST` requires a nonempty
+  `files` object mapping relative paths under ROOT to SHA-256 hex digests.
+  Exit 1 means a listed file is missing or differs. Exit 0 covers only
+  listed files. Compare the inventory separately to detect omissions.
+
 ## Validation
 
 | Name | Language | Purpose | Inputs | Outputs |

@@ -95,6 +95,13 @@ There is no automatic redirection. A project can retain an earlier edition.
   [the former setup route](https://github.com/sgttomas/chirality-library/tree/library-v3.11.0/workflows/project-setup-retained)
   and [lifecycle review](https://github.com/sgttomas/chirality-library/tree/library-v3.11.0/workflows/review)
   from their edition when interpreting past work.
+- **Amendment and closure.** In both `scope-change` and
+  `audit-scope-closure`, change explicit requests for `resources/method.md`
+  or `resources/contract.md` to `resources/current-project.md` for current
+  localities. The removed resources governed historical procedures. Keep
+  the earlier package together on its own edition to recover that work.
+  The selector now labels `reconciliation` “Reconcile a whole undertaking”.
+  Its selection name is unchanged.
 - **Orientation and dependencies.** The [software environment guide](project-setup/resources/software-activation.md)
   covers read-only orientation. Use the [declaration queries](../tools/deliverables/README.md)
   with the work-definition methods above. A successful query alone cannot

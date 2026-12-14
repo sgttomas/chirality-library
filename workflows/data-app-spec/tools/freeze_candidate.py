@@ -15,8 +15,8 @@ Writes into CANDIDATE_DIR, which must not exist yet:
 - CANDIDATE_MANIFEST.csv: `Path,SHA256,Role` for the files above and any --supporting
   files. The manifest does not list itself.
 
-CLOSURE_ROOT anchors the paths: members are given relative to it. Paths outside it are
-recorded as absolute paths. A member's role is `normative` or `supporting`; the
+CLOSURE_ROOT anchors the member paths. The candidate, specification and all
+member and supporting files must resolve inside it. Stored paths are relative. A member's role is `normative` or `supporting`; the
 default is `normative`. --members-file holds one `PATH ROLE` pair per line, and lines
 starting with # are skipped. --schema defaults to ../formats/app-spec.schema.json
 beside this script.
@@ -71,8 +71,8 @@ def relative(path, root):
     path = path.resolve()
     try:
         return path.relative_to(root).as_posix()
-    except ValueError:
-        return path.as_posix()
+    except ValueError as exc:
+        raise ValueError(f"{path} is outside the closure root") from exc
 
 
 def parse_members(args):
@@ -108,11 +108,20 @@ def main(argv):
     out = Path(args.out)
     spec_path = Path(args.spec)
     schema_path = Path(args.schema)
-    if out.exists():
+    if out.exists() or out.is_symlink():
         print(f"refusing: {out} exists; a frozen candidate is never overwritten", file=sys.stderr)
         return 2
     try:
         members = parse_members(args)
+        relative(out, root)
+        destinations = {relative(spec_path, root), relative(out / "appspec.json", root)}
+        for path, _ in members:
+            destination = relative(root / path, root)
+            if destination in destinations:
+                raise ValueError(f"duplicate lock destination: {destination}")
+            destinations.add(destination)
+        for path in args.supporting or []:
+            relative(Path(path), root)
     except (OSError, ValueError) as exc:
         print(f"refusing: {exc}", file=sys.stderr)
         return 2
@@ -141,21 +150,26 @@ def main(argv):
         entries = [((out / "appspec.json"), "normative", "canonical specification"),
                    (spec_path, "supporting", "authoring form, parsed with the validator's loader")]
         entries += [(root / path, role, "") for path, role in members]
-        lines = [f"# appspec.lock: frozen candidate {out.name}", "# Paths are relative to the closure root unless absolute.",
-                 "lock_version: 0.1", f'created: "{datetime.datetime.now(datetime.timezone.utc).date().isoformat()}"',
-                 f"spec: {relative(out / 'appspec.json', root)}", f"schema_sha256: {sha256(schema_bytes)}"]
+        lock = {
+            "lock_version": 0.1,
+            "created": datetime.datetime.now(datetime.timezone.utc).date().isoformat(),
+            "spec": relative(out / "appspec.json", root),
+            "schema_sha256": sha256(schema_bytes),
+            "members": [],
+        }
         if ontology:
-            lines.append(f"ontology_sha256: {ontology.group(1)}")
-        lines.append("members:")
+            lock["ontology_sha256"] = ontology.group(1)
         for path, role, note in entries:
-            data = Path(path).read_bytes()
-            note_text = f', note: "{note}"' if note else ""
-            lines.append(f"  - {{path: {relative(Path(path), root)}, size_bytes: {len(data)}, sha256: {sha256(data)}, role: {role}{note_text}}}")
-        (out / "appspec.lock").write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-        lock = yaml.safe_load((out / "appspec.lock").read_text(encoding="utf-8"))
+            data = path.read_bytes()
+            entry = {"path": relative(path, root), "size_bytes": len(data), "sha256": sha256(data), "role": role}
+            if note:
+                entry["note"] = note
+            lock["members"].append(entry)
+        lock_path = out / "appspec.lock"
+        lock_path.write_text(yaml.safe_dump(lock, sort_keys=False, allow_unicode=True), encoding="utf-8")
+        lock = yaml.safe_load(lock_path.read_text(encoding="utf-8"))
         for member in lock["members"]:
-            target = Path(member["path"]) if Path(member["path"]).is_absolute() else root / member["path"]
+            target = root / member["path"]
             data = target.read_bytes()
             if len(data) != member["size_bytes"] or sha256(data) != member["sha256"]:
                 raise ValueError(f"lock member {member['path']} does not verify")

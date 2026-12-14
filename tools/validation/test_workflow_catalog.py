@@ -221,7 +221,14 @@ def test_navigation_core_is_fixed_and_display_names_are_bounded():
     placements = parse_navigation({"core": _core_navigation(), "specialist": [], "superseded": []})
     assert placements["create-workflow"] == {"category": "core", "tier": "primary", "order": 0}
     assert placements["project-setup"] == {"category": "core", "tier": "primary", "order": 1}
-    assert placements["reconciliation"] == {"category": "core", "tier": "primary", "order": CORE.index("reconciliation"), "displayName": "Run corpus concordance program"}
+    assert placements["reconciliation"] == {"category": "core", "tier": "primary", "order": CORE.index("reconciliation"), "displayName": "Reconcile a whole undertaking"}
+    old = _core_navigation()
+    old[CORE.index("reconciliation")]["displayName"] = "Run corpus concordance program"
+    prior = parse_navigation({"core": old, "specialist": [], "superseded": []})
+    assert prior["reconciliation"]["displayName"] == "Run corpus concordance program"
+    old[CORE.index("reconciliation")]["displayName"] = "Another name"
+    with pytest.raises(ValueError, match="displayName"):
+        parse_navigation({"core": old, "specialist": [], "superseded": []})
 
 
 def test_workflow_purpose_metadata_reaches_descriptors(tmp_path):

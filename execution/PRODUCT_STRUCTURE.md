@@ -58,7 +58,9 @@ snapshot helpers.
 
 In `tools/software_workflow`, MOD-14 handles hosted events and MOD-09 handles
 selection and command profiles, including the runner and profile at the
-top of `tools/`.
+top of `tools/`. DEL-03-04 also maintains the standalone JSON and
+generated-file comparisons here. Under IF-16 a completed JSON comparison
+can report differences, and manifest verification covers only listed paths.
 
 In `workflows/data-app-spec/`, MOD-10 projects schemas and MOD-11 checks
 instances. MOD-06 reads their package metadata only.

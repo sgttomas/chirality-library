@@ -2,12 +2,35 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from fnmatch import fnmatchcase
 from pathlib import Path
 from typing import Any
 
 
 SCHEMA = "chirality-software-workflow/v1"
+
+
+def read_comparison_input(path: Path) -> Any:
+    def unique_object(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError(f"duplicate key in {path}: {key!r}")
+            obj[key] = value
+        return obj
+
+    def invalid_number(value):
+        raise ValueError(f"invalid JSON number in {path}: {value}")
+
+    def finite_number(value):
+        number = float(value)
+        if not math.isfinite(number):
+            invalid_number(value)
+        return number
+
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object,
+                      parse_float=finite_number, parse_constant=invalid_number)
 
 
 def load_profile(path: Path) -> tuple[Path, dict[str, Any]]:

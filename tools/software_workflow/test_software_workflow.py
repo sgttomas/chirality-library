@@ -166,3 +166,54 @@ def test_registered_check_stops_service_after_check_failure(tmp_path: Path) -> N
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
         probe.settimeout(0.5)
         assert probe.connect_ex(("127.0.0.1", result["service"]["port"])) != 0
+
+
+def test_generated_manifest_needs_actual_comparisons(tmp_path):
+    import hashlib
+
+    source = tmp_path / "example.txt"
+    source.write_bytes(b"example")
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    manifest = tmp_path / "manifest.json"
+    tool = Path(__file__).with_name("verify_generated_manifest.py")
+
+    def check(text):
+        manifest.write_text(text)
+        return subprocess.run([sys.executable, tool, tmp_path, manifest], text=True, capture_output=True)
+
+    for invalid in ("{}", '{"files": {}}', '{"files": {"missing": null}}',
+                    '{"files": {"example.txt":"wrong","example.txt":"' + digest + '"}}'):
+        result = check(invalid)
+        assert result.returncode == 2 and result.stderr and not result.stdout
+    valid = json.dumps({"files": {"example.txt": digest}})
+    exact = check(valid)
+    assert exact.returncode == 0 and json.loads(exact.stdout)["status"] == "PASS"
+    source.write_bytes(b"changed")
+    drift = check(valid)
+    assert drift.returncode == 1 and json.loads(drift.stdout)["findings"][0]["path"] == source.name
+    source.unlink()
+    assert check(valid).returncode == 1
+
+
+def test_structured_comparison_preserves_json_distinctions(tmp_path):
+    tool = Path(__file__).with_name("compare_structured.py")
+    before, after = tmp_path / "before", tmp_path / "after"
+
+    def compare(left, right):
+        before.write_text(json.dumps(left))
+        after.write_text(json.dumps(right))
+        return json.loads(subprocess.check_output([sys.executable, tool, before, after]))
+
+    assert compare({"needs": []}, {})["removed"] == ["$.needs"]
+    assert compare({}, {"item": {}})["added"] == ["$.item"]
+    assert compare([], {})["changed"] == [{"path": "$", "before": [], "after": {}}]
+    assert compare({"x": True}, {"x": 1})["changed"][0]["path"] == "$.x"
+    assert compare({"x": False}, {"x": 0})["changed"]
+    assert compare({"a.b": 1}, {"a": {"b": 1}})["removed"] == ['$["a.b"]']
+    assert compare({"a[0]": 1}, {"a": [1]})["added"] == ["$.a[0]"]
+    same = compare({"x": [], "y": [True]}, {"y": [True], "x": []})
+    assert not any(same[k] for k in ("added", "removed", "changed"))
+    for text in ('{"x":0,"x":1}', '1e500', 'NaN'):
+        before.write_text(text)
+        invalid = subprocess.run([sys.executable, tool, before, after], capture_output=True)
+        assert invalid.returncode == 2 and invalid.stderr and not invalid.stdout

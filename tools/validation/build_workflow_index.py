@@ -43,7 +43,7 @@ CORE = (
     "reconciliation",
 )
 CORE_DISPLAY_NAMES = {
-    "reconciliation": "Run corpus concordance program",
+    "reconciliation": "Reconcile a whole undertaking",
 }
 NAVIGATION_CATEGORIES = ("core", "specialist", "superseded")
 NAVIGATION_TIERS = ("primary", "supporting")
@@ -111,6 +111,9 @@ def parse_navigation(navigation: object) -> dict[str, dict]:
         name = _navigation_name(item.get("name"), "core")
         core_names.append(name)
         expected_display = CORE_DISPLAY_NAMES.get(name)
+        if name == "reconciliation" and item.get("displayName") == "Run corpus concordance program":
+            # Earlier v1 catalogs must reproduce their original index bytes.
+            expected_display = item["displayName"]
         if item.get("displayName") != expected_display or ("displayName" in item and expected_display is None):
             raise ValueError(f"navigation core displayName for {name} must be {expected_display!r}")
         descriptor = {"category": "core", "tier": "primary", "order": order}

@@ -593,7 +593,7 @@
         "category": "core",
         "tier": "primary",
         "order": 6,
-        "displayName": "Run corpus concordance program"
+        "displayName": "Reconcile a whole undertaking"
       },
       "execution": {
         "schemaVersion": 1,

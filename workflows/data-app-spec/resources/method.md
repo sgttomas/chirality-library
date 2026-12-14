@@ -327,7 +327,14 @@ pack and template expansion into `appspec.lock` with hashes. Then freeze:
 
 `tools/freeze_candidate.py` does all four, writes the lock with every member's size and
 hash, and writes the manifest the contract describes. It refuses to overwrite an existing
-candidate.
+candidate. Choose a closure root containing the authoring file, every
+member, supporting file and the new candidate directory. The freezer
+rejects duplicate lock destinations and paths outside the root, including
+links resolving elsewhere. If it
+refuses, assemble the authorized inputs under one root and freeze a new
+candidate. Preserve the old lock. Move a copy to a different location
+and verify every required member there without the original tree. A clean
+freeze alone cannot establish buildability or acceptance.
 
 Then present checkpoint B:
 - the identified closure;

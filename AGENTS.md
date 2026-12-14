@@ -201,9 +201,12 @@ fulfilled result.
 ## Locate the selected work
 
 [How the work is organised](#how-the-work-is-organised) gives the two ways in
-and the queries. With the scope and its needs, read the PRD clauses and
-sources needed for this slice, without a global state census. Keep unknowns
-visible while unaffected work continues. For changes to this entry, begin with
+and the queries. State the question and source revision. Search relevant
+files by purpose, follow references to the owning text and compare what
+the declarations say with actual use. Identify the search bounds and
+what went unexamined. Distinguish declared needs, inferred relationships
+and unresolved sources. Continue unaffected work. For changes to this entry,
+begin with
 the [discovery scope](execution/PKG-01/DEL-01-01/ScopeOfWork.md); from the
 repository root,
 
