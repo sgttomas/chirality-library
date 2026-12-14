@@ -36,6 +36,7 @@ import json
 import re
 import shutil
 import sys
+import unicodedata
 from pathlib import Path
 
 import yaml
@@ -114,12 +115,14 @@ def main(argv):
     try:
         members = parse_members(args)
         relative(out, root)
-        destinations = {relative(spec_path, root), relative(out / "appspec.json", root)}
-        for path, _ in members:
-            destination = relative(root / path, root)
-            if destination in destinations:
+        # The recipient may copy the lock onto a case-insensitive, normalizing filesystem.
+        destinations = set()
+        for path in [spec_path, out / "appspec.json", *(root / name for name, _ in members)]:
+            destination = relative(path, root)
+            key = unicodedata.normalize("NFC", destination).casefold()
+            if key in destinations:
                 raise ValueError(f"duplicate lock destination: {destination}")
-            destinations.add(destination)
+            destinations.add(key)
         for path in args.supporting or []:
             relative(Path(path), root)
     except (OSError, ValueError) as exc:

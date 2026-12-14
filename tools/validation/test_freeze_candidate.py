@@ -71,10 +71,18 @@ def test_relocated_candidate_is_self_contained_without_the_author_tree(closure, 
     assert "NOT BUILDABLE" in (moved / "candidate/validation.txt").read_text()
 
 
-def test_members_file_cannot_alias_a_locked_destination(closure):
+@pytest.mark.parametrize("paths", [
+    ("./source.yaml",),
+    ("Source.yaml",),
+    ("café.csv", "cafe\u0301.csv"),
+])
+def test_members_file_cannot_alias_a_locked_destination(closure, paths):
     out = closure / "candidate"
     members = closure / "members.txt"
-    members.write_text("# inputs\n./source.yaml normative\n")
+    for name in paths:
+        if not (closure / name).exists():
+            (closure / name).write_text("data")
+    members.write_text("".join(f"{name} normative\n" for name in paths), encoding="utf-8")
     result = subprocess.run(
         [sys.executable, "-IB", PACKAGE / "tools/freeze_candidate.py",
          "--spec", closure / "source.yaml", "--root", closure, "--out", out,
