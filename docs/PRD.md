@@ -267,7 +267,7 @@ Keep ordinary reconciliation within the change doing the work.
 ### LIB-08 · Reduce the offering without losing the work
 
 Preserve `semantic-matrix-build`, `lens-register` and `semantic-lensing`
-with their [semantic algebra](../workflows/semantic-matrix-build/WORKFLOW.md#semantic-algebra),
+with their [semantic algebra](https://github.com/sgttomas/chirality-library/blob/031716443c329e8a412071674da62bbc48703a5e/workflows/semantic-matrix-build/WORKFLOW.md#semantic-algebra),
 examples and supporting tools for future inquiry. Keep them outside ordinary
 setup and distinguish them from the active offering. Preserve the earlier
 setup instructions with the historical edition when `project-setup-retained`
@@ -283,25 +283,33 @@ checking actual uses. Keep the useful preparation guidance in `project-setup`,
 including the distinction between no needs declared and no inputs required.
 Keep read-only orientation to unfamiliar software in the development
 environment guidance. Keep the judgment about what a dependency query can
-establish with the methods and tools that use it. Keep `audit-scope-closure`
-focused on the consequences of accepted changes in current projects.
+establish with the methods and tools that use it. Remove the old lifecycle
+procedures from `scope-change` and `audit-scope-closure`. Keep the
+distinction between accepting a change, implementing it and following its
+consequences into use. A retired identity must fail as unknown in the new
+edition. Never silently redirect it to another method.
 
 Retain shared capabilities wherever they are still needed, including role
 and workflow discovery, queries, test selection, validation, rendering,
 publication and recovery. Examine use at the level of the operation. A
 manual rendering test can live beside retired publishing tools. Preserve
 the evidence of earlier human examination, including reviewed equations,
-under its holder's control. End bundled distribution of skills without
-invalidating skill references in older editions or ruling out local skills.
+under its holder's control. Retain support for validating, indexing and
+selecting local skills and any future additions. Earlier editions keep
+their original identities and contents.
 
 Stop creating the legacy phase folders, control files and DOMAIN workspaces.
 Keep the explicit `--current` setup route. A legacy creation request must
 report that creation is unsupported and leave the destination untouched.
 Current preparation must preserve existing work, including empty files,
-on first use and on repetition. Refuse conflicting identities. Recognize
-older and mixed inputs so that opening or checking a project cannot silently
-convert or overwrite it. Keep applicable earlier readers and conversion
-means recoverable.
+on first use and on repetition. Refuse conflicting identities without writing.
+
+Keep the existing readers and checks for historical layouts, four-document
+kits and earlier skill formats available in the current tools. Recognize
+older inputs and reject incomplete, ambiguous or unauthorized mixed inputs.
+Opening or checking a project must never convert or overwrite it. Conversion
+requires its own authorization. Ending legacy creation leaves those
+obligations in force.
 
 <a id="36-work-and-repository-change-evaluation--o2-o3-o4-o5"></a>
 
@@ -327,8 +335,9 @@ sibling checkout, a mandatory application or an online service.
 
 Maintain the catalog, index, role definitions and method resolution used
 by consumers. Regenerate and check derived indexes from their owning
-sources. Keep an identified selection distinct from a local adaptation
-and from the edition an application bundles. Preserve the identity of the
+sources. Use an index to find a method and read the selected source to
+establish what it says. Distinguish the selection, any local adaptation
+and the edition an application bundles. Preserve the identity of the
 source actually used even when names collide. A project can try, decline or
 adopt a change independently. Let it compare a local adaptation with both
 its earlier source and the proposed replacement where available.
@@ -338,15 +347,21 @@ its earlier source and the proposed replacement where available.
 Before retiring or moving a holding, identify the affected uses, authority,
 replacement or historical standing and a verified recovery route. Account
 for callers outside the changed files. Preserve original identifiers,
-accepted records and earlier editions. If a required consumer cannot yet
-move, keep a supported path or coordinate an adapter before making an
-incompatible change. Check affected named interfaces with the consumer's
-maintained reader or fixtures at identified revisions. State exactly what
-was exercised and what remains unverified.
+accepted records and earlier editions.
 
-The owner publishes named editions from verified revisions. Supply a
-complete source archive with a verifiable checksum, preserved file modes,
-required notices and a change account against the preceding basis. Explain
+Whenever a change affects an interface a named consumer uses or the
+material it reads, exercise that consumer's maintained reader or fixtures at an
+identified revision against the exact Library candidate. Hold an
+incompatible change until a supported path or coordinated adapter exists.
+Continue unaffected work. State exactly what was exercised and what
+remains unverified. This protection applies whether or not a release
+compatibility claim has been selected.
+
+The owner publishes named editions from verified revisions. Build the
+complete source archive from committed Git objects. Preserve file contents
+and modes, supply a verifiable checksum and required notices, and check
+rendered reading editions against their identified Markdown sources.
+Give a change account against the preceding basis. Explain
 the difference in meaning or use, reason, dependencies, migration and known
 limits. Keep [inspection of releases and changes](../README.md#inspect-changes-before-adopting-them)
 available through ordinary polling and comparison. Report a failed or
@@ -435,15 +450,118 @@ scenarios for the product. They add no standing report or per-change
 suite. A proposed experiment, a walkthrough and an observed result
 support different conclusions.
 
-| Case | What would establish the claim |
-| --- | --- |
-| **V1 · Enter and use** (LIB-01, LIB-03, LIB-09) | Give a new participant a real task and a copy of an identified edition. They find the relevant material and use it with its stated dependencies. Introduce a same-name local variation and withhold a resource. They can tell which source was used and where reliance must stop. |
-| **V2 · Challenge a result** (LIB-02 to LIB-05) | Try the checker example with a complete order, a missing need and a recognized but unreadable declaration. A caller can distinguish coverage from findings. Have another reader try a different notation and show what the caller can still establish. Follow any warranted correction into the teaching example and the tool. |
-| **V3 · Build from a question** (LIB-02, LIB-03, LIB-06, LIB-07) | Use a new data question with public or invented data. Follow one consequential choice into an accepted specification, an independent conformance test and a working application. Change a condition so a correct calculation ceases to answer the question. The practitioner can locate and challenge the assumption. A structurally valid but incomplete specification must remain distinguishable from a buildable one. |
-| **V4 · Change the Library** (LIB-05, LIB-07, LIB-12, LIB-13) | Take an actual change through the applicable project or software method. Trace an objective to the work, the conditions for starting it and the evidence of its effect. Try a conflict across contributions and a capability that no scope covers. Revise a maintenance method under its predecessor and exercise the revision on further work. Check the repair against what was authorized. |
-| **V5 · Reduce and recover** (LIB-07 to LIB-11, LIB-13) | Compare the agreed selection with what a fresh recipient can discover and use. Try a retired name, a historical edition, a preserved lens and a retained method that depended on removed material. Check that shared resources survive. Attempt legacy creation and repeat current preparation over existing work. Verify refusal or preservation against the original bytes. Interrupt a change and have another maintainer recover it, including custody where applicable. |
-| **V6 · Offer and adopt** (LIB-06, LIB-09 to LIB-11) | Prepare and extract a release candidate, verify its contents and inspect the changes from an earlier edition. Exercise each selected compatibility claim with its actual reader or maintained fixtures. Leave one consumer on its prior choice. Check that the change account lets another preserve a deliberate adaptation and that the public material discloses only what was cleared. |
-| **V7 · Attribute a claim** (LIB-02, LIB-06, LIB-11) | Choose a passage about another component. Compare its promise with its owner's requirements and what can be observed at the cited revision. Offer a different interpretation. A reader can identify the original author, the grounds for each account and who can change the maintained text. A proposal leaves the original intact. |
+**V1 · Enter and use** (LIB-01, LIB-03, LIB-09)
+
+Give a new participant a task and an extracted edition without Git.
+Can they find the relevant material, distinguish guidance from examples
+and earlier decisions, identify its source and use it with the stated
+dependencies? Withhold one resource and check that the limit is apparent.
+Under the Library's discovery rules, introduce a same-name local method,
+then make it malformed. Show both origins when valid. The malformed
+higher-priority entry must block unqualified selection without silently
+falling back to the bundled method.
+
+**V2 · Challenge a result** (LIB-02 to LIB-05)
+
+Pass the opening example through a caller that shows a result to a user.
+Try a complete order, a missing need and an unread order, including a
+notation the checker fails to recognize. A person looking at the result
+can tell which comparisons ran. A success indicator that conceals zero
+coverage fails this case.
+
+Let the recipient keep the original and try a local variation. Offer a
+counterexample back, keeping any private material local. Have a maintainer
+reproduce the difficulty and compare the two approaches on the failure,
+an order that worked and prose that states no order. The recipient can
+decline publication or adoption. Follow a warranted correction into the
+tool and a teaching example. Can a new reader recognize the limit elsewhere?
+
+**V3 · Build from a question** (LIB-02, LIB-03, LIB-06, LIB-07)
+
+Use a new question and invented or public data. Distinguish a valid but
+incomplete specification from a buildable one. Before building, have a
+contributor independent of the builder derive the conformance suite from
+the accepted specification and its identified resources. Examine and freeze
+the suite. Check bound calculations against independently established
+answers. Exercise the application against the suite.
+
+From the displayed result, the practitioner can find the sources, coverage
+and assumptions behind it. In the well example they can distinguish
+tested below the limit from no results returned. Vary a condition so a
+correct calculation ceases to answer the question. Have the practitioner
+challenge the assumption, revise the design and specification and exercise
+the revised build against independently updated tests. Check what another
+user can now tell from the result.
+
+**V4 · Change the Library** (LIB-05, LIB-07, LIB-12, LIB-13)
+
+Take an actual change from objective to integrated result. Exercise both
+decomposition entry points on suitable material. Show what they share
+and what each preserves. In the project case, distinguish a discipline's
+responsibility, a kind of output and its instances. In software, trace
+work and behaviour separately to modules, check interfaces, order and
+depth, and exercise a path through the product.
+
+Try two uses of one input, reciprocal needs, an unresolved source and
+a technical hold. Show why one activity can proceed while another must
+wait. A structurally valid declaration alone cannot settle either choice.
+Include a conflict across contributions and a capability missing from all
+scopes. Check with proposed owners. Distinguish refusal, no answer and
+never having been asked. Separate stale text, missing behaviour and a
+decision still to be applied. Check each repair against its authority.
+
+Revise a maintenance method under its predecessor. For a change intended
+to affect agent behaviour, give a fresh agent a representative task
+without the author's conclusions. Compare against earlier practice on
+both the contested case and one that worked. Check what the change enables
+the recipient to do and what it may have broken.
+
+**V5 · Reduce and recover** (LIB-06 to LIB-11, LIB-13)
+
+Compare the transition selection with what a new recipient can find and
+use. A retired name fails as unknown without redirection. Recover its
+earlier source from a prior edition. The three preserved lenses and their
+resources remain findable with their limits clear, outside active use.
+A retained method that previously called a retired one must work without
+a broken reference. Check its shared tools. With zero skills bundled,
+index and resolve a supplied local skill and check an earlier skill format.
+
+Try legacy creation in empty and occupied destinations. Refusal must leave
+the entire tree unchanged, including directories. Run current preparation
+twice. Compare paths and bytes after each run. Existing empty and populated
+files must survive both. A conflicting identity must cause refusal without
+writes. Check a valid older kit with the historical format reader. Try
+incomplete, ambiguous and unauthorized mixed kits. Check that they are
+rejected and no inspection changes the inputs.
+
+Interrupt a change. Have another authorized maintainer recover the usable
+result and outstanding decisions, including custody where applicable.
+Historical recovery grants no permission to restart frozen work.
+
+**V6 · Offer and adopt** (LIB-06, LIB-09 to LIB-11)
+
+Prepare and extract a release candidate. Compare bytes, modes, notices,
+checksum and rendered editions with their committed sources. Inspect a
+change from a prior edition, then limit the comparison and make it fail.
+The reader can distinguish partial coverage, failure and no change.
+Leave one consumer on its earlier choice. Let another use the change
+account to preserve a deliberate local adaptation.
+
+Identify the affected interfaces and named consumers independently of
+any release claims. Exercise each affected reader or maintained fixture
+as LIB-10 requires. Try an incompatible change and demonstrate the hold
+or the supported route. Report an unavailable examination as unverified
+for owner disposition. Where no consumer comparison ran, say so. There
+is no passing compatibility result to claim.
+
+**V7 · Attribute a claim** (LIB-02, LIB-06, LIB-11)
+
+Choose a passage about another component. Compare its promise with its
+owner's requirements and what can be observed at the cited revision. Offer
+a different interpretation. A reader can identify the original author,
+the grounds for each account and who can change the maintained text. Check
+attribution, standing and disclosure in the public version. A proposal
+leaves the original intact.
 
 For product acceptance, show that the selected uses work together, that
 the requirements have been examined and that each material gap has been
@@ -524,3 +642,4 @@ no edition.
 | **Q1 · How should a mixed undertaking use the two decomposition methods?** | In preparing the division of work, start with `project-decomp` for the whole and try the software examinations on the executable parts. Check where a software boundary matters and where it would obscure the contribution. The owner decides the allocation before setup. This can inform the common method while it is being developed. |
 | **Q2 · Which uses need a transition path?** | Before each removal, the integrating maintainer examines real callers, stored material, shared dependencies and supported recovery. The affected projects decide their own adaptations. Unresolved incompatibility holds the affected change for a supported path or a coordinated adapter. The owner decides changes to commitments. |
 | **Q3 · Would another way of encountering the material help?** | Before investing in a new interface, the Library owner and prospective users compare it with ordinary files, search and direct use on a task of their choosing. A useful discovery may warrant a lesson, a local instrument or a change in another product. No new runtime, central service or mandatory companion is assumed. |
+| **Q4 · Where will readers find preserved lenses?** | The [version 1 catalog](https://github.com/sgttomas/chirality-library/blob/031716443c329e8a412071674da62bbc48703a5e/workflows/catalog.yaml) lists the three as specialist workflows. It has no inactive category. Moving them can break paths and selection. Before reducing the catalog or relocating a lens, the Library owner decides how to distinguish and retrieve them. Maintainers must try the proposed route through the index, resolver and affected consumers under LIB-10, preserving the algebra, examples and tools together. |
