@@ -32,8 +32,9 @@ Accepted commitments, decomposition and other records written before
 
 ## How the work is organised
 
-The decomposition names the packages and deliverables, listed in
-its [deliverable cards](execution/_Decomposition/PROJECT_DECOMP.md#8-deliverables-and-formation-obligations).
+The [division of work](execution/_Decomposition/PROJECT_DECOMP.md#8-deliverables-and-formation-obligations)
+identifies who answers for each contribution. The [deliverable register](execution/_Decomposition/Deliverables.csv)
+gives its numeric identity, scope items, objectives and expected outputs.
 Each deliverable has a locality, `execution/PKG-nn/DEL-nn-nn/`, holding only its
 scope of work (`ScopeOfWork.md`: what the part must achieve, under what
 conditions, and what would show it adequate) and its needs and code paths
@@ -41,7 +42,7 @@ conditions, and what would show it adequate) and its needs and code paths
 live in the project's code locations, outside `execution/`. The scope leads: where code and scope disagree, the
 difference is work to do or a finding to report.
 
-From a purpose, find the part in that list, open its scope, then check its
+From a purpose, find the part in the register, open its scope, then check its
 declared inputs and consumers with `<query> neighborhood DEL-nn-nn`. From a
 change, ask which deliverables it bears on: `<query> touches main...HEAD`.
 `<query>` is `python3 -m tools.deliverables --project .`, run from the repository root of
@@ -184,9 +185,13 @@ the usable result, open conditions, holder and authorized release/recovery.
 
 # Chirality Library development entry
 
-The [accepted PRD](docs/PRD.md) defines the Library's commitments; the
+The [accepted PRD](docs/PRD.md) defines the Library's commitments. The
 [accepted decomposition](execution/_Decomposition/_LATEST_ACCEPTED.md)
-locates the allocated work.
+locates the allocated work. Before choosing software work, use the
+[product structure](execution/PRODUCT_STRUCTURE.md) to identify the
+affected modules, their interfaces and the order of changes to shared files.
+Keep that structure current with the code. Moving a module to a different
+steward package requires a scope amendment.
 
 The Library has published editions and continues maintenance under new steering.
 Continue from actual code, Git and PR state rather than treating earlier gate
@@ -269,7 +274,9 @@ Before a pull request merges, three things apply:
 3. **Independent review.** Every pull request is reviewed before merge as
    [How agents are organised](#how-agents-are-organised) sets out, with the
    reviewer running the decisive comparison itself at the reviewed commit for
-   any high-consequence change.
+   any high-consequence change. For an interface change, that review
+   examines what the [interface register](execution/PRODUCT_STRUCTURE.md#interface-register)
+   says must hold across the change.
 
 After a merge, `harness` runs again on every push to `main`. The full suite
 (`python3 tools/run_affected_tests.py --all` with the repository validators)

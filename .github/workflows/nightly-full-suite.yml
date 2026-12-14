@@ -121,10 +121,10 @@ jobs:
           sudo apt-get install -y -qq zsh
           rm -rf "${HOME}/zsh-debs" && mkdir -p "${HOME}/zsh-debs"
           (cd "${HOME}/zsh-debs" && apt-get download zsh zsh-common) || rm -rf "${HOME}/zsh-debs"
-      # Warrant: AGENTS.md How the work is organised & DEL-03-01 REQ-005 — enforce declarative execution boundary.
+      # Warrant: AGENTS.md How the work is organised & IF-14 — enforce declarative execution boundary.
       - name: Declarative execution boundary
         run: python3 tools/validation/check_execution_boundary.py
-      # Warrant: DEL-01-01 & DEL-03-01 REQ-005 — validate consumed role instruction and workflow package contracts.
+      # Warrant: DEL-01-01 & IF-09 through IF-11 — validate consumed role instruction and workflow package contracts.
       - name: Consumed role and workflow package contracts
         run: |
           python3 tools/validation/validate_agent_instructions.py --json
@@ -144,7 +144,7 @@ jobs:
       # Warrant: AGENTS.md Verification and authority — verify Python syntax compilation across maintained tools and renderer.
       - name: Python syntax compile check
         run: python3 -m compileall -q tools docs/alignment-manual/render_manual.py
-      # Warrant: AGENTS.md Verification and authority & DEL-03-01 AC-005 — run the complete tool test suite on main.
+      # Warrant: AGENTS.md Verification and authority & IF-22 — run the complete tool test suite on main.
       - name: Full tool test suite
         env:
           CHIRALITY_REQUIRE_LIVE_TESTS: "1"

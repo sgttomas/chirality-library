@@ -55,7 +55,7 @@ jobs:
             python3 tools/software_workflow/select_pr_route.py \
               --event pull_request --base "$PR_BASE" --head HEAD --resolve-base
           fi
-      # Warrant: AGENTS.md How the work is organised & DEL-03-01 REQ-005 — enforce declarative execution boundary.
+      # Warrant: AGENTS.md How the work is organised & IF-14 — enforce declarative execution boundary.
       - name: Declarative execution boundary
         run: python3 tools/validation/check_execution_boundary.py
       # Warrant: AGENTS.md Verification and authority — reject added unresolved Git conflict markers.
@@ -76,7 +76,7 @@ jobs:
       - name: Install document-route dependencies
         if: steps.route.outputs.has_code != 'true'
         run: python3 -m pip install --quiet .
-      # Warrant: DEL-01-01 & DEL-03-01 REQ-005 — validate consumed role instruction and workflow package contracts.
+      # Warrant: DEL-01-01 & IF-09 through IF-11 — validate consumed role instruction and workflow package contracts.
       - name: Consumed role and workflow package contracts
         run: |
           python3 tools/validation/validate_agent_instructions.py --json
