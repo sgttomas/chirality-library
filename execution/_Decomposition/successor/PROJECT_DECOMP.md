@@ -681,6 +681,15 @@ governs propagation. No PRD edit is proposed.
    destination, links, manifest, coverage and the entry. Earlier formation
    pointers and the original amendment records retain their historical
    subjects. No additional publication or setup is part of this edit.
+6. With that change of basis, Agent 0 and the maintainer of DEL-02-03
+   reconcile the sentence about the Library in [thesis §4.3.6](../../../docs/thesis/04_architecture.md#436-product-structure-beside-the-work-breakdown)
+   and the [glossary](../../../docs/thesis/glossary.md) entry for product
+   structure. Both currently say the Library has none. Attribute that
+   fact to the preceding allocation. Point to the successor's executable
+   parts and distinguish their accepted design from what setup has
+   actually installed. Include those two passage changes in the Group 3
+   examination and conditional writes. Check both against the installed
+   basis and preserve the earlier editions and their citations.
 
 ### Propagation after final acceptance
 
