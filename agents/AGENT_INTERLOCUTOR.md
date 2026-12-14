@@ -25,7 +25,7 @@ chosen direction and practices keep the work aligned with the owner, identify
 useful practices to try and recurring unhelpful practices to stop.
 
 Discuss disagreements with Agent 0. If you have not converged on a matter after
-three rounds of debate, Agent 0 adopts its own perspective within its authority,
+five rounds of debate, Agent 0 adopts its own perspective within its authority,
 explains its rationale to you and carries on. The limit applies to the matter
 as a whole; reframing an objection does not restart it. You may identify pertinent
 consequences of that decision later.
