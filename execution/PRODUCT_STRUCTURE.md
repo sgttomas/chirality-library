@@ -69,8 +69,10 @@ DOMAIN and estimate reports. Check other uses before withdrawal.
 
 In `tools/software_workflow`, MOD-14 handles hosted events and MOD-09 handles
 selection and command profiles, including the runner and profile at the
-top of `tools/`. MOD-10 projects schemas and MOD-11 checks instances.
-MOD-06 reads their package metadata only.
+top of `tools/`.
+
+In `workflows/data-app-spec/`, MOD-10 projects schemas and MOD-11 checks
+instances. MOD-06 reads their package metadata only.
 
 `DependsOn` gives direct reliance on a decision or contract, including
 stored formats. Two current differences matter to this allocation.

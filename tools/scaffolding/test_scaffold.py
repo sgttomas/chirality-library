@@ -207,6 +207,7 @@ def test_legacy_memory_requires_explicit_consolidation(tmp_path):
     legacy.write_text('retained human context')
     result=subprocess.run(['zsh',str(HERE/'scaffold_deliverable.sh'),str(tmp_path),'DEL-01-01','Test','--memory'],text=True,capture_output=True)
     assert result.returncode==2
+    assert 'Legacy _MEMORY.md exists' in result.stderr and 'consolidate' in result.stderr
     assert legacy.read_text()=='retained human context'
     assert not (target/'MEMORY.md').exists()
     assert set(target.iterdir())=={legacy}

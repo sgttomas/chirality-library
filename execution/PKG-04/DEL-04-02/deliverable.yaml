@@ -86,6 +86,8 @@ code_paths:
 - agents/AGENT_HELP_HUMAN.md
 - workflows/reflect-on-work/**
 - execution/_Decomposition/**
+- execution/_ScopeChange/SCA-20261101-UNDERTAKING-EVALUATION.md
+- execution/_ScopeChange/SCA-20261101-UNDERTAKING-EVALUATION/**
 - execution/PRODUCT_STRUCTURE.md
 checks:
 - tools/scope_of_work/validate_scope_of_work.py

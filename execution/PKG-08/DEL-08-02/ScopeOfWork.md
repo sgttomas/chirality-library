@@ -44,7 +44,7 @@ Obtain permission before using evidence and keep private material with its holde
 
 - **VER-001** — Comparison with a named reference, the [PRD comparison conditions](../../../docs/PRD.md#validation-in-someone-elses-work). Check starting information, agent capability, permissions, tooling, familiarity and order in the actual attempts against those conditions.
 - **VER-002** — Judgment by the practitioner and recipient on what each received and could decide. Trace the distinction from the identified Library contribution through the actual product to the recipient's explanation without the original conversation.
-- **VER-003** — Judgment by Agent 0 against affected people's own accounts and permitted observations of both attempts. Examine missed alternatives, misleading advice, displaced work, maintenance, checking and correction costs. Test another explanation for each claimed gain.
+- **VER-003** — Judgment by an independent examiner who did not prepare the account. Compare it with affected people's own accounts and permitted observations of both attempts. Examine missed alternatives, misleading advice, displaced work, maintenance, checking and correction costs. Test another explanation for each claimed gain.
 - **VER-004** — Comparison with a named reference, the earlier method on the returned and previously working cases. Examine the response on both. Judgment by the later participant after trying the method on fresh work, including where it breaks or why retaining the earlier practice is justified.
 - **VER-005** — Judgment by the Library owner on evidence assembled against the full PRD §6 selection, including unobserved uses, disagreements and limits on disclosure. Check which claims lack a comparison and what decision each gap affects.
 
