@@ -52,6 +52,10 @@ flowchart TB
     Root["Root"] <-->|Evidence and findings| Hosts
 ```
 
+**The boxes distinguish responsibilities.** One program could serve
+several of them, as the [corridor example](#app-and-scale-as-complementary-scratchpads)
+illustrates. Each project decides what software it will maintain.
+
 **The lines to Engine show how applications use it.** Each
 host embeds the Engine parts it needs at a revision it chooses. The
 diagram shows that design once. Two applications on the same machine
@@ -382,19 +386,39 @@ edits. An export alone still describes the state at export.
 ### App and Scale as complementary scratchpads
 
 A **scratchpad** gives someone room to try an idea, change the way they
-are trying it and discard either. In App the person might develop an
-instrument that lays the two studies over a schedule. In Scale the
-participants could try different arrangements for checking overlaps.
-Who can raise a conflict? Can they reach the person who can still change
-the sequence? What happens when the usual coordinator is away?
+are trying it and discard either. App asks what instruments people can
+invent as they discover what they want to do. The Library interprets
+[Scale's aim][practice] as giving people and agents the same freedom to
+develop ways of working together. The two overlap. App's own
+[design intentions][app-roles] include questioning who is expected to
+do a job and trying a different division of work. People working in
+Scale could invent their own instruments.
 
-The same distinction applies inside a specialist application. In
-[App's layout example][layout], an engineer turns a sizing worksheet
-into a program that draws equipment arrangements. Two units fit
-because they share a maintenance corridor. Who will arrange for them to
-take turns using it, and for how long? A change to the design has
-created a continuing job. A planner could develop the means to estimate
-that job inside EPC Project, independently of App.
+In [App's layout example][layout], an engineer makes a sizing worksheet
+draw equipment arrangements. Could two units share a maintenance
+corridor if the crews take turns? A planner could compare bookings in
+EPC Project or in the worksheet. Someone would still have to arrange
+for the crews to take turns.
+
+**Now suppose inspectors need continuous access.** Two sites have
+identical bookings. At one site a delivery blocks the
+corridor between bookings. The comparison still answers whether the
+bookings overlap. Neither schedule tells the planner whether inspectors
+can get through. Someone must supply another observation or leave
+that question open.
+
+The Library proposes three tests that could all apply to the same program.
+
+| Responsibility | What would expose a limit? |
+| --- | --- |
+| App · develop the instrument | The planner can edit bookings but cannot devise a way to show gaps in observed access alongside them. |
+| Engine · carry the [intended interaction][engine-boundary] | The host identifies the site and the intended conversation. With a different harness, the exchange silently loses the site reference. |
+| Scale · develop the arrangement | The team agrees to let an inspector warn the planner directly. When they try it, the inspector can send a warning only by accepting the coordinator's job. |
+
+The inspector might raise the question, offer a check and leave after
+one exchange. The group could change who may raise a challenge without
+changing the calculation. Or the planner might have to change the
+instrument to give the inspector a way to point out the obstruction.
 
 What could someone [create in App and take elsewhere][app-transfer]
 that would have been difficult with their [usual tools][app-compare]?
@@ -404,10 +428,10 @@ and undertake to support it themselves. App can be where an idea
 starts without having to run the finished application, keep its shared
 history or broker changes between its users.
 
-The Library interprets [Scale's aim][practice] as a scratchpad for
-organizations. A group could use App to develop an instrument for
-trying an organization, then try that organization on the development
-of App. Either application, a specialist tool or ordinary source code
+A group could use App to develop an instrument for trying different
+ways of organizing its work, then use it to reorganize the development
+of App itself. Such an instrument could become the first implementation
+of Scale. Either application, a specialist tool or ordinary source code
 could be the starting point for a connection.
 
 ### A possible design for Scale
@@ -416,11 +440,14 @@ This is the Library's proposal for how Scale could work. It leaves the
 choice of technology and any commitment to operate a service open.
 
 Start with existing capabilities and see how cheaply participants can
-**make, exercise, compare and reuse a connection**. Keep the two studies
-and the schedule fixed. Try a different match between a restraint and
-an activity. Which conclusions change? Can someone else use the whole
-comparison as one part of a larger application, question the match and
-try a replacement without changing either source?
+**make, exercise, compare and reuse a connection** between applications
+and agents. Return to the [two piping studies](#designing-the-connection).
+Keep the studies and schedule fixed. Try a different match between a
+restraint and an activity. Which conclusions change? Now keep the match
+fixed and let an agent bring a possible conflict straight to the planner.
+Can the planner still change the sequence when the warning arrives?
+The participants can try both the software that connects their work
+and the arrangement for acting on its findings.
 
 A programmable database could supply much of the machinery. A reactive
 query could keep a view up to date as its inputs change. Application code
@@ -457,6 +484,28 @@ Engine's [design paper on collective agency][scale] asks how an
 observation can reach a decision in time. It recommends a
 [small field inquiry][inquiry] before deciding which parts of the
 exchange warrant [a shared capability][allocation].
+
+### Where would an agent plane run?
+
+We use **agent plane** here for the working arrangement through which
+people and agents can initiate, redirect and return work, with someone
+answerable for what remains outstanding. Existing hosts, harnesses,
+application interfaces and services could supply the whole arrangement.
+
+For example, a planner could send a permitted schedule extract to a
+checker on another machine. Once the checker accepts the request and
+has the inputs, the planner could close the desktop application. The
+checker's host could embed Engine, let an agent inspect the extract
+and keep a proposal for the planner to retrieve. The checker would
+remain responsible for returning the result or reporting a problem.
+On reopening, the planner could examine the proposal against the
+current schedule. The planning application controls any change to it.
+
+Participants could use Scale to vary who checks the extract or where
+a challenge goes. A dedicated service would need a further reason,
+such as several clients needing to continue the same live session,
+and an operator willing to support it. A standalone network service
+falls outside [Engine's stated scope][engine-scope].
 
 ## One possible composition
 
@@ -537,12 +586,20 @@ reason to investigate a reusable interaction. A useful way to recognize
 the mistake could become a Library exercise. Each owner decides what to
 change and maintain.
 
-Before building shared infrastructure, try a second, independently
-designed use. Substitute one supplier and see what each team must
-rewrite, what each can still establish and who would keep the result
-working. If an existing tool serves both, keep it. If the same missing
-operation forces both teams to rebuild it, there is a specific proposal
-to take to a prospective maintainer.
+Before maintaining separate software or building shared infrastructure,
+give a second team the [corridor comparison](#app-and-scale-as-complementary-scratchpads)
+without its author. Ask whether the inspectors can count on continuous
+access. Can the team spot the missing evidence, change who can
+raise a concern, keep the original use working and offer the revised
+comparison as one part of a larger application? A method can travel
+without carrying anyone's authority or outstanding assignments with it.
+
+Try the same work with familiar tools, the same information and the same
+opportunity to use an agent or write code. Substitute one supplier.
+What did each team have to rediscover, rebuild and keep running?
+If an existing tool serves both,
+keep it. If the same missing operation forces both teams to rebuild it,
+there is a specific proposal to take to a prospective maintainer.
 
 A discovery can also grow into a new application. In [App's example][app-kernel]
 a photographer puts two accounts of a picture side by side. A historian
@@ -619,6 +676,7 @@ discover where the method breaks down and change it without its author?
 [host-tools]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/harnesses.md#application-tools
 [handler]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/crates/core/src/api/app_tools.rs#L283
 [engine-boundary]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/PRD.md#interaction-and-control-in-other-applications
+[engine-scope]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/PRD.md#7-non-goals
 [contained]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/PRD.md#contained-hosts
 [live]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/PRD.md#exp-02--what-changes-when-the-work-is-live
 [exchange]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/chirality-at-scale.md#07-what-crosses-the-boundary
@@ -643,6 +701,7 @@ discover where the method breaks down and change it without its author?
 [app-new-guide]: https://github.com/sgttomas/chirality-app/blob/cfa47e5d7c2bce7be2ee712fed944e1420371d35/apps/desktop/README.md#L23-L29
 [app-new-bundle]: https://github.com/sgttomas/chirality-app/blob/cfa47e5d7c2bce7be2ee712fed944e1420371d35/apps/desktop/library.json
 [app-transfer]: https://github.com/sgttomas/chirality-app/blob/cfa47e5d7c2bce7be2ee712fed944e1420371d35/docs/PRD.md#L404-L416
+[app-roles]: https://github.com/sgttomas/chirality-app/blob/cfa47e5d7c2bce7be2ee712fed944e1420371d35/docs/PRD.md#L441-L455
 [app-compare]: https://github.com/sgttomas/chirality-app/blob/cfa47e5d7c2bce7be2ee712fed944e1420371d35/docs/PRD.md#L760-L780
 [pipe-exchange]: https://github.com/sgttomas/SWBPIPE/blob/42e0bd9970aa6f8a10626aef10148bbedf56371f/docs/PRD.md#L1000-L1024
 [external]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/harnesses.md#L115-L129
