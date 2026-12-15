@@ -70,7 +70,7 @@ The labels distinguish three kinds of evidence.
   places Project Init, the EPC demonstration, over Engine. The
   [example][proposal] illustrates the planning work. Neither gives a revision for the EPC
   application or identifies the version of Engine it uses.
-- **Proposed.** The dotted line shows [one way Scale could participate](#app-and-scale-as-complementary-scratchpads).
+- **Proposed.** The dotted line shows [one way Scale could participate](#a-possible-design-for-scale).
 
 The arrows show **what people can exchange across projects**. A team
 can take up a Library method, find an exception and offer the case back.
@@ -105,9 +105,9 @@ Apply the same test to software we maintain ourselves.
 These are separate choices about **what to offer, what to build
 and maintain, and what to operate**. An identity service can establish
 who signed in. The application must still check whether that person
-may issue this drawing at this revision. A
-project can publish a calculation without undertaking to run it for
-everyone who uses it. [Engine's principles for replacing a capability][replace]
+may issue this drawing at this revision. A project can publish a
+calculation without undertaking to run it for everyone who uses it.
+[Engine's principles for extending the product][replace]
 give a practical test. Can the recipient still establish what was
 examined, what could change and what can be recovered after failure?
 
@@ -188,19 +188,23 @@ protocol. The adapter still has to establish which actions it supports.
 
 ### Which version does a host use?
 
-A host selects a version and then decides which parts to use. The
-following are source comparisons. An installed copy can differ.
+A host selects a version and then decides which parts to use.
+The released [App 4.1.0][app-release] bundles Codex and [Library 3.6.1][app-release-bundle].
+It selects [Engine v0.3.0][app-release-pin]. The two App revisions in
+the table are development snapshots. Their selections describe builds
+from those sources.
 
 | Host source | Engine selected there | What that establishes |
 | --- | --- | --- |
 | [App `ae0485d`][app-engine] | [`3c044f2` · v0.3.0][app-runtime] | This desktop uses Codex alone. Its [configuration][app-config] sets `tools: None`. It supplies workflow roots and registers no application tools. |
 | [App `cfa47e5`][app-new-pin] | [`c453129` · v0.5.0][app-new-engine] | The [desktop guide][app-new-guide] describes three managed harnesses. The [host][app-host] supplies workflow roots and configures neither application tools nor external servers for the Model Context Protocol (MCP). |
-| [SWBPIPE `be1b3b0`][pipe-pin] | `chirality-engine-embedded` at [`9f2e390`][embedded] | The selected crate uses a [Codex-only transport][transport]. The [first-release requirements][pipe-first] call for all three harnesses. That support cannot be inferred from this dependency. |
+| [SWBPIPE `42e0bd9`][pipe-pin] | `chirality-engine-embedded` at [`9f2e390`][embedded] | The selected crate uses a [Codex-only transport][transport]. The [first-release requirements][pipe-first] call for all three harnesses. That support cannot be inferred from this dependency. |
 
-The first App example and the cited SWBPIPE dependency predate the
+App at `ae0485d` and the cited SWBPIPE dependency predate the
 separate Engine core. Engine [replaced the separate embedded crate][replacement]
-with contained sessions built on the shared adapters. The routes below
-describe the Engine design at `99b36a5`, including its MCP bridge.
+with contained sessions built on the shared adapters. Engine v0.5.0
+already has the [three harness adapters][app-new-engine] shown above.
+The routes below describe Engine at `99b36a5`, including its MCP bridge.
 
 ### The host and the agent can each initiate an exchange
 
@@ -269,10 +273,10 @@ the text sent for the turn differs. Recovering that text would require
 evidence from the turn itself.
 
 The [4.0.0 edition of this account][earlier] followed an App revision
-that selected Library 3.8.0. By [App `cfa47e5`][app-new-bundle] the
-desktop build selected Library 4.0.1. Each change of selection took
-place in App. Publishing a Library edition alone leaves existing
-applications on their chosen versions.
+that selected Library 3.8.0 for the desktop. The later
+[development build at `cfa47e5`][app-new-bundle] selects Library 4.0.1.
+App chooses when to update. Publishing a Library edition alone leaves
+existing applications on their chosen versions.
 
 ## How independently developed work fits together
 
@@ -367,8 +371,10 @@ own. The diagram assumes no live access to either desktop.
 places any trial of a live exchange outside its contained assistant session.
 
 Where a remote application already offers an appropriate API, a host's
-tool handler could call it. In a supported standard session a harness
-can also call a [compatible external MCP server][external] directly.
+tool handler could call it. For a supported standard session, the host
+can also configure its own [external MCP server][external]. The harness
+calls that server directly. The application must enforce access and
+revocation there. Contained sessions exclude that route.
 A desktop with no such interface would need a way to expose the work
 in its running instance before a remote caller could inspect unsaved
 edits. An export alone still describes the state at export.
@@ -484,18 +490,21 @@ needed elsewhere, which other decision would have to wait?
 ### What warrants attention now?
 
 Suppose a checker asks **which part of a report could change a decision
-in time**. A query could bring back the relevant finding, what the
-planner needs it for, the deadline and the evidence still missing.
+in time**. In this example the planner brings the schedule, the
+supplier's offer and any findings already received into a local
+comparison. No live link is needed. A query could show what the supplier
+offered, what has arrived, the intended use and the deadline.
 An earlier offer could open a possibility for the first time. An earlier
 deadline could close it even if the supplier changed nothing.
 
-A [database notification][listen] could prompt a fresh read. The checker
-should also be able to run the same query at the decision point even
-if the notification never arrived. The application still has
-to establish which sources it examined, how current they were and
-whether anyone acted in the meantime. If a date moved and moved back,
-today's value alone cannot tell us which date the planner relied on.
-Where the history is unavailable, that question remains open.
+If the comparison uses a database, a [notification][listen] could
+prompt a fresh read. The checker should also be able to run the same
+query at the decision point after a missed notification. Rerunning it
+on an old copy still gives an answer about that copy. The comparison
+must identify the records it examined and how current they were.
+If a date moved and moved back, today's value alone cannot tell us
+which date the planner relied on. Where the history is unavailable,
+that question remains open.
 
 The result is a cue to examine a use. It gives the checker no authority
 to change a schedule or promise a delivery. A new arrangement could let
@@ -616,10 +625,10 @@ discover where the method breaks down and change it without its author?
 [scale]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/chirality-at-scale.md#02-what-grows-when-a-group-grows
 [inquiry]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/chirality-at-scale.md#22-commission-an-encounter-before-a-platform
 [allocation]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/chirality-at-scale.md#18-what-belongs-where
-[pipe-scope]: https://github.com/sgttomas/SWBPIPE/blob/be1b3b06c3a910708e75cae9a4e10688c074a430/docs/PRD.md#swbpipe-and-other-applications
-[pipe-case]: https://github.com/sgttomas/SWBPIPE/blob/be1b3b06c3a910708e75cae9a4e10688c074a430/docs/PRD.md#what-is-holding-the-line-in-place
-[pipe-pin]: https://github.com/sgttomas/SWBPIPE/blob/be1b3b06c3a910708e75cae9a4e10688c074a430/apps/desktop/src-tauri/Cargo.toml#L22
-[pipe-first]: https://github.com/sgttomas/SWBPIPE/blob/be1b3b06c3a910708e75cae9a4e10688c074a430/docs/PRD.md#L690-L697
+[pipe-scope]: https://github.com/sgttomas/SWBPIPE/blob/42e0bd9970aa6f8a10626aef10148bbedf56371f/docs/PRD.md#swbpipe-and-other-applications
+[pipe-case]: https://github.com/sgttomas/SWBPIPE/blob/42e0bd9970aa6f8a10626aef10148bbedf56371f/docs/PRD.md#what-is-holding-the-line-in-place
+[pipe-pin]: https://github.com/sgttomas/SWBPIPE/blob/42e0bd9970aa6f8a10626aef10148bbedf56371f/apps/desktop/src-tauri/Cargo.toml#L22
+[pipe-first]: https://github.com/sgttomas/SWBPIPE/blob/42e0bd9970aa6f8a10626aef10148bbedf56371f/docs/PRD.md#L690-L699
 [embedded]: https://github.com/sgttomas/chirality-engine/blob/9f2e3906628793b84bc79c06a1f4ad7e28ea328c/crates/embedded/src/lib.rs#L1-L3
 [transport]: https://github.com/sgttomas/chirality-engine/blob/9f2e3906628793b84bc79c06a1f4ad7e28ea328c/crates/embedded/src/types.rs#L23-L26
 [replacement]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/embedding.md#L3-L11
@@ -640,3 +649,6 @@ discover where the method breaks down and change it without its author?
 [listen]: https://www.postgresql.org/docs/17/sql-listen.html
 [discover]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/chirality-at-scale.md#12-spend-intelligence-where-it-changes-the-decision
 [sources]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/chirality-at-scale.md#08-let-the-sources-stay-different
+[app-release]: https://github.com/sgttomas/chirality-app/blob/2560a6c6ebcb9596730c335125439587a71478ea/apps/desktop/README.md#L8-L21
+[app-release-bundle]: https://github.com/sgttomas/chirality-app/blob/2560a6c6ebcb9596730c335125439587a71478ea/apps/desktop/library.json
+[app-release-pin]: https://github.com/sgttomas/chirality-app/blob/2560a6c6ebcb9596730c335125439587a71478ea/apps/desktop/src-tauri/Cargo.toml#L19
