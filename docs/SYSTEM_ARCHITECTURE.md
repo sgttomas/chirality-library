@@ -52,9 +52,10 @@ flowchart TB
     Root["Root"] <-->|Evidence and findings| Hosts
 ```
 
-**The boxes distinguish responsibilities.** One program could serve
-several of them, as the [corridor example](#app-and-scale-as-complementary-scratchpads)
-illustrates. Each project decides what software it will maintain.
+**The application boxes distinguish responsibilities.** The
+[corridor example](#app-and-scale-as-complementary-scratchpads) shows
+how one program could serve several of them. Each project decides
+what software it will maintain.
 
 **The lines to Engine show how applications use it.** Each
 host embeds the Engine parts it needs at a revision it chooses. The
@@ -209,6 +210,11 @@ separate Engine core. Engine [replaced the separate embedded crate][replacement]
 with contained sessions built on the shared adapters. Engine v0.5.0
 already has the [three harness adapters][app-new-engine] shown above.
 The routes below describe Engine at `99b36a5`, including its MCP bridge.
+At that revision the bridge identifies the project, thread and turn
+of a tool call. Keeping a conversation tied to the particular work
+someone points to in another application is a [proposal for shared
+attention][engine-attention] in Engine's [direction toward v1.0][engine-direction].
+The bridge alone gives a host no such guarantee.
 
 ### The host and the agent can each initiate an exchange
 
@@ -413,7 +419,7 @@ The Library proposes three tests that could all apply to the same program.
 | Responsibility | What would expose a limit? |
 | --- | --- |
 | App · develop the instrument | The planner can edit bookings but cannot devise a way to show gaps in observed access alongside them. |
-| Engine · carry the [intended interaction][engine-boundary] | The planning application identifies the site and the host identifies the conversation. With a different harness, the exchange silently loses the site reference. |
+| Engine · test the [proposed interaction][engine-boundary] | The planning application identifies the site and the host identifies the conversation. With a different harness, the exchange silently loses the site reference. |
 | Scale · develop the arrangement | The team agrees to let an inspector warn the planner directly. When they try it, the inspector can send a warning only by accepting the coordinator's job. |
 
 The inspector might raise the question, offer a check and leave after
@@ -490,18 +496,27 @@ exchange warrant [a shared capability][allocation].
 
 We use **agent plane** here for the working arrangement through which
 people and agents can initiate, redirect and return work, with someone
-answerable for what remains outstanding. Participants could assemble
-all the software they need from existing hosts, harnesses, application
-interfaces and services.
+answerable for what remains outstanding. The Library proposes trying
+an arrangement assembled from tools the participants already use.
+The [host versions examined here](#which-version-does-a-host-use)
+give us no evidence of the following exchange between machines.
 
-For example, a planner could send a permitted schedule extract to a
-checker on another machine. Once the checker accepts the request and
-has the inputs, the planner could close the desktop application. The
-checker's host could embed Engine, let an agent inspect the extract
-and keep a proposal identifying the version it examined. The checker
-would remain responsible for returning the result or reporting a problem.
-On reopening, the planner could examine the proposal against the
-current schedule. The planning application controls any change to it.
+Suppose a planner and a checker agree to use an existing file service
+to exchange a request, a permitted schedule extract and a reply. Once
+the checker accepts the request and has the inputs, the planner could
+close the desktop application. The checker's host could embed Engine
+to let an agent inspect the extract. The checker would return a proposal
+identifying the version examined or report a problem. On reopening,
+the planner could compare the proposal with the current schedule.
+The planning application controls any change to it.
+
+If the checker's host stops, a message between threads that is still
+[waiting in Engine's memory][engine-delivery] is lost. The file service
+could retain the request and any reply saved there. If the reply is
+missing, the planner still needs to find out how far the check got.
+Redirecting future requests leaves the earlier one with the original
+checker. To transfer that job, the parties would have to agree on what
+remains to do, who takes it on and who may see the extract.
 
 Participants could use Scale to vary who checks the extract or where
 a challenge goes. A dedicated service would need a further reason,
@@ -682,6 +697,9 @@ discover where the method breaks down and change it without its author?
 [host-tools]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/harnesses.md#application-tools
 [handler]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/crates/core/src/api/app_tools.rs#L283
 [engine-boundary]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/PRD.md#interaction-and-control-in-other-applications
+[engine-direction]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/PRD.md#L3-L6
+[engine-attention]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/PRD.md#L233-L239
+[engine-delivery]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/assignment.md#L108-L123
 [engine-scope]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/PRD.md#7-non-goals
 [contained]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/PRD.md#contained-hosts
 [live]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/PRD.md#exp-02--what-changes-when-the-work-is-live
