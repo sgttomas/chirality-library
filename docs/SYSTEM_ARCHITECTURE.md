@@ -1,6 +1,6 @@
 ---
 name: chirality-program-system-architecture
-description: How independent applications embed Chirality Engine, how people and agents develop their instruments and organizations, and how experience travels between projects.
+description: How Chirality combines existing capabilities, connects independent applications and agents, and decides what to develop, maintain and operate.
 metadata:
   kind: explanation
   surface: reference
@@ -13,10 +13,17 @@ for comparing designs and change who gets to question the comparison.
 Any of those discoveries can give someone else a way to begin a new
 undertaking.
 
-**Chirality Engine connects applications and agents in both directions.**
-An application can direct an agent through Engine. The agent can call
-operations the application offers. Engine supplies ways for the person
-and the agent to examine the same work and act on it together.
+**The central design question is what people and agents can do together
+when we connect capabilities they already have.** A piping engineer
+can identify the supports that two separate studies rely on. A planner
+can tell when each support will be out of service. Bring those answers
+together and they can spot a condition neither study examined.
+
+The Program has two related design problems. [Chirality Engine](#how-interaction-works-in-software)
+lets an application direct an agent and an agent invoke operations the
+application offers. [Connecting independent contributions](#designing-the-connection)
+requires someone to decide how a result in one application bears on a
+decision in another. That connection can itself become an application.
 
 ## How the components connect
 
@@ -29,7 +36,7 @@ decides what people can do directly with the agent closed.
 flowchart TB
     subgraph Hosts["Independent applications"]
         App["Chirality App<br/>Instruments"]
-        Scale["Chirality at Scale<br/>Organizations"]
+        Scale["Chirality at Scale<br/>Relationships and groups"]
         EPC["EPC Project<br/>Capital projects"]
         Pipe["SWBPIPE<br/>Piping systems"]
     end
@@ -51,14 +58,17 @@ diagram shows that design once. Two applications on the same machine
 can run different versions. A [new host][standalone] can run an agent
 with Engine and a supported harness, independently of App, Library,
 Root and Scale. No central Engine service is required.
+The three harnesses below Engine show the choices in its design.
+[Which ones a host offers](#which-version-does-a-host-use) depends on
+the version and configuration it selects.
 
 The labels distinguish three kinds of evidence.
 
-- **Source.** The [App configuration][app-config] and [SWBPIPE dependency][pipe-pin]
+- **Source.** The [App configuration][app-host] and [SWBPIPE dependency][pipe-pin]
   identify integrations we can inspect in public code.
 - **Public guide.** The [Program guide](https://chirality.ai/tools#engine)
-  places Project Init over Engine. The [demonstration][proposal] illustrates
-  the planning work. Neither provides a source revision for the EPC
+  places Project Init, the EPC demonstration, over Engine. The
+  [example][proposal] illustrates the planning work. Neither gives a revision for the EPC
   application or identifies the version of Engine it uses.
 - **Proposed.** The dotted line shows [one way Scale could participate](#app-and-scale-as-complementary-scratchpads).
 
@@ -75,6 +85,32 @@ Each project decides what it undertakes, permits and releases. SWBPIPE's
 [design direction][app-intent]. [Root is an active internal practice and
 Scale is in early development][practice]. Both are private.
 
+### What should Chirality build?
+
+Start with an existing way to do the work. Try ordinary files, a tool
+the participants already use, a Chirality component or an established
+service. Identify where the combination fails a concrete use, costs too
+much to change or leaves an operation beyond a participant's reach.
+For instance, a person may be able to inspect a result that an agent
+working on the same question cannot identify. Before building another
+viewer, try exposing the existing read operation through the host.
+Apply the same test to software we maintain ourselves.
+
+| What to make available | What we can reuse | What the system designer still has to settle |
+| --- | --- | --- |
+| A view that stays useful as work changes | Storage, transactions, queries and subscriptions | Which facts belong together, how current they must be and what a missing input means |
+| An operation a person or agent can invoke | A host API, an agent harness, an existing protocol, identity and permission mechanisms | Who may do what to which revision, where that decision is enforced and how to establish the effect |
+| A connection that others can continue to use | A local program, an existing application service or managed hosting | Where it runs, what must persist, who supports it and how users recover when it stops |
+
+These are separate choices about **what to offer, what to build
+and maintain, and what to operate**. An identity service can establish
+who signed in. The application must still check whether that person
+may issue this drawing at this revision. A
+project can publish a calculation without undertaking to run it for
+everyone who uses it. [Engine's principles for replacing a capability][replace]
+give a practical test. Can the recipient still establish what was
+examined, what could change and what can be recovered after failure?
+
 ## The surfaces of the Program
 
 A **surface** is something a participant can point to, examine and change.
@@ -85,7 +121,7 @@ can work on there and which distinctions they can rely on it to preserve.
 | Component | What people and agents develop | A question it helps them ask |
 | --- | --- | --- |
 | [App][app-intent] | A general-purpose scratchpad for developing instruments and new applications. Workflow is the first instrument. | Could we turn the comparison we just made into a control we can use again? |
-| [Scale][practice] | A proposed scratchpad for developing relationships, organizations and collective agency. | Could the people affected challenge the decision in time, even if the usual coordinator is away? |
+| [Scale][practice] | A proposed scratchpad for developing relationships, organizations and collective agency by trying different ways to connect participants and their work. | Could the people affected challenge the decision in time, even if the usual coordinator is away? |
 | [EPC Project][proposal] | A capital project and the means to engineer it, including its scope, estimate, resources and schedule. | Which assumption about engineering work makes this completion date possible? |
 | [SWBPIPE][pipe-scope] | A piping design, its analytical model and the means to evaluate it. | Which support, load case and model state does this force belong to? |
 | [Engine][engine-intent] | Reusable ways for people and agents to interact over work in a host application. | Can an agent act on the item the person indicated and show what took effect? |
@@ -152,19 +188,19 @@ protocol. The adapter still has to establish which actions it supports.
 
 ### Which version does a host use?
 
-Both hosts below select Engine revisions that predate the ports and
-adapters shown above. A capability added to Engine reaches a host only
-when the host adopts a version that supplies it.
+A host selects a version and then decides which parts to use. The
+following are source comparisons. An installed copy can differ.
 
 | Host source | Engine selected there | What that establishes |
 | --- | --- | --- |
 | [App `ae0485d`][app-engine] | [`3c044f2` · v0.3.0][app-runtime] | This desktop uses Codex alone. Its [configuration][app-config] sets `tools: None`. It supplies workflow roots and registers no application tools. |
+| [App `cfa47e5`][app-new-pin] | [`c453129` · v0.5.0][app-new-engine] | The [desktop guide][app-new-guide] describes three managed harnesses. The [host][app-host] supplies workflow roots and configures neither application tools nor external servers for the Model Context Protocol (MCP). |
 | [SWBPIPE `be1b3b0`][pipe-pin] | `chirality-engine-embedded` at [`9f2e390`][embedded] | The selected crate uses a [Codex-only transport][transport]. The [first-release requirements][pipe-first] call for all three harnesses. That support cannot be inferred from this dependency. |
 
-Engine later [replaced the separate embedded crate][replacement] with
-contained sessions built on the shared adapters. The core ports,
-managed installation and Model Context Protocol (MCP) bridge belong to the
-`99b36a5` design. Adopting them is a decision for each host.
+The first App example and the cited SWBPIPE dependency predate the
+separate Engine core. Engine [replaced the separate embedded crate][replacement]
+with contained sessions built on the shared adapters. The routes below
+describe the Engine design at `99b36a5`, including its MCP bridge.
 
 ### The host and the agent can each initiate an exchange
 
@@ -186,15 +222,15 @@ limits the session to one catalog.
 
 ### A workflow from Library to App to Engine
 
-At App [`ae0485d`][app-basis] the team uses Library 3.11.0 for development.
-The [desktop build][app-bundle] selects Library 4.0.0.
+Follow the earlier App revision [`ae0485d`][app-basis]. The team selected
+Library 3.11.0 for development and [Library 4.0.0][app-bundle] for the desktop.
 The default configuration gives Engine the bundled workflows directory.
 A project can supply its own methods too.
 
 App's [workflow choice test][app-choice] supplies two methods named
 `estimate`, one in a project and one in a simulated bundle. The name is
-part of the fixture. The test uses a simulated Engine and observes
-App's outgoing requests. The Engine steps below follow the Rust source
+part of the fixture. The test uses a simulated Engine and records
+the request to start a thread. The Engine steps below follow the Rust source
 at [`3c044f2`][app-engine]. The replay does not execute them.
 
 ```mermaid
@@ -232,9 +268,10 @@ it. The preview, the history path and today's file can all agree while
 the text sent for the turn differs. Recovering that text would require
 evidence from the turn itself.
 
-The [4.0.0 edition of this account][earlier] followed an earlier App
-revision that selected Library 3.8.0 for its bundle. The selection
-changed in App. Publishing a Library edition alone leaves existing
+The [4.0.0 edition of this account][earlier] followed an App revision
+that selected Library 3.8.0. By [App `cfa47e5`][app-new-bundle] the
+desktop build selected Library 4.0.1. Each change of selection took
+place in App. Publishing a Library edition alone leaves existing
 applications on their chosen versions.
 
 ## How independently developed work fits together
@@ -290,6 +327,52 @@ sets the terms for access, retention and further use. When the available
 route cannot keep those terms, the question may have to stay open.
 [Exchanging limited contributions][exchange]
 
+### Designing the connection
+
+Return to the two crews. Suppose each study names the restraint that
+must remain in service. A small function could match the restraint to
+the activity that removes it and test whether the two jobs overlap.
+**The match is a design decision.** Both applications could give
+correct answers while the function joins a study to the wrong job.
+
+This function is a **mediation** between applications. Even a thin
+adapter needs an author who can explain and test its interpretation.
+Here the piping application identifies the support, model state and
+solve. The planning application identifies the activity, schedule
+alternative and dates. The author of the connection answers for the
+correspondence and the meaning of the overlap it reports.
+
+The planner could run the function locally on two exports. If several
+teams need continuing access, the same comparison might become a
+separately operated application. Here is one **illustrative deployment**.
+It assumes that the participants choose to share the indicated inputs.
+
+```mermaid
+flowchart LR
+    Engineer["Engineer's computer"] -->|Exported study| Match
+    Planner["Planner's computer"] -->|Selected schedule| Match
+    subgraph Service["Comparison service"]
+        Match["Match and test<br/>for overlap"]
+        Result[("Result with<br/>inputs and rule")]
+        Match --> Result
+    end
+    Result -->|Possible overlap| Review["Team review"]
+    Result -->|Selected finding| Other["Another application"]
+```
+
+The service operator keeps the comparison available and looks after
+the state it retains. The source applications remain usable on their
+own. The diagram assumes no live access to either desktop.
+[SWBPIPE's design][pipe-exchange] leaves export with the engineer and
+places any trial of a live exchange outside its contained assistant session.
+
+Where a remote application already offers an appropriate API, a host's
+tool handler could call it. In a supported standard session a harness
+can also call a [compatible external MCP server][external] directly.
+A desktop with no such interface would need a way to expose the work
+in its running instance before a remote caller could inspect unsaved
+edits. An export alone still describes the state at export.
+
 ### App and Scale as complementary scratchpads
 
 A **scratchpad** gives someone room to try an idea, change the way they
@@ -307,13 +390,62 @@ take turns using it, and for how long? A change to the design has
 created a continuing job. A planner could develop the means to estimate
 that job inside EPC Project, independently of App.
 
+What could someone [create in App and take elsewhere][app-transfer]
+that would have been difficult with their [usual tools][app-compare]?
+Try the instrument with another person after closing the original
+workspace. They might keep the interaction, replace its implementation
+and undertake to support it themselves. App can be where an idea
+starts without having to run the finished application, keep its shared
+history or broker changes between its users.
+
 The Library interprets [Scale's aim][practice] as a scratchpad for
-organizations. A group could use App to make its first instrument for
-experimenting with an organization. It could then try that organization
-on the work of developing App. In the composition proposed here, Scale
-would host agents through Engine. People in another host could also
-participate from there if both applications supported the exchange.
-Sharing Engine alone establishes no such connection.
+organizations. A group could use App to develop an instrument for
+trying an organization, then try that organization on the development
+of App. Either application, a specialist tool or ordinary source code
+could be the starting point for a connection.
+
+### A possible design for Scale
+
+This is the Library's proposal for how Scale could work. It leaves the
+choice of technology and any commitment to operate a service open.
+
+Start with existing capabilities and see how cheaply participants can
+**make, exercise, compare and reuse a connection**. Keep the two studies
+and the schedule fixed. Try a different match between a restraint and
+an activity. Which conclusions change? Can someone else use the whole
+comparison as one part of a larger application, question the match and
+try a replacement without changing either source?
+
+A programmable database could supply much of the machinery. A reactive
+query could keep a view up to date as its inputs change. Application code
+would define which part of the wider work a person or agent needs to see,
+the condition worth testing and the response to a change. A task and its
+declared neighbours are one such view. A participant could also start
+from an unexpected result and try a connection nobody had declared.
+The same machinery could serve a project with entirely different
+records, workflows and rules for making decisions.
+
+In a ports and adapters design, a small Scale core could support those
+comparisons independently of the screen, network and agent harness.
+For instance, a port might request the inputs for one comparison.
+Adapters could obtain them from selected files or a permitted query.
+The application supplies the rule for matching them. An agent-enabled
+Scale host could embed Engine. An adapter in the host could translate
+[Engine's tool call][handler] into the same workspace operation a person
+uses. Neither core needs to depend on the other. Participation from
+another host would need agreement on the intended recipient, target,
+authority and effects of the exchange.
+
+**Close the authoring workspace.** The finished connection could run
+inside a local application, alongside a desktop or as a service. Its
+operator chooses where it runs. A rule tried in Scale, the version an
+operator activated and the version that answered a particular request
+can differ. The running application would need to identify the rule and
+inputs it used. Where it cannot, that part of the history stays unknown.
+
+A caller can use the service through its interface without installing
+Scale. A second host whose users need to compose alternatives locally
+would give us a reason to investigate sharing the core itself.
 
 Engine's [design paper on collective agency][scale] asks how an
 observation can reach a decision in time. It recommends a
@@ -349,11 +481,27 @@ planner can try separating those uses. The lead can compare the earlier
 start with its demand for a second review. If the same reviewer is
 needed elsewhere, which other decision would have to wait?
 
-That question can change the instrument. Let the planner select any
-promised report and ask **which part of it could change a decision in
-time**. It can also change the organization. The checker might ask the
-supplier directly for an earlier finding. Either proposal can be tried
-independently. No live connection between the applications is assumed.
+### What warrants attention now?
+
+Suppose a checker asks **which part of a report could change a decision
+in time**. A query could bring back the relevant finding, what the
+planner needs it for, the deadline and the evidence still missing.
+An earlier offer could open a possibility for the first time. An earlier
+deadline could close it even if the supplier changed nothing.
+
+A [database notification][listen] could prompt a fresh read. The checker
+should also be able to run the same query at the decision point even
+if the notification never arrived. The application still has
+to establish which sources it examined, how current they were and
+whether anyone acted in the meantime. If a date moved and moved back,
+today's value alone cannot tell us which date the planner relied on.
+Where the history is unavailable, that question remains open.
+
+The result is a cue to examine a use. It gives the checker no authority
+to change a schedule or promise a delivery. A new arrangement could let
+the checker approach the supplier directly. Who would have to agree, and
+would the answer reach the planner while there was still a choice?
+[Finding a new use][discover] · [Limits of a shared view][sources]
 
 ### Does the other participant see the same work?
 
@@ -379,6 +527,13 @@ lose the target when a person switches views, the Engine team has a
 reason to investigate a reusable interaction. A useful way to recognize
 the mistake could become a Library exercise. Each owner decides what to
 change and maintain.
+
+Before building shared infrastructure, try a second, independently
+designed use. Substitute one supplier and see what each team must
+rewrite, what each can still establish and who would keep the result
+working. If an existing tool serves both, keep it. If the same missing
+operation forces both teams to rebuild it, there is a specific proposal
+to take to a prospective maintainer.
 
 A discovery can also grow into a new application. In [App's example][app-kernel]
 a photographer puts two accounts of a picture side by side. A historian
@@ -472,3 +627,16 @@ discover where the method breaks down and change it without its author?
 [practice]: https://chirality.ai/tools#practice
 [earlier]: https://github.com/sgttomas/chirality-library/blob/7dc549a87776d7963b3c512811d9d033262d0db9/docs/SYSTEM_ARCHITECTURE.md#a-workflow-from-library-to-app-to-engine
 [regression]: https://github.com/sgttomas/chirality-library/blob/7dc549a87776d7963b3c512811d9d033262d0db9/tools/validation/test_validate_setup_crosschecks.py#L724-L762
+[replace]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/PRD.md#principles-for-extending-engine
+[app-host]: https://github.com/sgttomas/chirality-app/blob/cfa47e5d7c2bce7be2ee712fed944e1420371d35/apps/desktop/src-tauri/src/lib.rs#L41-L75
+[app-new-pin]: https://github.com/sgttomas/chirality-app/blob/cfa47e5d7c2bce7be2ee712fed944e1420371d35/apps/desktop/src-tauri/Cargo.toml#L19
+[app-new-engine]: https://github.com/sgttomas/chirality-engine/blob/c453129dd3ef078bbe10ebc1a93c69133d566558/crates/engine/src/lib.rs#L125-L138
+[app-new-guide]: https://github.com/sgttomas/chirality-app/blob/cfa47e5d7c2bce7be2ee712fed944e1420371d35/apps/desktop/README.md#L23-L29
+[app-new-bundle]: https://github.com/sgttomas/chirality-app/blob/cfa47e5d7c2bce7be2ee712fed944e1420371d35/apps/desktop/library.json
+[app-transfer]: https://github.com/sgttomas/chirality-app/blob/cfa47e5d7c2bce7be2ee712fed944e1420371d35/docs/PRD.md#L404-L416
+[app-compare]: https://github.com/sgttomas/chirality-app/blob/cfa47e5d7c2bce7be2ee712fed944e1420371d35/docs/PRD.md#L760-L780
+[pipe-exchange]: https://github.com/sgttomas/SWBPIPE/blob/42e0bd9970aa6f8a10626aef10148bbedf56371f/docs/PRD.md#L1000-L1024
+[external]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/harnesses.md#L115-L129
+[listen]: https://www.postgresql.org/docs/17/sql-listen.html
+[discover]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/chirality-at-scale.md#12-spend-intelligence-where-it-changes-the-decision
+[sources]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/chirality-at-scale.md#08-let-the-sources-stay-different
