@@ -19,24 +19,25 @@ can identify the supports that two separate studies rely on. A planner
 can tell when each support will be out of service. Bring those answers
 together and they can spot a condition neither study examined.
 
-**The Library places Engine and Scale alongside one another as independent
-cores.** Each addresses a different problem for an application developer.
+**The Library proposes an architecture with two independent cores.**
+Each addresses a different problem for an application developer.
 
 - [Chirality Engine](#how-interaction-works-in-software) lets an application
   direct an agent and an agent invoke operations the application offers.
   A developer can embed its [Rust library][standalone] today.
-- [Chirality at Scale](#a-possible-design-for-scale) would supply a small,
-  independently embeddable core, ports, tools and documentation for
-  systems integration. A developer could use it to connect calculations,
-  applications and reports, exercise the connections and examine what
-  actually ran. This is a proposed design. The [public guide][practice]
-  describes Scale as private and in early development.
+- For [Chirality at Scale](#a-possible-design-for-scale), the Library
+  proposes a small, independently embeddable core, ports, tools and
+  documentation for systems integration. A developer could use it to
+  connect calculations, applications and reports, exercise the connections
+  and examine what actually ran. The [public guide][practice] describes
+  Scale as private and in early development.
 
 An application could embed **Engine, Scale, both or neither**. The engineer
 designs the system and supplies its rules. [Chirality App](#what-can-someone-build-in-app)
-aims to help people develop instruments and applications. A developer
-could use App to build either core or the software that uses it. That
-choice alone gives the finished program no dependency on App.
+aims to help people develop instruments and applications. Following
+[App's design direction][app-author], a developer could use App to build
+either core or the software that uses it. That choice alone gives the
+finished program no dependency on App. Each owner decides what to adopt.
 
 ## How the components connect
 
@@ -49,7 +50,7 @@ directly, without an agent, a harness or a user interface.
 flowchart TB
     subgraph Hosts["Application responsibilities in one or more programs"]
         App["Chirality App<br/>Instruments"]
-        EPC["Project Init<br/>EPC demonstration"]
+        EPC["EPC Project<br/>Project Init demonstration"]
         Pipe["SWBPIPE<br/>Piping systems"]
         Other["Another application<br/>Illustrative design"]
     end
@@ -59,7 +60,7 @@ flowchart TB
     Other -.-|Optional| Engine
     Other -.-|Optional| Scale
     Engine{{"Chirality Engine<br/>Agent interaction"}}
-    Scale{{"Chirality at Scale<br/>Systems integration<br/>Proposed core"}}
+    Scale{{"Chirality at Scale<br/>Systems integration<br/>Library proposal"}}
     Engine --- Codex["Codex"]
     Engine --- Claude["Claude Code"]
     Engine --- Anti["Antigravity"]
@@ -81,14 +82,14 @@ The three harnesses below Engine show the choices in its design.
 [Which ones a host offers](#which-version-does-a-host-use) depends on
 the version and configuration it selects.
 
-The labels distinguish three grounds for drawing a connection.
+The labels distinguish source evidence, the public account and design options.
 
 - **Source.** The [App configuration][app-host] and [SWBPIPE dependency][pipe-pin]
   identify integrations we can inspect in public code.
 - **Public guide.** The [Program guide](https://chirality.ai/tools#engine)
-  places Project Init, the EPC demonstration, over Engine. The
-  [example][proposal] illustrates the planning work. Neither gives a revision for the EPC
-  application or identifies the version of Engine it uses.
+  places the Project Init demonstration over Engine. The
+  [example][proposal] illustrates the planning work. Neither gives a
+  revision for the EPC application or identifies the version of Engine it uses.
 - **Optional.** The Library illustrates what a developer could choose.
   The diagram makes no claim that an application already embeds Scale.
 
@@ -103,10 +104,9 @@ This is the [Library's account of the Program](PRD.md#lib-06--keep-the-contribut
 Each project decides what it undertakes, permits and releases. SWBPIPE's
 [requirements][pipe-scope] describe a rebuild. App's wider scratchpad is a
 [design direction][app-intent]. The [public guide][practice] describes
-Root as an active internal practice and Scale in terms of how people and
-agents organize work together. The Library treats that as a possible use
-of systems integration. The proposal here goes beyond the guide. It
-describes no released Scale interface.
+Root as an active internal practice. The
+[proposal for Scale](#a-possible-design-for-scale) goes beyond what
+the guide establishes.
 
 ### What should Chirality build?
 
@@ -145,7 +145,7 @@ can work on there and which distinctions they can rely on it to preserve.
 | --- | --- | --- |
 | [App][app-intent] | A general-purpose scratchpad for developing instruments and new applications. Workflow is the first instrument. | Could we turn the comparison we just made into a control we can use again? |
 | [Engine][engine-intent] | Reusable ways for people and agents to interact over work in an application. | Can an agent act on the item the person indicated and show what took effect? |
-| [Scale](#a-possible-design-for-scale) | Proposed systems integration core and tools for application developers. | Did the report use the calculation and inputs the engineer intended? |
+| [Scale][practice] | The [Library's proposal](#a-possible-design-for-scale) for a systems integration core and tools for application developers. | Did the report use the calculation and inputs the engineer intended? |
 | [EPC Project][proposal] | A capital project and the means to engineer it, including its scope, estimate, resources and schedule. | Which assumption about engineering work makes this completion date possible? |
 | [SWBPIPE][pipe-scope] | A piping design, its analytical model and the means to evaluate it. | Which support, load case and model state does this force belong to? |
 | [Library](PRD.md) | Understanding expressed in roles, methods, checks, examples, teaching materials and the Program's account of itself. | Can another team use the method, recognize a limit and teach us something we missed? |
@@ -458,8 +458,13 @@ history or broker changes between its users.
 
 ### A possible design for Scale
 
-How Scale is built and what it would let a developer build are separate
-questions.
+**The Library proposes Scale as Engine's peer for systems integration.**
+The [public guide][practice] and the
+[Library requirements](PRD.md#lib-06--keep-the-contributions-distinct-and-usable-together)
+discuss how people and agents can organize work together. An application
+for that purpose could use the core. So could a calculation with no
+participants beyond its author. Scale's owner decides what to implement,
+release or operate. The interfaces below are design possibilities.
 
 **Inside Scale**, a [hexagonal architecture][hexagonal] would keep the
 core independent of particular providers. The core defines the ports it
@@ -470,11 +475,11 @@ have its own architecture.
 
 **In an application**, the developer could use Scale to construct,
 exercise or examine connections among independently developed parts.
-The engineer supplies the system design and policies, including what
-the parts mean, when a result can be used and which substitutions are
-acceptable. The host supplies the chosen operations, rules and access
-to permitted inputs. Each owner still controls what its application
-will do.
+Each source defines its own objects and operations. The engineer designs
+how the parts correspond, when a result can be used and which substitutions
+are acceptable. The host implements those policies and supplies the
+operations and permitted inputs. Each owner still controls what its
+application will do.
 
 For each supported operation, Scale would need to document what the
 caller supplies, what the operation does and what the caller can
@@ -542,8 +547,9 @@ of maintaining the connections and checks, and look for errors that
 escape them. Compare with ordinary code and the
 [tools already available](#who-takes-up-a-discovery).
 
-Engine's [design paper on collective agency][scale] asks how an
-observation can reach a decision in time. It recommends a
+Engine's design paper [*Chirality at scale*][scale], subtitled
+*A medium for collective human agency*, asks how an observation can
+reach a decision in time. It recommends a
 [small field inquiry][inquiry] before deciding which parts of the
 exchange warrant [a shared capability][allocation].
 
@@ -635,11 +641,11 @@ which date the planner relied on. Where the history is unavailable,
 that question remains open.
 
 Here a query alone might suffice. A developer could use Scale to connect
-the check to other work. The application defines which uses to bring
-forward and what evidence would settle each. The result is a cue to
-examine a use. It gives the checker no authority to change a schedule
-or promise a delivery. A new arrangement could let
-the checker approach the supplier directly. Who would have to agree, and
+the check to other work. The engineer decides which uses deserve attention
+and what evidence would settle each. The application can apply that rule.
+The result gives the checker a reason to look again and no authority to
+change a schedule or promise a delivery. A new arrangement could let the
+checker approach the supplier directly. Who would have to agree, and
 would the answer reach the planner while there was still a choice?
 [Finding a new use][discover] · [Limits of a shared view][sources]
 
