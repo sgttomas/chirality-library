@@ -68,11 +68,11 @@ flowchart TB
     Root["Root"] <-->|Evidence and findings| Hosts
 ```
 
-**The application boxes distinguish responsibilities.** The
-[corridor example](#what-can-someone-build-in-app) shows how one
-program could serve several of them. The dotted lines show two
-independent choices for a new application. Neither core requires the
-other in this design.
+**The rectangles inside the group represent applications.** The two
+hexagons represent cores an application could incorporate. The dotted
+lines show independent choices. The [piping comparison](#what-would-a-developer-incorporate)
+illustrates all four combinations. Neither core requires the other in
+this design.
 
 **Each Engine host chooses its own revision and parts.** Two applications
 on the same machine can run different versions. A [new host][standalone]
@@ -87,20 +87,22 @@ The labels distinguish source evidence, the public account and design options.
 - **Source.** The [App configuration][app-host] and [SWBPIPE dependency][pipe-pin]
   identify integrations we can inspect in public code.
 - **Public guide.** The [Program guide](https://chirality.ai/tools#engine)
-  places the Project Init demonstration over Engine. The
-  [example][proposal] illustrates the planning work. Neither gives a
-  revision for the EPC application or identifies the version of Engine it uses.
+  places [Project Init][proposal], the EPC demonstration, over Engine.
+  In this account **EPC Project** names the planning application.
+  Neither public page gives a source revision for that application
+  or identifies the version of Engine it uses.
 - **Optional.** The Library illustrates what a developer could choose.
   The diagram makes no claim that an application already embeds Scale.
 
-The arrows show **what people can exchange across projects**. A team
+The arrows illustrate **what people can exchange across projects**. A team
 can take up a Library method, find an exception and offer the case back.
 Root can examine an authorized example and bring a finding to the project
-that can act on it. These exchanges can also involve Engine, Library and
-Root themselves. They require neither a shared database nor automatic
-reporting by any application.
+that can act on it. The teams developing Engine, Scale, Library and
+Root can also participate. These
+exchanges require neither a shared database nor automatic reporting
+by any application.
 
-This is the [Library's account of the Program](PRD.md#lib-06--keep-the-contributions-distinct-and-usable-together).
+The [Library maintains this account](PRD.md#lib-06--keep-the-contributions-distinct-and-usable-together).
 Each project decides what it undertakes, permits and releases. SWBPIPE's
 [requirements][pipe-scope] describe a rebuild. App's wider scratchpad is a
 [design direction][app-intent]. The [public guide][practice] describes
@@ -262,8 +264,9 @@ A project can supply its own methods too.
 App's [workflow choice test][app-choice] supplies two methods named
 `estimate`, one in a project and one in a simulated bundle. The name is
 part of the fixture. The test uses a simulated Engine and records
-the request to start a thread. The Engine steps below follow the Rust source
-at [`3c044f2`][app-engine]. The replay does not execute them.
+the request to start a thread. The Engine steps below follow the Rust
+source at [App's pinned revision `3c044f2`][app-engine]. The replay does
+not execute them.
 
 ```mermaid
 sequenceDiagram
@@ -434,7 +437,8 @@ that question open.
 The engineer could use App to develop a comparison between the bookings
 and an inspection record. The comparison could become a formula in the
 workbook or a program the team maintains separately. The Library proposes
-three tests for the responsibilities a single program could combine.
+three tests, one for the authoring environment and one for each core
+the developer might use.
 
 | Question | What would expose a limit? |
 | --- | --- |
@@ -442,11 +446,16 @@ three tests for the responsibilities a single program could combine.
 | Engine · Would the [proposed interaction][engine-boundary] preserve the selection? | The planning application identifies the site and the host identifies the conversation. With a different harness, the exchange silently loses the site reference. |
 | Scale · Could a developer examine the connection? | The comparison uses the wrong site's inspection. The developer can see that the dates agree but cannot tell which records were used. |
 
-The group could let the inspector raise a concern directly without
-changing the calculation. The planner might then need a way for the
-inspector to point out the obstruction in the instrument. The participants
-decide who can act on a finding. The application enforces the limits on
-the operations it offers.
+**Why did the planner miss the obstruction?** Perhaps the inspector
+had to wait for a coordinator to pass on the warning. Keep the records
+and calculation fixed and let the inspector contact the planner directly.
+Does the warning arrive while the planner can still act? If so, a change
+in working practice may suffice.
+
+Now deliver both sites' records in time. Change only the inspection
+record at the obstructed site. If the other site's report changes, the
+developer has reason to examine the connection. Faster communication
+alone would leave the wrong match in place.
 
 What could someone [create in App and take elsewhere][app-transfer]
 that would have been difficult with their [usual tools][app-compare]?
@@ -459,12 +468,26 @@ history or broker changes between its users.
 ### A possible design for Scale
 
 **The Library proposes Scale as Engine's peer for systems integration.**
-The [public guide][practice] and the
-[Library requirements](PRD.md#lib-06--keep-the-contributions-distinct-and-usable-together)
-discuss how people and agents can organize work together. An application
-for that purpose could use the core. So could a calculation with no
-participants beyond its author. Scale's owner decides what to implement,
-release or operate. The interfaces below are design possibilities.
+The [public guide][practice] describes testing ways for people and agents
+to organize work. The [Library's 4.0.2 account][scale-earlier] placed
+Scale among the applications on that reading. The guide does not establish
+adoption or release of the proposed core.
+Scale's owner decides what to implement, release or operate.
+
+**Why draw the boundary here?** In the [corridor case](#what-can-someone-build-in-app),
+the team can change who warns the planner without changing any software.
+The developer can also fix the site match without changing anyone's job.
+The same integration problem arises when a single engineer combines
+studies and a schedule in a report. That gives us a reason to test a
+core independently of any application for organizing work.
+
+[LIB-06](PRD.md#lib-06--keep-the-contributions-distinct-and-usable-together)
+describes Scale's role in trying working arrangements. The Library can
+still supply methods for distinguishing a dependency from a commitment.
+This proposal asks a broader question. What integration work could
+developers reuse across applications with different purposes? The
+Library can revise its account. Changing its commitments is a decision
+for its owner.
 
 **Inside Scale**, a [hexagonal architecture][hexagonal] would keep the
 core independent of particular providers. The core defines the ports it
@@ -503,8 +526,8 @@ four possible implementations of the planner's comparison.
 
 **Building and running are separate choices.** A developer could
 write the connections in code or use a dedicated system builder.
-Such a builder would itself be an application someone could
-[develop in App][app-author]. It might use Scale to check a design
+Under [App's design intentions][app-author], someone could develop
+the builder itself in App. It might use Scale to check a design
 and generate a standalone program that runs without Scale. It could
 also run the design itself. The builder and its output each have the
 four choices above. A builder could fix the connections when generating
@@ -590,10 +613,10 @@ falls outside [Engine's stated scope][engine-scope].
 
 ### What a change of date sets in motion
 
-[Project Init][proposal] is a fictional engineering, procurement and
-construction (EPC) proposal. The proposal team is the group using the
-instruments in this example. **EPC Project** is the application concerned
-with planning and estimating capital projects.
+[Project Init][proposal] demonstrates planning and estimating for a
+fictional engineering, procurement and construction (EPC) proposal,
+Northbank Water Transfer. The proposal team uses the instruments.
+**EPC Project** is the name used here for the planning application.
 
 In the demonstration, starting part of the piping stress work earlier
 brings the forecast finish from Week 13.4 to Week 12. The additional
@@ -787,6 +810,7 @@ discover where the method breaks down and change it without its author?
 [replacement]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/embedding.md#L3-L11
 [proposal]: https://chirality.ai/project-init
 [practice]: https://chirality.ai/tools#practice
+[scale-earlier]: https://github.com/sgttomas/chirality-library/blob/04ba708ff4a7570b6ac6c9385c7d6aa2d3f9d9ef/docs/SYSTEM_ARCHITECTURE.md#app-and-scale-as-complementary-scratchpads
 [earlier]: https://github.com/sgttomas/chirality-library/blob/7dc549a87776d7963b3c512811d9d033262d0db9/docs/SYSTEM_ARCHITECTURE.md#a-workflow-from-library-to-app-to-engine
 [regression]: https://github.com/sgttomas/chirality-library/blob/7dc549a87776d7963b3c512811d9d033262d0db9/tools/validation/test_validate_setup_crosschecks.py#L724-L762
 [replace]: https://github.com/sgttomas/chirality-engine/blob/99b36a5f4012bb3657a555ba8ccd41e7d089c0ad/docs/PRD.md#principles-for-extending-engine
