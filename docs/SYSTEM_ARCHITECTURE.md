@@ -1,6 +1,6 @@
 ---
 name: chirality-program-system-architecture
-description: How applications can use Engine for agent interaction and the proposed Scale core for systems integration, and who answers for the result.
+description: How applications use Engine for agent interaction, how the Library proposes using Scale for systems integration, and who answers for the result.
 metadata:
   kind: explanation
   surface: reference
@@ -444,7 +444,7 @@ the developer might use.
 | --- | --- |
 | App · Can the planner develop the instrument? | The planner can edit bookings but cannot devise a way to show gaps in observed access alongside them. |
 | Engine · Would the [proposed interaction][engine-boundary] preserve the selection? | The planning application identifies the site and the host identifies the conversation. With a different harness, the exchange silently loses the site reference. |
-| Scale · Could a developer examine the connection? | The comparison uses the wrong site's inspection. The developer can see that the dates agree but cannot tell which records were used. |
+| [Scale as proposed by the Library](#a-possible-design-for-scale) · Could a developer examine the connection? | The comparison uses the wrong site's inspection. The developer can see that the dates agree but cannot tell which records were used. |
 
 **Why did the planner miss the obstruction?** Perhaps the inspector
 had to wait for a coordinator to pass on the warning. Keep the records
@@ -514,8 +514,9 @@ is assumed.
 
 #### What would a developer incorporate?
 
-Return to the [two piping studies](#designing-the-connection). These are
-four possible implementations of the planner's comparison.
+Return to the [two piping studies](#designing-the-connection). Under
+the [Library's proposal for Scale](#a-possible-design-for-scale), a
+developer could build the planner's comparison four ways.
 
 | Cores in the program | How it could work |
 | --- | --- |
@@ -555,9 +556,10 @@ to a restraint. Distinguish three questions.
 
 Change one activity's date and check which restraint the report associates
 with the change. A test derived from the same mistaken match could pass.
-The engineer can check the match against the work orders. A tool supplied
-with Scale might compare the activity and restraint identifiers observed
-during the calculation with the pairs the engineer expected.
+The engineer can check the match against the work orders. Under the
+[Library's proposal for Scale](#a-possible-design-for-scale), a tool
+could compare the activity and restraint identifiers observed during
+the calculation with the pairs the engineer expected.
 If the program reads a replacement schedule under yesterday's filename,
 the builder's earlier check cannot establish what ran today. A result
 made available to the report generator may never have been used.
@@ -603,8 +605,9 @@ checker. To transfer that job, the parties would have to agree on what
 remains to do, who takes it on and who may see the extract.
 
 The participants decide who may check the extract. An application
-could use Scale to connect the selected check to the planner's work
-and Engine to involve an agent. A dedicated service would need a further
+could use [the Scale core proposed by the Library](#a-possible-design-for-scale)
+to connect the selected check to the planner's work and Engine to
+involve an agent. A dedicated service would need a further
 reason, such as several clients needing to continue the same live session,
 and an operator willing to support it. A standalone network service
 falls outside [Engine's stated scope][engine-scope].
@@ -663,9 +666,10 @@ If a date moved and moved back, today's value alone cannot tell us
 which date the planner relied on. Where the history is unavailable,
 that question remains open.
 
-Here a query alone might suffice. A developer could use Scale to connect
-the check to other work. The engineer decides which uses deserve attention
-and what evidence would settle each. The application can apply that rule.
+Here a query alone might suffice. To connect the check to other work,
+a developer could use [the Scale core proposed by the Library](#a-possible-design-for-scale).
+The engineer decides which uses deserve attention and what evidence
+would settle each. The application can apply that rule.
 The result gives the checker a reason to look again and no authority to
 change a schedule or promise a delivery. A new arrangement could let the
 checker approach the supplier directly. Who would have to agree, and
