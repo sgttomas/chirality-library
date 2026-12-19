@@ -130,7 +130,8 @@ and existing links:
 8. **Root relationship.** What Root may and may not do in this repository.
    *(Shared text; Root states the reverse side in its own file.)*
 9. **Verification and authority.** *(Shared rules and tiers; local checks,
-   high-consequence list, grants, delegations and reservations.)*
+   decisions they protect, time budget, review window, high-consequence
+   list, grants, delegations and reservations.)*
 10. **Standing Git grant and Git conventions.** *(Scoped to this repository.)*
 11. **What the repository keeps.** *(Shared text.)*
 12. **Local boundaries.** Holds, private data, IP, hardware, release
@@ -142,7 +143,7 @@ as platform lanes or a publication route, stays with the section it bears on.
 
 ### The common passages
 
-The two passages are the same words in every project, and they are short on
+Projects adopting the same edition use the same words. The passages are short on
 purpose: each sentence is a judgment an agent acts on that no role text,
 method or check already carries. A project fills the named local slots, adds
 the opening sentence described below where it applies, and changes nothing
@@ -163,8 +164,9 @@ passage with one sentence saying when the section begins to apply, so that no
 agent reconciles against a decomposition that is not current.
 
 The second passage has no slot. The Library is its own source and selects no
-edition; its file keeps the passage as written and says so in the section that
-follows it.
+edition. Revising this template changes no standing instructions, including
+the Library's own. Check each project's adopted wording and actual review
+rules under [adoption](#adopting-revised-verification-rules).
 
 ````markdown
 ## How the work is organised
@@ -409,11 +411,11 @@ owner. The text below covers the rest and repeats none of it.
   Repeat the required check on every push to `main`. Run the full suite
   nightly and on Agent 0's dispatch after a batch of merges. Skip a scheduled
   run only if the last completed full run passed on the current head.
-  Apply the main protection below to both. Heavy and live-external qualification runs once for the release candidate (or supplier
-  pin update), not for each pull request; change-specific evidence a
-  deliverable scope requires still applies to an affected pull request. Owner
-  reservations
-  (commitments, acceptance criteria, risk acceptance, holds, releases) apply
+  Apply the main protection below to both. Run heavy and live-external
+  qualification once for the release candidate or supplier pin update.
+  Evidence a deliverable scope requires for a change remains due on the
+  affected pull request. Owner reservations (commitments, acceptance criteria,
+  risk acceptance, holds, releases) apply
   subject to applicable, unrevoked owner delegations recorded in the project,
   within their scope and conditions. Present remaining reserved decisions and
   any change to repository settings, branch protections or required checks to
@@ -467,8 +469,8 @@ owner. The text below covers the rest and repeats none of it.
 At setup identify which decisions require each check and which checks are
 optional. Before merging or arming auto-merge, Agent 0 checks open `nightly` issues
 and the latest runs on `main`. Open or update a `nightly` issue for any
-non-passing run there. Preserve the original outcome. Disarm already armed
-pull requests covered by a hold, automatically where supported.
+failed, cancelled or timed-out run there. Preserve the original outcome.
+Disarm pull requests covered by a hold, automatically where supported.
 
 - A confirmed regression from any source stops all merges and arming except
   to repair or revert it. Investigate a failing assertion under that hold.
@@ -495,7 +497,9 @@ its own owner-approved case for how missed routing and inadequate tests
 would be detected. Keep existing rules and grants until changed under project
 authority. Apply decisions already made. Resolve differences before copying
 the common passages or claiming adoption. If the owner retains a conflicting
-rule, identify that passage as unadopted.
+rule, identify that passage as unadopted. Retain the basis needed to apply
+it, such as the [4.0.2 review conditions](https://github.com/sgttomas/chirality-library/blob/library-v4.0.2/workflows/project-setup/resources/software-activation.md#the-pull-request-gate-and-diff-routing)
+for a project that selected them.
 
 ### Packaged product instructions
 
