@@ -464,7 +464,8 @@ owner. The text below covers the rest and repeats none of it.
 
 ### Protecting main
 
-Before merging or arming auto-merge, Agent 0 checks open `nightly` issues
+At setup identify which decisions require each check and which checks are
+optional. Before merging or arming auto-merge, Agent 0 checks open `nightly` issues
 and the latest runs on `main`. Open or update a `nightly` issue for any
 non-passing run there. Preserve the original outcome. Disarm already armed
 pull requests covered by a hold, automatically where supported.
@@ -473,8 +474,9 @@ pull requests covered by a hold, automatically where supported.
   to repair or revert it. Investigate a failing assertion under that hold.
 - If required evidence is missing, immediately hold affected changes and
   arming, including dependent work. Hold all if the exposure is uncertain.
-  Allow one retry for missing evidence on the same revision. A timeout
-  never passes. Keep the hold until the obligation is met. A later run can
+  Allow one retry on the same revision. If evidence is still missing,
+  diagnose the cause and repair the check or recover the missing inputs
+  before trying again there. A timeout never passes. A later run can
   clear it if the tree includes the change and the checks and inputs cover
   every missed obligation. Recover skipped diff ranges and exact artifacts
   where necessary. An unrelated green run proves nothing about them.
@@ -492,7 +494,8 @@ costs, alternatives and gaps in evidence. A proposed review exception needs
 its own owner-approved case for how missed routing and inadequate tests
 would be detected. Keep existing rules and grants until changed under project
 authority. Apply decisions already made. Resolve differences before copying
-the common passages or claiming adoption.
+the common passages or claiming adoption. If the owner retains a conflicting
+rule, identify that passage as unadopted.
 
 ### Packaged product instructions
 
