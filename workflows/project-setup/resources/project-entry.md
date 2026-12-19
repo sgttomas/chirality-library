@@ -223,10 +223,8 @@ an undertaking's scope or how it fits with other work, a Type 1 tells Agent 0
 and whoever integrates the affected work.
 
 No agent approves its own work. Every pull request is reviewed before it
-merges; the only exception is the one the project's verification rules state
-for ordinary within-boundary code pull requests under an owner-accepted gate.
-The owner's steering says how many reviewers. Each review uses a fresh agent
-that did not write the work, examines the artifacts and what governs them
+merges. The owner's steering says how many reviewers. Each review uses a
+fresh agent that did not write the work, examines the artifacts and what governs them
 directly and not the author's account, builds and runs the code where
 practical, and says what it read and what it did not. A blocking finding is a
 failing check, a reproduction (or trial-by-use miss), or a named written
@@ -388,58 +386,30 @@ owner. The text below covers the rest and repeats none of it.
   focused check; high-consequence changes (judged by effect, not file location)
   get targeted regression checks and an independent reviewer who runs the
   decisive comparison itself at the reviewed commit rather than relying on the
-  author's record (where a deterministic comparison runs in a gate-active
-  project's required gate, the reviewer verifies what the gate does not cover).
+  author's record.
   Never change an expected result merely to silence a failure. Every required
   check names in one line what it holds (a criterion, an Interface invariant, a
   boundary rule, or a fixed defect), so a failure identifies the broken rule; a
   check that can name none is removed (under the owner's authority where it
   changes required checks).
-  Before a pull request merges, three things apply under one gate-conditioned
-  rule:
-  - *Default (until a fast pull-request gate passes its adversarial gate-attack
-    suite and is accepted by the owner):* a pull request is the record of a
-    change, not the quality gate, and nothing at merge requires running a full
-    test suite. Before merge: (1) one required short hosted check — safety
-    scans on every change (credentials, escaping links, conflict markers,
-    declarative execution boundary, structural/metadata/instruction
-    validators), plus lint and syntax or compile check for code or workflow
-    changes, with no full product test suite on pull requests and only scans
-    and structural checks on a document-only change; (2) evidence by use — the
-    author exercises what the change bears on locally at the head commit and
-    records that commit, the commands and what they showed in the pull request
-    in a form safe to publish (private evidence stays out of the pull request
-    and any public repository, kept where the reviewer can read it until merge;
-    writing tests along the way is fine); and (3) independent review of every
-    pull request as stated in the common passage.
-  - *Gate-active software projects:* once the fast pull-request gate defined in
-    [software activation](software-activation.md#the-pull-request-gate-and-diff-routing)
-    exists, passes its permanent adversarial gate-attack suite (with published
-    Interfaces in `HighConsequence: no` Modules mechanically mapped or held for
-    review), and is accepted by the owner (with its `HighConsequence` Module
-    flags and any change to branch protections, required checks or Git grant),
-    fast build-graph-selected pull-request checks (guardrails, comment/hygiene
-    lints, boundary check, warrant check, targeted/property tests, changed-line
-    coverage, diff-scoped mutation where within budget, and thin-path user
-    evidence) **are** the merge gate for code pull requests. Ordinary
-    within-boundary code pull requests may merge on green when the owner's Git
-    grant permits and no failing-`main`, contended-Module serialization or
-    overlapping high-consequence hold applies (with automated disarm on `main`
-    failure where supported); independent review triggers mechanically under
-    the five authoritative diff-router classes in
-    [software activation](software-activation.md#the-pull-request-gate-and-diff-routing)
-    (modifying, weakening or removing checks, fixtures, expected values or
-    lint/CI/gate config, or adding skip/ignore/suppression markers;
-    `PRODUCT_STRUCTURE.md`, Interface or external-pin changes; `ScopeOfWork.md`
-    commitment, criterion or verification-entry changes; `HighConsequence`
-    Modules; standing authority, workflows or governing prose) plus at
-    deliverable activation and completion. Evidence by use still applies.
-  After a merge, the pull-request check runs again on every push to `main`, and
-  the full suite runs on `main` nightly (skipped only when the most recently
-  finished full run passed at `main`'s current head) and on Agent 0's dispatch
-  after a batch of merges; a non-passing run of either (failed, cancelled or
-  timed out) opens or updates an issue labelled `nightly`. Heavy and
-  live-external qualification runs once for the release candidate (or supplier
+  Before merge require independent review under the common passage and both
+  of the following.
+
+  - One short hosted check on the exact head. Scan every change for credentials,
+    escaping links, conflict markers and execution boundary violations and run
+    structural, metadata and instruction validators. Add lint and syntax or
+    compile checks for code or workflow changes. For software, apply the
+    [selected checks and time budget](software-activation.md#the-pull-request-gate-and-diff-routing).
+    Keep the full suite off the pull request.
+  - Evidence by use. The author exercises the affected behaviour at the head
+    commit and records that revision, commands, results and limits in the pull
+    request. Reuse applicable runner evidence. Keep private evidence out of
+    public material and available to the reviewer until merge.
+
+  Repeat the required check on every push to `main`. Run the full suite
+  nightly and on Agent 0's dispatch after a batch of merges. Skip a scheduled
+  run only if the last completed full run passed on the current head.
+  Apply the main protection below to both. Heavy and live-external qualification runs once for the release candidate (or supplier
   pin update), not for each pull request; change-specific evidence a
   deliverable scope requires still applies to an affected pull request. Owner
   reservations
@@ -482,18 +452,8 @@ owner. The text below covers the rest and repeats none of it.
 - **Standing Git grant.** Record the owner's actual repository-scoped grant with
   their words; never write one by copying. Include the standing merge
   discipline under it: Agent 0 merges, arms auto-merge, decides landing order
-  and assigns conflict repair (where a project operates under the gate-active
-  regime and its owner Git grant permits, authors or Agent 0 may arm auto-merge
-  on green for ordinary within-boundary pull requests while Agent 0 retains
-  failing-`main` discipline, serialized treatment order and triggered review
-  classes); **a failing `main` comes first** (binding both
-  merging and arming auto-merge: before either, Agent 0 reads open `nightly`
-  failure issues and the latest runs of `main`, because the absence of an issue
-  does not show that `main` passed; if `main` is failing, Agent 0 disarms pull
-  requests already armed — backed by automated disarm on `main` failure where
-  supported — and has the failure repaired or the cause reverted
-  before merging or arming anything else, while the repairing pull request may
-  merge); and **conflicts and overlap** (a pull request that Git merges cleanly
+  and assigns conflict repair. Apply the main protection below
+  and **conflicts and overlap** (a pull request that Git merges cleanly
   is not updated and re-run merely because another pull request touched the same
   file, except that where a merge to `main` since the pull request's base
   touched the same high-consequence area, the pull request takes `main` and its
@@ -501,6 +461,38 @@ owner. The text below covers the rest and repeats none of it.
   or arms auto-merge, and the later of two such pull requests stays unarmed
   until the earlier has landed and that update and repeated comparison are
   complete).
+
+### Protecting main
+
+Before merging or arming auto-merge, Agent 0 checks open `nightly` issues
+and the latest runs on `main`. Open or update a `nightly` issue for any
+non-passing run there. Preserve the original outcome. Disarm already armed
+pull requests covered by a hold, automatically where supported.
+
+- A confirmed regression from any source stops all merges and arming except
+  to repair or revert it. Investigate a failing assertion under that hold.
+- If required evidence is missing, immediately hold affected changes and
+  arming, including dependent work. Hold all if the exposure is uncertain.
+  Allow one retry for missing evidence on the same revision. A timeout
+  never passes. Keep the hold until the obligation is met. A later run can
+  clear it if the tree includes the change and the checks and inputs cover
+  every missed obligation. Recover skipped diff ranges and exact artifacts
+  where necessary. An unrelated green run proves nothing about them.
+- An incomplete optional run alone creates no hold. Classify the result by
+  what was required and what failed, regardless of schedule. Release checks
+  remain due at release.
+
+### Adopting revised verification rules
+
+Compare standing instructions, jobs, protections and actual merge practice
+with this guidance. Give the owner separate choices to retain, replace or
+retire any review exception, coverage veto and required mutation testing.
+Reconcile main protection too. Show what each control protects, measured
+costs, alternatives and gaps in evidence. A proposed review exception needs
+its own owner-approved case for how missed routing and inadequate tests
+would be detected. Keep existing rules and grants until changed under project
+authority. Apply decisions already made. Resolve differences before copying
+the common passages or claiming adoption.
 
 ### Packaged product instructions
 

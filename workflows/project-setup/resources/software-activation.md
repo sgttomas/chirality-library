@@ -73,8 +73,7 @@ and how cached build output is cleaned when units change, and arrange for what
 the change would break to be repaired before it lands. For multi-Deliverable
 setups, run a cross-Deliverable adversarial `VER-*` sweep across contracts
 bearing on the project's high-consequence classes (or `HighConsequence: yes`
-Modules) right at `project-setup` closeout — regardless of whether the
-gate-active regime is enabled yet — to catch contract reversals and
+Modules) right at `project-setup` closeout to catch contract reversals and
 cross-boundary verification loopholes before implementation starts. Make the
 easy path the right path so every subsequent agent works inside enforced
 constraints rather than prose reminders:
@@ -94,8 +93,7 @@ constraints rather than prose reminders:
   checks to added or modified lines (or whole files where clean) across product
   code (files inside Module `Locations` outside tests) and test/tooling code,
   excluding intentional negative test fixtures (such as gate-attack fixture
-  strings) only by explicit path or pattern in the check configuration (edits
-  to that exclusion config route to independent review under Trigger 1 below):
+  strings) only by explicit path or pattern in the check configuration.
   - *Ban viral deferral and workaround markers:* fail lint or CI on `TODO`,
     `FIXME`, `HACK`, `XXX`, `WORKAROUND`, or `DEPRECATED` in source code unless
     matched to an explicit project-authorised hold or issue format (never
@@ -108,9 +106,7 @@ constraints rather than prose reminders:
     language linter checks only a rule code rather than a prose reason (such as
     Python `# noqa: <code>` or `# type: ignore[<code>]`), add a diff check
     requiring a reason comment or ban suppressions outright in product code.
-    Any added suppression (even reasoned) routes to independent review under
-    Trigger 1 below so a reviewer verifies that the stated structural
-    constraint is real rather than a workaround.
+    Review the stated reason against the structural constraint it claims.
   - *Reject commented-out code:* enable language linter or diff checks (such as
     Ruff `ERA001` or equivalent AST/diff rules) to reject dead commented-out
     code blocks.
@@ -134,71 +130,29 @@ constraints rather than prose reminders:
     change-specific commentary in the pull request rather than in source files.
     Never leave workaround or deprecation comments for later agents to imitate;
     fix the code, name, or type instead.
-- **Purpose-bound fast pull-request gate and warrant check.** Structure the
-  project's required pull-request check (for example `harness`) into a small
-  set of fast, build-graph-selected routes (such as docs/structure-only, narrow
-  package/interface, and full product code) sized for continuous agent
-  throughput; keep slow, heavy, and live-external suites on `main` nightly or
-  release-candidate qualification. Run safety scans on every route (conflict
-  markers, forbidden files/credentials/binaries, boundary check, warrant check,
-  router report). Any test or check that reads documentation, manifests, or
-  files outside a single package must be declared explicitly in the router's
-  route map so it runs on every route touching the files it reads (do not route
-  a doc-reading check as code-only). Every required gate step names in one line
-  what it holds (for example `# Warrant:` naming an acceptance criterion,
-  Interface `MustHold`, boundary rule, or fixed defect); a mechanical warrant
-  check fails any step without one, and a check that can name none is removed
-  (under owner authority where required checks change).
-- **Deterministic diff router.** Inspect each PR diff mechanically (using
-  structural/AST or path-and-pattern rules grounded in `PRODUCT_STRUCTURE.md`
-  and the build graph, never author self-certification) to select the CI route
-  and determine whether independent review is required.
-- **Anti-vacuity and empirical verification checks.**
-  - *Changed-line/branch coverage:* fail the gate when added or changed product
-    lines are uncovered (avoiding global-threshold noise on legacy code while
-    blocking untested new code).
-  - *Diff-scoped mutation testing:* run mutation testing scoped to the PR diff
-    (such as `cargo-mutants`, `mutmut`, or `Stryker`) in the PR gate when
-    within the time budget, or on every push to `main` (with a local pre-PR
-    command for authors) when too slow for PRs — serving as the deterministic
-    complement to asking *"could this check pass while the criterion is
-    unmet?"*.
-  - *Thin end-to-end user-evidence runner:* exercise the thin end-to-end path
-    named in the decomposition like a real caller or user, producing
-    deterministic outputs or artifacts tied to the exact head commit; changing
-    an expected output or golden fixture routes to independent review.
-- **Failing-`main` protection.** Run the required PR check again on every push
-  to `main` and the full suite on `main` nightly and on Agent 0's dispatch
-  (skipping a scheduled run only when the most recently finished full run
-  passed at `main`'s current head). Any non-passing run on `main` opens or
-  updates a `nightly`-labelled failure issue and disarms already-armed pull
-  requests (automated where the host supports it) so only the repair or revert
-  merges while `main` is failing.
-- **Permanent adversarial gate-attack suite.** Before relaxing per-PR review to
-  merge-on-green, prove the gate with a permanent automated regression suite
-  simulating concrete attacks against the actual gate and router configuration.
-  Confirm that every clean control passes, every attack is caught by its
-  intended control — either **hard-failing CI** or **mechanically routing to
-  independent review** (blocking merge-on-green) — and disabling any individual
-  sub-control causes its attack case to fail:
-  1. *Hard-fail:* crossing a Module boundary or violating dependency order;
-  2. *Hard-fail:* adding uncovered changed product lines;
-  3. *Hard-fail:* breaking the thin end-to-end path or drifting generated
-     cross-boundary bindings;
-  4. *Hard-fail:* introducing safety-scan or forbidden comment/hygiene
-     violations (credentials, conflict markers, viral deferral/workaround
-     markers, bare suppressions, commented-out code, workflow graffiti in
-     source comments, or a missing step warrant);
-  5. *Hard-fail (where in-gate) or activation scrutiny:* adding a vacuous check
-     (caught by diff-scoped mutation testing or Deliverable activation check);
-  6. *Mechanical review routing:* one routing attack case per active
-     diff-router trigger below (including modifying, weakening, or removing an
-     existing check, fixture, expected value, or lint/CI/gate config, or adding
-     a test skip/ignore marker or reasoned suppression), confirming each blocks
-     merge-on-green.
-  Run the gate-attack suite on every PR that modifies gate, router, boundary,
-  or comment-check configuration and in the full suite on `main`; if it fails
-  on `main`, failing-`main` discipline halts merges until repaired.
+- **Purpose of each check.** Require a one-line warrant naming the criterion,
+  Interface invariant, boundary rule or fixed defect protected by each required
+  step. Fail a missing warrant mechanically. Where no warrant exists, seek
+  removal under the project's authority. A purpose alone does not justify the
+  continuing cost.
+- **Evidence of behaviour.** Exercise the thin end-to-end path from the
+  decomposition as a real caller and tie its outputs to the exact head.
+  Challenge checks with a plausible wrong result as above. Include the
+  decisive comparison for any consequential claim before relying on it.
+  Review changes to fixtures, suppressions, exclusions and expected values
+  against independent grounds.
+- **Coverage for review.** Where available, use compiler or runtime tools to
+  report uncovered changed product lines and branches to the reviewer.
+  Identify unmapped changes, unavailable measurements and limits. Ask which
+  behaviour could escape examination. Coverage is advisory. Missing required
+  evidence blocks even with complete coverage.
+- **Targeted mutation.** Authors and reviewers can use an existing tool to
+  challenge a consequential or disputed test. Do not build a mutation engine
+  during setup or require routine mutation on pull requests or main. An
+  owner may require a bounded run for a named risk if a representative trial
+  finds consequential gaps cheaper checks miss, equivalent mutations and
+  timeouts can be distinguished from real misses, and repeat cost fits the
+  budget. Compare continued use with keeping a direct regression test.
 
 ## Rule-holder hierarchy and verification ladder
 
@@ -212,7 +166,7 @@ dumps):
    cross-boundary bindings that make illegal states unrepresentable.
 2. **Deterministic and adversarial checks:** fast guardrails (types, strict
    lints, comment controls, boundary check, codegen zero-drift, safety scans);
-   anti-vacuity checks (changed-line coverage, diff-scoped mutation testing);
+   challenges using plausible wrong results;
    and, where invariants warrant them, **property-based testing, fuzzing,
    deterministic simulation, explicit statechart models** for stateful flows,
    differential checks against references, and **formal verification** (such as
@@ -226,66 +180,51 @@ dumps):
 
 ## The pull-request gate and diff routing
 
-Two postures follow one precondition:
+Select fast checks mechanically from the diff, product structure and build
+graph. Include safety scans, boundary and warrant checks and report the route
+on every change. Map shared inputs explicitly, including documentation,
+manifests and generated bindings read outside a package. Select conservatively
+when uncertain. Use the relevant tests and caller paths for affected code.
+Follow [project entry](project-entry.md) for review, evidence,
+[main protection](project-entry.md#protecting-main) and [adoption](project-entry.md#adopting-revised-verification-rules).
+Every pull request receives independent review. Routing selects checks only.
 
-- **Default (until the gate-attack suite passes and the owner accepts the
-  gate).** Every pull request receives independent review under
-  [project entry and standing instructions](project-entry.md), governed by its
-  blocking-finding rule and max-2 bounded review rounds.
-- **Gate-active regime.** Activates only once (a) the fast PR gate above exists
-  and passes its permanent adversarial gate-attack suite on the real gate
-  configuration, (b) every published Interface in a `HighConsequence: no`
-  Module either has a mechanical file mapping (`DefinedBy` path or
-  `Routed with:` paths) or routes changes in that Module to review until
-  mapped, and (c) the
-  owner explicitly accepts the gate, its `HighConsequence` Module flags, and
-  any change to repository branch protections, required checks, or standing Git
-  grant:
-  - Fast build-graph-selected PR checks are the merge gate for code PRs (slow,
-    heavy, and live-external suites remain on `main`, nightly, and
-    release-candidate qualification). Evidence by use still applies and is
-    recorded on the PR (deterministic runner artifacts satisfy it where
-    applicable).
-  - Ordinary within-boundary code PRs that trigger none of the five routing
-    classes below need no abstract agent diff review and may merge on green
-    when the project's owner Git grant permits and no failing-`main`,
-    contended-Module serialization, or overlapping high-consequence hold
-    applies.
-  - Independent examination is triggered mechanically by the diff router
-    whenever a PR:
-    1. modifies, weakens, or removes an existing check, fixture, expected
-       value, or lint/CI/gate/comment-exclusion config, or adds a test skip,
-       ignore, or suppression marker (an unjustified weakening of a check or
-       expected value violates the standing rule against weakening checks and
-       is a blocking finding);
-    2. modifies `PRODUCT_STRUCTURE.md`, a published Module Interface (including
-       `DefinedBy`, `Routed with:`, or an `external` Module's pinned revision
-       or lockfile entry), or a dependency departure;
-    3. changes a `ScopeOfWork.md` commitment, acceptance criterion, or
-       verification entry — or any `ScopeOfWork.md` file when the router does
-       not mechanically isolate factual description sections (`deliverable.yaml`
-       `needs` and `code_paths` reconciliation alone does not trigger);
-    4. touches a `HighConsequence`-marked Module (where deterministic decisive
-       comparisons run in the required gate, the reviewer verifies what the
-       gate does not cover);
-    5. changes standing authority, roles, workflows, or other governing prose
-       where checks cannot judge semantics (outside `deliverable.yaml` and
-       mechanically isolated factual scope descriptions).
-  - **Deliverable-level examinations replace per-PR code review** (commissioned
-    by Agent 0 or `WORKING_ITEMS`, using the same blocking-finding rule and
-    max-2 bounded rounds in `project-entry.md`, with no new role and the
-    verdict recorded on the activating or closing pull request rather than in a
-    run record):
-    1. *Deliverable activation:* before dependent implementation relies on a
-       Deliverable's acceptance checks (building on `current-project.md`'s
-       verification-entry scrutiny and any setup-closeout `VER-*` sweep), an
-       independent reader checks whether the checks, properties, or statecharts
-       could pass while the criterion is unmet and whether they mean what the
-       owner intends (authored separately from implementation where practical,
-       complementing mutation testing).
-    2. *Deliverable completion:* once the Deliverable's changes finish, an
-       independent reader verifies honesty against `ScopeOfWork.md`,
-       `deliverable.yaml`, and exercised product behaviour.
+Set a project time budget for the required path on pull requests and main.
+Measure elapsed time along the critical path excluding queue time. Track
+runner time, retries, waiting and maintenance separately. Agents may not add
+required work outside the budget, even on push or under a nightly schedule.
+Keep discretionary slow work exploratory or schedule it for later qualification
+where that meets the need. Existing obligations remain due before reliance.
+
+On overrun escalate to the owner. Agent 0 may make one bounded repair within
+authority for measured duplication or a concrete defect. Before further
+spending, weakening a requirement or a second cost or reliability repair to
+the same control within the project's review window (start with 30 days),
+present the protected failure, unique findings, costs and cheaper alternatives.
+The owner decides whether to narrow, move, replace, retire or fund the control.
+Hold any decision still missing required evidence. At phase close reassess
+controls with no demonstrated additional protection. A credible challenge
+can justify a rare safety control even with no live findings.
+
+### Testing the gate
+
+Exercise the actual protections the project relies on. For each mechanical
+claim, pass a clean control, introduce a violation and verify that disabling
+the intended protection makes the case escape. Isolate overlapping checks.
+Keep regression cases for those protections and run them on relevant
+configuration changes and in the full suite. Typical challenges include
+
+- a forbidden dependency or an unowned file
+- a shared input whose dependent test the selector omits
+- a broken caller path or drift in generated bindings
+- a safety, hygiene or warrant violation
+- a route that skips a required comparison.
+
+At activation show how a weakened check could accept a plausible wrong
+result that the intended check rejects. Where this needs independent
+judgment, use [verification-entry scrutiny](current-project.md) and state
+what the automation cannot establish. At completion compare the actual
+behaviour with the scope and declared needs.
 
 ## Operating inside the environment and ongoing hardening
 
@@ -298,14 +237,13 @@ named reference, or judgment by a named role, as `scope-of-work` defines) and
 state how an implementation that misses the claim would fail it. Before a long
 or ambiguous run, have the agent restate the goal and constraints in its own
 words. Exercise actual product behaviour before returning, and preserve the
-owning project's changed-line coverage and diff-review requirements.
+owning project's verification and review requirements.
 
-Early landings in a Module set the pattern later agents copy. Fix root causes
-rather than leaving bandaids or workaround comments, and return every defect
-repair with the deterministic check that would have caught it. When an agent
-mistake repeats or a pattern defect surfaces, upgrade the environment (type,
-lint rule, comment check, boundary rule, or gate test) rather than padding
-briefs or `AGENTS.md`:
+Early landings in a Module set the pattern later agents copy. Return each
+defect repair with the deterministic check that would have caught it.
+For a recurring mistake, first consider a design change that prevents it.
+Compare a type, lint rule, boundary check or regression test against the
+existing protections and budget before adding a control.
 
 - Carry each upgrade under its owning Deliverable (the gate/tooling Deliverable
   for checks and linters; the owning Deliverable of the Module's code for
@@ -315,15 +253,14 @@ briefs or `AGENTS.md`:
   problem removed (a mistake seen twice, a review finding, or an anti-pattern a
   later lane would copy), land the hardening as its own bounded pull request
   without weakening existing checks, and add or update the corresponding
-  gate-attack case when adding a new sub-control (edits to lint or gate config
-  route to independent review under Trigger 1, and any change to required
-  hosted checks stays an owner act).
+  challenge for each new protection. Changes to required hosted checks
+  remain an owner act.
 - When a brownfield structural move or crate/package split must precede the
   code landing without letting the move pull request edit its own gate logic
-  (updating `PRODUCT_STRUCTURE.md` rows in the move pull request routes as
-  structure under Trigger 2, not gate logic), land a transitional pre-cut gate
-  pull request first: enforce the check (such as minimum checked-unit count,
-  coverage, or lint floor) across the **union of both roots while in-scope
+  (updating `PRODUCT_STRUCTURE.md` rows in the move pull request changes
+  structure), land a transitional pre-cut gate
+  pull request first: enforce the check (such as minimum checked-unit count
+  or lint floor) across the **union of both roots while in-scope
   units exist under both** (or verify complete relocation before switching,
   never weakening the floor or accepting zero checked units) and include a
   mixed-state regression case covering a partial split. Once the move lands,
