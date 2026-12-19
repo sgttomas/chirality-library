@@ -473,15 +473,20 @@ failed, cancelled or timed-out run there. Preserve the original outcome.
 Disarm pull requests covered by a hold, automatically where supported.
 
 - A confirmed regression from any source stops all merges and arming except
-  to repair or revert it. Investigate a failing assertion under that hold.
+  to repair or revert it. Apply the same hold while investigating a reported
+  violation, failed test or unexplained crash. If investigation establishes
+  only an interruption, apply the evidence rule below.
 - If required evidence is missing, immediately hold affected changes and
   arming, including dependent work. Hold all if the exposure is uncertain.
-  Allow one retry on the same revision. If evidence is still missing,
-  diagnose the cause and repair the check or recover the missing inputs
-  before trying again there. A timeout never passes. A later run can
-  clear it if the tree includes the change and the checks and inputs cover
-  every missed obligation. Recover skipped diff ranges and exact artifacts
-  where necessary. An unrelated green run proves nothing about them.
+  Allow one retry on the same revision. A timeout never passes. If the retry
+  fails, diagnose the cause. After restoring a runner or missing input,
+  recover the evidence on the original revision where possible. If recovery
+  requires a repository change, the hold permits a reviewed repair or revert
+  under the project's merge requirements. Exercise the repair on its new
+  revision. Keep the hold on other exposed work until every missed obligation
+  is met. A later run suffices only if its tree includes the change and its
+  checks and inputs cover the missed work, including any required diff ranges
+  and exact artifacts. An unrelated green run cannot clear the hold.
 - An incomplete optional run alone creates no hold. Classify the result by
   what was required and what failed, regardless of schedule. Release checks
   remain due at release.
