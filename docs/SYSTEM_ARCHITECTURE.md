@@ -66,7 +66,8 @@ The engineer can revise a study and the planner can move a job. A
 third change is possible even if both files stay the same. The team
 could discover that two crews use different names for one restraint
 and [revise the match][app-compose]. The comparison could run in a
-workbook after App closes.
+workbook after App closes. [What if a comparison draws on several
+workbooks?](#when-would-a-workflow-help-connect-workbooks)
 
 The example assumes the teams choose to exchange extracts. It establishes
 neither a deployed integration nor access to anyone's data. The team can
@@ -330,6 +331,50 @@ rules and any revocation through every route it offers.
 A desktop with no such interface would need a way to expose the work
 in its running instance before a remote caller could inspect unsaved
 edits. An export alone still describes the state at export.
+
+### When would a workflow help connect workbooks?
+
+The Library proposes a way to try [App's idea of developing the
+relationship itself][app-relationships].
+An engineer comparing two ways to staff a project has three independently
+useful Excel workbooks. One schedules staff, one estimates coordination
+hours and one prices the work. Does the schedule already allow for the
+time discipline leads spend coordinating?
+
+**Change the connection alone.** Hold the three source revisions fixed. Price each
+arrangement first with all coordination hours added, then with only the
+hours the engineer believes the schedule omits. If the cheaper arrangement
+changes, the engineer has a reason to check the allowance with the people
+who prepared the schedule. Both source calculations could be correct.
+Now hold the counting rule fixed and try a revised schedule. Which
+difference came from the rule and which from the new schedule?
+
+An Excel formula may be enough. Keep calculations together when the
+engineer needs immediate feedback while editing a premise. For repeated
+comparisons across revisions, the engineer and an agent could develop a
+[T3 Code Workflow][t3-workbooks] in App. This optional Labs feature
+could run custom code to pass hours between workbooks, ask an agent
+to investigate a discrepancy and wait for the engineer's choice.
+The same pricing operation can serve many runs while the engineer's
+question evolves. Writing inputs to a file alone gives no assurance
+that Excel [recalculated the results][excel-recalc].
+
+**Resuming and recalculating serve different purposes.** T3 Code can
+[replay a completed step's stored result][t3-replay]. In App's
+[restart test][app-restart] a step reads 32, the run waits and the
+input changes to 48. After restart a separate read lets the test
+compare both values. The test uses local variables. Excel integration
+and recovery of a workbook edit remain untested in this example.
+Saving a path alone would leave the earlier figure in doubt if
+someone replaced the file.
+
+Try selecting a surprising cost. Can a colleague trace it to the hours,
+workbook revisions and rule actually used, then try a different rule?
+If that requires opening several files each time, a custom view could
+put the source figures and the rule beside the result. If a worksheet
+alone suffices, the colleague can keep using it without App or a
+workflow server.
+[Choosing executable coordination](PRD.md#lib-16--choose-executable-coordination)
 
 <a id="app-and-scale-as-complementary-scratchpads"></a>
 
@@ -774,6 +819,8 @@ limits the session to one catalog.
 
 ### A workflow from Library to App to Engine
 
+Here *workflow* means a readable method in the earlier Library, distinct
+from a [T3 Code Workflow](#when-would-a-workflow-help-connect-workbooks).
 Follow the earlier App revision [`ae0485d`][app-basis]. The team selected
 Library 3.11.0 for development and [Library 4.0.0][app-bundle] for the desktop.
 The default configuration gives Engine the bundled workflows directory.
@@ -850,6 +897,11 @@ existing applications on their chosen versions.
 [pipe-stop]: https://github.com/sgttomas/SWBPIPE/blob/1e5ed7ad0c98e1f7d5abdb47188ec8bb58234e83/docs/PRD.md#L1112-L1129
 [t3-architecture]: https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/docs/internals/01_architecture.md
 [t3-frontend]: https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/docs/user/custom-frontends.md
+[app-relationships]: https://github.com/sgttomas/chirality-app/blob/d4d9c4b0ed6b3c0e9f0614bc90583bd800a42abf/docs/PRD.md#int-02--compose-at-different-scales
+[app-restart]: https://github.com/sgttomas/chirality-app/blob/d4d9c4b0ed6b3c0e9f0614bc90583bd800a42abf/tests/workflow-restart.ts
+[excel-recalc]: https://learn.microsoft.com/en-us/office/client-developer/excel/excel-recalculation
+[t3-workbooks]: https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/docs/user/workflows.md
+[t3-replay]: https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/skills/t3-workflows/SKILL.md#L361-L369
 [app-compose]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#L323-L342
 [layout]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#how-much-space-should-we-leave
 [app-kernel]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#where-a-new-application-begins
