@@ -169,29 +169,54 @@ improvement needs evidence from subsequent work.
 
 ### LIB-06 · Keep the contributions distinct and usable together
 
-The Library holds the Program's account of how its parts relate. Revise
-that account when the work gives reason to redraw a boundary. Check
-claims about another component against what its owner has undertaken
-or what can be observed at an identified revision. Label possible
-compositions as possibilities.
+The Library maintains the [Program's account of its architecture](SYSTEM_ARCHITECTURE.md).
+Revise that account when the work gives reason to redraw a boundary.
+Check claims about another component against its owner's terms and the
+evidence available at an identified revision. Distinguish intent,
+commitment and observed behaviour. Label possible compositions as
+possibilities.
 
-| Participant | What the Library can contribute | What the participant determines |
+The Program owner has designated **Chirality App, EPC Project and SWBPIPE**
+for persistent development. Support each according to its purpose as
+practitioners work directly and with agents to develop their instruments.
+
+| Application and purpose | What the Library can contribute | What the application owner determines |
 | --- | --- | --- |
-| App | Methods a person can select, vary and use to develop an instrument, including a data application | What the workspace offers, bundles and lets participants change |
-| Engine | Shared meanings and examples against which to examine an exchange | How a host and an agent interact and what the connection can establish |
-| Scale | Ways to distinguish a dependency, an offer, a commitment and a consequence for someone outside the original arrangement | How participants can discover, exercise and reconsider arrangements for working together |
-| Root | An identifiable method, the claim being examined and a way to try a counterexample | How to investigate consequences across projects with the evidence it may use |
-| EPC, SWBPIPE and other practitioners | Work definitions, examples and methods for development and examination | What a domain result means, which operations are available and who can rely on it |
+| [App](https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#2-what-the-person-can-develop) · Develop instruments, applications and the working environment itself in a general-purpose workspace | Roles, workflows and examples a person can select, try, adapt and use again | What the workspace offers and bundles, and how people can change the tools and methods their agents use |
+| [EPC Project](SYSTEM_ARCHITECTURE.md#one-possible-composition) · Develop a capital project and the means to engineer it | Methods to relate the design basis, scope, deliverables and required inputs to the work being estimated and scheduled | How the workbench represents the project, estimates cost, schedules resources and compares alternatives |
+| [SWBPIPE](https://github.com/sgttomas/SWBPIPE/blob/b826901757552b0d1c341e54dc76524ab0475822/docs/PRD.md#1-purpose) · Design piping systems and examine their behaviour | Methods and examples for tracing a result to the model, assumptions and checks behind it | How the application models piping, calculates stresses, displacements and support loads, and presents results for examination |
 
-A discovery can originate in any of these settings. Someone may use an
-ordinary worksheet to show a relationship the Library's methods missed.
-The Library can make the resulting question available to the next team
-without taking custody of the worksheet or assuming control of that work.
+**Composition.** Help practitioners combine independently useful
+contributions into larger systems they can understand, examine and
+change at the scale their question requires. For example, a planner
+could compare a piping study with a schedule. Can a colleague identify
+the restraint the study relies on, check its match to the planned work
+and tell whether a change calls for repeating the study? The team making
+the connection decides what it means and who will maintain it.
+
+**Root** examines how the Program works and learns across projects.
+The Library can supply an identifiable method, the claim under examination
+and a way to try a counterexample. Root determines how to investigate
+the consequences with the evidence it may use.
+
+Independent development of [Engine and Scale](SYSTEM_ARCHITECTURE.md#how-the-architecture-changed)
+has ended. The [direction for agent work](SYSTEM_ARCHITECTURE.md#system-architecture-of-the-chirality-program)
+leaves each application owner free to keep or replace its dependencies.
+No maintenance obligation transfers.
+
+Keep methods for examining exchanges available to practitioners in any
+setting. Help them distinguish a dependency, an offer, a commitment and
+the consequences for others. Someone may use an ordinary worksheet to
+show a relationship the Library's methods missed. The Library can make
+the resulting question available to the next team without taking custody
+of the worksheet or assuming control of that work.
 
 <a id="23-boundaries"></a>
 
-**Boundaries.** Each project retains its own authority, access decisions,
-data, operating rules, product acceptance and release. People remain
+**Boundaries.** Each application defines its operations and what its
+results mean. Practitioners judge whether a result is adequate for their
+use. Each project retains its own authority, access decisions, data,
+operating rules, product acceptance and release. People remain
 answerable for commitments they undertake and for the professional
 judgments assigned to them. Agents can initiate inquiries, propose
 alternatives and act within delegated authority. A role, a saved method

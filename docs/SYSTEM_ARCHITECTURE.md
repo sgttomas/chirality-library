@@ -571,13 +571,13 @@ suggested Scale as a home for composition. The Program owner's decision
 supersedes both that status and that suggestion. The Library withdraws
 its two-core proposal. Its published accounts above remain available.
 
-The participant table in
+The [participant table used for the Library's decomposition][earlier-participants]
+recorded the earlier roles of Engine and Scale.
 [LIB-06](PRD.md#lib-06--keep-the-contributions-distinct-and-usable-together)
-retains the earlier roles of Engine and Scale. The Library can revise
-this account. Its owner decides any change to its commitments. The
-Library still supplies methods for examining exchanges and distinguishing
-needs from commitments. The earlier entries commit neither project to
-further development. No project takes on another's maintenance by default.
+now identifies App, EPC Project and SWBPIPE as the applications in
+persistent development. The Library can revise this account. Its owner
+decides any change to its commitments. No project takes on another's
+maintenance by default.
 
 **Why keep composition with the work?** In the corridor case a team can
 change who warns the planner without changing any software. A developer
@@ -742,6 +742,7 @@ and [`a0a6299`][app-later-bundle] selects Library 4.1.0.
 App chooses when to update. Publishing a Library edition alone leaves
 existing applications on their chosen versions.
 
+[earlier-participants]: https://github.com/sgttomas/chirality-library/blob/2fb826235e1d7c859f2498bc3f6e21c31214a7b0/docs/PRD.md#lib-06--keep-the-contributions-distinct-and-usable-together
 [scale-decision]: https://github.com/sgttomas/chirality-library/pull/95
 [app-engine-role]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#L176-L200
 [app-later-bundle]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/apps/desktop/library.json
