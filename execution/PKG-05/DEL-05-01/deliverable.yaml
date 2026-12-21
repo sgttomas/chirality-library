@@ -119,6 +119,12 @@ needs:
   condition: The authorized host comparison records what loaded, ran or became enabled on a specific
     configuration. Missing authority or observations leave the live effect unknown.
   when: A claim about trigger or execution effects at receipt needs Q6 evidence
+- from: DEL-05-04
+  condition: The assembled selection identifies the exact candidate revision and packages
+    against which to check the extraction and exercise affected readers. Results from
+    an earlier candidate cover only the inputs examined.
+  when: Checking the combined skill selection and repeating affected comparisons after
+    changes to its contents, defaults or packaging
 code_paths:
 # Shared with DEL-01-01. Here: within "Use the library", choosing a version, obtaining and copying,
 # staying informed and deciding whether to update, and the licence statement. The rest is navigation,
