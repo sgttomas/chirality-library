@@ -53,8 +53,8 @@ def _navigation_name(value: object, where: str) -> str:
 def parse_navigation(navigation: object) -> dict[str, dict]:
     """Validate the catalog navigation partition and return per-skill descriptors.
 
-    Every bundled skill must appear exactly once across core, the specialist
-    groups. The caller compares the returned names against the
+    Every bundled skill must appear exactly once across the core and
+    specialist groups. The caller compares the returned names against the
     discovered packages so missing and extra names are reported precisely.
     """
     if not isinstance(navigation, dict) or set(navigation) != set(NAVIGATION_CATEGORIES):
@@ -212,8 +212,10 @@ def _write(path: Path, data: dict) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--root", type=Path, default=TRUST_ROOT, help="root containing skills/")
+    parser.add_argument("--loader-root", type=Path, action="append", default=[],
+                        help="refuse overlap with this known executable workflow directory (repeatable)")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="validate the index without writing")
     mode.add_argument("--refresh-integrity", action="store_true",
@@ -221,6 +223,11 @@ def main() -> int:
     args = parser.parse_args()
     root = args.root.resolve()
     try:
+        collection = (root / "skills").resolve()
+        for directory in args.loader_root:
+            loader = directory.resolve()
+            if collection.is_relative_to(loader) or loader.is_relative_to(collection):
+                raise ValueError("skill collection overlaps a workflow loader root")
         if args.refresh_integrity:
             reference = integrity_reference(root)
             _write(root / "skills/integrity.json", reference)

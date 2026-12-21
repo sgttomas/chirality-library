@@ -82,6 +82,12 @@ to commands. Check affected callers before changing the catalog. For an
 authorized edit to the Library's own packages, generate the proposed
 integrity file separately from the index.
 
+Identify any directories where the host watches for executable workflows.
+Keep the skill collection outside them. For each known location add
+`--loader-root PATH` to the builder commands below. This checks resolved
+path overlap before writing. The builder cannot discover a host's loaders
+or establish what a running host did.
+
 ```sh
 python3 tools/validation/build_skill_index.py --refresh-integrity
 git diff -- skills/integrity.json

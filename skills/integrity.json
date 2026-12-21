@@ -2,9 +2,9 @@
   "schema": "chirality-skill-integrity/v1",
   "packages": {
     "analysis-binding": "2e22b39702e0d4689612cf87fcb983fef62294efae41e8ce6fb41a613aaa4ef2",
-    "audit-scope-closure": "12edc2a52ef8a12d2dd5f8e868b2a7cc299f8a92c64de37c6ddb2daf7c17d55b",
+    "audit-scope-closure": "d1cc67f695b8dca6ef8aac9825994d353614025ea515a84803acb97fce302e2f",
     "bounded-reconciliation": "9b32848831413d33af329dbadae81d2febb80d512f2f13615cc858f39faa215f",
-    "compare-library-derivations": "e30346a1209da25889682db18bad6bbcb3177ba9464505131d062411e16e523d",
+    "compare-library-derivations": "661e86dca61be51b7c143290ee7ac4e318e97568423951035e65b1a5bf8a6beb",
     "construct-local-work-graph": "d56622c36aac519be5022007fafb27d2f36cbc7fb03eb1a1f7cc26a741b6f1e8",
     "create-skill": "573ad0773dfdbb0680d8d7d09f45967db80e9f9a0fca72fcdada26f089fa1e30",
     "data-app-build": "3bf486f524767d3ce7190879bb14181684036562deae673ea3e591986374f49a",

@@ -15,9 +15,13 @@ can take this assignment. If you took part in either, return the assignment
 for independent examination. Do not delegate or write, even if the host
 exposes those capabilities.
 
-Read the project's decisions and applied revisions. The linked checks and
-decision groups refer to the selected Library. If a source or comparison
-is unavailable, identify which action it leaves unverified.
+Read the project's decisions and applied revisions. Use the complete
+Library revision for the decision groups in `scope-change`, the
+`dependency-extract` query guide and the `project-setup` checks linked
+from the examination. Verifying this package alone does not check those
+other sources. If a source or comparison is unavailable, identify which
+action it leaves unverified. Use only read-only checks within the brief.
+The host must enforce any restrictions on shell commands.
 
 Start with all accepted actions and propagation decisions.
 Trace consequences into consumers, checks and derivatives even where the diff

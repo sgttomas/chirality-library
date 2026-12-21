@@ -85,7 +85,6 @@
         "tools": {
           "capabilities": [
             "read",
-            "write",
             "bash",
             "report_coordination_notice",
             "ack_agent_update"
@@ -97,7 +96,7 @@
         "execution.json",
         "resources/current-project.md"
       ],
-      "packageSha256": "12edc2a52ef8a12d2dd5f8e868b2a7cc299f8a92c64de37c6ddb2daf7c17d55b",
+      "packageSha256": "d1cc67f695b8dca6ef8aac9825994d353614025ea515a84803acb97fce302e2f",
       "navigation": {
         "category": "specialist",
         "tier": "primary",
@@ -183,7 +182,7 @@
         "SKILL.md",
         "execution.json"
       ],
-      "packageSha256": "e30346a1209da25889682db18bad6bbcb3177ba9464505131d062411e16e523d",
+      "packageSha256": "661e86dca61be51b7c143290ee7ac4e318e97568423951035e65b1a5bf8a6beb",
       "navigation": {
         "category": "specialist",
         "tier": "primary",

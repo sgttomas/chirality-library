@@ -529,3 +529,37 @@ def test_discovery_ignores_compiler_cache_but_checks_extra_payloads(tmp_path):
     assert validate_and_build(root) == expected
     (cache / "unexpected.txt").write_text("A real file")
     assert validate_and_build(root) != expected
+
+
+def test_known_workflow_roots_refuse_overlap_before_writing(tmp_path):
+    """DEL-03-03 VER-002. A watched directory and skill output must be disjoint."""
+    root = local_root(tmp_path / "local")
+    index = root / "skills/index.json"
+    watched = tmp_path / "watched"
+    watched.mkdir()
+    alias = tmp_path / "link"
+    alias.symlink_to(root / "skills/example", target_is_directory=True)
+    for path in (root, root / "skills", root / "skills/example", alias):
+        result = cli("build_skill_index.py", "--loader-root", watched, "--loader-root", path, root=root)
+        assert result.returncode == 1 and "overlap" in result.stderr
+        assert not index.exists()
+    index.symlink_to(watched / "generated.json")
+    result = cli("build_skill_index.py", "--loader-root", watched, root=root)
+    assert result.returncode == 1 and not list(watched.iterdir())
+    index.unlink()
+    assert cli("build_skill_index.py", "--loader-root", watched, root=root).returncode == 0
+    assert index.is_file() and not list(watched.iterdir())
+
+
+def test_skill_documents_reach_their_shared_library_references():
+    """LIB-15. The package digest alone does not cover links to sibling skills and tools."""
+    import re
+
+    count = 0
+    for name in ACTIVE:
+        for doc in (ROOT / "skills" / name).rglob("*.md"):
+            for ref in re.findall(r"\]\((\.\.?/[^#)\s]+)", doc.read_text()):
+                target = (doc.parent / ref).resolve()
+                assert target.is_relative_to(ROOT) and target.exists(), (doc, ref)
+                count += 1
+    assert count > 0

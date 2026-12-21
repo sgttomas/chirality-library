@@ -9,9 +9,11 @@ metadata:
 
 Compare selected Library-derived skills or project documents when adopting a Library
 release or when explicitly selected. The undertaking identifies the files and
-target basis. Either the project's Agent 0 or the coordinator runs the comparison
-within the [permitted roles](execution.json) and actual assignment.
-The project's Agent 0 carries edits and integration.
+target basis. The project's Agent 0 or coordinator owns the comparison.
+An assigned [eligible role](execution.json), including TASK, can perform
+a bounded read-only comparison and return the differences. The project's
+Agent 0 carries authorized edits and integration. Adoption remains a
+separate project decision.
 
 ## Map the sources
 

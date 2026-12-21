@@ -631,3 +631,18 @@ def test_clean_bundle_brief_accepts_scope_change_and_refuses_retired_selection(t
         path.write_text(json.dumps({"ScopePath": ".", "Skill": prefix + "project-setup-retained"}))
         proc = cli(tmp_path, *args, role="WORKING_ITEMS")
         assert proc.returncode == 2 and "unknown skill project-setup-retained" in proc.stderr
+
+
+def test_read_only_closure_cannot_inherit_write_targets_from_the_brief(tmp_path):
+    """DEL-06-03 REQ-006. An examiner reports findings without project edits."""
+    copy_bundle(tmp_path, "audit-scope-closure")
+    brief = tmp_path / "assignment.json"
+    brief.write_text(json.dumps({
+        "ScopePath": ".", "Skill": "audit-scope-closure",
+        "ApplyEdits": True, "AllowedWriteTargets": ["project.md"],
+    }))
+    result = result_of(cli(tmp_path, "--brief", brief, "--repo-root", tmp_path))
+    assert result["brief_inputs"]["inline"]["AllowedWriteTargets"] == ["project.md"]
+    assert result["brief"]["AllowedWriteTargets"] == result["allowed_write_targets"] == []
+    assert "write" not in result["effective_tools"]["capabilities"]
+    assert not (tmp_path / "project.md").exists()
