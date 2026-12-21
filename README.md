@@ -49,6 +49,7 @@ is not a new library edition.
 | I want to… | Start here | How to use it |
 | --- | --- | --- |
 | Work on a project with my agent | [HELP_HUMAN](agents/AGENT_HELP_HUMAN.md) and the [skill guide](skills/README.md) | Give your agent the role, your actual problem and intended result; select a method as needed under your project's instructions. |
+| Explore a question, reuse a worked example or change how we work | [Three ways to begin](skills/README.md#three-ways-to-begin) | Start with your own work. Use the [Framework matrix](skills/create-skill/resources/framework-matrix.md) if a different question would help. |
 | Reflect on how the work is understood and carried out | [Chirality in Practice](docs/alignment-manual/README.md#chirality-in-practice) | Explore the book's reasons and cases; it is material for reflection, not another execution instruction set. |
 | Learn the reasoning | [Thesis](docs/thesis/README.md) and [courses](docs/human-team-courses/README.md) | Read the foundations or follow the learning material for people. |
 | Choose an agent's contribution | [Roles](agents/) | Read the relevant role: HELP_HUMAN, HELPS_HUMANS, WORKING_ITEMS or TASK. A session may also opt in to [INTERLOCUTOR](agents/AGENT_INTERLOCUTOR.md), a second opinion for the agent working with you. |
@@ -69,9 +70,11 @@ mark local adaptations. You can use selected material without adopting the whole
 library. Your project keeps its own authority and operating instructions;
 the Library's `AGENTS.md` and execution rules govern work on this repository.
 
-### Select a skill in v5.0.0
+<a id="select-a-skill-in-v500"></a>
 
-The 21 methods in this breaking release each have one source under
+### Select a skill
+
+Each method has one source under
 [`skills/`](skills/README.md). Pick a method from the guide or the
 [generated index](skills/index.json). Read its instructions and limits.
 From the Library root with Python 3.12+ and PyYAML, try
@@ -85,7 +88,7 @@ This reads instructions. It makes no project changes. A structured brief
 uses `Skill: project-setup`. To develop a new skill start with
 [create-skill](skills/create-skill/SKILL.md). The earlier `Workflow:` selector,
 workflow packages and legacy method readers have been removed. A T3 Code
-Workflow is an executable program. This release installs and starts none.
+Workflow is an executable program. The Library installs and starts none.
 
 ### 3. Stay informed
 

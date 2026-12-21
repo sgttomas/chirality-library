@@ -26,7 +26,7 @@ asks whether optional coordination helps on the same work (OBJ-006).
 
 - **OUT-001** — [project-setup](../../../skills/project-setup/SKILL.md) with preparation, [project entry](../../../skills/project-setup/resources/project-entry.md) and package activation guidance (SOW-0012, SOW-0069). Include the setup skill and its prerequisites.
 - **OUT-002** — [scope-of-work](../../../skills/scope-of-work/SKILL.md) and its resources for authoring, revising and examining a local contract (SOW-0012). Keep the contract authoring skill independently usable.
-- **OUT-003** — [Software activation](../../../skills/project-setup/resources/software-activation.md) including read-only orientation and early environment checks (SOW-0064, SOW-0070). Carry this guidance as a resource of the setup skill.
+- **OUT-003** — [Software activation](../../../skills/software-activation/SKILL.md) including read-only orientation and early environment checks (SOW-0064, SOW-0070). Offer it independently and keep the [setup resource](../../../skills/project-setup/resources/software-activation.md) as the route to the same method and its project controls.
 - **OUT-004** — [scope-change](../../../skills/scope-change/SKILL.md) and the independent [audit-scope-closure](../../../skills/audit-scope-closure/SKILL.md) for current projects (SOW-0071). Keep both skills independently usable. SOW-0084 compares their use with optional coordination separately under Q6.
 
 A **locality** holds `ScopeOfWork.md` and `deliverable.yaml` under

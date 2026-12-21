@@ -80,7 +80,12 @@ V5_0_SKILLS = set("""
     project-setup scope-of-work scope-change audit-scope-closure bounded-reconciliation
     reconciliation reflect-on-work compare-library-derivations
 """.split())
-ACTIVE = V5_0_SKILLS | {"engineer-the-environment"}
+PRACTICE_SKILLS = {
+    "engineer-the-environment", "develop-an-instrument-for-thinking",
+    "develop-an-instrument-from-a-worked-example", "discover-what-you-decided-for-me",
+    "engineer-away-the-uncertainty", "question-the-comparison", "exercise-the-system",
+}
+ACTIVE = V5_0_SKILLS | PRACTICE_SKILLS | {"software-activation"}
 PRESERVED = {"semantic-matrix-build", "lens-register", "semantic-lensing"}
 RETIRED = set("""
     audit-decomp audit-dep-closure audit-epistemic audit-governance audit-hypergraph-closure
@@ -117,7 +122,7 @@ def test_library_index_is_the_complete_skill_selection():
     assert index["library"] == LIBRARY
     assert index["centralSkillNames"] == list(CENTRAL)
     assert [e["name"] for e in index["methods"]] == sorted(ACTIVE)
-    assert len(V5_0_SKILLS) == 21 and len(ACTIVE) == 22 and len(RETIRED) == 46
+    assert len(V5_0_SKILLS) == 21 and len(ACTIVE) == 29 and len(RETIRED) == 46
     assert not (ACTIVE & (PRESERVED | RETIRED | RETIRED_SKILLS | {"create-workflow"}))
     assert {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")} == ACTIVE
     assert {m["name"] for m in index["methods"] if m["central"]} == set(CENTRAL)
@@ -177,6 +182,40 @@ def test_skill_guide_reaches_every_bundled_method():
     guide = (ROOT / "skills/README.md").read_text()
     linked = set(re.findall(r"\]\(([a-z0-9-]+)/SKILL\.md\)", guide))
     assert linked == ACTIVE
+
+
+def test_activation_works_directly_and_keeps_the_setup_route():
+    """DEL-06-03 AC-004 and AC-007. Each route keeps its own sources and the same limits."""
+    resource = "resources/project-controls.md"
+    direct = resolve(ROOT, "WORKING_ITEMS", "software-activation", [resource])
+    setup = resolve(ROOT, "WORKING_ITEMS", "project-setup", ["resources/software-activation.md"])
+    assert direct["execution"] == setup["execution"]
+    assert direct["execution"]["compatible_roles"] == ["WORKING_ITEMS"]
+    assert [item["path"] for item in direct["context"][1:]] == [
+        "skills/software-activation/SKILL.md", f"skills/software-activation/{resource}",
+    ]
+    assert "../../software-activation/SKILL.md" in setup["context"][-1]["content"]
+    assert not direct["resolved_commands"] and not setup["resolved_commands"]
+
+
+def test_matrix_and_comparison_are_separately_requested_resources():
+    """LIB-14 and LIB-15. Each optional aid is addressable and stays outside the default brief."""
+    for name, resource in (
+        ("create-skill", "resources/framework-matrix.md"),
+        ("engineer-the-environment", "resources/compare-conditions.md"),
+    ):
+        entry = resolve(ROOT, "HELP_HUMAN", name)
+        full = resolve(ROOT, "HELP_HUMAN", name, [resource])
+        assert [item["path"] for item in entry["context"][1:]] == [f"skills/{name}/SKILL.md"]
+        assert resource in entry["context"][1]["content"]
+        assert full["context"][:-1] == entry["context"]
+        assert full["context"][-1]["content"] == (ROOT / "skills" / name / resource).read_text()
+    for name in PRACTICE_SKILLS:
+        result = resolve(ROOT, "TASK", name)
+        assert set(result["execution"]["compatible_roles"]) == {
+            "HELP_HUMAN", "HELPS_HUMANS", "WORKING_ITEMS", "TASK",
+        }
+        assert not result["resolved_commands"]
 
 
 @pytest.mark.parametrize("alter", [

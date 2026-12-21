@@ -1,6 +1,6 @@
 ---
 name: reflect-on-work
-description: Examine with the human whether a concrete finding calls purpose, commitments, explanatory framing or chosen practice into question, and carry a warranted retain or change decision into the owning work.
+description: Reconsider a purpose, commitment, explanation or practice with the human when work exposes a problem or an unexpected possibility. Decide what to keep, revise, explore or leave open.
 metadata:
   kind: instruction
   surface: skill
@@ -8,9 +8,10 @@ metadata:
 # Reflect on work
 
 Use this method when experience raises a consequential question about what the
-work is for, how it is understood or how it is being carried out. The starting
-point is a concrete finding or question and the person's intended result, not a
-scheduled ceremony or a search for things to change.
+work is for, how it is understood or how it is being carried out. Start from
+a concrete finding or question and the person's intended result. A successful
+outcome can give someone a reason to pursue something different.
+Avoid turning reflection into a scheduled search for changes.
 
 The [eligible roles](execution.json) have distinct responsibilities.
 HELP_HUMAN holds continuity with the human. HELPS_HUMANS can help examine
@@ -29,6 +30,27 @@ human's commitment from the agent's interpretation, an observation from an
 explanation, and unavailable evidence from evidence of absence. If the premise
 is disputed, inspect the consequential source or affected use before building
 on it. State what cannot yet be established and continue unaffected work.
+
+## What has become possible?
+
+Ask what the person can now perceive, try or change that was previously
+out of reach. What did the arrangement contribute? What did the person
+learn that a colleague would still need to discover? Check the ordinary
+alternative and the cost to whoever would inherit the work.
+
+For example, a temporary chart reveals that two staffing proposals
+trade places as meeting frequency changes. The planner might want to
+keep the chart, try a different meeting plan, or discard the chart now
+that they know what to ask. Try a case where frequency is fixed by an
+agreement. The discovery may be useful even if the chart never travels.
+
+Where the outcome is a new question, offer a small reversible inquiry.
+An [instrument for thinking](../develop-an-instrument-for-thinking/SKILL.md)
+can help the person try it. Keep the original objective and commitments
+in force until their owner changes them. A demonstration on one project
+leaves the value to a second team open.
+
+## What deserves to change?
 
 Frame the smallest question that could change a useful decision. Does the
 finding show a repair needed under existing commitments, an inadequate
