@@ -1,0 +1,138 @@
+id: DEL-05-04
+name: Combined skill transition
+needs:
+- from: DEL-02-01
+  condition: The authoring skill preserves the choice between a private draft, registration and
+    commissioning executable coordination. For each method supply the exact package, its
+    earlier working case and V8 comparison with missing support, restrictions and losses
+    visible.
+  when: Checking the contribution in the combined selection and after a change to its
+    dependencies
+- from: DEL-04-01
+  condition: The bounded reconciliation skill reaches the unchanged caller of a corrected practice
+    and identifies what was authorized. For each method supply the exact package, its
+    earlier working case and V8 comparison with missing support, restrictions and losses
+    visible.
+  when: Checking the contribution in the combined selection and after a change to its
+    dependencies
+- from: DEL-04-02
+  condition: The reflection skill preserves the case, its sources, a working control and who decides
+    whether to change the practice. For each method supply the exact package, its earlier
+    working case and V8 comparison with missing support, restrictions and losses visible.
+  when: Checking the contribution in the combined selection and after a change to its
+    dependencies
+- from: DEL-04-03
+  condition: The whole comparison skill can trace commitments to uses and a capability outside a
+    diff back to accountable work. For each method supply the exact package, its earlier
+    working case and V8 comparison with missing support, restrictions and losses visible.
+  when: Checking the contribution in the combined selection and after a change to its
+    dependencies
+- from: DEL-05-01
+  condition: The comparison skill preserves deliberate local variations, includes the
+    missing-baseline case and cannot record adoption from a partial comparison. For each
+    method supply the exact package, its earlier working case and V8 comparison with
+    missing support, restrictions and losses visible.
+  when: Checking the contribution in the combined selection and after a change to its
+    dependencies
+- from: DEL-06-01
+  condition: All six work definition skills preserve the brief, memorandum, two PRD routes, consumer
+    declarations and work ordering. For each method supply the exact package, its earlier
+    working case and V8 comparison with missing support, restrictions and losses visible.
+  when: Checking the contribution in the combined selection and after a change to its
+    dependencies
+- from: DEL-06-02
+  condition: Both decomposition skills retain the common guidance and the distinct project and
+    software examinations. For each method supply the exact package, its earlier working
+    case and V8 comparison with missing support, restrictions and losses visible.
+  when: Checking the contribution in the combined selection and after a change to its
+    dependencies
+- from: DEL-06-03
+  condition: The four locality skills retain setup, contract authoring, amendment and independent
+    closure without a workflow runtime. For each method supply the exact package, its
+    earlier working case and V8 comparison with missing support, restrictions and losses
+    visible.
+  when: Checking the contribution in the combined selection and after a change to its
+    dependencies
+- from: DEL-07-01
+  condition: The three data design skills retain the applicable domain, binding, format, projection,
+    specification and lock inputs at the checked relative locations. For each method supply
+    the exact package, its earlier working case and V8 comparison with missing support,
+    restrictions and losses visible.
+  when: Checking the contribution in the combined selection and after a change to its
+    dependencies
+- from: DEL-07-02
+  condition: The build skill preserves isolation of the admitted handoff, the independent frozen
+    suite and the route for challenging an assumption. For each method supply the exact
+    package, its earlier working case and V8 comparison with missing support, restrictions
+    and losses visible.
+  when: Checking the contribution in the combined selection and after a change to its
+    dependencies
+- from: DEL-01-01
+  condition: The actual routes for a purpose and an encountered situation identify the chosen
+    source, limited or withdrawn uses and recovery.
+  when: Trying the assembled guidance in a new session after regeneration
+- from: DEL-03-03
+  condition: The catalog, index, selection and comparison results account for all selected methods
+    and effective role, tool and command restrictions, including cross-origin conflicts
+    and incomplete comparisons. Distinguish unavailable coverage from agreement.
+  when: Checking assembled identities, variations and direct use, including defaults changed
+    outside the packages
+- from: DEL-03-03
+  condition: An identified combining reader or independent fixture exercises precedence,
+    qualified collisions and blocked fallback under I5. A single root cannot establish
+    this result or stand in for the observations of delivery and enforcement.
+  when: Assessing combined discovery of the assembled skills in a fresh session
+- from: DEL-03-06
+  condition: The identified definition and its resources can be examined without loading code. The
+    proposed placement, inspection limits and permitted recovery are clear.
+  when: Checking inactive distribution of the optional definition
+- from: DEL-03-06
+  condition: Host observations on the actual configuration distinguish evaluation, registration,
+    triggers and starts at receipt, inspection, skill saving and discovery. Missing permission
+    or observations leave the host claim unverified.
+  when: Relying on live non-activation or trigger behaviour under Q6
+- from: DEL-03-04
+  condition: Public-input checks identify files examined, disclosure findings and gaps for the
+    assembled bytes. Test routing covers changed roots and shared resources or states the
+    missing coverage.
+  when: Examining the public candidate before relying on extraction or repeating an affected
+    comparison
+- from: DEL-05-01
+  condition: The exact extracted candidate, source, member identities, notices and recovery route
+    permit a check outside the authoring tree, including refusal of the new version without
+    changing the previous one.
+  when: Trying the assembled selection with the runtime disabled and after any packaging change
+- from: DEL-05-01
+  condition: An independent reader comparison uses the exact candidate and an identified consumer
+    revision or maintained fixtures. A missing or incompatible result holds the affected
+    change for a supported route or coordinated adapter, independent of release claims.
+  when: Comparing the assembled bytes, earlier callers and the final route after an affected
+    change
+- from: DEL-04-03
+  condition: The independent whole comparison identifies unaccounted uses, omissions, held changes
+    and the responsible recipient for each finding in the selected population.
+  when: Reconciling the assembled selection before ending transition integration
+- from: external:recipient
+  condition: A recipient independent of assembly can try the extracted selection, retain or decline
+    a variation, and show what survives in a fresh session with permitted materials.
+    Distinguish selected sources, actual delivery and enforced limits where observable.
+  when: Assessing independent use, refusal and recovery
+- from: external:decision-owner
+  condition: An accountable owner identifies the authorized disposition, affected use and any
+    remaining hold for a loss outside the integration assignment.
+  when: A comparison exposes a loss or a reserved decision
+# Changes to the combined selection or its recovery guidance require another comparison. Source ownership stays with the maintainers.
+code_paths:
+- workflows/catalog.yaml
+- workflows/index.json
+- workflows/README.md
+- README.md
+checks:
+- docs/PRD.md#verification-against-the-requirements
+- tools/validation/build_workflow_index.py
+- tools/validation/validate_skill_metadata.py
+- tools/validation/test_workflow_catalog.py
+- tools/validation/test_document_metadata.py
+- tools/workflow_runtime/test_resolve_workflow.py
+- tools/release/test_build_release_archive.py
+- tools/validation/validate_run_record_leaks.py

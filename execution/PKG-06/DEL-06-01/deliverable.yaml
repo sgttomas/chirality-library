@@ -2,12 +2,16 @@ id: DEL-06-01
 name: Defining work from evidence
 needs:
 - from: DEL-02-01
-  condition: The workflow authoring and review instructions identify the governing predecessor
-    and how to compare a behavioural revision blind on both disputed and working cases.
+  condition: The workflow authoring and review instructions identify the governing predecessor and
+    how to compare a behavioural revision blind on both disputed and working cases. A skill
+    keeps the source, role, support files and permission to reuse it distinct from the
+    original assignment.
   when: Revising a work definition method or its examples
 - from: DEL-03-03
   condition: The package checks and index identify each method, eligible roles and required
-    resources at the selected origin. Resolution exposes missing resources.
+    resources at the selected origin. Resolution exposes missing resources. Source
+    correspondence, effective limits and the response to a missing binding are clear for
+    each independent skill.
   when: Checking that a revised route can be selected and followed
 - from: DEL-06-02
   condition: Software decomposition identifies the content, decision, accepted portions and
@@ -35,6 +39,15 @@ needs:
     identified revision against the exact candidate. An incompatible change waits for a
     supported path or coordinated adapter.
   when: A method or resource change affects material a named consumer reads
+- from: DEL-05-01
+  condition: The selected Library 4.1.0 source, package contents, supporting files and relevant
+    notices can be identified and recovered independently of any proposed replacement.
+  when: Establishing the V8 basis for the six work definition methods
+- from: external:receiving-practitioner
+  condition: The recipient can examine the earlier working use alongside the proposed skill,
+    identify a lost choice and judge the effect on their actual decision. Respect the
+    limits on disclosing their material.
+  when: Interpretation changes while comparing the six work definition methods under V8
 code_paths:
 - workflows/define-work/**
 - workflows/prepare-sources-and-dbm/**
@@ -50,3 +63,5 @@ checks:
 - tools/workflow_runtime/resolve_workflow.py
 - tools/deliverables/cli.py
 - tools/validation/validate_setup_crosschecks.py
+- tools/validation/validate_skill_metadata.py
+- docs/PRD.md#verification-against-the-requirements

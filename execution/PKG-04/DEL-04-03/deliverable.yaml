@@ -4,7 +4,8 @@ needs:
 - from: DEL-02-01
   condition: The preceding creation and maintenance rules keep the earlier method recoverable,
     distinguish authority from examination and provide independent review and an uncoached
-    comparison on the disputed and working cases.
+    comparison on the disputed and working cases. Recover the earlier instructions and
+    preserve the authority to decline a new form.
   when: Revising reconciliation or its instructions for review
 - from: DEL-03-05
   condition: The withdrawal identifies the retiring review route and its affected callers,
@@ -15,9 +16,15 @@ needs:
   condition: The index and resolver expose the identified reconciliation package, applicable
     role and resources, with a missing or withdrawn selection distinguishable from a usable one.
   when: Exercising the current route with the former review workflow absent
+- from: DEL-03-03
+  condition: Selection checks verify the conversion against its source and expected limits,
+    including direct resolution without an index.
+  when: Comparing the reconciliation skill with its earlier working case under V8
 - from: DEL-04-02
-  condition: The accepted decomposition, registers, decisions and software structure give
-    the obligations, exclusions and accountable boundaries for the selected Library revision.
+  condition: The accepted decomposition, registers, decisions and software structure give the
+    obligations, exclusions and accountable boundaries for the selected Library revision.
+    The approved scope and actual installation distinguish pending setup and unbuilt
+    software from established use.
   when: Establishing the forward comparison independently of the capabilities found
 - from: DEL-04-01
   condition: The comparison of actual Library localities and needs against the allocation
@@ -53,6 +60,21 @@ needs:
 - from: DEL-03-04
   condition: The change checks expose disclosure findings, their basis and unexamined inputs.
   when: Checking the method or findings intended for public use
+- from: DEL-05-01
+  condition: The selected Library 4.1.0 source, package contents, supporting files and relevant
+    notices can be identified and recovered independently of any proposed replacement.
+  when: Establishing the V8 basis for the whole-undertaking comparison
+- from: external:receiving-practitioner
+  condition: The recipient can examine the earlier working use alongside the proposed skill,
+    identify a lost choice and judge the effect on their actual decision. Respect the
+    limits on disclosing their material.
+  when: Interpretation changes while comparing the whole-undertaking comparison under V8
+- from: DEL-05-04
+  condition: The identified assembled selection and individual comparisons reveal earlier uses,
+    losses and pending holds, available for examination before the final transition
+    disposition.
+  when: Comparing the full skill transition in both directions rather than the earlier reduced
+    offering
 code_paths:
 - workflows/reconciliation/**
 checks:
@@ -61,3 +83,5 @@ checks:
 - tools/workflow_runtime/resolve_workflow.py
 - tools/deliverables/cli.py
 - tools/validation/validate_run_record_leaks.py
+- tools/validation/validate_skill_metadata.py
+- docs/PRD.md#verification-against-the-requirements

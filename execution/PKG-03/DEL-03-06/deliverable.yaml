@@ -1,0 +1,76 @@
+id: DEL-03-06
+name: Optional amendment workflow
+needs:
+- from: DEL-06-03
+  condition: The inquiry distinguishes accepted decisions, implementation and closure. A fixed case
+    identifies actions, conditional edits, affected uses and an omitted consequence outside
+    the diff.
+  when: Tracing an example on paper before any host evaluation
+- from: DEL-06-03
+  condition: The independent closure method gives the examiner the current decisions, scope of each
+    action, authority and limits on invoking or relying on the inquiry. It remains usable
+    without a server.
+  when: Comparing the actual inquiry with the definition and its requests after a method change
+- from: DEL-03-03
+  condition: IF-10 and IF-12 identify the exact instruction sources, effective restrictions,
+    bindings and missing inputs. Unknown source identity or lost limits prevent a verified
+    selection.
+  when: Selecting material for an examination, including after an interruption
+- from: DEL-03-03
+  condition: The retained scope-change selection and retired project-setup-retained case have
+    identified bare and qualified expectations, including recovery and blocked substitution
+    under IF-12 and IF-13.
+  when: Checking non-launch with Workflows enabled under V8 and Q6
+- from: DEL-03-04
+  condition: The selection, supported commands and limits for the proposed location let the
+    workflow maintainer compare the actual checks with the required examinations. Identify
+    missing TypeScript coverage explicitly. A Python-only selection leaves execution
+    unverified even when the selector reports no unmatched path.
+  when: Before relying on checks at a proposed distribution location
+- from: DEL-03-04
+  condition: Disclosure checks cover the intended public files, report what they examined and expose
+    gaps without reproducing sensitive inputs.
+  when: Preparing permitted examples and return material
+- from: external:host-owner
+  condition: The owner identifies the allowed server and running build, loader roots, evaluation
+    boundary, credentials and grants, recipients, trigger policy and storage limits. A
+    disconnection trial needs a separately permitted, observable alternative server.
+    No permission transfers to another server.
+  when: Before loading a definition or exercising V8 or V9 on the selected host under Q6
+- from: external:t3-code
+  condition: The permitted build exposes the host globals, version, recovery behaviour and
+    observations of registration, triggers, starts, stored results and cancellations needed
+    to distinguish real effects from replay.
+  when: Exercising the definition on a permitted host or changing its reference version
+- from: DEL-04-02
+  condition: The three decisions, exact amendment and preceding authority for the Library case are
+    recoverable. Earlier evidence is identifiable independently of the current working
+    files.
+  when: Using this Library amendment as the V9 decision basis
+- from: external:examined-project
+  condition: The responsible participants identify the current receiving work, permitted read and
+    return routes, limits of inquiry and an examiner independent of authoring and
+    application. Another project using the definition must provide its own accepted
+    decision bases.
+  when: Following an actual change through V9, including supersession or a change of authority
+- from: external:trial-receiver
+  condition: A permitted substitute records accepted requests and their outcomes independently of
+    the sender. It makes a duplicate or uncertain effect observable without an actual
+    consequential operation.
+  when: Interrupting a trial after dispatch and before confirmation
+- from: DEL-05-01
+  condition: An independent reader comparison uses the exact candidate and an identified consumer
+    revision or maintained fixtures. A missing or incompatible result holds the affected
+    change for a supported route or coordinated adapter, independent of release claims.
+  when: Changing the definition or material a named consumer relies on
+# DEL-06-03 owns the inquiry sources. The proposed MOD-23 definition and IF-31 tests await a location under Q6.
+code_paths:
+- workflows/scope-change/resources/current-project.md
+- workflows/audit-scope-closure/resources/current-project.md
+checks:
+- docs/PRD.md#lib-16--choose-executable-coordination
+- docs/PRD.md#lib-17--follow-an-accepted-change-into-use
+- docs/PRD.md#verification-against-the-requirements
+- execution/PRODUCT_STRUCTURE.md#interface-register
+- tools/validation/validate_run_record_leaks.py
+- tools/workflow_runtime/test_resolve_workflow.py

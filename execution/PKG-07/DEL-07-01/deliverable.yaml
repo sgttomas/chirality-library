@@ -41,6 +41,33 @@ needs:
     condition: A comparison on the exact candidate identifies the maintained reader or fixtures,
       consumer revision and limits. Hold an incompatibility for a supported path or coordinated adapter.
     when: Changing material a named consumer reads, independently of release qualification
+  - from: DEL-05-01
+    condition: The selected Library 4.1.0 source, package contents, supporting files and relevant
+      notices can be identified and recovered independently of any proposed replacement.
+    when: Establishing the V8 basis for domain inquiry, analysis binding and specification
+  - from: DEL-02-01
+    condition: The predecessor governs review of the proposed skill. The author can identify
+      expected resources, role limits, permission to share and the earlier working control.
+    when: Preparing and examining domain inquiry, analysis binding and specification as
+      independently selectable material
+  - from: DEL-03-03
+    condition: The complete package has a verified correspondence to its source, with expected
+      eligibility, resources and effective restrictions observable even without an index. A
+      missing binding leaves verified selection open.
+    when: Comparing the earlier use of domain inquiry, analysis binding and specification with
+      a converted package
+  - from: external:receiving-practitioner
+    condition: The recipient can examine the earlier working use alongside the proposed skill,
+      identify a lost choice and judge the effect on their actual decision. Respect the
+      limits on disclosing their material.
+    when: Interpretation changes while comparing domain inquiry, analysis binding and
+      specification under V8
+  - from: DEL-03-04
+    condition: Path routing preserves validation at the existing tool and format roots. The
+      standalone design mutations and relocation checks need their own evidence even when a
+      suite is selected.
+    when: Verifying that the skill conversion preserves the numerical and design examination
+      routes
 code_paths:
   - workflows/domain-knowledge-intake/**
   - workflows/analysis-binding/**
@@ -69,3 +96,7 @@ checks:
   - workflows/data-app-spec/tools/test_check_design.py
   - workflows/data-app-spec/tools/check_spec.py
   - workflows/data-app-spec/tools/freeze_candidate.py
+  - tools/validation/validate_skill_metadata.py
+  - tools/validation/build_workflow_index.py
+  - tools/workflow_runtime/resolve_workflow.py
+  - docs/PRD.md#verification-against-the-requirements

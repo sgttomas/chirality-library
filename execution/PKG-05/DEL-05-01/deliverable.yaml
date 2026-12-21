@@ -17,6 +17,11 @@ needs:
   condition: '`docs/document-metadata.md` defines the optional `metadata.upstream` object, with `source` and
     `edition` both required when it is present, and the document-metadata schema accepts it.'
   when: The comparison method records the published edition a derivation was reconciled against
+- from: DEL-02-01
+  condition: The maintained metadata rules distinguish the document object from string
+    metadata in an Agent Skill. The supported form for skill provenance is identified
+    under Q5 or the affected recording stays pending.
+  when: Comparing a skill variation or deciding whether to record its reconciliation
 - from: DEL-02-02
   condition: For the shared-reference case it repairs, each affected reference row and publication passage
     says what is reusable Library meaning, what is the Library's own practice and what a consumer adopted
@@ -27,9 +32,10 @@ needs:
     write effects, failure behaviour, recovery and limits. Use needs no companion or private or sibling input.
   when: The consumer guidance points to deliverable queries
 - from: DEL-03-03
-  condition: The resolver guide states invocation, dependencies, outputs, write effects, failure behaviour,
-    recovery and limits. Selection launches no agent, enforces no sandbox and needs no companion or private
-    or sibling input.
+  condition: The resolver guide states invocation, dependencies, outputs, write effects, failure
+    behaviour, recovery and limits. Selection launches no agent, enforces no sandbox and
+    needs no companion or private or sibling input. Keep the basis, origin and restrictions
+    of the proposed comparison skill visible even when the index is absent.
   when: The consumer guidance points to method selection
 - from: DEL-03-04
   condition: The credential scan `tools/validation/validate_run_record_leaks.py` screens the text added or
@@ -49,10 +55,14 @@ needs:
     change to the catalog, index, resolver result or consumed packages.
   when: Examining a change to selection or the material selected
 - from: external:affected-named-consumers
-  condition: Each affected consumer's maintained reader or fixtures, contract and exact revision permit
-    comparison with the exact Library bytes. Use App's edition-specific route where affected.
-    Missing results remain unverified. Unresolved or broken compatibility holds the change for a supported path or adapter.
-  when: At each interface or consumed-material change and at final candidate examination, even without a release claim
+  condition: Each affected consumer's maintained reader or fixtures, contract and exact revision
+    permit comparison with the exact Library bytes. Use App's edition-specific route where
+    affected. Missing results remain unverified. Unresolved or broken compatibility holds
+    the change for a supported path or adapter. Keep a refusal at an earlier edition pin
+    separate from the actual supported successor comparison. Recheck the final assembled
+    inputs and affected callers outside the diff.
+  when: At each interface or consumed-material change and at final candidate examination, even
+    without a release claim
 - from: external:readiness-profile-users
   condition: Actual users of the python and all profiles identify the receiving tree and provide an
     authorized way to exercise its coordination checks or supported replacement. A plan alone is insufficient.
@@ -77,6 +87,38 @@ needs:
     in this repository's migration in its history at or before 05d96f3e11, the objects that original
     consumer pins name, and the releases of the editions published before `library-v2.0.0`.
   when: Confirming pre-migration history with its holder before relying on a recovery route under I2
+- from: doc:docs/PRD.md#lib-07--support-work-from-intent-through-change
+  condition: The identified predecessor selection binds the source of compare-library-derivations,
+    with earlier resources and standing preserved for direct comparison.
+  when: Recovering the earlier method before comparing the replacement in V8
+- from: DEL-02-01
+  condition: The predecessor governs review of the proposed skill. The author can identify expected
+    resources, role limits, permission to share and the earlier working control.
+  when: Preparing and examining the derivation method as independently selectable material
+- from: DEL-03-03
+  condition: The complete package has a verified correspondence to its source, with expected
+    eligibility, resources and effective restrictions observable even without an index. A
+    missing binding leaves verified selection open.
+  when: Comparing the earlier use of the derivation method with a converted package
+- from: external:receiving-practitioner
+  condition: The recipient can examine the earlier working use alongside the proposed skill,
+    identify a lost choice and judge the effect on their actual decision. Respect the
+    limits on disclosing their material.
+  when: Interpretation changes while comparing the derivation method under V8
+- from: DEL-03-03
+  condition: The IF-30 result distinguishes content, prerequisites and effective restrictions on the
+    supplied materials. It exposes missing mappings, failed comparisons, absent history and
+    zero coverage without changing sources or adoption.
+  when: Interpreting the outcome of an optional comparison after supplying the controlled
+    example
+- from: DEL-03-06
+  condition: The identified uninstalled definition, dependencies and permitted inspection boundaries
+    expose where evaluation can begin and which resources must remain available.
+  when: Examining inactive distribution, extraction and return to an earlier selection
+- from: DEL-03-06
+  condition: The authorized host comparison records what loaded, ran or became enabled on a specific
+    configuration. Missing authority or observations leave the live effect unknown.
+  when: A claim about trigger or execution effects at receipt needs Q6 evidence
 code_paths:
 # Shared with DEL-01-01. Here: within "Use the library", choosing a version, obtaining and copying,
 # staying informed and deciding whether to update, and the licence statement. The rest is navigation,
@@ -109,3 +151,7 @@ checks:
 - tools/publication/test_render_manual_metadata.py
 - tools/release/test_build_release_archive.py
 - tools/release/test_check_release_readiness.py
+- tools/validation/validate_skill_metadata.py
+- tools/validation/build_workflow_index.py
+- tools/workflow_runtime/resolve_workflow.py
+- docs/PRD.md#verification-against-the-requirements

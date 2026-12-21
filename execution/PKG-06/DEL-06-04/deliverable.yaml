@@ -1,0 +1,61 @@
+id: DEL-06-04
+name: Practice trials
+needs:
+- from: doc:docs/PRD.md#lib-18--develop-skills-from-practice
+  condition: The six candidate purposes and their example situations identify the practice to
+    question without prescribing a published skill.
+  when: Selecting and distinguishing all six inquiries
+- from: external:practitioner
+  condition: A practitioner identifies the actual difficulty, current practice, purpose, available
+    material, permitted variation and what would make a consequence observable.
+  when: Framing each trial or revisiting its limits
+- from: external:evidence-holders
+  condition: The holders permit the proposed comparisons, use of the case and exact material that
+    can reach each recipient. Preserve any refusal.
+  when: Before exposing case material or supplying an observation to another undertaking
+- from: external:app-owner
+  condition: If App offers its work, its source, authorship, allowed use and terms for return are
+    clear. Without an offer use only the accessible example and leave the draft with App.
+  when: Considering an App contribution for Engineer the environment
+- from: DEL-01-01
+  condition: A recipient can find existing guidance from a stated purpose or an occasion in other
+    work, with the search bounds and potential alternative expressions visible.
+  when: Checking for duplication and trying a case outside the initial categories
+- from: DEL-02-01
+  condition: The authoring route preserves the previous practice, identifies permissions and keeps
+    an unaccepted variation private and recoverable.
+  when: Preparing a draft and establishing the route for a decision to keep or decline it
+- from: DEL-03-03
+  condition: The selection identifies the relevant source, local variation and restrictions,
+    distinguishing a private draft from material in discovery.
+  when: Trying an identified variation and checking what a fresh session can find
+- from: external:independent-examiner
+  condition: An examiner outside preparation can compare prior and changed conditions using a fresh
+    agent without the author’s conclusions on the difficulty and on an earlier success.
+  when: A change is intended to affect conduct
+- from: external:receiving-participant
+  condition: Someone outside the originating conversation can exercise an unfamiliar use and show
+    what they can question or reject without coaching.
+  when: Testing whether the practice can be used independently
+- from: external:receiving-maintainer
+  condition: A willing recipient identifies the destination, authority, limitations and examination
+    for the proposed holding. Without an undertaking to maintain it the transfer stays
+    open.
+  when: A trial points to retaining a contribution beyond the originating case
+- from: DEL-03-04
+  condition: The disclosure examination identifies the allowed public material, skipped coverage and
+    remaining findings without exposing private contents.
+  when: Preparing an example or trial result for public use
+- from: DEL-05-01
+  condition: An independent reader comparison uses the exact candidate and an identified consumer
+    revision or maintained fixtures. A missing or incompatible result holds the affected
+    change for a supported route or coordinated adapter, independent of release claims.
+  when: Offering a change to material used by a named consumer
+# Only the six LIB-18 case descriptions here define the trial population. DEL-04-02 retains the PRD. Add a retained case path when agreed.
+code_paths:
+- docs/PRD.md
+checks:
+- docs/PRD.md#lib-18--develop-skills-from-practice
+- docs/PRD.md#verification-against-the-requirements
+- docs/PRD.md#validation-in-someone-elses-work
+- tools/validation/validate_run_record_leaks.py

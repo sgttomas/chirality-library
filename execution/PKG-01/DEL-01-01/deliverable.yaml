@@ -24,8 +24,10 @@ needs:
     when: Following an order question from the public entry to the check in the first integrated path
   - from: DEL-03-03
     condition: Resolution matches tools/workflow_runtime/README.md on invocation, prerequisites,
-      outputs, effects and limits. It identifies the selected role, origin, method and requested
-      resources and rejects missing resources, wrong origins and ineligible selections.
+      outputs, effects and limits. It identifies the selected role, origin, method and
+      requested resources and rejects missing resources, wrong origins and ineligible
+      selections. Show the earlier correspondence, version and effective restrictions, the
+      limits of delivery evidence and what recovery is possible without execution.
     when: Showing how to select a method or explaining what the resolver returns
   - from: DEL-03-03
     condition: tools/validation/build_workflow_index.py regenerates workflows/index.json from
@@ -33,14 +35,18 @@ needs:
     when: Package metadata or catalog inputs change, or the route checks the index against its sources
   - from: DEL-03-03
     condition: The proposed catalog representation has been tried through the generator, resolver
-      and affected readers before production navigation changes. Recheck the assembled navigation,
-      generated index and selected packages together. Coordinate reader and content changes if
-      the reader cannot also read the earlier form. Hold incompatibility for a supported path or adapter.
+      and affected readers before production navigation changes. Recheck the assembled
+      navigation, generated index and selected packages together. Coordinate reader and
+      content changes if the reader cannot also read the earlier form. Hold incompatibility
+      for a supported path or adapter. Exercise both the earlier and populated selections
+      and detect stale or missing support before relying on a new route.
     when: Editing production catalog navigation in MOD-06
   - from: DEL-03-03
     condition: A combining reader or independent fixture shows qualified collisions and the selected
-      origin in project, user and bundled precedence. A malformed higher entry blocks unqualified
-      fallback. Evidence from one root leaves this behaviour unverified under I5.
+      origin in project, user and bundled precedence. A malformed higher entry blocks
+      unqualified fallback. Evidence from one root leaves this behaviour unverified under
+      I5. The reader can distinguish a private variation, a registered namesake and the
+      earlier source after reopening.
     when: Relying on combined discovery in V1
   - from: DEL-02-01
     condition: Role instructions and registry values agree on identity, entry, assignment and delegation
@@ -80,6 +86,20 @@ needs:
     condition: The credential scan identifies its revision range and coverage and fails on detected
       credentials or unread revisions. Text beyond its coverage needs separate inspection.
     when: Checking changed navigation before integration
+  - from: DEL-02-01
+    condition: The authoring guidance distinguishes the readable earlier method, the discoverable
+      skill and a separately commissioned executable definition, including the limits on
+      registering a draft.
+    when: Explaining whether a newly encountered method is offered for inspection, use or
+      execution
+  - from: DEL-06-04
+    condition: A cleared practice trial identifies a purpose and a situation encountered during
+      other work, including a use outside the original categories.
+    when: Examining V10 discovery on a practitioner case when the trial is available
+  - from: DEL-03-06
+    condition: The permitted host observations distinguish skill discovery and earlier
+      method selection from workflow activation. Without them leave host effects unknown.
+    when: Relying on actual non-activation in the identified host under Q6
 code_paths:
   - init-prompt.md
   # Shared with DEL-02-01 and DEL-04-01. Here: the opening identity, the table of where work happens,
@@ -112,3 +132,5 @@ checks:
   - tools/validation/check_min_viable_fileset.sh
   - tools/validation/validate_setup_crosschecks.py
   - tools/validation/validate_run_record_leaks.py
+  - tools/validation/validate_skill_metadata.py
+  - docs/PRD.md#lib-14--find-and-develop-a-method

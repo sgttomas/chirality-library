@@ -2,9 +2,10 @@ id: DEL-06-03
 name: Establishing and changing a locality
 needs:
 - from: DEL-02-01
-  condition: The instructions for revising a method preserve the predecessor, require
-    scrutiny proportionate to consequence and describe the blind comparison for a change
-    in behaviour.
+  condition: The instructions for revising a method preserve the predecessor, require scrutiny
+    proportionate to consequence and describe the blind comparison for a change in
+    behaviour. The covered skills must preserve the earlier decision and examination routes
+    without requiring the workflow server.
   when: Revising setup, scope authoring, amendment or closure
 - from: DEL-06-02
   condition: Both decomposition routes identify the accepted scope, stable identities,
@@ -46,13 +47,19 @@ needs:
     repository discovery and distinguish a plan, a skip and actual execution.
   when: Testing software activation with the optional orientation method absent
 - from: DEL-04-02
-  condition: The Library's formation decisions, predecessor, accepted amendment and
-    propagation boundaries are recoverable with the exact reviewed sources.
+  condition: The Library's formation decisions, predecessor, accepted amendment and propagation
+    boundaries are recoverable with the exact reviewed sources. The distinction between
+    exact installation edits and deferred contract work can be checked even without the
+    original chat or a run history.
   when: Using the Library amendment as the case for independent closure
 - from: DEL-03-03
   condition: Package checks and resolution identify current instructions, eligible roles,
     command restrictions and required resources, exposing missing or retired selections.
   when: Trying the retained callers without the retiring workflows and skill
+- from: DEL-03-03
+  condition: The selection checks show each converted package’s origin, resource requirements
+    and effective limits. A lost restriction cannot introduce a permissive default.
+  when: Comparing each setup and change method with its earlier working case under V8
 - from: DEL-02-02
   condition: The compatibility reference case distinguishes reusable scope definitions
     from historical or separately adopted lifecycle duties. An unavailable original
@@ -63,6 +70,32 @@ needs:
     at a stated revision, including affected resource paths. Incompatibility holds the
     change until a supported path or coordinated adapter exists.
   when: Changing material a named consumer reads, including old setup pointers
+- from: DEL-05-01
+  condition: The selected Library 4.1.0 source, package contents, supporting files and relevant
+    notices can be identified and recovered independently of any proposed replacement.
+  when: Establishing the V8 basis for setup, scope authoring, amendment and closure
+- from: external:receiving-practitioner
+  condition: The recipient can examine the earlier working use alongside the proposed skill,
+    identify a lost choice and judge the effect on their actual decision. Respect the
+    limits on disclosing their material.
+  when: Interpretation changes while comparing setup, scope authoring, amendment and closure
+    under V8
+- from: DEL-03-06
+  condition: A separately authorized execution of the identified inquiry exposes source versions,
+    fresh readings, replayed observations, waits, supersession and outstanding or uncertain
+    effects. A paper trace cannot establish this result.
+  when: Comparing the optional route with the independently usable instructions under V9 once a
+    real run is permitted
+- from: external:host-owner
+  condition: The chosen server, running build, permitted triggers, access, storage and recovery
+    conditions are established. Do not move an unavailable run to another server.
+  when: Before comparing actual host execution under Q6
+- from: external:independent-examiner
+  condition: A participant independent of implementation can compare the two routes on the same
+    actual accepted amendment with equivalent evidence and report their omissions, burden
+    and limits. Closure additionally requires independence from amendment authorship and
+    application.
+  when: Assessing the V9 comparison or relying on an independent closure finding
 code_paths:
 # DEL-04-01 owns reconciliation and its invocation in setup. DEL-03-01 owns
 # the locality commands and their usage in setup and scope authoring.
@@ -82,3 +115,5 @@ checks:
 - tools/scope_of_work/check_boundary_owner_resolution.py
 - tools/deliverables/cli.py
 - tools/validation/validate_setup_crosschecks.py
+- tools/validation/validate_skill_metadata.py
+- docs/PRD.md#verification-against-the-requirements

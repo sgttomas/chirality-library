@@ -29,16 +29,22 @@ needs:
     limits. Eligibility checks respect the package's explicit restrictions.
   when: Comparing a role or registry change with the selection contract
 - from: DEL-03-03
-  condition: tools/validation/validate_workflow_metadata.py checks package identity, description
-    and execution metadata. Catalog checks cover navigation and required resources, including containment.
-  when: Checking a bundled method or its resources under create-workflow
+  condition: tools/validation/validate_workflow_metadata.py checks package identity, description and
+    execution metadata. Catalog checks cover navigation and required resources, including
+    containment. The selection checks also distinguish explicit skill limits from missing
+    companion data and identify unverified source correspondence.
+  when: Checking creation, conversion or revision of a bundled method and its supporting
+    resources
 - from: DEL-03-03
   condition: tools/validation/build_workflow_index.py generates workflows/index.json from the
-    catalog and canonical package metadata and fails with --check on a missing or stale index.
-  when: Registering or revising a bundled workflow or checking discovery after registration
+    catalog and canonical package metadata and fails with --check on a missing or stale
+    index. The index retains the approved origin and intended eligibility across forms.
+  when: Registering an accepted workflow or skill package and checking subsequent discovery
 - from: DEL-01-01
   condition: The catalog and guide identify the intended method, origin and navigation under the
     tested representation. A discoverable name leads to the selected package and resources.
+    A user can also find the practice from an encountered situation, including one outside
+    the catalog categories.
   when: Registering the accepted bundled package and checking that a reader can find it
 - from: DEL-02-02
   condition: The qualified compatibility-format passages distinguish reusable definitions from
@@ -63,6 +69,33 @@ needs:
     Establish both, the reserved item and the release or recovery condition before proceeding. Exercise enforcement before relying on it. A simulation cannot
     establish live exclusion and the last integrated material must remain readable.
   when: An operation requires exclusive custody or a maintainer must recover interrupted custody
+- from: DEL-05-01
+  condition: The selected Library 4.1.0 source, package contents, supporting files and relevant
+    notices can be identified and recovered independently of any proposed replacement.
+  when: Establishing the V8 basis for the method authoring skill
+- from: external:receiving-practitioner
+  condition: The recipient can examine the earlier working use alongside the proposed skill,
+    identify a lost choice and judge the effect on their actual decision. Respect the
+    limits on disclosing their material.
+  when: Interpretation changes while comparing the method authoring skill under V8
+- from: DEL-03-06
+  condition: The definition distinguishes inspection from host evaluation, names the authorization
+    needed before loading and leaves project decisions with the participants.
+  when: Explaining the consequences of commissioning the optional program separately from
+    saving a method
+- from: DEL-06-04
+  condition: A proposed contribution identifies its permitted case, the alternatives tried, the
+    disposition and any willing maintainer. No transfer is inferred from a trial.
+  when: Receiving a practice candidate for Library consideration
+- from: DEL-03-06
+  condition: The permitted Q6 observations on the actual build and layout show whether
+    saving or discovering the skill installed, enabled or started a workflow.
+  when: Checking actual host effects of skill registration separately from author intent
+- from: external:decision-owner
+  condition: The Library owner identifies the supported representation of skill provenance
+    under Q5. Until then keep the source distinguishable and leave the affected recording
+    pending.
+  when: Specifying or relying on a supported form for recording skill derivation
 code_paths:
 # Standing rules, role meanings, verification, integration and custody. DEL-04-02 maintains
 # the reflective passages in HELP_HUMAN. DEL-03-03 maintains the metadata readers.
@@ -84,3 +117,5 @@ checks:
 - tools/validation/test_workflow_catalog.py
 - tools/workflow_runtime/resolve_workflow.py
 - tools/validation/validate_run_record_leaks.py
+- tools/validation/validate_skill_metadata.py
+- docs/PRD.md#verification-against-the-requirements

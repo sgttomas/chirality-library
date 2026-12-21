@@ -3,7 +3,7 @@ schema: chirality-deliverable-sow/v1
 deliverable_id: DEL-07-01
 package_id: PKG-07
 decomposition_basis: execution/_Decomposition/PROJECT_DECOMP.md
-project_scope_refs: [SOW-0009, SOW-0024, SOW-0041, SOW-0055, SOW-0056, SOW-0057, SOW-0058]
+project_scope_refs: [SOW-0009, SOW-0024, SOW-0041, SOW-0055, SOW-0056, SOW-0057, SOW-0058, SOW-0081]
 package_objective_refs: [OBJ-001, OBJ-002, OBJ-005, OBJ-006, OBJ-007, OBJ-008]
 ---
 
@@ -17,9 +17,13 @@ and [PRD](../../../docs/PRD.md) LIB-03, LIB-07, LIB-09, LIB-10 and LIB-12, the
 data design maintainer supplies this route for App and independent use.
 V3 follows a new question through a build and a challenge to its assumptions.
 
+[SOW-0081](../../_Decomposition/ScopeLedger.csv) serves OBJ-002 and OBJ-007.
+The three skills must keep the engineering basis, independent answers
+and specification checks usable together without changing numerical meaning.
+
 ## Deliverable Definition — Ontology
 
-- **OUT-001** — The [domain intake](../../../workflows/domain-knowledge-intake/WORKFLOW.md), [analysis binding](../../../workflows/analysis-binding/WORKFLOW.md) and [specification](../../../workflows/data-app-spec/WORKFLOW.md) methods, with known-answer guidance and worked examples (SOW-0055, SOW-0057).
+- **OUT-001** — The [domain intake](../../../workflows/domain-knowledge-intake/WORKFLOW.md), [analysis binding](../../../workflows/analysis-binding/WORKFLOW.md) and [specification](../../../workflows/data-app-spec/WORKFLOW.md) methods, with known-answer guidance and worked examples (SOW-0055, SOW-0057). Offer each of the three methods as a skill with its supporting material.
 - **OUT-002** — The versioned ontologies, pattern catalogue and schema projections (MOD-10, IF-17), design and specification checks and their usage guidance (MOD-11, IF-18). These serve SOW-0009, SOW-0024, SOW-0041 and SOW-0055.
 - **OUT-003** — The means to freeze and revise a specification and hand it on with its identified resources (MOD-11, IF-19, SOW-0056, SOW-0058).
 - **CLM-001** — The closure comprises the canonical specification, its lock and the resources it pins. The human accepts identified coverage for a stated use. DEL-07-02 examines build conformance. App controls presentation and practitioners decide reliance.
@@ -38,6 +42,9 @@ V3 follows a new question through a build and a challenge to its assumptions.
 - **AC-005** — The accepted candidate binds the canonical bytes, validation, member roles, sizes and hashes through its manifest and lock. A recipient can verify every required member at its relative path without the author's tree. Incomplete or nonportable candidates are refused for build.
 - **AC-006** — A challenged assumption reaches the design, affected bindings and specification. The successor has its own examination, acceptance boundary and lock. The original lock and accepted bytes remain recoverable unchanged.
 
+- **REQ-005** — Supply each method in OUT-001 as an independently selectable Agent Skill from one maintained source. Preserve its decisions, examples, identity, supporting resources, verifiable prerequisites and effective limits under [LIB-14 and LIB-15](../../../docs/PRD.md#lib-14--find-and-develop-a-method).
+- **AC-007** — The recipient can identify when to use each skill, its contribution, participants, enforceable limits, decisions left to them, evidence of prior use and related expressions. A recipient can distinguish an unresolved ruling, a wrong calculation and a broken lock even when trace coverage is complete. Identify lost uses and withhold reliance on an unsafe selection. A successful format check alone is insufficient.
+
 ## Production and Verification Method — Praxeology
 
 Use the [review appropriate to the consequence](../../../workflows/data-app-spec/resources/gates.md).
@@ -53,6 +60,8 @@ actual human decisions separately from the records the tools can read.
 
 - **VER-007** — Comparison with a named reference under DEL-05-01/REQ-002. When changing design and binding resources, schemas, checker results or locked inputs under IF-17 through IF-19, identify affected named consumers from actual uses, even without a selected release claim. An independent examiner runs each affected consumer's maintained reader or fixtures at an identified revision against the exact candidate. Report missing comparisons as unverified. Hold unresolved or incompatible changes until a supported path or coordinated adapter exists.
 
+- **VER-008** — Comparison with a named reference, the [Library 4.1.0 selection](../../../docs/PRD.md#lib-07--support-work-from-intent-through-change) and each method's identified working case. Trace the source of a disputed domain rule, test an analysis binding against an independent answer and relocate a frozen specification. Exercise the format projections, direct design checks and locked relative paths from the original tool roots. For V8 compare origin, bindings, tool and role limits, external links and missing support in a clean extraction. For V10 vary a related expression and trace the consequence both ways. For changed conduct use V4 with a fresh agent on a failure and a prior success. Have the receiving practitioner judge any change in interpretation.
+
 ## Governing Values and Decisions — Axiology
 
 - **AX-001** — Prefer fewer places to state a rule by deriving schemas from their sources. Never lose the grounds, uncertainty or authority behind a choice to simplify the handoff.
@@ -67,3 +76,4 @@ actual human decisions separately from the records the tools can read.
 | OUT-002 | OBJ-007 | REQ-003 | AC-004 | VER-004, VER-007 | Verdicts and coverage against known omissions and mutations |
 | OUT-003 | OBJ-005, OBJ-007 | REQ-004, CLM-001 | AC-005 | VER-005, VER-007 | Verified relocated closure and specific reasons for refusal |
 | OUT-003 | OBJ-007, OBJ-008 | REQ-004, CLM-001 | AC-006 | VER-006, VER-007 | Both accepted bases, changed use and affected resources |
+| OUT-001 | OBJ-002, OBJ-007 | REQ-005 | AC-007 | VER-008, VER-007 | Intake, binding and specification all recover their prior inputs, tools and admission limits. |

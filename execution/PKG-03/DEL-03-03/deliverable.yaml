@@ -6,9 +6,11 @@ needs:
     a source and a source root id.
   when: The resolver resolves a workflow or a source-qualified method
 - from: DEL-01-01
-  condition: The proposed navigation distinguishes active, preserved and retired names, with guide links
-    for the preserved sources. Use a copy for the representation trial before changing production
-    navigation, then check the assembled catalog and packages together.
+  condition: The proposed navigation distinguishes active, preserved and retired names, with guide
+    links for the preserved sources. Use a copy for the representation trial before
+    changing production navigation, then check the assembled catalog and packages together.
+    The trial copy must be usable without changing production navigation. Include purpose
+    and occasion routes and retain the earlier selection for comparison.
   when: Testing a catalog representation or regenerating the index across the transition
 - from: DEL-02-01
   condition: agents/registry.json declares each role with its instruction file, tools, entry and delegation
@@ -16,12 +18,16 @@ needs:
   when: The resolver decides whether a role may select a method
 - from: DEL-02-01
   condition: Package authoring identifies canonical metadata, the eligible roles and restrictions in
-    execution.json where present, and the resources required for use. The preceding rules remain
-    recoverable and govern their own replacement.
+    execution.json where present, and the resources required for use. The preceding rules
+    remain recoverable and govern their own replacement. For converted sources, authoring
+    provides explicit limits and the trusted source for comparison. A local copy stripped
+    of both origin and policy cannot establish its own earlier standing.
   when: Validating packages or changing how the generator and resolver read their metadata
 - from: DEL-02-01
   condition: The maintained document metadata rules and schema identify valid instruction headers
-    and reserved fields, preserving the separate historical formats.
+    and reserved fields, preserving the separate historical formats. Identify the supported
+    representation of provenance for a skill with string metadata under Q5. An incompatible
+    or undecided form holds the affected use.
   when: Checking changes to role, method and guide headers against their authoring contract
 - from: DEL-03-05
   condition: The withdrawal identifies the exact departing packages, remaining callers and recovery
@@ -34,16 +40,40 @@ needs:
     A single-root result leaves combined behaviour unverified.
   when: Establishing combined discovery under I5 for V1
 - from: DEL-05-01
-  condition: For each affected named consumer, exercise its maintained reader or fixtures at an identified
-    revision against the exact Library candidate. Report missing evidence as unverified. Hold unresolved
-    or incompatible changes until a supported path or coordinated adapter exists, regardless of release claims.
-  when: Changing the registry, package inputs, catalog, index, resolver result or other consumed material,
-    including trial of a representation before production navigation changes
+  condition: For each affected named consumer, exercise its maintained reader or fixtures at an
+    identified revision against the exact Library candidate. Report missing evidence as
+    unverified. Hold unresolved or incompatible changes until a supported path or
+    coordinated adapter exists, regardless of release claims. The comparison includes
+    changed inputs to IF-30 and repeated examination after the assembled index changes.
+  when: Changing the registry, package inputs, catalog, index, resolver result or other
+    consumed material, including trial of a representation before production navigation
+    changes
 - from: DEL-03-04
   condition: The credential and disclosure checks report the selected public inputs, findings,
     unread material and limits without exposing private data.
   when: Screening guides, regression fixtures and shareable results
+- from: DEL-05-01
+  condition: A permitted adaptation, its earlier source where available, a proposed replacement and
+    independently known differences supply a working comparison. Keep a deliberate
+    exception and an example with missing provenance distinct.
+  when: Exercising IF-30 on local variations before relying on its results for adoption
+- from: DEL-03-06
+  condition: On a permitted host with Workflows enabled, the two bare and two qualified V8
+    selections reach the expected instruction or refusal and start no program. Missing
+    permission or observations leave host behaviour unverified.
+  when: Assessing actual non-launch separately from direct resolution under Q6
+- from: DEL-03-06
+  condition: The permitted host comparison identifies the build, loader roots and package
+    layout and shows whether saving or discovering the skill caused evaluation, registration,
+    a trigger or a start. Without observations the live claim remains unverified.
+  when: Assessing non-activation on skill save or discovery under Q6
+- from: DEL-03-04
+  condition: The affected-check selection accounts for earlier and populated sources and for missing
+    or moved package resources. A structural check alone does not exercise reader
+    behaviour.
+  when: Before relying on the test route for the first populated selection
 code_paths:
+# The MOD-22 comparison and its IF-30 tests have no implementation path yet.
 # Selection contract and generated output. DEL-01-01 edits navigation and DEL-02-01 sets role values.
 - agents/registry.json
 - agents/AGENT_*.md
@@ -84,3 +114,4 @@ checks:
 - tools/workflow_runtime/test_resolve_workflow.py
 - tools/workflow_runtime/test_normalize_brief.py
 - tools/validation/validate_run_record_leaks.py
+- docs/PRD.md#verification-against-the-requirements
