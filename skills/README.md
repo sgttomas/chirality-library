@@ -7,6 +7,9 @@ This collection contains 22 skills and no executable T3 Code definitions.
 
 ## Choose a method
 
+If you are unsure which question to ask, try the [Framework matrix](create-skill/resources/framework-matrix.md).
+Bring one decision or work product. A single question can be enough.
+
 | Question | Active methods |
 | --- | --- |
 | What can we undertake with these inputs? | [Define work](define-work/SKILL.md), [prepare a working design basis](prepare-sources-and-dbm/SKILL.md), [state a need](dependency-extract/SKILL.md), [choose what can proceed](construct-local-work-graph/SKILL.md) |

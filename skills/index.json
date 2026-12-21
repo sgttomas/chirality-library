@@ -244,7 +244,7 @@
       "kind": "skill",
       "name": "create-skill",
       "path": "skills/create-skill/SKILL.md",
-      "description": "Develop or revise a reusable skill from a conversation or a working example. Use when someone wants to keep a method, try a private variation or decide where to register a package.",
+      "description": "Develop a method another person or agent can use and question. Start from an example or a capability someone wants, decide what generalizes, then try, revise or register a skill.",
       "metadata": {
         "kind": "instruction",
         "surface": "skill"
@@ -267,9 +267,10 @@
       },
       "resources": [
         "SKILL.md",
-        "execution.json"
+        "execution.json",
+        "resources/framework-matrix.md"
       ],
-      "packageSha256": "573ad0773dfdbb0680d8d7d09f45967db80e9f9a0fca72fcdada26f089fa1e30",
+      "packageSha256": "a2eedd5f491ac1904a6aab343d07b0468e3b74872e0fc81099deba8b706b4839",
       "navigation": {
         "category": "core",
         "tier": "primary",

@@ -1,16 +1,16 @@
 ---
 name: create-skill
-description: Develop or revise a reusable skill from a conversation or a working example. Use when someone wants to keep a method, try a private variation or decide where to register a package.
+description: Develop a method another person or agent can use and question. Start from an example or a capability someone wants, decide what generalizes, then try, revise or register a skill.
 metadata:
   kind: instruction
   surface: skill
 ---
 # Create a skill
 
-Begin with something the person wants to be able to do again. Ask what
-happened, which choice mattered and how another person could tell whether
-the method helped. A useful outcome may be a private draft or a correction
-to an existing skill. Neither requires publication.
+Start with the work a person wants to be able to undertake. What should
+someone else be able to notice, decide or do without the original
+conversation? A practitioner may have a working example, a difficulty
+or an idea they have yet to try. Keep that distinction clear.
 
 ## Find the practice
 
@@ -20,20 +20,48 @@ the relevant packages. Keep the source, root, name and revision distinct
 when two methods share a name. Check which clients can see each location
 before claiming a new name will win a search.
 
-Identify the occasion, result, people, judgments, permissions, prerequisites
-and limits. Find a working example and one circumstance in which the
-advice would be wrong. Keep project data, the current assignment, personal
-details and credentials out of the reusable text. Identify any other
-expression of the practice, such as a checklist or a program, that may
-still implement a different rule.
+Trace one consequential choice with the practitioner. Use permitted
+material to recover what prompted it, the alternatives available then,
+the grounds for choosing and what happened afterwards. Mark inferred
+intent. Where experience is missing, work through a clearly labelled
+illustration and leave the claim of benefit open.
 
-For example, an engineer may ask to keep the comparison that revealed two
-estimates covered different work. A skill can ask the next reader to inspect
-the basis of each total. Waiting for a response from another organization
-might justify a separate program. Describe why a wait would help, who
-could authorize it and what the responsible person still decides.
-Commissioning executable coordination is a separate choice. A host may
-evaluate a workflow just by saving it in a watched directory.
+## Design the method
+
+**Find what deserves to travel.** Reconstruct how a competent practitioner
+would approach the choice. Consult the applicable practice, references
+and tools. Explain which technique you would borrow, why it works here
+and where its assumptions fail. Distinguish an obligation from a local
+convention, a preference and a workaround. Ask the person which choices
+they want to preserve for the next user.
+
+For example, two estimates cover different work. The estimator aligned
+them by equipment tag. Try a job on which tags repeat across sites.
+Matching by tag alone now joins unrelated items. What travels may be the
+technique of reconciling the populations before comparing totals. A
+particular matching key may belong only to the first job.
+
+**Try the strongest alternative.** A question may belong in an existing
+method. A calculation may be easier to keep as a formula. Waiting for
+confirmation between steps may warrant a workflow. Commissioning executable
+coordination is a separate choice. A host may evaluate code on save.
+Stop if the current means or a one-off correction suffice.
+
+**Give the agent a way to do the work.** Show how to recognize the
+occasion, find the relevant inputs, perform an operation and interpret
+the result. Give a case in which a plausible answer would mislead.
+Identify the next useful act when evidence is missing, when to stop,
+what a person must judge and what the host actually controls. If the
+method depends on another skill, say what it contributes, how to find it
+and what remains possible without it. Trace other expressions, such as
+a checklist, interface or program, that might still apply a different rule.
+
+If the design feels obvious, try one question from the optional
+[Framework matrix](resources/framework-matrix.md). For instance, which
+choice does the proposed default make hard to see? Follow a consequential
+answer into the example, instructions or design. No cell inventory or
+extra document is required. Keep private facts, credentials, assignments
+and grants out of the reusable method.
 
 ## Prepare a private package
 
@@ -69,12 +97,18 @@ unchanged while the person considers the draft.
 ## Try the method before registration
 
 Exercise the working case and vary one condition that should change the
-result. Include missing support and a refusal. Compare what the person
+result. Include missing support and a refusal. Try the method where its
+author's example gives away no answer. Can the recipient recognize when
+to adapt or decline it? What could still go wrong if someone followed it
+exactly? Compare what the person
 needed to decide, what reached the agent where observable, what the host
 could enforce and what actually happened. A valid header establishes
 none of these. For a claim about agent conduct, have a fresh agent use
 the earlier and proposed means on the same cases without the author's
-conclusions. Check for lost choices and extra work.
+conclusions. Include the difficulty and an earlier success. Keep the
+original test available if the revision also changes how success is
+judged. Check for lost choices and extra work. Distinguish a usable
+package, observed conduct and benefit in subsequent practice.
 
 Present the exact instructions, resources, permissions, differences and
 proposed destination for human inspection. Invite changes and repeat the
