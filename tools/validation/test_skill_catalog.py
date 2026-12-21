@@ -73,13 +73,14 @@ def verify_refusal(root, name):
             resolve(root, "WORKING_ITEMS", name, policy=POLICY)
 
 
-ACTIVE = set("""
+V5_0_SKILLS = set("""
     create-skill prepare-sources-and-dbm data-app-spec domain-knowledge-intake
     analysis-binding data-app-build software-prd reverse-engineer-software
     project-decomp software-decomp define-work dependency-extract construct-local-work-graph
     project-setup scope-of-work scope-change audit-scope-closure bounded-reconciliation
     reconciliation reflect-on-work compare-library-derivations
 """.split())
+ACTIVE = V5_0_SKILLS | {"engineer-the-environment"}
 PRESERVED = {"semantic-matrix-build", "lens-register", "semantic-lensing"}
 RETIRED = set("""
     audit-decomp audit-dep-closure audit-epistemic audit-governance audit-hypergraph-closure
@@ -116,7 +117,7 @@ def test_library_index_is_the_complete_skill_selection():
     assert index["library"] == LIBRARY
     assert index["centralSkillNames"] == list(CENTRAL)
     assert [e["name"] for e in index["methods"]] == sorted(ACTIVE)
-    assert len(ACTIVE) == 21 and len(RETIRED) == 46
+    assert len(V5_0_SKILLS) == 21 and len(ACTIVE) == 22 and len(RETIRED) == 46
     assert not (ACTIVE & (PRESERVED | RETIRED | RETIRED_SKILLS | {"create-workflow"}))
     assert {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")} == ACTIVE
     assert {m["name"] for m in index["methods"] if m["central"]} == set(CENTRAL)
@@ -167,6 +168,15 @@ def test_bundled_navigation_covers_the_population_once():
             }
     assert placement["analysis-binding"]["tier"] == "supporting"
     assert placement["scope-of-work"]["tier"] == "primary"
+
+
+def test_skill_guide_reaches_every_bundled_method():
+    """LIB-14. A reader using the guide can reach each skill without a catalog client."""
+    import re
+
+    guide = (ROOT / "skills/README.md").read_text()
+    linked = set(re.findall(r"\]\(([a-z0-9-]+)/SKILL\.md\)", guide))
+    assert linked == ACTIVE
 
 
 @pytest.mark.parametrize("alter", [

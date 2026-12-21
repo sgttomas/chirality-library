@@ -3,7 +3,7 @@
 A skill gives a person or agent a method for doing a piece of work.
 The brief identifies the work at hand. The person and project decide what
 may be done. A T3 Code Workflow is a separately authorized program.
-This edition contains 21 skills and no executable T3 Code definitions.
+This collection contains 22 skills and no executable T3 Code definitions.
 
 ## Choose a method
 
@@ -16,6 +16,7 @@ This edition contains 21 skills and no executable T3 Code definitions.
 | Can I build an instrument from my data? | [Establish the domain basis](domain-knowledge-intake/SKILL.md), [bind calculations](analysis-binding/SKILL.md), [design and specify](data-app-spec/SKILL.md), [build from the accepted specification](data-app-build/SKILL.md) |
 | Where do the work and its commitments disagree? | [Reconcile a change](bounded-reconciliation/SKILL.md) or [examine an undertaking in both directions](reconciliation/SKILL.md) |
 | What should we keep or change about the practice? | [Reflect on work](reflect-on-work/SKILL.md), [compare local adaptations](compare-library-derivations/SKILL.md), [create a reusable method](create-skill/SKILL.md) |
+| I keep correcting the same decision. What could the next agent encounter differently? | [Engineer the environment](engineer-the-environment/SKILL.md) |
 
 A situation can also suggest where to look. If the test passes but a
 colleague still gets the old answer, try [bounded reconciliation](bounded-reconciliation/SKILL.md)
@@ -23,7 +24,11 @@ and trace the changed rule to the caller. If a project copy has acquired
 an important local difference, [compare the derivations](compare-library-derivations/SKILL.md)
 before replacing it. If neither method fits, describe the difficulty in
 the brief and decide whether to [develop a skill](create-skill/SKILL.md).
-The categories above are entry points, not a limit on possible work.
+
+Use **Engineer the environment** to examine a change to what a participant
+encounters. For software, [software activation](project-setup/resources/software-activation.md)
+within project setup covers building and testing controls that enforce
+a requirement. The categories above are starting points.
 
 ## Selection
 
@@ -71,9 +76,11 @@ from its author's checkout before relying on it.
 A Library archive supplies an identified collection, without registering it
 in any host. For a private variation keep the draft outside discovery and
 loaders until the person chooses a destination. Keep the original and the
-variation distinguishable even if their names match. A project can use
-its own methods independently. To supply them through the v5 resolver,
-use a separate project or user root following the resolver guide.
+variation distinguishable even if their names match. The Library maintains
+the shared skills, including those contributed by Chirality App. App owns
+the interface and examples it offers alongside them. Other projects can
+maintain their own methods independently. To supply them through the v5
+resolver, use a separate project or user root following the resolver guide.
 
 ## Change a bundled skill
 

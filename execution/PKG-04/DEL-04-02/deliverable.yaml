@@ -19,8 +19,7 @@ needs:
   condition: The create-skill method covers creating or revising a reusable skill. Review a replacement
     role or method under the preceding text at its own revision. Keep the draft private,
     identify related expressions and compare conduct with the prior case.
-  when: Revising reflect-on-work or a reflective passage, or sending a method change that a
-    reflection warrants
+  when: Revising a reflective method or passage, or sending a method change that a reflection warrants
 - from: DEL-01-01
   condition: README.md links to the manual index, and the manual index presents Chirality in Practice as
     material for reflection, with its edition and source paths, separate from execution instructions and
@@ -105,6 +104,7 @@ code_paths:
 # Reflective passages in the shared role. DEL-02-01 maintains role meaning and revision.
 - agents/AGENT_HELP_HUMAN.md
 - skills/reflect-on-work/**
+- skills/engineer-the-environment/**
 - execution/_Decomposition/**
 - execution/_ScopeChange/SCA-20261101-UNDERTAKING-EVALUATION.md
 - execution/_ScopeChange/SCA-20261101-UNDERTAKING-EVALUATION/**

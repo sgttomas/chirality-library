@@ -51,9 +51,10 @@ needs:
     revision or maintained fixtures. A missing or incompatible result holds the affected
     change for a supported route or coordinated adapter, independent of release claims.
   when: Offering a change to material used by a named consumer
-# Only the six LIB-18 case descriptions here define the trial population. DEL-04-02 retains the PRD. Add a retained case path when agreed.
+# LIB-18 defines the six inquiries. DEL-04-02 maintains the shared method.
 code_paths:
 - docs/PRD.md
+- skills/engineer-the-environment/**
 checks:
 - docs/PRD.md#lib-18--develop-skills-from-practice
 - docs/PRD.md#verification-against-the-requirements
