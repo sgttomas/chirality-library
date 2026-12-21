@@ -20,24 +20,20 @@ physical consequence. The team could start with two exports and a
 spreadsheet. By the end of the inquiry they might have a new instrument
 for planning outages.
 
-In [App's design][app-author], practitioners can work on the comparison
-and on how their agents build it. Each application controls its own
-operations. The team assembling the system designs the connection and
-decides who will look after it. The [Program owner's decision][scale-decision]
-ends independent development of **Chirality at Scale**. The Program
-plans no dependency on Scale. The Library's [earlier proposal](#how-the-architecture-changed)
-remains available for reconsideration.
+**The aim is for practitioners to develop their instruments while using them.**
+In [Chirality App][app-author], developing instruments and the working
+environment itself is the central pursuit. In EPC Project and SWBPIPE,
+the occasion might arise while planning a shutdown or investigating a
+pipe support. Each application can offer its own way to do this with
+an agent. The team connecting the studies to the schedule decides how
+the comparison works and who will look after it.
 
-The [Engine closeout][engine-closeout] records Chirality's choice of
-[T3 Code][t3] for future agent work. [App at `f0e2a5c`][app-current] supplies
-a custom T3 Code frontend and a standalone workspace for trying skills.
-Its [catalog reader][app-catalog] adapts its [pinned Library 4.1.0][app-library]
-inputs. Library v5.0.0 supplies skills directly. Using them in App
-requires a change to App's reader and a separate adoption decision.
-
-In the earlier App at `a0a6299`, the [requirements][app-engine-role]
-specified Engine and the [desktop source][app-pin] selected Engine v0.5.0.
-Each application owner decides what to use and how to verify the result.
+The Program owner prefers [T3 Code][t3] as the common external environment
+for agent work, extending the [direction recorded when Engine closed][engine-closeout].
+Practitioners can use T3 Code on its own. Each application team decides
+whether to integrate it directly, what to adapt and how to verify the
+result. This design requires no route through App and no shared server.
+[Independent development of Engine and Scale has ended](#how-the-architecture-changed).
 
 [T3 Tools, Inc.][t3-policy] publishes the source code of its independent
 project T3 Code under the [MIT licence][t3-license]. [Chirality App][app-notice]
@@ -48,19 +44,20 @@ choice creates no obligation for T3 Tools, Inc.
 ## How the components connect
 
 The diagram follows **one possible collaboration**. Solid arrows carry
-the team's data and results. Dotted arrows show how people could build
-and improve the instruments, including the direction for App. The
-[version table](#which-version-does-a-host-use) identifies actual
-dependencies. None of these exchanges requires a live connection.
+the team's data and results. Dotted arrows show contributions to the
+instruments. App selects T3 Code for its custom frontend. The two
+arrows labelled “Option” are design choices for the other teams.
 
 ```mermaid
 flowchart TB
-    T3(["T3 Code<br/>External project"]) -.->|Chosen direction| App["Chirality App"]
+    T3(["T3 Code<br/>External project"]) -.->|Frontend basis| App["Chirality App"]
+    T3 -.->|Option| Pipe["SWBPIPE"]
+    T3 -.->|Option| EPC["EPC Project"]
     Root["Root<br/>Internal Program work only"] -.->|Finding for App team| App
-    Library["Library"] -.->|Selected methods| App
-    Pipe["SWBPIPE"] -->|Piping studies| Compare["Outage comparison"]
+    Library["Library"] -.->|Selected skills| App
+    Pipe -->|Piping studies| Compare["Outage comparison"]
     App -.->|Develop and revise| Compare
-    EPC["EPC Project"] -->|Schedule extract| Compare
+    EPC -->|Schedule extract| Compare
     Compare -->|Possible overlap| Team["Engineer and planner"]
     Team -.->|Cleared example| Library
 ```
@@ -79,12 +76,30 @@ work on Chirality's own projects and return a finding to the App team.
 Root has no access to client repositories through this arrangement.
 
 The [Library maintains this account](PRD.md#lib-06--keep-the-contributions-distinct-and-usable-together).
-Each project decides what it undertakes, permits and releases. The
-[application sources](#which-version-does-a-host-use) below show
-particular implementation choices. App's broader [product intentions][app-intent]
-and [SWBPIPE's design][pipe-scope] describe what their authors want
-people to be able to do. Installation and actual use need their own
-evidence.
+Each project decides what it undertakes, permits and releases.
+
+### What has each application selected?
+
+[App at `d4d9c4b`][app-current] supplies a custom frontend and a standalone
+HTML instrument for trying skills offline. Its [frontend source selection][app-upstream]
+names T3 Code 0.1.17 at `7d83e0c`. Its [catalog reader][app-catalog]
+checks the complete [pinned Library 5.0.0][app-library] and reads the 21
+skills. Inserting a brief into a draft and sending it are separate
+actions. An available skill alone tells us nothing about what reached
+an agent. These sources identify build inputs and intended use. They
+cannot identify the version someone has installed.
+
+At `1e5ed7a`, [SWBPIPE's requirements][pipe-supplier] still assign
+responsibility for supplying agent harnesses to Engine. Its
+[assistant requirements][pipe-assistant] allow direct edits to the open
+model while reserving file operations for the person. They exclude
+shell access and independent file access by the assistant.
+SWBPIPE's owner can reconsider those limits and the choice of supplier.
+The Program's preference leaves the requirements in force. The
+[earlier Engine selections](#which-version-does-a-host-use) and App's
+frontend establish no T3 Code integration in SWBPIPE or EPC Project.
+The [EPC example](#how-can-people-and-agents-work-on-the-same-thing)
+illustrates a design possibility.
 
 ### What should Chirality build?
 
@@ -126,12 +141,74 @@ can work on there and which distinctions they can rely on it to preserve.
 | [SWBPIPE][pipe-scope] | A piping design, its analytical model and the means to evaluate it. | Which support, load case and model state does this force belong to? |
 | [Library](PRD.md) | Roles, methods, checks, examples, teaching materials and the Program's account of itself. | Can another team use the method, recognize a limit and teach us something we missed? |
 | [Root][practice] | Chirality's capacity to choose undertakings, carry them out and learn from their consequences. | Who actually used the change and what could they do differently as a result? |
+| [T3 Code][t3-architecture] (external) | Agent conversations, provider connections and coordination, available independently of App | What did the agent request and what does the application say took effect? |
 
 The [public guide][practice] describes Root as an internal practice.
 [Project Init][proposal] is a public EPC demonstration. **EPC Project**
 is the name used here for the planning application. The demonstration
 does not identify its software revision. For the earlier roles of
 Engine and Scale, see [how the architecture changed](#how-the-architecture-changed).
+
+### How can people and agents work on the same thing?
+
+Suppose an engineer points to a restraint in SWBPIPE and asks why its
+load changed. The agent might highlight the contributing cases in the
+familiar 3D view. The engineer could move a support, inspect the new
+result and ask for a control to compare several positions. Even an
+agent that operates the existing interface perfectly benefits from a
+way to point back to the exact case it examined while the engineer
+continues working.
+
+In EPC Project a planner might ask an agent to group jobs by the
+restraint each crew needs in place. The planner could adjust the view
+by hand, save it and reopen it against next week's schedule without
+the conversation. A saved grouping may suffice. Discovering that the
+two crews use different names could call for a new matching tool.
+In both examples the practitioner can change the instrument within
+limits the application provides.
+
+An **agent inside an application** could work with the open model.
+A **practitioner's agent working across applications** could compare
+the studies and schedule that the team chose to share. Both could use
+T3 Code with separate sessions, tools and permissions. The second
+agent needs no access to the live model to compare exports. A team
+could also keep the comparison as a workbook and run it on its own.
+
+Using the same environment could let practitioners carry familiar
+skills and ways of arranging an independent check between applications.
+Try it with a second team. Can the checker find the same method and
+examine the intended inputs without seeing the first answer? What
+had to change in the interface, the agent's context or the operations
+it could invoke?
+
+### Where does an agent's action take effect?
+
+At App's selected revision, [T3 Code's server][t3-architecture] manages
+provider processes, conversations and workspace checkpoints. A
+[custom frontend][t3-frontend] runs with desktop permissions. Hiding
+a command cannot enforce an application's limits. The team integrating
+an agent has to examine every route the agent can use, including those
+outside the application's tools.
+
+The Library proposes starting with [SWBPIPE's interruption test][pipe-stop].
+Stop an agent just before a model edit takes effect, then just after
+it takes effect but before the reply arrives. The person might see the
+same message twice. Can they identify the request, the revision it
+addressed and the changes that took effect? Can they undo those changes
+without losing a separate edit? Can a late call still change the model?
+
+Try the same interruption while a planner saves a view proposed by an
+agent. Here the planner made the save. Stopping the agent should leave
+that decision intact. Check the application's record before retrying an
+uncertain operation. A conversation checkpoint alone cannot settle
+what happened in either application.
+
+If the existing operations preserve these distinctions, exposing them
+to an agent may suffice. If the application loses which request an edit
+belongs to, trace where that information was lost. The repair might
+belong in the application, its connection to the harness or the harness
+itself. Compare that work and its continuing cost with keeping the
+application's existing agent environment.
 
 ### Who acts and who answers for the result?
 
@@ -570,8 +647,9 @@ At the time of the [closeout decision][scale-decision], the
 [public guide][practice] still listed Scale in early development with
 draft requirements under review. The [Engine handover][engine-closeout]
 suggested Scale as a home for composition. The Program owner's decision
-supersedes both that status and that suggestion. The Library withdraws
-its two-core proposal. Its published accounts above remain available.
+supersedes both that status and that suggestion. The Program plans no
+dependency on Scale. The Library withdraws its two-core proposal. Its
+published accounts above remain available.
 
 The [participant table used for the Library's decomposition][earlier-participants]
 recorded the earlier roles of Engine and Scale.
@@ -598,6 +676,12 @@ Engine maintenance commitment. Engine's design paper [*Chirality at scale*][scal
 remains a source for the question of how an observation can reach a
 decision in time. Its [proposed inquiry][inquiry] precedes the choice of
 [what to share][allocation].
+
+In App at `a0a6299`, the [requirements][app-engine-role] specified
+Engine and the [desktop source][app-pin] selected Engine v0.5.0. Later,
+App at `f0e2a5c` [adapted Library 4.1.0 methods][app-previous] for its
+T3 Code frontend. [The newer reader](#what-has-each-application-selected)
+shows the separate change App made to use Library 5.0.0.
 
 <a id="how-interaction-works-in-software"></a>
 
@@ -748,21 +832,28 @@ existing applications on their chosen versions.
 [scale-decision]: https://github.com/sgttomas/chirality-library/pull/95
 [app-engine-role]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#L176-L200
 [app-later-bundle]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/apps/desktop/library.json
-[app-notice]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/THIRD_PARTY_NOTICES.md#t3-code
+[app-notice]: https://github.com/sgttomas/chirality-app/blob/d4d9c4b0ed6b3c0e9f0614bc90583bd800a42abf/THIRD_PARTY_NOTICES.md#t3-code
 [t3-policy]: https://github.com/pingdotgg/t3code/blob/e951d0e8a5d864082c8deca6ad2bce1c3992a860/TRADEMARK.md
 [t3-license]: https://github.com/pingdotgg/t3code/blob/e951d0e8a5d864082c8deca6ad2bce1c3992a860/LICENSE
 [app-pin]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/apps/desktop/src-tauri/Cargo.toml#L19
 [engine-closeout]: https://github.com/sgttomas/chirality-engine/blob/c1ec19b7f59ef264c0c97d75c8042aa5941bf7e5/CLOSEOUT.md
 [t3]: https://github.com/pingdotgg/t3code
 [two-cores]: https://github.com/sgttomas/chirality-library/blob/3d7f6794cc0c180bff71706fe55ca86e71c3edaa/docs/SYSTEM_ARCHITECTURE.md#a-possible-design-for-scale
-[app-skill]: https://github.com/sgttomas/chirality-app/blob/f0e2a5cc80d5d4d7e08bc7f322cec9c4f76fb021/docs/PRD.md#L296-L322
-[app-current]: https://github.com/sgttomas/chirality-app/blob/f0e2a5cc80d5d4d7e08bc7f322cec9c4f76fb021/README.md
-[app-catalog]: https://github.com/sgttomas/chirality-app/blob/f0e2a5cc80d5d4d7e08bc7f322cec9c4f76fb021/methods/catalog.mjs
-[app-library]: https://github.com/sgttomas/chirality-app/blob/f0e2a5cc80d5d4d7e08bc7f322cec9c4f76fb021/methods/library.json
+[app-skill]: https://github.com/sgttomas/chirality-app/blob/d4d9c4b0ed6b3c0e9f0614bc90583bd800a42abf/docs/PRD.md#L295-L320
+[app-current]: https://github.com/sgttomas/chirality-app/blob/d4d9c4b0ed6b3c0e9f0614bc90583bd800a42abf/README.md
+[app-catalog]: https://github.com/sgttomas/chirality-app/blob/d4d9c4b0ed6b3c0e9f0614bc90583bd800a42abf/methods/catalog.mjs
+[app-library]: https://github.com/sgttomas/chirality-app/blob/d4d9c4b0ed6b3c0e9f0614bc90583bd800a42abf/methods/library.json
+[app-upstream]: https://github.com/sgttomas/chirality-app/blob/d4d9c4b0ed6b3c0e9f0614bc90583bd800a42abf/frontend/upstream.json
+[app-previous]: https://github.com/sgttomas/chirality-app/blob/f0e2a5cc80d5d4d7e08bc7f322cec9c4f76fb021/methods/catalog.mjs
+[pipe-supplier]: https://github.com/sgttomas/SWBPIPE/blob/1e5ed7ad0c98e1f7d5abdb47188ec8bb58234e83/docs/PRD.md#L848-L853
+[pipe-assistant]: https://github.com/sgttomas/SWBPIPE/blob/1e5ed7ad0c98e1f7d5abdb47188ec8bb58234e83/docs/PRD.md#L659-L699
+[pipe-stop]: https://github.com/sgttomas/SWBPIPE/blob/1e5ed7ad0c98e1f7d5abdb47188ec8bb58234e83/docs/PRD.md#L1112-L1129
+[t3-architecture]: https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/docs/internals/01_architecture.md
+[t3-frontend]: https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/docs/user/custom-frontends.md
 [app-compose]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#L323-L342
 [layout]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#how-much-space-should-we-leave
 [app-kernel]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#where-a-new-application-begins
-[app-intent]: https://github.com/sgttomas/chirality-app/blob/f0e2a5cc80d5d4d7e08bc7f322cec9c4f76fb021/docs/PRD.md#5-product-intentions
+[app-intent]: https://github.com/sgttomas/chirality-app/blob/d4d9c4b0ed6b3c0e9f0614bc90583bd800a42abf/docs/PRD.md#5-product-intentions
 [app-basis]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/AGENTS.md#library-source-for-the-work
 [app-bundle]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/apps/desktop/library.json
 [app-config]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/apps/desktop/src-tauri/src/lib.rs#L13-L51
@@ -811,7 +902,7 @@ existing applications on their chosen versions.
 [app-new-guide]: https://github.com/sgttomas/chirality-app/blob/cfa47e5d7c2bce7be2ee712fed944e1420371d35/apps/desktop/README.md#L23-L29
 [app-new-bundle]: https://github.com/sgttomas/chirality-app/blob/cfa47e5d7c2bce7be2ee712fed944e1420371d35/apps/desktop/library.json
 [app-transfer]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#L404-L416
-[app-author]: https://github.com/sgttomas/chirality-app/blob/f0e2a5cc80d5d4d7e08bc7f322cec9c4f76fb021/docs/PRD.md#L455-L494
+[app-author]: https://github.com/sgttomas/chirality-app/blob/d4d9c4b0ed6b3c0e9f0614bc90583bd800a42abf/docs/PRD.md#L453-L483
 [app-roles]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#L441-L455
 [app-corridor]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#L112-L148
 [app-compare]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#L760-L780
