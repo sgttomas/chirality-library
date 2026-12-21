@@ -1,34 +1,27 @@
 ---
 name: chirality-framework-matrix
-description: Explore a live engineering question from three planes and four perspectives. Try a different question where an assumption matters.
+description: The three planes and four perspectives of the Chirality Framework.
 metadata:
   kind: example
   surface: reference
 ---
 # Three planes and four perspectives
 
-Bring something you can examine together. A figure, a drawing, a decision
-or a way of working will do. Start with the question that could change
-what you do next. Read down a column to question what you took for granted,
-or across a row to see how a commitment, its implementation and experience
-of its consequences can differ. Stop when the next decision is clear or
-another inquiry would cost more attention than it warrants.
+| | Normative | Operative | Evaluative |
+|---|---|---|---|
+| **Ontology** | What distinctions and relationships ought to be preserved? | How are those things represented and related in practice? | Does that representation remain adequate to the subject? |
+| **Epistemology** | What grounds would justify reliance? | How are those grounds obtained, examined and made available? | What has actually been established, and what remains uncertain? |
+| **Praxeology** | What responsibilities, authorities and practices should govern the work? | How do participants actually accomplish the work together? | How adequately does the arrangement serve its intended purpose? |
+| **Axiology** | What matters, to whom, and what obligations apply? | How are those values expressed in the choices available to participants? | What consequences have arisen, and what warrants reconsideration? |
 
-| Perspective | Normative · What should guide us? | Operative · How does it work? | Evaluative · How well does it serve? |
-| --- | --- | --- | --- |
-| **Ontology** | Which distinctions or relationships must survive? | How do people and tools represent or connect them? | What does that representation merge, omit or misidentify in use? |
-| **Epistemology** | What grounds would justify this particular reliance? | How can someone reach the sources, assumptions and limits of this result? | What did we establish, and what else could explain it? |
-| **Praxeology** | Who needs to do what, under whose authority and by when? | How does a contribution reach the person who can act or correct it? | Where does the arrangement fail, recover or enable an unexpected action? |
-| **Axiology** | Whose purposes and obligations matter? Which preferences can yield? | What does the instrument make easy to choose or hard to notice? | Who gained a capability, lost an option or took on a cost? |
+[Thesis](../../../docs/thesis/INTRODUCTION.md#one-undertaking-three-perspectives) · [Framework](../../../docs/thesis/CHIRALITY_FRAMEWORK.md#32-the-four-perspectives)
 
-This is a way to direct attention. The [Thesis](../../../docs/thesis/INTRODUCTION.md#one-undertaking-three-perspectives)
-describes the three planes as emphases within one undertaking. The
-[Framework](../../../docs/thesis/CHIRALITY_FRAMEWORK.md#32-the-four-perspectives)
-puts all four questions to work throughout. They can correct one another.
+## Examples
+
 No cell owns a skill or requires an answer. A question supplies no
 evidence for the answer and confers no authority to act.
 
-## Try changing the plane
+### Try changing the plane
 
 In this invented example, two staffing plans each allow 48 person-hours
 for coordination. Plan A uses two hours of a discipline lead's time and
@@ -47,7 +40,7 @@ Hold the concern about the lead's time steady. Try the axiology row.
   Consider what else changed. Without that evidence, these are possible
   consequences.
 
-## Follow the assumption that could change the decision
+### Follow the assumption that could change the decision
 
 Are the hours interchangeable? Suppose one meeting calls for a decision
 only the lead can make. Check who actually has authority. Try moving
