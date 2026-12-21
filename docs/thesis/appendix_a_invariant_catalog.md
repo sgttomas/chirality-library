@@ -59,7 +59,7 @@ commitments, methods and observed properties.
 | R17 | Proportional design evidence | Include the evidence needed for consequences and recovery; count the attention and maintenance costs of control |
 
 These are interpretations of concerns, not replacement R-series instructions.
-The role files, workflows and tool contracts are the operational sources.
+The role files, skills and tool contracts are the operational sources.
 
 ## A.2 Decomposition Invariants (I1–I10)
 
@@ -76,7 +76,7 @@ The role files, workflows and tool contracts are the operational sources.
 
 There is a consequential difference between retiring a general instruction
 and dropping a requirement of a selected method. For example, the
-[software decomposition contract](../../workflows/software-decomp/resources/contract.md)
+[software decomposition contract](../../skills/software-decomp/resources/contract.md)
 still calls for a scope ledger, coverage information and a vocabulary
 map. A separate file for each is a different question. The three human
 decisions, including the possible combined sitting, are described in
@@ -185,7 +185,7 @@ path containment, and **K-SNAP-1** required immutable tool-root outputs. The
 current repository derives write authority from assignment and host, not a role's
 fixed directory category. Explicit read-only conditions remain in effect.
 
-The [resolver](../../tools/workflow_runtime/resolve_workflow.py) reports policy
+The [resolver](../../tools/skill_runtime/resolve_skill.py) reports policy
 and checks declared inputs, but it is not itself a sandbox. Applicable
 containment formats are still described in
 Compatibility formats (`sgttomas/chirality:docs/COMPATIBILITY_FORMATS.md#paths-and-containment`, private archive).

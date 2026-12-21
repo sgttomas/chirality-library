@@ -2,10 +2,9 @@ id: DEL-04-03
 name: Reconciliation across an undertaking
 needs:
 - from: DEL-02-01
-  condition: The preceding creation and maintenance rules keep the earlier method recoverable,
-    distinguish authority from examination and provide independent review and an uncoached
-    comparison on the disputed and working cases. Recover the earlier instructions and
-    preserve the authority to decline a new form.
+  condition: The preceding rules govern review at their own revision, distinguish authority from
+    examination and provide independent review and an uncoached comparison on the disputed and
+    working cases. Preserve the authority to decline a new form.
   when: Revising reconciliation or its instructions for review
 - from: DEL-03-05
   condition: The withdrawal identifies the retiring review route and its affected callers,
@@ -53,16 +52,17 @@ needs:
     its implementation and outstanding effects, including uses outside the change.
   when: Resolving a finding that requires a formal scope change or exposes unapplied propagation
 - from: DEL-05-01
-  condition: Affected maintained readers or fixtures exercise the exact candidate at identified
-    revisions. Hold an incompatible change until a supported path or coordinated adapter exists.
-    Missing examination remains unverified even without a release claim.
+  condition: Exercise each affected consumer's maintained reader or fixtures at an identified revision
+    against the exact candidate, even without a release claim. Report failures and unverified
+    coverage. Under DEL-05-01/REQ-002 only the v5.0.0 method change is exempt from the
+    compatibility hold.
   when: Changing material a named consumer uses or checking a repair bearing on that interface
 - from: DEL-03-04
   condition: The change checks expose disclosure findings, their basis and unexamined inputs.
   when: Checking the method or findings intended for public use
-- from: DEL-05-01
-  condition: The selected Library 4.1.0 source, package contents, supporting files and relevant
-    notices can be identified and recovered independently of any proposed replacement.
+- from: doc:docs/PRD.md#lib-07--support-work-from-intent-through-change
+  condition: The identified Library 4.1.0 case gives the method, its working inputs, required resources
+    and limits for comparison. An unavailable comparison stays unverified.
   when: Establishing the V8 basis for the whole-undertaking comparison
 - from: external:receiving-practitioner
   condition: The recipient can examine the earlier working use alongside the proposed skill,
@@ -70,17 +70,16 @@ needs:
     limits on disclosing their material.
   when: Interpretation changes while comparing the whole-undertaking comparison under V8
 - from: DEL-05-04
-  condition: The identified assembled selection and individual comparisons reveal earlier uses,
-    losses and pending holds, available for examination before the final transition
-    disposition.
+  condition: The assembled selection and individual comparisons identify earlier uses, intentional
+    refusals, unexplained losses, reader breaks and remaining gaps before the final transition
+    decision.
   when: Comparing the full skill transition in both directions rather than the earlier reduced
     offering
 code_paths:
-- workflows/reconciliation/**
+- skills/reconciliation/**
 checks:
-- tools/validation/validate_workflow_metadata.py
-- tools/validation/build_workflow_index.py
-- tools/workflow_runtime/resolve_workflow.py
+- tools/validation/build_skill_index.py
+- tools/skill_runtime/resolve_skill.py
 - tools/deliverables/cli.py
 - tools/validation/validate_run_record_leaks.py
 - tools/validation/validate_skill_metadata.py

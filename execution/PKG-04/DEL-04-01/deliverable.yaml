@@ -25,10 +25,9 @@ needs:
     coverage.
   when: Checking localities and needs together, or tracing the uses a change affects
 - from: DEL-02-01
-  condition: The create-workflow method governs creating or revising a reusable workflow, and a
-    replacement is reviewed under the text that preceded it while that text stays
-    recoverable. The proposed skill preserves that prior control and makes any decision to
-    commission executable coordination explicit.
+  condition: The create-skill method covers creating and revising a reusable skill. The preceding rules
+    govern review at their own revision. Commissioning executable coordination requires a
+    separate decision.
   when: Revising the reconciliation method or one of its invocation points
 - from: DEL-02-02
   condition: The shared-reference comparison is carried with the bounded-reconciliation method in the pull
@@ -37,7 +36,7 @@ needs:
     neighbouring claims it touches.
   when: Examining the reconciliation method in an actual application under AC-002 and AC-005
 - from: DEL-06-01
-  condition: The method in workflows/dependency-extract/WORKFLOW.md has the consumer author each need
+  condition: The method in skills/dependency-extract/SKILL.md has the consumer author each need
     after its scope exists, state the input, use condition, trigger and source or unresolved binding
     in the provider's terms, and test the condition against the provider's scope.
   when: Authoring or examining the needs of a locality
@@ -82,9 +81,10 @@ needs:
   condition: The public scan identifies the examined change, credential findings and coverage limits.
   when: Checking the method, invocation passages or a public repair
 - from: DEL-05-01
-  condition: The affected named consumer's maintained reader or fixtures exercise the exact candidate
-    at an identified revision even without a release claim. Keep incompatible changes held for a
-    supported path or coordinated adapter and unperformed comparisons unverified.
+  condition: Exercise each affected consumer's maintained reader or fixtures at an identified revision
+    against the exact candidate, even without a release claim. Report failures and unverified
+    coverage. Under DEL-05-01/REQ-002 only the v5.0.0 method change is exempt from the
+    compatibility hold.
   when: A correction or withdrawal affects an interface or material a named consumer reads
 - from: DEL-05-03
   condition: The transition comparison identifies prior uses, proposed withdrawals and retained
@@ -171,14 +171,13 @@ needs:
   condition: The contributor's scope and declaration at the examined basis give the allocated
     work, actual consumer needs and source, code and check pointers for evidence from another undertaking.
   when: Checking the formed localities and their needs together
-- from: DEL-05-01
-  condition: The selected Library 4.1.0 source, package contents, supporting files and relevant
-    notices can be identified and recovered independently of any proposed replacement.
+- from: doc:docs/PRD.md#lib-07--support-work-from-intent-through-change
+  condition: The identified Library 4.1.0 case gives the method, its working inputs, required resources
+    and limits for comparison. An unavailable comparison stays unverified.
   when: Establishing the V8 basis for bounded reconciliation
 - from: DEL-03-03
   condition: The complete package has a verified correspondence to its source, with expected
-    eligibility, resources and effective restrictions observable even without an index. A
-    missing binding leaves verified selection open.
+    eligibility, resources and effective restrictions observable even without an index. Missing required bindings block selection.
   when: Comparing the earlier use of bounded reconciliation with a converted package
 - from: external:receiving-practitioner
   condition: The recipient can examine the earlier working use alongside the proposed skill,
@@ -186,8 +185,8 @@ needs:
     limits on disclosing their material.
   when: Interpretation changes while comparing bounded reconciliation under V8
 - from: DEL-05-04
-  condition: The comparison of the assembled selection exposes changed and untouched callers,
-    losses, holds, recovery and the disposition of each issue.
+  condition: The assembled skill comparison exposes changed and untouched callers, losses, intended
+    refusals, unsupported readers and the disposition of each issue.
   when: Checking a change that affects the combined skill transition rather than the earlier
     reduction
 - from: DEL-03-06
@@ -204,15 +203,15 @@ needs:
     the six cases, independent examination and disposition.
   when: Checking the new trials locality and its actual pointers against the amended register
 code_paths:
-- workflows/bounded-reconciliation/**
+- skills/bounded-reconciliation/**
 # The working cycle's reconciliation rule and pointer are shared with navigation and maintenance.
 - AGENTS.md
 # Only the invocations of bounded reconciliation. DEL-06-03 owns the reusable setup route
 # and DEL-03-01 the commands and their usage contracts.
-- workflows/project-setup/WORKFLOW.md
-- workflows/project-setup/resources/project-entry.md
-- workflows/project-setup/resources/current-project.md
-- workflows/project-setup/resources/package-activation.md
+- skills/project-setup/SKILL.md
+- skills/project-setup/resources/project-entry.md
+- skills/project-setup/resources/current-project.md
+- skills/project-setup/resources/package-activation.md
 checks:
 - tools/validation/check_min_viable_fileset.sh
 - tools/scope_of_work/validate_scope_of_work.py
@@ -220,6 +219,6 @@ checks:
 - tools/validation/validate_setup_crosschecks.py
 - tools/validation/validate_run_record_leaks.py
 - tools/validation/validate_skill_metadata.py
-- tools/validation/build_workflow_index.py
-- tools/workflow_runtime/resolve_workflow.py
+- tools/validation/build_skill_index.py
+- tools/skill_runtime/resolve_skill.py
 - docs/PRD.md#verification-against-the-requirements

@@ -13,12 +13,10 @@ another person can tell from the result? Start with [the division of
 work](#8-deliverables-and-formation-obligations), [one way to try it](#examination-and-integrated-path)
 and [the amendment](#9-what-changes-and-when).
 
-The [acceptance pointer](_LATEST_ACCEPTED.md) identifies the division
-in force. The [decisions on SCA-20261221-LIBRARY-METHODS](https://github.com/sgttomas/chirality-library/pull/98)
-bind the scope, exact edits and independently examined result separately.
-Use the preceding allocation until the final decision takes effect.
-Until each local contract is revised, keep its earlier criteria and
-hold the affected departure. Other work can continue.
+The [acceptance pointer](_LATEST_ACCEPTED.md) identifies the allocation
+and its earlier decisions. The owner's [v5 decision](../../docs/PRD.md#7-passage-to-the-successor)
+changes how the Library offers and examines methods. It leaves the
+division of responsibility intact.
 
 ## 1. One question through several forms
 
@@ -48,19 +46,19 @@ we have missed a responsibility or a connection between contributions.
 
 | Source | What it settles |
 | --- | --- |
-| [Library PRD](https://github.com/sgttomas/chirality-library/blob/e1383cab8a19a9ee3c243aa925ac6d2a80a4f410/docs/PRD.md) at `e1383cab8a19a9ee3c243aa925ac6d2a80a4f410` | The [decision on #97](https://github.com/sgttomas/chirality-library/pull/97) accepts the entire document at reviewed head `f210bc2728ae1f9637ae509b05d134ab6cf5d579`, including LIB-01 through LIB-18 and section 6. No annexes or exclusions. Section 7 preserves open choices. |
-| [Group 1 change and impact](https://github.com/sgttomas/chirality-library/blob/6c74662da4c545243c4e06fc89ca45edfc62fa1e/execution/_Decomposition/SCA-20261221-LIBRARY-METHODS.md) and [amendment decisions](https://github.com/sgttomas/chirality-library/pull/98) | The owner accepted the impact at `6c74662`. The amendment retains the earlier identifiers and distinguishes the software, the method, the assembled transition and the trials. Only the final decision allows setup. |
+| [Library PRD](../../docs/PRD.md) | Q5 and Q8 settle the v5.0.0 method change and release. The [decision on #97](https://github.com/sgttomas/chirality-library/pull/97) accepted the [earlier requirements](https://github.com/sgttomas/chirality-library/blob/f210bc2728ae1f9637ae509b05d134ab6cf5d579/docs/PRD.md) in full. The parts unaffected by this change remain in force. |
+| [Group 1 change and impact](https://github.com/sgttomas/chirality-library/blob/6c74662da4c545243c4e06fc89ca45edfc62fa1e/execution/_Decomposition/SCA-20261221-LIBRARY-METHODS.md) and [amendment decisions](https://github.com/sgttomas/chirality-library/pull/98) | The owner accepted the impact at `6c74662`. The amendment retains the earlier identifiers and distinguishes the software, the method, the assembled transition and the trials. The [acceptance pointer](_LATEST_ACCEPTED.md) identifies the examined allocation. |
 | [Preceding division](https://github.com/sgttomas/chirality-library/blob/e1383cab8a19a9ee3c243aa925ac6d2a80a4f410/execution/_Decomposition/PROJECT_DECOMP.md) and [its accepted basis](successor/_LATEST_ACCEPTED.md) | Preserve SCA-20261214-LIBRARY-SUCCESSOR, its corrected Group 2, audit and earlier chains. Read earlier O, R, A and section references against the [bases then in force](https://github.com/sgttomas/chirality-library/blob/e1383cab8a19a9ee3c243aa925ac6d2a80a4f410/execution/_Decomposition/PROJECT_DECOMP.md#2-basis-of-the-change). Older uses of Root can mean today's Library. |
-| [Project division](https://github.com/sgttomas/chirality-library/blob/e1383cab8a19a9ee3c243aa925ac6d2a80a4f410/workflows/project-decomp/resources/contract.md#mixed-undertakings), [software examination](https://github.com/sgttomas/chirality-library/blob/e1383cab8a19a9ee3c243aa925ac6d2a80a4f410/workflows/software-decomp/resources/product-structure.md) and [scope change](https://github.com/sgttomas/chirality-library/blob/e1383cab8a19a9ee3c243aa925ac6d2a80a4f410/workflows/scope-change/resources/current-project.md) | Use the Library at `e1383ca` for this amendment. The project method supplies the identities and disciplines. The software method supplies additional examinations for the executable parts. |
-| [Agent Skills specification](https://github.com/agentskills/agentskills/blob/217be548739f21d6008915c29aefe320ea1a90af/docs/specification.mdx) | Package convention for LIB-15. Q5 must reconcile adoption evidence with the string metadata format. |
+| [Project division](https://github.com/sgttomas/chirality-library/blob/e1383cab8a19a9ee3c243aa925ac6d2a80a4f410/workflows/project-decomp/resources/contract.md#mixed-undertakings), [software examination](https://github.com/sgttomas/chirality-library/blob/e1383cab8a19a9ee3c243aa925ac6d2a80a4f410/workflows/software-decomp/resources/product-structure.md) and [scope change](https://github.com/sgttomas/chirality-library/blob/e1383cab8a19a9ee3c243aa925ac6d2a80a4f410/workflows/scope-change/resources/current-project.md) | The amendment in #98 used the Library at `e1383ca`. The project method supplies the identities and disciplines. The software method supplies additional examinations for the executable parts. |
+| [Agent Skills specification](https://github.com/agentskills/agentskills/blob/217be548739f21d6008915c29aefe320ea1a90af/docs/specification.mdx) | Package convention for LIB-15. Skill metadata has string keys and values. Each consumer controls its adoption record. |
 | [Program architecture](../../docs/SYSTEM_ARCHITECTURE.md#the-surfaces-of-the-program), [Framework](../../docs/thesis/CHIRALITY_FRAMEWORK.md#whose-capability-is-extended) and [4.1.0 methods](https://github.com/sgttomas/chirality-library/blob/3d7f6794cc0c180bff71706fe55ca86e71c3edaa/workflows/index.json) | Interpret the intended use and compare earlier practice. An example does not commit a participant or establish benefit. |
 
 **Shared constraints.** Preserve authorship, privacy, the authority to
-decide, historical recovery, independent use and adoption, and the
-protections on consumer interfaces. The [standing instructions](../../AGENTS.md)
+decide, accepted evidence, independent use and adoption, and the
+consumer examinations in LIB-10. The [standing instructions](../../AGENTS.md)
 continue to govern the Library. Neither a proposed method nor a decision
-in another project changes them. Existing scopes and checks govern their
-respective work until their amendments take effect.
+in another project changes them. Keep the checks and criteria outside the v5
+method change in force.
 
 ## 3. Vocabulary map
 
@@ -75,7 +73,7 @@ respective work until their amendments take effect.
 | Role | Capacity in an assignment | Identifies a contribution. Permission and accountability come from the people and systems able to grant or assume them. |
 | Method | Reusable practice | One practice can be expressed in instructions, examples, operations and executable definitions. An assignment supplies the actual purpose and authority. |
 | Skill | Agent Skill | Discoverable instructions and resources. A person may inspect a draft outside discovery. Neither recognition nor selection grants authority. |
-| Workflow | Executable coordination | A T3 Code definition is distinct from a run. Earlier editions call a readable method a workflow. Interpret an old selection at its original source. |
+| Workflow | Executable coordination | A T3 Code definition is distinct from a run. Earlier editions also used this word for a readable method. Only skills are selectable in v5. |
 | Delivery, enforcement | Material reaching an agent, actual constraints on action | A resolver can establish what it selected and permitted under stated inputs. Only the host can establish what it supplied or enforced. |
 | Active, preserved, retired | Offered for current use, held for inquiry, withdrawn from the offering | Preserved lenses remain findable with limits. Retired identities have historical sources. An earlier edition retains its own contents. |
 | Package, deliverable, artifact | Accountable home, bounded contribution, instance of an output | One package answers for each scope item. A deliverable can support several uses. Producing another instance need not create another deliverable. |
@@ -97,11 +95,11 @@ protection on the way the work is done.
 | OBJ-007 | A recipient can use a contribution without its author and recognize where reliance must stop. | V1 to V3. Trace a displayed result back to its basis. Change the use while keeping the data fixed. See whether the recipient can detect the loss of adequacy. V8, V9 and V10. Use a complete skill without the runtime and identify which input an interrupted result relied on. |
 | OBJ-008 | Another participant can learn a distinction, challenge it and return a case that changes how the practice itself can be examined. | V2, V3 and V4. Keep the earlier version. Try a change outside its original circumstances, including a case where declining the change is justified. V8, V9 and V10. Challenge a local variation on unfamiliar work and decide what deserves to travel. |
 | OBJ-009 | A reader can examine and challenge the Program's account of its identity and relationships without speaking for another participant. | V7. Separate the author's proposition, another project's commitment, observed behaviour and a possible future use. Identify who can change each. V10. Find who owns the changed account and which other expression still implies the old commitment. |
-| OBJ-001 | A maintainer can locate the applicable holdings, instructions, basis, work and unresolved conditions for a bounded undertaking. | V1. Begin at the entry, then try a missing resource or a collision of names. V8 and V10. Try a qualified earlier selection and an unexpected occasion under a name collision. |
+| OBJ-001 | A maintainer can locate the applicable holdings, instructions, basis, work and unresolved conditions for a bounded undertaking. | V1. Begin at the entry, then try a missing resource or a collision of names. V8 and V10. Try a qualified skill selection and an unexpected occasion under a name collision. |
 | OBJ-002 | A maintainer can prepare, verify, integrate and recover a change using the Library, including a change to the means of maintenance. | V4 and V5. Examine both the result and the method used, including interruption. V8 and V9. Restore a deliberately omitted companion and resume a wait against a changed input. |
 | OBJ-003 | A scoped change leaves affected accounts, grounds, actions and values coherent for their uses or exposes the unresolved conflict for decision. | V2, V4 and V7. Follow a change of meaning into a second form or a dependent use. V8, V9 and V10. Trace a changed restriction to an unchanged caller or definition and challenge premature closure. |
-| OBJ-004 | Participants can coordinate action from local goals and actual input conditions, revising the route as evidence changes. | V4. Meet a preliminary use and leave a later one held. Continue independent work without requiring a complete graph. V8 and V9. Observe earlier selections with Workflows enabled and recheck the authority for a pending contribution when it returns. |
-| OBJ-005 | Consumers can obtain identified material, inspect changes and choose adoption while the Library preserves history and prepares dependable editions. | V1, V5 and V6. Leave one copy on its prior basis and exercise an affected reader with an incompatible change. V8 and V9. Decline a change, return to the recorded edition and check receipt without activation. |
+| OBJ-004 | Participants can coordinate action from local goals and actual input conditions, revising the route as evidence changes. | V4. Meet a preliminary use and leave a later one held. Continue independent work without requiring a complete graph. V8 and V9. Observe skill selections on a host authorized under Q6 and recheck the authority for a pending contribution when it returns. |
+| OBJ-005 | Consumers can obtain identified material, inspect changes and choose adoption while the Library preserves history and prepares dependable editions. | V1, V5 and V6. Leave one copy on its prior basis and exercise an affected reader with an incompatible change. V8 and V9. Decline an adaptation, check the selection is unchanged and verify receipt without activation. |
 
 The Library can answer for what it makes possible and for the quality of
 the examination. It cannot promise a discovery. The owner needs to see
@@ -113,7 +111,7 @@ before judging the benefit. An unavailable comparison stays unverified.
 [ScopeLedger.csv](ScopeLedger.csv) is the sole item-level scope table for
 this allocation. Read `SourceRef` against the accepted PRD. `LIB` entries
 identify requirements, `V` entries identify the ten examination cases
-and `Q` entries identify open decisions. Section 6 references distinguish
+and `Q` entries identify decision questions. Section 6 references distinguish
 the product acceptance judgment from validation in someone else's work.
 `ObjectiveIDs` identifies the outcome an item supports or protects.
 The scope statements and qualifications belong together.
@@ -121,7 +119,7 @@ The scope statements and qualifications belong together.
 | Where to look in the ledger | Question to ask of the scope |
 | --- | --- |
 | SOW-0036 through SOW-0050 | Where can a reader challenge a claim, a caller expose a limitation, a learner try an alternative and a maintainer receive a correction? How will we examine what happened? |
-| SOW-0051 through SOW-0065 and SOW-0080 | What must remain usable across the selected methods, including data applications, workflow creation, decomposition and reconciliation? |
+| SOW-0051 through SOW-0065 and SOW-0080 | What must remain usable across the selected methods, including data applications, skill authoring, decomposition and reconciliation? |
 | SOW-0066 through SOW-0078 | Which changes have to land together, what remains protected and where is a decision or outside contribution needed? |
 | SOW-0079 | Can the owner judge the combined result with its actual limits? |
 | SOW-0081 through SOW-0087 | Can a recipient use the skills alone, compare a local variation and decide whether executable coordination helps? Where does responsibility for a separate application stay? |
@@ -131,8 +129,8 @@ The scope statements and qualifications belong together.
 
 D1 through D4 retain the decisions for the [earlier transition](https://github.com/sgttomas/chirality-library/blob/e1383cab8a19a9ee3c243aa925ac6d2a80a4f410/execution/_Decomposition/PROJECT_DECOMP.md#readings-accepted-at-group-1).
 There, the reviewed index at `0317164` supplied 70 workflows and five
-skills. SOW-0051 records the retained selection. Its 21 methods at
-4.1.0 are the starting set for SOW-0081. D10 through D13 in section 8 carry
+skills. SOW-0051 identifies the 21 methods in 4.1.0 as the controls
+for SOW-0081. D10 through D13 in section 8 carry
 the new scope. Neither transition creates an ongoing quota.
 
 - **D1 · Keep identities meaningful.** SOW-0001 through SOW-0026 carry
@@ -154,35 +152,37 @@ the new scope. Neither transition creates an ongoing quota.
   substitute for their experience.
 - **D4 · Distinguish transition from continuing use.** The reductions,
   repairs to retained callers and method modernizations have an end.
-  Continued discovery, use, maintenance, learning and recovery remain.
+  Discovery, use, maintenance, learning and recovery of interrupted work continue.
   The selection in LIB-07 sets the transition boundary. It creates no
   permanent count of methods.
 
 ## 6. What changes for the existing work
 
 The [preceding impact](https://github.com/sgttomas/chirality-library/blob/e1383cab8a19a9ee3c243aa925ac6d2a80a4f410/execution/_Decomposition/PROJECT_DECOMP.md#6-what-changes-for-the-existing-work)
-concerned eight localities and the reduction. This amendment starts
-with 21 and adds three. See the [accepted impact](https://github.com/sgttomas/chirality-library/blob/6c74662da4c545243c4e06fc89ca45edfc62fa1e/execution/_Decomposition/SCA-20261221-LIBRARY-METHODS.md#who-would-have-to-change-what)
+concerned eight localities and the reduction. The amendment in PR #98
+added three to the subsequent 21. All 24 retain their assignments for
+v5. See the [accepted impact](https://github.com/sgttomas/chirality-library/blob/6c74662da4c545243c4e06fc89ca45edfc62fa1e/execution/_Decomposition/SCA-20261221-LIBRARY-METHODS.md#who-would-have-to-change-what)
 for the evidence and existing owners, and [section 9](#9-what-changes-and-when)
 for the propagation boundary.
 
 ### What the executable parts tell us
 
-An absent execution companion has two possible explanations. The
-4.1.0 package may legitimately have none, or an adaptation may have
-lost a restriction. Compare with the identified source before applying
-a default. MOD-06 owns this distinction. A permissive default cannot
-establish which package a user intended. Check the same case through
-the index, direct resolution and the comparison operation.
+Seven of the 21 methods used default role eligibility in 4.1.0.
+Each v5 skill must state its eligible roles. MOD-06 checks the
+whole package against the binding outside it. Remove a companion from
+one of those seven and from a skill that previously specified limits.
+Neither may inherit permission. Check indexing, direct resolution and
+comparison against the same cases.
 
 ### Dependencies that could change the order
 
-Ten owners maintain the 21 methods. Eleven packages link outside their
-immediate directory at the starting revision. Distinguish reading from
-required inputs. Try a clean extraction and identify any external
-prerequisite. Before changing a shared resource, trace the effect on
-unchanged callers, historical references and a user who declines the
-change. Re-examine affected uses on the assembled revision.
+Ten owners maintain the 21 methods. At the start of the amendment
+in PR #98, eleven packages linked outside their immediate directory.
+Distinguish reading from required inputs. Try a clean extraction and
+identify any external prerequisite. Before changing a shared resource,
+trace the effect on unchanged callers, historical references and a user
+who declines the change. Re-examine affected uses on the assembled
+revision.
 
 Other necessary inputs remain with their owners. The following are
 conditions on particular uses. They make no appointments and grant no
@@ -192,7 +192,7 @@ access.
 | --- | --- |
 | Judge whether someone can apply an idea without its author | A willing practitioner and agent elsewhere, a question of their choosing, permission to examine the relevant evidence and a credible alternative. No participant has been appointed by this proposal. |
 | Compare a claim about a component with practice | The component's own terms and observations at an identifiable revision. If only an example can travel, mark the missing evidence. An affected person speaks for their own experience. |
-| Change an interface | Affected consumers' maintained readers or fixtures and the revisions in use. When compatibility is unresolved, hold the incompatible change and continue unrelated work. |
+| Change an interface | Affected consumers' maintained readers or fixtures and the revisions in use. Apply LIB-10 to each result. Report breakage for earlier readers of v5.0.0 without holding that method change. |
 | Preserve a historical source or retire a tool | Recoverable material, applicable licences, existing custody, a check of active uses and the holder's decision where required. An absence of references here cannot settle external reliance. |
 
 ## 7. Open issues
@@ -206,13 +206,13 @@ dependent use. It does not turn an accepted outcome into optional work.
 | ID | Subject | Decision or remaining condition |
 | --- | --- | --- |
 | Q1 | Mixed work, SOW-0011 and SOW-0059 | Use project decomposition for the whole and the software examinations for executable parts. Carry the outcome of this trial to DEL-06-02. |
-| Q2 | Transition paths, including SOW-0020 and SOW-0066 | Before each move or removal, identify callers, constraints and recovery. Hold unresolved incompatibility for a supported path or coordinated adapter. Each consumer decides adoption. The owner settles changed commitments. |
+| Q2 | Transition paths, including SOW-0020 and SOW-0066 | Identify callers and constraints. Apply LIB-10 to recovery and incompatibility, including the Q5 exception. Each consumer decides adoption. The owner settles changed commitments. |
 | Q3 | Additional interface, SOW-0033 | Compare any further interface with ordinary files and direct use before investing. This leaves the required discovery and selection work in scope. |
 | Q4 | Preserved lenses, SOW-0075 | The owner chose `preserved/workflows/` with guide links and no active discovery. Keep supporting tools in place. Verify preservation, resolution and affected readers before withdrawal under Q2. |
-| Q5 | Skill sources and earlier selections, SOW-0044, SOW-0065, SOW-0081, SOW-0082 and SOW-0086 | Before changing distribution or supported forms, the Library owner decides the compatibility period and representation with evidence from DEL-03-03 and DEL-05-01. Include private variations, lost restrictions and recorded adoption. |
+| Q5 | Skill sources, SOW-0044, SOW-0065, SOW-0081, SOW-0082 and SOW-0086 | The owner chose one `SKILL.md` per method. End earlier selection forms, aliases, fallback and recovery. Check affected readers, variations and restrictions. Consumers decide adaptation. Only v5.0.0 has the LIB-10 exception. |
 | Q6 | Optional execution, SOW-0083, SOW-0084 and SOW-0086 | Static inspection can start now. Before evaluation, the host owner determines server, version, access, triggers, storage and recovery. DEL-03-06 must settle safe locations outside discovery and loaders. The Library owner chooses supported configurations from actual trials. |
 | Q7 | Candidate dispositions and further workflows, SOW-0085 | The Library owner decides which examined contributions to publish and whether to extend executable coordination. Only the first definition is allocated. |
-| Q8 | Edition claims, SOW-0079 | The owner judges V1 through V10 together with benefit, cost, missing evidence and affected readers. Integration, naming and release remain distinct. |
+| Q8 | Edition claims, SOW-0079 | The owner directed publication of Library v5.0.0. Product acceptance remains for the owner to judge against V1 through V10, benefit, cost, evidence gaps and affected readers. |
 | Q9 | Separate vendor application, SOW-0087 | The Program owner chooses its home. The practitioner first describes their own case and decides permitted use with the responsible participants. No field work or materials are assigned here. |
 | I1 | Responsibility for shared work, SOW-0003, SOW-0025 and SOW-0065 | DEL-03-03 answers for the index builder and metadata validation. DEL-03-04 answers for disclosure checks. Section 8 assigns the account, roles and methods. Confirm actual bindings at setup. |
 | I2 | Historical access, SOW-0026 | The two private-history references in the needs of DEL-02-02 and DEL-05-01 must be checked with the relevant holder before relying on them. Keep ordinary public use independent of that access. |
@@ -249,7 +249,7 @@ There is no separate context register or derivative publication.
 | PKG-02 | Maintenance practice and shared meaning | Knowledge engineering | Keep roles, the means of maintaining a holding, the earlier applicability case and the Program's authored account. The work that questions a practice belongs to PKG-04. |
 | PKG-03 | Executable maintenance support | Software engineering | Supply the commands, selection, comparison and optional executable definition with checks and limits. Preserve the earlier withdrawal responsibilities. Method owners retain content and judgments. |
 | PKG-04 | Self-monitoring and reflective improvement | Knowledge engineering | Reconcile a change or a selected whole. Reconsider a practice with the owner. Keep this project's formation evidence and the reflective book. |
-| PKG-05 | Independent reuse and publication | Technical publishing | Obtain, compare, qualify, render, prepare and recover editions. Integrate each authorized transition within its own scope. Release and adoption remain separate choices. |
+| PKG-05 | Independent reuse and publication | Technical publishing | Obtain, compare, qualify, render and prepare editions. Verify historical sources and pins. Integrate each authorized transition within its own scope. Release and adoption remain separate choices. |
 | PKG-06 | Methods for undertaking work | Knowledge engineering | Define, divide, set up and change work. Develop and examine candidate practices. The project using a method answers for the resulting product and its own contracts. |
 | PKG-07 | Data applications | Software engineering | Carry a question to an accepted specification and an independently examined build. App chooses how to offer the methods. A practitioner judges reliance. |
 | PKG-08 | Teaching and evidence in use | Education | Teach a judgment and investigate what another participant can do with it. Custody of a work and permission to revise it stay at its source. |
@@ -261,14 +261,14 @@ Agent 0 integrates and assigns actual people or agents when work is
 undertaken. No outside participant is appointed. The following are the
 primary homes of the selected methods, including their examples and
 resources. An operation embedded in guidance still has a tool maintainer.
-Names identify methods from 4.1.0. Each owner of those methods supplies
-the corresponding skills under SOW-0081, including source, conditions,
-limits, examples and comparisons against prior use.
+Names identify the v5 skills in LIB-07. Under SOW-0081 each owner
+supplies sources, conditions, limits, examples and a V8 comparison for
+each assigned method.
 
 | Contribution | Methods or other holding | What belongs together |
 | --- | --- | --- |
 | DEL-01-01 | Entry, publication indexes and catalog navigation | Readers can identify which source they have and follow it. |
-| DEL-02-01 | `create-workflow`, shared roles and maintenance instructions | Role meanings, contribution, stewardship, predecessor review, recovery and custody. |
+| DEL-02-01 | `create-skill`, shared roles and maintenance instructions | Role meanings, contribution, stewardship, predecessor review, recovery and custody. |
 | DEL-02-02 | The three historical references and their use in the thesis and manual | Preserve qualifications and protections wherever a passage relies on this particular case. |
 | DEL-02-03 | [Architecture](../../docs/SYSTEM_ARCHITECTURE.md), [Framework](../../docs/thesis/CHIRALITY_FRAMEWORK.md), thesis and attributed lens material | Keep the Program's account open to correction and preserve the lens algebra, examples and questions. |
 | DEL-03-01 | Localities, contract readers, declaration queries and checks | Preserve inputs and show the coverage of a structural comparison. The receiving practitioner decides whether an input is adequate. |
@@ -282,7 +282,7 @@ limits, examples and comparisons against prior use.
 | DEL-04-03 | `reconciliation` | A chosen undertaking examined in both directions, including capabilities missing from every scope. |
 | DEL-05-01 | `compare-library-derivations`, consumer and publication guidance | Compare an adaptation with its source. Preserve deliberate differences and choices about adoption. |
 | DEL-05-03 | Transition to the reduced offering | Examine the combined selection and end this work after reconciliation. DEL-05-01 retains publication and recovery. |
-| DEL-05-04 | Combined transition of the 21 methods | Draw together the comparisons of the package owners. Check extraction, recovery and choices to decline. Refer losses and unresolved holds to their owners. |
+| DEL-05-04 | Combined transition of the 21 methods | Draw together the comparisons of the package owners. Check extraction, independent use, restrictions and choices to decline. Refer losses and unresolved holds to their owners. |
 | DEL-06-01 | `define-work`, `prepare-sources-and-dbm`, `software-prd`, `reverse-engineer-software`, `dependency-extract`, `construct-local-work-graph` | What is being undertaken and on what conditions. A brief can suffice. Choose the memorandum or software route only where it fits. Preserve the limits of dependency evidence in the methods and query guide. |
 | DEL-06-02 | `project-decomp`, `software-decomp` | Derive the common method from the software text. Keep discipline, artifact kind and instance in one specialization and separate work and product examinations in the other. |
 | DEL-06-03 | `project-setup`, `scope-of-work`, `scope-change`, `audit-scope-closure` | Establish and revise one working locality. The separate closure examination goes to someone who neither authored nor applied the amendment. |
@@ -311,8 +311,8 @@ limits, examples and comparisons against prior use.
   DEL-06-03 keeps the reusable instructions. DEL-04-01 examines the actual
   Library localities. Each contributor owns their own scope and needs.
   One memorandum, one case or one run is an instance under its method.
-- **D8 · Cut at the accepted specification.** [Binding](../../workflows/analysis-binding/WORKFLOW.md)
-  supplies what a specification needs. A [builder](../../workflows/data-app-build/WORKFLOW.md)
+- **D8 · Cut at the accepted specification.** [Binding](../../skills/analysis-binding/SKILL.md)
+  supplies what a specification needs. A [builder](../../skills/data-app-build/SKILL.md)
   who has to consult design notes has exposed a defect in that handoff.
   Design adequacy, computational validity, conformance and fitness for a
   particular use each require their own evidence. Keep the two contributions
@@ -326,7 +326,7 @@ limits, examples and comparisons against prior use.
   below.
 
 - **D10 · One practice, several forms.** Keep reusable instructions
-  with their current owners. Supply one maintained source per instruction.
+  with their current owners. Supply one maintained `SKILL.md` per method.
   Distinguish private drafts, accepted local variations and releases.
   Let a person or agent find related expressions by purpose or occasion.
 - **D11 · Compare the intended sources.** The comparison operation belongs
@@ -338,7 +338,7 @@ limits, examples and comparisons against prior use.
   of implementation compares both routes. The closure examiner must
   also be independent of authoring and applying the amendment.
 - **D13 · End the temporary work.** DEL-05-04 ends with the combined
-  comparison and disposition of losses. Incompatible changes stay held.
+  comparison and disposition of losses under LIB-10.
   DEL-06-04 ends after all six dispositions, with a named willing
   maintainer for any new holding. DEL-08-02 examines cost and transfer
   separately. No duty passes to the earlier withdrawal teams.
@@ -353,12 +353,10 @@ software that reads it.
 This is the full map for a product with several independently invoked
 tools. Read `accepted` as a design decision, including unbuilt work.
 `external` assigns responsibility for checking a reference version only.
-The changes to MOD-06, MOD-07 and IF-09 through IF-13, and additions
-MOD-22, MOD-23, IF-30 and IF-31, are target obligations. Compare
-[the preceding contracts](https://github.com/sgttomas/chirality-library/blob/e1383cab8a19a9ee3c243aa925ac6d2a80a4f410/execution/PRODUCT_STRUCTURE.md#interface-register) and the actual
-code when assessing an earlier use. Keep unmet targets visible.
-Use the [decision on the amendment](https://github.com/sgttomas/chirality-library/pull/98)
-before relying on the new allocation. Verify behaviour at the version in use.
+The [v5 decision](../../docs/PRD.md#7-passage-to-the-successor) governs
+method packages, selection and comparisons. The [pre-v5 contracts](https://github.com/sgttomas/chirality-library/blob/ff817c3ef9f36642be61508d3c53e8e0e7974182/execution/PRODUCT_STRUCTURE.md#interface-register)
+describe the earlier design. Verify behaviour at the version in use.
+MOD-23 and IF-31 remain separate work subject to Q6.
 The [earlier structure](https://github.com/sgttomas/chirality-library/blob/ec3f0bdf8d03fee36f35c3d85dd65eb1d8c4448f/execution/PRODUCT_STRUCTURE.md)
 records MOD-15 through MOD-21 and IF-23 through IF-29. Those identifiers
 remain reserved. Their recovery and custody conditions continue to
@@ -376,16 +374,16 @@ checks select paths and suites, with consequence judged by effect.
 | MOD-03 | Localities. Prepare and inspect selected paths. | Identity checks, safe writes and refusal | PKG-03 | MOD-01, MOD-02 | zsh, Python | tools/scaffolding, tools/validation | accepted |
 | MOD-04 | Coverage. Compare decomposition, scope and declarations. | Markdown order recognition, coverage and exception reporting | PKG-03 | MOD-01, MOD-02 | Python | tools/validation | accepted |
 | MOD-05 | Semantic checks. Read preserved material and examine consistency. | Matrix and register interpretation against the selected format | PKG-03 | MOD-02 | Python, Git | tools/validation | accepted |
-| MOD-06 | Method descriptions. Validate roles, skill packages and earlier forms and generate the index. | Source identity, package completeness, eligibility, containment and navigation rules | PKG-03 | | Python | tools/validation, workflows, agents. New distribution roots subject to Q5. | accepted |
-| MOD-07 | Selection. Resolve a declared origin, brief, policy and resources. | Reference normalization, compatibility decisions and restriction intersection | PKG-03 | MOD-06 | Python | tools/workflow_runtime | accepted |
+| MOD-06 | Skill packages. Validate roles, sources and integrity and generate the index. | Origin, completeness, explicit eligibility, containment and navigation rules | PKG-03 | | Python | tools/validation, skills, agents | accepted |
+| MOD-07 | Selection. Resolve a declared skill origin, brief, policy and resources. | Reference normalization, source checks and intersection of restrictions | PKG-03 | MOD-06 | Python | tools/skill_runtime | accepted |
 | MOD-08 | Publication boundaries. Check proposed inputs and changed material. | Revision selection, disclosure and structural checks | PKG-03 | | Python, Git | tools/validation | accepted |
 | MOD-09 | Check selection. Choose and invoke applicable checks. | Profile matching, fallback and execution of selected commands | PKG-03 | | Python, Git | tools/software_workflow, tools | accepted |
-| MOD-10 | Design formats. Project the supported ontology into schemas. | LinkML subset, imports and schema projection | PKG-07 | | Python | workflows/data-app-spec/formats, workflows/data-app-spec/tools | accepted |
-| MOD-11 | Specification checks. Compare design, specification and frozen inputs. | Semantic rules, gap handling, trace and lock construction | PKG-07 | MOD-10 | Python | workflows/data-app-spec/tools | accepted |
+| MOD-10 | Design formats. Project the supported ontology into schemas. | LinkML subset, imports and schema projection | PKG-07 | | Python | skills/data-app-spec/formats, skills/data-app-spec/tools | accepted |
+| MOD-11 | Specification checks. Compare design, specification and frozen inputs. | Semantic rules, gap handling, trace and lock construction | PKG-07 | MOD-10 | Python | skills/data-app-spec/tools | accepted |
 | MOD-12 | Reading editions. Render a committed text and check correspondence. | Rendering, source identity and embedded resources | PKG-05 | | Python | docs/alignment-manual | accepted |
 | MOD-13 | Archive. Build and examine a complete edition. | Git object selection, member comparison, modes and integrity | PKG-05 | | Python, Git | tools/release | accepted |
 | MOD-14 | Hosted verification. Run the short and full routes and report failure. | Event, run and failure handling across the hosting boundary | PKG-03 | MOD-01, MOD-06, MOD-08, MOD-09, MOD-12 | Actions, shell, Python | .github/workflows, tools/software_workflow | accepted |
-| MOD-22 | Method comparison. Relate a variation to an identified baseline and candidate. | Correspondences, coverage and differences across versions | PKG-03 | MOD-06, MOD-07 | Python | tools/workflow_runtime (target) | accepted |
+| MOD-22 | Method comparison. Relate a variation to an identified baseline and candidate. | Correspondences, coverage and differences across versions | PKG-03 | MOD-06, MOD-07 | Python | tools/skill_runtime | accepted |
 | MOD-24 | Optional T3 Code host, [source 7d83e0c](https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/docs/user/workflows.md). | External loading, execution, step storage and replay | PKG-03 | | T3 Code server | External to the Library | external |
 | MOD-23 | Amendment workflow. Coordinate read-only examinations on the selected host. | Version binding, obligations, wait and resumption decisions, partial returns | PKG-03 | MOD-06, MOD-07, MOD-24 | TypeScript on the selected server | TBD under Q6 outside watched and discovery roots | accepted |
 
@@ -402,15 +400,11 @@ top of `tools/`. DEL-03-04 also maintains the standalone JSON and
 generated-file comparisons here. Under IF-16 a completed JSON comparison
 can report differences, and manifest verification covers only listed paths.
 
-In `workflows/data-app-spec/`, MOD-10 projects schemas and MOD-11 checks
+In `skills/data-app-spec/`, MOD-10 projects schemas and MOD-11 checks
 instances. MOD-06 inventories their package contents and validates metadata.
-Keep MOD-10 and MOD-11 at their current roots for the transition.
-Identify the formats and tools as required resources or checked
-prerequisites of the new skill. Do not strand a directory that earlier
-readers treat as a package. Verify the discovery, design, freeze,
-relocation and direct test routes before changing any package entry.
-Any later relocation needs Q5 reconciliation of all callers, including
-the routing profile and the data-application declarations.
+Move the formats, examples and tools with the skill. Reconcile its
+callers, routing profile and declarations. Check discovery, design,
+freeze, relocation and direct tests at the new paths.
 
 `DependsOn` includes reliance on shared input contracts. Keep the scope
 identity reading consistent across preparation and validation. Preserve
@@ -419,17 +413,15 @@ and a valid contract. A method source, its generated description, and
 the single-root resolver must agree on the selected identity. Exercise
 a combining reader separately to check precedence across origins.
 
-MOD-06 owns the package decision for generation and direct selection.
-A converted Library skill explicitly states eligibility and the expected
-restrictions, including any deliberate omissions. Verify against the
-identified source or a trusted binding available at selection. A package
-cannot justify a missing part by its own absence. If the binding is
-unavailable, permit inspection but withhold the affected selection.
-Preserve legitimate defaults for identified earlier forms and distinguish
-independently supplied local skills. Test direct selection without an
-index. MOD-07 reuses that decision and applies
-the role, method, host and brief conditions together. MOD-22 compares
-identified inputs and the IF-12 results for each applicable use. It
+MOD-06 applies one package check in generation and direct selection.
+Each skill states eligible roles in `execution.json`. Check bundled
+content, resources and restrictions against `skills/integrity.json`
+from the trusted Library revision. A missing or altered file cannot
+relax a limit. Withhold unverified selection even without an index.
+A project or user catalog identifies local skills independently of the
+bundle. MOD-07 reuses that decision and applies the role, skill, host
+and brief conditions together.
+MOD-22 compares identified inputs and the IF-12 results for each use. It
 cannot reconstruct delivery or enforcement from file hashes. MOD-23
 uses identified method sources and resolution evidence, with an
 authorized participant carrying them where needed. It never grants
@@ -453,12 +445,14 @@ archive verification.
 
 ## Interface Register
 
-All entries describe the intended treatment. A single definer answers for each contract where several implementations
-read it. `in step` binds to the named counterpart. `versioned` preserves earlier
-readings. `frozen` preserves the relied-on record. For a named consumer,
-LIB-10 applies independently of these rules. A check reports its subject,
-coverage, findings and limits. An unavailable input or zero comparisons
-cannot supply a passing comparison.
+One definer answers for each contract that several implementations
+read. `in step` binds to the named counterpart. `versioned` preserves
+earlier readings. For method selection this starts with the v5 skill
+formats under Q5. `frozen` preserves the relied-on record.
+For a named consumer, [LIB-10](../../docs/PRD.md#lib-10--change-and-publish-dependably) applies,
+including its exception for the v5.0.0 method change. A check reports its
+subject, coverage, findings and limits. An unavailable input or zero
+comparisons cannot supply a passing comparison.
 
 | InterfaceID | ProviderModuleID | Kind | Offers | MustHold | DefinedBy | ChangeRule | Standing |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -470,11 +464,11 @@ cannot supply a passing comparison.
 | IF-06 | MOD-04 | stored format | Decomposition headings, CSV fields and declared orders | Bind numeric IDs and distinguish unread syntax from examined pairs | DEL-03-01 | in step with both decomposition methods | accepted |
 | IF-07 | MOD-04 | command line | Register and setup results | Identify which pairs ran and show failures, skips and recognition limits through the caller. A count alone cannot identify the pairs. | DEL-03-01 | in step with IF-06 | accepted |
 | IF-08 | MOD-05 | stored format | Preserved matrices, registers and consistency inputs | Preserve original algebra, locations or their supported recovery and limits of current use | DEL-03-01 | in step with the preserved sources | accepted |
-| IF-09 | MOD-06 | stored format | `agents/registry.json` and role descriptors | Identity, explicit eligibility, authority limits and role text agree. Discovery grants no assignment. | DEL-03-03 | versioned | accepted |
-| IF-10 | MOD-06 | extension point | Agent Skills, readable predecessors, resources and execution companions | Validate origin, metadata, containment and prerequisites. Require explicit eligibility and expected tool and command limits for converted sources. Distinguish legitimate earlier omissions from lost limits. Reject unverified conversions for selection. Preserve earlier skill formats. Never grant pre-approval. | DEL-03-03 | in step with package authoring and the identified Agent Skills specification | accepted |
-| IF-11 | MOD-06 | stored format | Catalog, schema and generated index | Regenerate from sources. Preserve origin, root, kind, name and discovery rules. Distinguish editions, variations and related expressions. Keep preserved lenses outside active selection. | DEL-03-03 | versioned | accepted |
-| IF-12 | MOD-07 | command line | Brief, policy, resolver JSON, selected sources and digests | Use the IF-10 decision even without an index. Retain original selections, order and bindings. Reject wrong origins, missing resources and retired names. Return effective limits without executing. Keep legacy selections inert. Hosts enforce effects. | DEL-03-03 | in step with IF-09 to IF-11 | accepted |
-| IF-13 | MOD-07 | cross-repository | Selection across project, user and bundled origins | Expose qualified collisions. Malformed higher priority blocks fallback. Keep drafts private. Distinguish selection, delivery and actual enforcement. Exercise the combining reader separately. | DEL-03-03 | in step with the discovery contract | accepted |
+| IF-09 | MOD-06 | stored format | `agents/registry.json` and role descriptors | Role identities, explicit eligibility, authority limits and role text agree. The registry points to the skill catalog and index. Discovery grants no assignment. | DEL-03-03 | versioned | accepted |
+| IF-10 | MOD-06 | extension point | One `skills/<name>/SKILL.md`, resources and `execution.json` per method | Check origin, name, string metadata, containment, prerequisites and explicit roles. Verify bundled content, tool limits and command bindings against `skills/integrity.json`. Withhold incomplete or unverifiable selections. Never grant pre-approval. | DEL-03-03 | in step with package authoring and the identified Agent Skills specification | accepted |
+| IF-11 | MOD-06 | stored format | `skills/catalog.yaml` (`chirality-skill-catalog/v1`) and generated `skills/index.json` (`chirality-skill-index/v1`) | Regenerate from skill sources. Bind bundled root `chirality-library`. Identify each source, root, kind and name. Distinguish variations, editions and related expressions. Exclude preserved lenses and retired names. | DEL-03-03 | versioned | accepted |
+| IF-12 | MOD-07 | command line | Brief, policy, resolver JSON, selected sources and digests | Resolve skills only. Apply IF-10 with or without an index. Retain supplied selections, order and bindings. Reject earlier forms, wrong origins, missing resources and ineligible or retired names. Return effective limits without executing. Hosts enforce effects. | DEL-03-03 | in step with IF-09 to IF-11 | accepted |
+| IF-13 | MOD-07 | cross-repository | Skill selection across project, user and bundled catalogs | Expose qualified collisions in that precedence order. Malformed higher priority blocks fallback. Keep drafts private. Distinguish selection, delivery and actual enforcement. Exercise the combining reader separately. | DEL-03-03 | in step with the discovery contract | accepted |
 | IF-14 | MOD-08 | command line | Read-only boundary and disclosure findings | Use identified inputs and failures. Keep sensitive material out of public results. | DEL-03-04 | in step with standing checks | accepted |
 | IF-15 | MOD-09 | extension point | Check profile and suite registration | Keep supported selections, reasons and conservative fallback on unknown changes | DEL-03-04 | versioned | accepted |
 | IF-16 | MOD-09 | process | Selected command invocation and result | Distinguish skipped, failed and executed checks. Profile presence conveys no permission. | DEL-03-04 | in step with IF-15 | accepted |
@@ -484,7 +478,7 @@ cannot supply a passing comparison.
 | IF-20 | MOD-12 | command line | Self-contained reading edition and comparison | Match committed Markdown, basis and resources. Preserve unaffected editions. | DEL-05-01 | in step with the renderer and edition sources | accepted |
 | IF-21 | MOD-13 | cross-repository | Named archive, notices and checksum | Complete committed paths, bytes, modes, links, licence and identity survive extraction | DEL-05-01 | frozen | accepted |
 | IF-22 | MOD-14 | network | Hosted events, check results and failure notification | Keep required checks and failure handling under standing authority | DEL-03-04 | in step with the configured host | accepted |
-| IF-30 | MOD-22 | command line | Identified earlier source when available, variation, proposed source and comparison result | Report resource and effective policy differences, missing mappings, failures and coverage separately. Never advance recorded adoption. | DEL-03-03 | versioned | accepted |
+| IF-30 | MOD-22 | command line | Skill variation, candidate and optional skill baseline | Report differences in content, resources and effective policy. Distinguish missing mappings, failures and zero coverage from agreement. Never advance recorded adoption. | DEL-03-03 | versioned | accepted |
 | IF-32 | MOD-24 | extension point | Reference server contract for loading and running definitions | Identify the server, feature state, version, evaluation on save, step replay and effects. Support needs a check on the permitted host. | [T3 Code at 7d83e0c](https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/docs/user/workflows.md) | in step with the pinned host version | exists |
 | IF-31 | MOD-23 | cross-repository | Versioned definition, accepted amendment references and examination return | Inspect without evaluation. Bind the run, authority, inputs and effects. Recheck current evidence after waits. Protect private material. Report unresolved obligations without closing or writing the project. | DEL-03-06 | versioned | accepted |
 
@@ -535,29 +529,25 @@ comparisons at that candidate. Recheck the assembled sources after
 the navigation change. The second order concerns only the earlier
 withdrawal. Neither order serializes all work on the two contributions.
 
-For the 21 conversions, use **one integration branch**. Method owners
-can prepare and exercise isolated inputs in parallel. Agent 0 combines
-the selected sources once per candidate under DEL-05-04. DEL-03-03
-owns the single index rebuild from those sources. Land the generator
-and the paired empty and populated tests before or with the first
-populated selection. The [earlier assertion](https://github.com/sgttomas/chirality-library/blob/e1383cab8a19a9ee3c243aa925ac6d2a80a4f410/tools/validation/test_workflow_catalog.py#L95-L110)
-requires zero skills. Keep that examination on its own basis. A
-successful metadata check alone cannot protect the nightly suite.
-DEL-03-04 checks routing before relying on it. Repeat affected reader
-comparisons at every affected change and on the assembled bytes,
-including after overlap on a high-consequence interface.
+Use **one integration branch** for the 21 skills. Method owners can
+exercise isolated inputs in parallel. Agent 0 combines the selected
+sources once per candidate under DEL-05-04. DEL-03-03 checks local
+selection, the populated Library and direct resolution. Verify each
+package and its limits before binding the assembled contents and
+rebuilding the index. DEL-03-04 checks routing before relying on it.
 
-Keep each removal and dependent edits together at integration. A tested
-reader can precede the content change only while it still reads the
-earlier content. If it cannot, stage both for one coordinated change.
-Hold an incompatible change for a supported path or adapter.
+Integrate the changed paths, selection tools and Library callers together.
+Repeat reader comparisons at each affected change and on the assembled
+bytes, including after overlap on a high-consequence interface. Apply
+LIB-10 to the results. For v5.0.0 alone report incompatible earlier
+readers and the consequences for their users. Consumers own adaptation.
 
-- **Authored sources.** DEL-01-01 owns `workflows/catalog.yaml` and
+- **Authored sources.** DEL-01-01 owns `skills/catalog.yaml` and
   navigation in the entries. DEL-02-01 owns the meanings and values in
   `agents/registry.json` and the standing rules. DEL-03-03 owns the
-  metadata contracts, catalog tests and generator. A package maintainer
-  supplies package content. DEL-03-05 removes selected packages and
-  changes the corresponding tool registry entries. Agent 0 combines
+  metadata contracts, integrity checks, catalog tests and generator.
+  Package maintainers supply the content. DEL-03-05 owns the earlier
+  withdrawals and corresponding tool registry changes. Agent 0 combines
   overlapping edits once, including the relevant guidance from
   DEL-04-01, DEL-06-03 and DEL-05-01. Preserve the recovery references
   when a historical entry changes.
@@ -567,18 +557,19 @@ Hold an incompatible change for a supported path or adapter.
   full route against retained tests. Preserve `data-app` dependencies,
   manual rendering and legitimate uses of profile utilities. A change
   to a required check remains the owner's decision.
-- **Derived and captured material.** DEL-03-03 regenerates the index once
-  from the assembled sources of each change. DEL-07-01 regenerates schemas
-  from the ontologies. DEL-05-01 checks reading editions after source
-  changes. Never hand-merge those outputs. A historical example, oracle,
-  human ruling or reviewed equation has its own provenance. Changing
-  one requires grounds independent of the result under test.
+- **Derived and captured material.** DEL-03-03 checks the integrity
+  binding and regenerates the index once per assembled candidate.
+  DEL-07-01 regenerates schemas from the ontologies. DEL-05-01 checks
+  reading editions after source changes. Never hand-merge those outputs.
+  A historical example, oracle, human ruling or reviewed equation has
+  its own provenance. Changing one requires grounds independent of the
+  result under test.
 
 - **New methods and checks.** Each method owner writes their own content
   against IF-10. DEL-03-03 integrates schema and resolver changes and the
   shared discovery fixture. A new method that needs catalog edits goes
   through the navigation order above. Try a second package and a changed
-  default. DEL-03-04 owns common routing. Check new roots and extensions
+  restriction. DEL-03-04 owns common routing. Check new roots and extensions
   for missed tests and publication risks before relying on that route.
 - **Workflow and comparison.** DEL-03-06 writes the definition. DEL-06-03
   supplies the inquiry and checks its meaning in use. DEL-05-01 checks
@@ -610,16 +601,16 @@ in conduct. Give V10 a stale second expression to find.
 | DEL-02-03 | Compare a Program claim with a named component's stated intention and actual revision. | V7. A reader separates the author's proposition from a rival account, identifies who can change each and detects an unsupported promise. |
 | DEL-03-01 | Use disposable paths and the declaration fixtures for V2, V4 and V5. Compare paths and bytes after each call. | Test refusal and preservation, valid and invalid earlier kits and the recipient's view of an unread order. Inspect separate uses and coverage in the query results. |
 | DEL-03-02 | Compare the earlier tree at `a000e2f4` with the current registry and imports. | AC-007 and AC-008. Recover the former evaluator in a fresh clone. The current edition runs independently and discloses no private record. |
-| DEL-03-03 | Test local selection with zero and with populated bundled skills. Try an omitted companion, an unbound target, wrong origin, changed resource and stale index. | V1, V5 and V8. Check combining readers, collisions and malformed priority. Test preserved, retired and earlier identities. Compare two or three sources, including a gap and zero coverage. |
+| DEL-03-03 | Exercise a standalone user or project catalog and the bundled skills. Try a missing companion, widened permission, unbound target, wrong origin, changed resource and stale index. | V1, V5 and V8. Test direct resolution without an index, combining readers, collisions and malformed priority. Reject retired names and earlier forms. Keep the lenses outside selection. Compare two or three skills, including a gap and zero coverage. |
 | DEL-03-04 | Select checks for known, renamed and unknown files. Try failing and unread inputs to the scans. | The maintained short and full routes still reach their intended checks. Inspect actual coverage and failure reporting under standing verification rules. |
 | DEL-03-05 | Compare the previous and proposed trees for a single withdrawal. Run each surviving caller with the removed operation absent. | V5. Retired names fail as unknown. Verify historical sources, protected bytes and custody. No remaining use requires a missing command. |
-| DEL-03-06 | Read the definition without loading it. Trace a fixed request, missing input and interrupted step on paper. Leave execution unverified until Q6 permits it. | Under Q6 test V8 on the enabled host using IF-12 and IF-13. For V9 exercise the version, scope and recovery cases with the actual host globals. Try a changed source across a wait, replay, refusal, cancellation, disconnected server and uncertain external effect. Inspect retained data, independent routing, unfinished obligations and absence of project writes. |
+| DEL-03-06 | Read the definition without loading it. Trace a fixed request, missing input and interrupted step on paper. Leave execution unverified until Q6 permits it. | When Q6 permits, test V8 skill selection and inactivity on the enabled host using IF-12 and IF-13. For V9 exercise the version, scope and recovery cases with the actual host globals. Try a changed source across a wait, replay, refusal, cancellation, disconnected server and uncertain external effect. Inspect retained data, independent routing, unfinished obligations and absence of project writes. |
 | DEL-04-01 | Compare a change with its authority, related expressions, localities, pointers and needs. | V4 and V10. Check the three additions after setup, each actual correction and authorized no-change case, including unchanged callers and the route back to the source. |
 | DEL-04-02 | Recover a formation decision and its exact inputs. Check a claim in the book against its cited edition. | Follow a real reflection with the owner into a changed decision or a reason to keep the practice, with its uncertainty. |
 | DEL-04-03 | Try a changed claim and an untouched capability without an owner on a selected sample. | V4. Reconcile the full selected population in both directions. Distinguish refusal, silence and never having asked, stale text, absent behaviour and unapplied decisions. Check actual repairs against authority. |
-| DEL-05-01 | Compare an adaptation with and without its earlier source. Limit and fail the comparison. Check rendered correspondence. | V6 and V8. Verify archive integrity, inactive receipt, extraction, notices, deliberate variations and refusal. Exercise each affected maintained reader or fixture at the change. Hold incompatibility for a supported path or adapter. |
+| DEL-05-01 | Compare an adaptation with and without its earlier source. Limit and fail the comparison. Check rendered correspondence. | V6 and V8. Verify archive integrity, inactive receipt, extraction, notices, deliberate variations and refusal. Exercise each affected maintained reader or fixture at the change. Apply LIB-10 and distinguish refusal at a pin from a reading of v5. |
 | DEL-05-03 | Compare one changed family with its old and proposed use, including shared tests. | V5. Try the combined offering through discovery and use. Reconcile it with DEL-04-03 before concluding the transition. |
-| DEL-05-04 | Account for the 21 methods against identified sources, coverage, local differences and open holds. | V5, V6, V8 and V9. Try the complete selection in a clean extraction. Check caller continuity, no activation and recovery. Trace each loss to a disposition and repeat checks after assembly. |
+| DEL-05-04 | Account for the 21 methods against identified sources, coverage, local differences and open holds. | V5, V6 and V8. Try the complete selection in a clean extraction. Check Library callers, restrictions and receipt without activation. Keep V9 and host observations separate under Q6. Trace each loss to a disposition and repeat checks after assembly. |
 | DEL-06-01 | Try a short brief, a changed source for a working memorandum and two uses of one input. | Exercise both software intent routes including independent examination. Use reciprocal needs, an unknown source and a technical hold to justify continuing one use while another waits. |
 | DEL-06-02 | Follow one item through both methods to the proposed examination. | V4. Try each revised entry with an uncoached agent. Separate discipline, output kind and instances on a project, then work, product, order, depth and a running path in software. |
 | DEL-06-03 | Form a locality without the retired preparation skill. Try the empty-needs inference, read-only orientation and a closure inquiry without the runtime. | V4, V5 and V9. Obtain an independent comparison on the same accepted amendment with and without execution. Detect an outstanding use beyond the diff and compare omissions, costs and the next action. |
@@ -666,16 +657,16 @@ Retry the working and failing cases. DEL-08-02 seeks a later question
 the authors did not choose. A rehearsal can reveal a failure. Only
 another team's use can supply the evidence of transfer.
 
-The separate V3 path can start with the [well design](../../workflows/data-app-spec/examples/gw-review.design.yaml).
+The separate V3 path can start with the [well design](../../skills/data-app-spec/examples/gw-review.design.yaml).
 At the earlier `2fb8262` revision its trace is complete, yet the design checker
 reports unresolved rulings and the specification checker reports six
 blocking gaps. Both commands exit zero. Use this as the negative
-case. Run the standalone [design mutations](../../workflows/data-app-spec/tools/test_check_design.py)
+case. Run the standalone [design mutations](../../skills/data-app-spec/tools/test_check_design.py)
 directly. Verify actual routing separately from that direct invocation. Also try a normative file outside the closure root. The
-[freezer](../../workflows/data-app-spec/tools/freeze_candidate.py)
+[freezer](../../skills/data-app-spec/tools/freeze_candidate.py)
 can verify an absolute path that fails on relocation. Before freezing
 the suite, DEL-07-02 must be able to copy the admitted members at the
-[locked relative paths](../../workflows/data-app-build/resources/method.md)
+[locked relative paths](../../skills/data-app-build/resources/method.md)
 and verify their hashes without access to the author's tree. Return a
 nonportable candidate to DEL-07-01. Take a new, accepted example
 through the build and revision. Where a component is missing, take its
@@ -684,19 +675,19 @@ to distinguish no results from tested below the limit.
 
 No coupled core is proposed. The checker can be tried against fixed
 declarations, a builder against a settled specification, and selection
-against disposable packages. Q2 holds an incompatible production change while experiments
-remain possible. Retest those uses when an earlier input changes, including
-a change to a default, a shared fixture or a generated file. Obtaining a maintained reader, finding a willing participant and
-qualifying a release candidate each take additional work.
+against disposable packages. Retest affected uses when an input changes,
+including a restriction, a shared fixture or a generated file. Obtaining
+a maintained reader, finding a willing participant and qualifying a
+release candidate each take additional work.
 The cheap comparisons above cannot stand in for them.
 
 ### First use of a skill across a change
 
 Agent 0 and an independent examiner can first demonstrate a bounded
-result with a copy of `scope-change` and `audit-scope-closure`, their
-prior sources and the inputs needed to follow one accepted action.
+result with the `scope-change` and `audit-scope-closure` skills and the
+inputs needed to follow one accepted action.
 An examiner should be able to find a use outside the diff, try an
-adaptation privately and choose the original again in a fresh session.
+adaptation privately and identify the selected skill in a fresh session.
 Check discovery, selected content, observable delivery and actual
 authority separately. Keep the role and resource failures observable.
 This partial result requires no workflow server. It does require the
@@ -706,61 +697,59 @@ When Q6 allows, DEL-03-06 exercises a separately authorized run using
 the same basis. Pause, change an input at its existing path and resume.
 The examiner must be able to distinguish an earlier observation from
 current evidence and return an incomplete examination without project
-edits. Test whether an old `Workflow:` selection can start code with
-Workflows enabled. DEL-03-06 owns this V8 check. On a permitted host,
-try both bare and source-qualified `Workflow: scope-change` and
-`Workflow: project-setup-retained` against the resolution cases from
-DEL-03-03. The retained name reaches its instructions or a recovery
-explanation. The retired name fails as unknown. Neither starts a
-program. Leave the host result open without Q6 authority.
+edits. For the V8 host check, use the cases from DEL-03-03 with
+Workflows enabled. Try both bare and source-qualified `Skill: scope-change`
+and `Skill: project-setup-retained`. The former selects instructions
+for an eligible role. The latter fails as unknown. Earlier syntax fails.
+No selection starts a program. Leave the host result open without Q6
+authority.
 
 DEL-06-03 arranges the independent V9
 comparison, including refusals and cost, on a real accepted amendment.
-The existing method remains available to examine this transition even
-if the optional run never starts. V9 remains unverified without the run.
+The inquiry remains usable from the skills and project sources alone.
+V9 remains unverified without the run.
 
 ## 9. What changes and when
 
 ### Exact amendment
 
-[PR #98](https://github.com/sgttomas/chirality-library/pull/98) binds the decisions and the permitted changes to
-this document, the two registers and the maintained structure. SOW-0003,
-SOW-0007, SOW-0044, SOW-0051, SOW-0065, SOW-0068, SOW-0071, SOW-0079
-and SOW-0080 retain their identities and homes. SOW-0081 to SOW-0087
-extend the ledger. Keep all other rows. DEL-03-06, DEL-05-04 and
-DEL-06-04 are the three additions. Keep DEL-05-02 reserved.
+The [owner's v5 decision](../../docs/PRD.md#7-passage-to-the-successor)
+supersedes the terms for method distribution, eligibility, selection,
+consumer incompatibility and recovery in the [pre-v5 division](https://github.com/sgttomas/chirality-library/blob/ff817c3ef9f36642be61508d3c53e8e0e7974182/execution/_Decomposition/PROJECT_DECOMP.md).
+The [accepted amendment](https://github.com/sgttomas/chirality-library/pull/98)
+continues to allocate the same objectives, scope items, packages,
+deliverables, modules and interfaces. Keep DEL-05-02 reserved.
 
 The [earlier amendment](https://github.com/sgttomas/chirality-library/blob/e1383cab8a19a9ee3c243aa925ac6d2a80a4f410/execution/_Decomposition/PROJECT_DECOMP.md#9-what-changes-and-when) governs its own
 implementation and outstanding obligations, including the formation,
-withdrawals, end of legacy creation, historical readers, prior
+withdrawals, end of legacy creation, historical project readers, prior
 transfer and protected evidence. Keep its scopes and judgments at
-their own basis. No new withdrawal follows from this change.
+their own basis. No further archival withdrawal follows from this change.
 
 ### Propagation after final acceptance
 
-Use the [accepted amendment route](https://github.com/sgttomas/chirality-library/blob/e1383cab8a19a9ee3c243aa925ac6d2a80a4f410/workflows/project-setup/resources/current-project.md#accepted-scope-amendments).
-Initialize the three additions. Revise only the parts of existing
-contracts named in the accepted propagation plan, verifying the prior
-valid texts before revision. Each owner checks the resulting contract,
-then updates the consumer's actual input conditions and pointers. Keep
-separate uses and technical holds visible. DEL-04-01 checks the whole
-allocation, both declared orders, all affected callers and actual use.
-Commission closure from someone independent of authoring and application.
-A change to the decision basis returns to the owner.
+The [accepted amendment route](../../skills/project-setup/resources/current-project.md#accepted-scope-amendments)
+applies to changes in allocation. For v5 reconcile the affected
+contracts, Library callers, needs, code paths and checks in the same
+change. Each owner verifies their result. DEL-04-01 checks the whole
+allocation, both declared orders and actual uses. Keep separate uses and
+technical holds visible. Commission closure from someone independent of
+authoring and application. A change to the decision basis returns to the
+owner.
 
 ### Conditions for implementation
 
 | When relying on a result | Who needs what, and when to repeat the examination |
 | --- | --- |
-| Existing duties | Preserve the [earlier conditions](https://github.com/sgttomas/chirality-library/blob/e1383cab8a19a9ee3c243aa925ac6d2a80a4f410/execution/_Decomposition/PROJECT_DECOMP.md#conditions-for-implementation), including refusal without writes, the distinction between no declared needs and readiness, custody of reviewed evidence, I4 and independent closure. Test any continuing use affected by a move. |
-| Selection | DEL-02-01 supplies the intended eligibility and authoring decisions. DEL-01-01 can provide sample descriptions without changing navigation. DEL-03-03 tries two independent additions and both valid and lost companion cases on copies. Compare the old and new readings under IF-09 to IF-13 before production edits. Recheck after regeneration. |
-| Adaptation | DEL-05-01 supplies an identified earlier source, variation and candidate for IF-30. A constructed example lets DEL-03-03 test missing correspondences first. Exercise the actual comparison on a permitted adaptation before relying on adoption guidance. Changed source, roles, tools or defaults reopen comparisons. |
-| Package conversion | Each of the ten owners needs a working predecessor, the accepted form, accessible resources and a case the earlier method handled. Account for changes of judgment. Test historical and current uses, links, effects and affected readers before relying on the replacement. No automatic redistribution to a host. |
-| Executable route | DEL-06-03 can supply a fixed accepted example and the closure inquiry before either skill is converted. DEL-03-06 can test against those inputs and the pinned host contract. DEL-03-04 must establish the check route before execution evidence is relied on. Only a permitted T3 Code server with the required globals can establish the live result. Recheck actual runs and recovery after a host, input, policy or definition change. Preserve unfinished runs or expose the hold. |
-| Combined selection | DEL-05-04 needs the individual V8 comparisons, DEL-03-06's uninstalled definition, DEL-03-04's disclosure checks and DEL-05-01's extraction and reader results. Check inert receipt without evaluation. Claims about live triggers require Q6 authorization and host observations from DEL-03-06. Recheck coverage, disclosure and recovery whenever an assembled file changes. A prepared copy is insufficient evidence of a published edition. |
+| Existing duties | Apply the [earlier conditions](https://github.com/sgttomas/chirality-library/blob/e1383cab8a19a9ee3c243aa925ac6d2a80a4f410/execution/_Decomposition/PROJECT_DECOMP.md#conditions-for-implementation), outside the v5.0.0 method change, including refusal without writes, the distinction between no declared needs and readiness, custody of reviewed evidence, I4 and independent closure. Test any continuing use affected by a move. |
+| Selection | DEL-02-01 supplies the intended eligibility and authoring decisions. DEL-01-01 can provide sample descriptions without changing navigation. DEL-03-03 tries two independent additions and both complete and incomplete packages on copies. Check roles, bindings and restrictions under IF-09 to IF-13 before production edits. Recheck after regeneration. |
+| Adaptation | DEL-05-01 supplies an identified skill baseline, variation and candidate for IF-30. A constructed example lets DEL-03-03 test missing correspondences first. Exercise the actual comparison on a permitted adaptation before relying on adoption guidance. Changed source, roles, tools or bindings reopen comparisons. |
+| Package conversion | Each of the ten owners needs the v5 skill, its resources and a case the earlier method handled. Compare practice and safeguards against the 4.1.0 controls. Check new uses, links, effects and affected readers. No automatic redistribution to a host. |
+| Executable route | DEL-06-03 supplies a fixed accepted example and the closure inquiry independently of the optional workflow. DEL-03-06 can test against those inputs and the pinned host contract. DEL-03-04 must establish the check route before execution evidence is relied on. Only a permitted T3 Code server with the required globals can establish the live result. Recheck actual runs and recovery after a host, input, policy or definition change. Preserve unfinished runs or expose the hold. |
+| Combined selection | DEL-05-04 needs the individual V8 comparisons, DEL-03-04's disclosure checks and DEL-05-01's extraction and reader results. Verify the absence of any executable T3 Code definition or automatic activation in v5.0.0. Separate host trials require Q6 authority and observations from DEL-03-06. Recheck affected content, coverage and disclosure after assembly. |
 | Trials and validation | DEL-06-04 needs permitted cases and practitioner direction, including the decision whether App offers its work. DEL-08-02 needs the I3 participants, later use and clearance. Examine a failed transfer as well as a useful one. Keep the separate application outside this allocation. |
 
-Apply the existing change-specific consumer protection under LIB-10 even
+Apply the change-specific consumer examination under LIB-10 even
 without a release claim. Test the actual reader or maintained fixtures
 at an identified revision against the exact candidate. No consumer has
 agreed to change its edition through this amendment. Keep unaffected
@@ -771,25 +760,24 @@ risk, explicit holds, acceptance and release.
 
 | Field | Amended allocation |
 | --- | --- |
-| Revision | SCA-20261221-LIBRARY-METHODS at the revision identified in [the amendment decisions](https://github.com/sgttomas/chirality-library/pull/98) |
+| Revision | [Accepted allocation](_LATEST_ACCEPTED.md) with the [v5 method decision](../../docs/PRD.md#7-passage-to-the-successor) |
 | ScopeItemCount | 87 comprising 76 IN, ten OUT and one TBD. All 18 requirements and V1 through V10 have in-scope references. |
-| PackageCount and DeliverableCount | Eight packages, 24 deliverables. Three new identities. DEL-05-04 and DEL-06-04 end at their dispositions. |
+| PackageCount and DeliverableCount | Eight packages, 24 deliverables. No change of identity for v5. DEL-05-04 and DEL-06-04 end at their dispositions. |
 | ObjectiveCount and UnmappedObjectives | Nine objectives and zero unmapped. The objective carriers above retain the checks, including the new examinations. |
 | UnassignedScopeItems and ScopeItemsWithoutDeliverableMapping | Zero without a package, zero IN without a deliverable. Eleven have a home only. |
 | ContextEnvelopeCounts | Two S, three M, 19 L and zero XL. Use the named operation or case for each L. Preserve the combined examination with the integration owner. |
 | ModuleCount and InterfaceCount | 16 Library modules plus one external reference. 25 interfaces including the reference host contract. Zero modules without steward or builder where required, zero interfaces without a single definer. |
 | ContendedModules | MOD-06 has a production edit order. The MOD-09 order applies only to the earlier withdrawal. No untreated contention. |
-| OpenIssuesByType | Q2, Q3 and Q5 through Q9 are open. I2, I3, I4 and I5 remain conditional on their particular uses. Q1, Q4 and I1 retain the earlier decisions. |
+| OpenIssuesByType | Q2, Q3, Q6, Q7 and Q9 remain open for their stated uses. Q5 and the v5 release under Q8 are settled. Product acceptance remains open. I2 through I5 remain conditional. Q1, Q4 and I1 retain the earlier decisions. |
 
-**I5 · Combined discovery (SOW-0065).** The [discovery contract](../../workflows/README.md)
-specifies precedence across roots. A single project root can index
-and resolve a supplied skill with none bundled. That trial cannot show
+**I5 · Combined discovery (SOW-0065).** The [discovery contract](../../skills/README.md)
+specifies precedence across roots. A standalone project catalog can
+index and resolve its own skill. That trial cannot show
 how a combining reader handles two sources. DEL-03-03 must identify and
 exercise that reader or an independent fixture for V1. DEL-05-01 must
 still exercise each affected consumer's maintained reader or fixture
 under LIB-10. Until then, leave combined behaviour unverified.
 
-**Downstream use.** The [final decision](_LATEST_ACCEPTED.md) controls
-handoff to setup. Keep the [open choices](#7-open-issues) with their owners. This division
-does not establish that the product has been implemented, verified,
-accepted, released or adopted.
+**Downstream use.** Keep the [open choices](#7-open-issues) with their
+owners. An allocation alone establishes no implementation, verification,
+product acceptance, publication or adoption.

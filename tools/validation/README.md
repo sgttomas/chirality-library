@@ -99,19 +99,30 @@ decomposition, once scopes and needs are authored.
   - A malformed element in a joined chain yields `XSU-007`. So does an opening sequence of whole IDs separated by other symbols or whitespace alone, including a mixture with supported joiners. Words between IDs such as “before” remain prose. An arrow such as `⇒` in words after the chain does not count as a separator. Inspect prose, headings, fenced code, blockquotes and orders outside these forms by reading. A single-Module product may state its order in Product Structure and have no Allocation section.
   - Zero findings can accompany zero comparisons. These checks establish neither completeness nor whether a need, order or scope is suitable for a particular use.
 
-## Role and workflow validation
+## Role and skill validation
 
-Run `python3 tools/validation/validate_agent_instructions.py --json` and
-`python3 tools/validation/validate_workflow_metadata.py --json` for the current
-Library contract. Agent runtime configuration lives in `agents/registry.json`;
-workflow resources are optional and restrictions live in `execution.json`.
-`compatible_roles` may name any canonical role, including INTERLOCUTOR; a package
-without a companion is indexed for the four core roles only.
-The agent validator requires that registry; read historical instruction
-snapshots at their recorded revision. Explicit historical skill directories
-retain their old reader contract. Library G2/G3/G4 checks recognize `workflows/` as an
-instruction surface alongside historical `skills/` inputs.
+From the Library root with Python 3.12+ and PyYAML, run
 
+```sh
+python3 tools/validation/validate_agent_instructions.py --json
+python3 tools/validation/validate_skill_metadata.py --json
+python3 tools/validation/build_skill_index.py --check
+```
+
+The role check reads `agents/registry.json` and the five role texts.
+The skill check reads the catalog, package entries, resources, execution
+conditions and generated index. Use `--root` for another skill root.
+Missing, unreadable or invalid inputs fail validation. The JSON report
+separates catalog and index issues from per-package findings. A valid
+package can still be ineligible for a role or lack a required binding
+for a particular use. Check the [resolver](../skill_runtime/README.md)
+for that use.
+
+The index check compares exact bytes without writing. To rebuild it omit
+`--check`. Bundled inspection checks each package against the selected
+Library's integrity file. An intentional source change follows the
+[authoring procedure](../../skills/README.md#change-a-bundled-skill).
+No validation command registers skills or evaluates workflows.
 
 ## Document metadata
 
@@ -119,7 +130,7 @@ Use [document metadata](../../docs/document-metadata.md) and its JSON Schema for
 maintained Markdown headers. The role validator accepts the YAML header before
 the four prose sections and checks the named instruction/role classification.
 The document contract tests validate maintained entry, role, documentation,
-tool-guide, workflow and skill headers, including rejection of status, date and
+tool-guide and skill headers, including rejection of status, date and
 revision fields. Preserve `CLAUDE.md`, execution declarations and retained
 historical editions in their established forms.
 

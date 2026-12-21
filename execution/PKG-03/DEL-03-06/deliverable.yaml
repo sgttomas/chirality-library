@@ -17,9 +17,9 @@ needs:
     selection.
   when: Selecting material for an examination, including after an interruption
 - from: DEL-03-03
-  condition: The retained scope-change selection and retired project-setup-retained case have
-    identified bare and qualified expectations, including recovery and blocked substitution
-    under IF-12 and IF-13.
+  condition: Bare and qualified skill selections under IF-12 and IF-13 identify scope-change
+    for an eligible role and reject project-setup-retained as unknown. Earlier selectors
+    and the former authoring name fail without substitution or execution.
   when: Checking non-launch with Workflows enabled under V8 and Q6
 - from: DEL-03-04
   condition: The selection, supported commands and limits for the proposed location let the
@@ -36,7 +36,7 @@ needs:
     boundary, credentials and grants, recipients, trigger policy and storage limits. A
     disconnection trial needs a separately permitted, observable alternative server.
     No permission transfers to another server.
-  when: Before loading a definition or exercising V8 or V9 on the selected host under Q6
+  when: Before loading a definition or exercising the host cases of V8 or V9 under Q6
 - from: external:t3-code
   condition: The permitted build exposes the host globals, version, recovery behaviour and
     observations of registration, triggers, starts, stored results and cancellations needed
@@ -65,12 +65,14 @@ needs:
   when: Changing the definition or material a named consumer relies on
 # DEL-06-03 owns the inquiry sources. The proposed MOD-23 definition and IF-31 tests await a location under Q6.
 code_paths:
-- workflows/scope-change/resources/current-project.md
-- workflows/audit-scope-closure/resources/current-project.md
+- skills/scope-change/SKILL.md
+- skills/scope-change/resources/current-project.md
+- skills/audit-scope-closure/SKILL.md
+- skills/audit-scope-closure/resources/current-project.md
 checks:
 - docs/PRD.md#lib-16--choose-executable-coordination
 - docs/PRD.md#lib-17--follow-an-accepted-change-into-use
 - docs/PRD.md#verification-against-the-requirements
 - execution/PRODUCT_STRUCTURE.md#interface-register
 - tools/validation/validate_run_record_leaks.py
-- tools/workflow_runtime/test_resolve_workflow.py
+- tools/skill_runtime/test_resolve_skill.py

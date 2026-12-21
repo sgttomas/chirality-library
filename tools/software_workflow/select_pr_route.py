@@ -99,11 +99,10 @@ DOC_EXACT_PATHS: frozenset[str] = frozenset({
 
 DOC_PREFIXES: tuple[str, ...] = (
     "docs/",
-    "workflows/",
+    "skills/",
     "preserved/workflows/",
     "agents/",
     "execution/",
-    ".agents/",
 )
 
 DOC_SUFFIXES: frozenset[str] = frozenset({

@@ -1,0 +1,968 @@
+{
+  "schema": "chirality-skill-index/v1",
+  "library": {
+    "source": "bundled",
+    "sourceRootId": "chirality-library"
+  },
+  "precedence": [
+    "project",
+    "user",
+    "bundled"
+  ],
+  "centralSkillNames": [
+    "create-skill",
+    "project-setup",
+    "project-decomp",
+    "software-decomp",
+    "scope-change"
+  ],
+  "methods": [
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "analysis-binding",
+      "path": "skills/analysis-binding/SKILL.md",
+      "description": "Bind each computation a data application needs to a domain method and a versioned implementation with a typed interface, grounded parameter values, preconditions, explicit result semantics and known-answer tests, or specify the missing component as new work, with independent examination of numerical meaning.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json",
+        "resources/checks.md",
+        "resources/contract.md",
+        "resources/kat.md",
+        "resources/method.md"
+      ],
+      "packageSha256": "2e22b39702e0d4689612cf87fcb983fef62294efae41e8ce6fb41a613aaa4ef2",
+      "navigation": {
+        "category": "specialist",
+        "tier": "supporting",
+        "order": 2,
+        "group": {
+          "key": "build-maintain-software",
+          "label": "Build & maintain software",
+          "order": 3
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "audit-scope-closure",
+      "path": "skills/audit-scope-closure/SKILL.md",
+      "description": "Independently examine an accepted scope amendment, read-only, through implementation, reruns and affected uses beyond the diff. Report what still prevents closure.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "TASK"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "TASK"
+        ],
+        "tools": {
+          "capabilities": [
+            "read",
+            "bash",
+            "report_coordination_notice",
+            "ack_agent_update"
+          ]
+        }
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json",
+        "resources/current-project.md"
+      ],
+      "packageSha256": "d1cc67f695b8dca6ef8aac9825994d353614025ea515a84803acb97fce302e2f",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 3,
+        "group": {
+          "key": "review-check",
+          "label": "Review & check",
+          "order": 4
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "bounded-reconciliation",
+      "path": "skills/bounded-reconciliation/SKILL.md",
+      "description": "Compare affected deliverable commitments, design and dependency conditions with a concrete result and make warranted source edits.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS",
+        "TASK"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS",
+          "TASK"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json"
+      ],
+      "packageSha256": "9b32848831413d33af329dbadae81d2febb80d512f2f13615cc858f39faa215f",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 0,
+        "group": {
+          "key": "review-check",
+          "label": "Review & check",
+          "order": 4
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "compare-library-derivations",
+      "path": "skills/compare-library-derivations/SKILL.md",
+      "description": "Compare selected Library-derived project files with their actual sources and discuss which differences to retain, change or propose upstream.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS",
+        "TASK"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS",
+          "TASK"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json"
+      ],
+      "packageSha256": "73b5a407e4b0b23031cef5c2ff164a2eacfc7688ef13374dd79fcbfa0339f086",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 1,
+        "group": {
+          "key": "review-check",
+          "label": "Review & check",
+          "order": 4
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "construct-local-work-graph",
+      "path": "skills/construct-local-work-graph/SKILL.md",
+      "description": "Derive the relevant dependency neighbourhood and plan a route from the user's intended result to usable work.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS",
+        "TASK"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS",
+          "TASK"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json",
+        "resources/work-graph-template.md"
+      ],
+      "packageSha256": "d56622c36aac519be5022007fafb27d2f36cbc7fb03eb1a1f7cc26a741b6f1e8",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 2,
+        "group": {
+          "key": "plan-organize",
+          "label": "Plan & organize",
+          "order": 0
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "create-skill",
+      "path": "skills/create-skill/SKILL.md",
+      "description": "Develop or revise a reusable skill from a conversation or a working example. Use when someone wants to keep a method, try a private variation or decide where to register a package.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": true,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS",
+        "TASK"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS",
+          "TASK"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json"
+      ],
+      "packageSha256": "573ad0773dfdbb0680d8d7d09f45967db80e9f9a0fca72fcdada26f089fa1e30",
+      "navigation": {
+        "category": "core",
+        "tier": "primary",
+        "order": 0
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "data-app-build",
+      "path": "skills/data-app-build/SKILL.md",
+      "description": "Build an interactive data application with an agent from an accepted specification closure only, decide conformance with a test suite generated from the specification before the build, examine the result independently, and present the built application for the owner's acceptance without deploying it.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json",
+        "resources/brief.md",
+        "resources/builder-input-contract.md",
+        "resources/checks.md",
+        "resources/contract.md",
+        "resources/method.md"
+      ],
+      "packageSha256": "3bf486f524767d3ce7190879bb14181684036562deae673ea3e591986374f49a",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 1,
+        "group": {
+          "key": "build-maintain-software",
+          "label": "Build & maintain software",
+          "order": 3
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "data-app-spec",
+      "path": "skills/data-app-spec/SKILL.md",
+      "description": "Develop a declarative specification for an interactive data application with the human, from new intent through a design record or from an existing app; bind its domain knowledge and analyses, validate and examine it, obtain acceptance of the identified specification closure, and hand it to an agent build or to software-decomp as its accepted basis.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "examples/gw-review.appspec.yaml",
+        "examples/gw-review.design.yaml",
+        "execution.json",
+        "formats/DESIGN_ONTOLOGY.md",
+        "formats/ONTOLOGY.md",
+        "formats/PROJECTION.md",
+        "formats/app-design.schema.json",
+        "formats/app-patterns.schema.json",
+        "formats/app-spec.schema.json",
+        "formats/app_design.linkml.yaml",
+        "formats/app_family.linkml.yaml",
+        "formats/patterns.yaml",
+        "resources/brief.md",
+        "resources/checks.md",
+        "resources/contract.md",
+        "resources/gates.md",
+        "resources/method.md",
+        "tools/check_design.py",
+        "tools/check_spec.py",
+        "tools/freeze_candidate.py",
+        "tools/project_schema.py",
+        "tools/test_check_design.py"
+      ],
+      "packageSha256": "fe28ec03d62a823767c5208b5eed33de128913046188d1c6939ea59a6f42e112",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 0,
+        "group": {
+          "key": "build-maintain-software",
+          "label": "Build & maintain software",
+          "order": 3
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "define-work",
+      "path": "skills/define-work/SKILL.md",
+      "description": "Clarify or revise the work needed for an intended contribution so it can be assigned, carried out, coordinated or examined, using the smallest useful definition.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS",
+        "TASK"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS",
+          "TASK"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json",
+        "resources/walkthroughs.md"
+      ],
+      "packageSha256": "325678a6a83458fdbf7149928964948aaed353f18ee436d4bd358fcd47670902",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 1,
+        "group": {
+          "key": "plan-organize",
+          "label": "Plan & organize",
+          "order": 0
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "dependency-extract",
+      "path": "skills/dependency-extract/SKILL.md",
+      "description": "Author or refresh a deliverable's consumer-local needs in deliverable.yaml from its scope, sources and intended use.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "TASK",
+        "WORKING_ITEMS",
+        "HELPS_HUMANS"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "TASK",
+          "WORKING_ITEMS",
+          "HELPS_HUMANS"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json",
+        "resources/brief.md",
+        "resources/checks.md",
+        "resources/tools.md"
+      ],
+      "packageSha256": "e78c9f8325e8dbb38321e60fcfc791d8c543846a74c1cd0a72a048947e1d7fc9",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 0,
+        "group": {
+          "key": "extract-documents",
+          "label": "Extract from documents",
+          "order": 2
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "domain-knowledge-intake",
+      "path": "skills/domain-knowledge-intake/SKILL.md",
+      "description": "Turn domain sources and expert input into an identified, warranted domain knowledge pack (criteria, methods and their applicability, parameter tables, assumptions, definitions and caveats), reconciled, examined by a competent domain reviewer and accepted for a stated scope of use by data-application specifications.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json",
+        "resources/brief.md",
+        "resources/checks.md",
+        "resources/contract.md",
+        "resources/method.md"
+      ],
+      "packageSha256": "f8771ffc2f6c83cb7001c4e085738ae5d74e3792a831173ce28c3cfcef00c459",
+      "navigation": {
+        "category": "specialist",
+        "tier": "supporting",
+        "order": 3,
+        "group": {
+          "key": "build-maintain-software",
+          "label": "Build & maintain software",
+          "order": 3
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "prepare-sources-and-dbm",
+      "path": "skills/prepare-sources-and-dbm/SKILL.md",
+      "description": "Prepare a first working Design Basis Memorandum from available project sources or reconcile an existing DBM with changed engineering evidence and decisions.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS",
+        "TASK"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS",
+          "TASK"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json"
+      ],
+      "packageSha256": "f3ced52acc3c04b5f0aa44fbf68f20b01bbb5808f01b8a087f018277f2f554b0",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 0,
+        "group": {
+          "key": "plan-organize",
+          "label": "Plan & organize",
+          "order": 0
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "project-decomp",
+      "path": "skills/project-decomp/SKILL.md",
+      "description": "Turn project scope into packages and bounded deliverables with explicit objectives. Distinguish design disciplines, kinds of output and individual artifacts, including in studies that use software.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": true,
+      "executionRoleIds": [
+        "WORKING_ITEMS"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "WORKING_ITEMS"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json",
+        "resources/contract.md",
+        "resources/method.md"
+      ],
+      "packageSha256": "66bcd3f0c7e1cca5b727e4f39f88f9756d912e1b2a7ce1311a41f4ad0cd95e73",
+      "navigation": {
+        "category": "core",
+        "tier": "primary",
+        "order": 2
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "project-setup",
+      "path": "skills/project-setup/SKILL.md",
+      "description": "Materialize accepted project scope as current deliverable localities, author local contracts and needs, and reconcile affected work before integration.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": true,
+      "executionRoleIds": [
+        "WORKING_ITEMS"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "WORKING_ITEMS"
+        ],
+        "tools": {
+          "capabilities": [
+            "read",
+            "write",
+            "bash",
+            "delegate_agent",
+            "report_coordination_notice",
+            "send_agent_update",
+            "ack_agent_update"
+          ]
+        }
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json",
+        "resources/contract.md",
+        "resources/current-project.md",
+        "resources/method.md",
+        "resources/package-activation.md",
+        "resources/project-entry.md",
+        "resources/software-activation.md"
+      ],
+      "packageSha256": "38e3dfabad58953c689620ab662662d4bb50431e400ab9793b21d961e1387af9",
+      "navigation": {
+        "category": "core",
+        "tier": "primary",
+        "order": 1
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "reconciliation",
+      "path": "skills/reconciliation/SKILL.md",
+      "description": "Trace a whole undertaking from commitments to evidence and from actual capabilities to accountable work, then check authorized repairs.",
+      "metadata": {
+        "category": "Review and validation",
+        "applicability": "Use when the comparison must include promises missing from scopes and capabilities outside the latest change.",
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "WORKING_ITEMS"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "WORKING_ITEMS"
+        ],
+        "tools": {
+          "capabilities": [
+            "read",
+            "write",
+            "bash",
+            "delegate_agent",
+            "report_coordination_notice",
+            "send_agent_update",
+            "ack_agent_update"
+          ]
+        }
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json",
+        "resources/contract.md",
+        "resources/method.md",
+        "resources/representation-migration.md",
+        "resources/trials.md"
+      ],
+      "packageSha256": "ca74282645249566546971a4158e9b671ecc2510c90155b2445411aa2f40ad2b",
+      "navigation": {
+        "category": "core",
+        "tier": "primary",
+        "order": 6,
+        "displayName": "Reconcile a whole undertaking"
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "reflect-on-work",
+      "path": "skills/reflect-on-work/SKILL.md",
+      "description": "Examine with the human whether a concrete finding calls purpose, commitments, explanatory framing or chosen practice into question, and carry a warranted retain or change decision into the owning work.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json"
+      ],
+      "packageSha256": "28725a3a584f4c6cf9879fe08c51652605380ffb359e908ba249300295351ec1",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 2,
+        "group": {
+          "key": "review-check",
+          "label": "Review & check",
+          "order": 4
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "reverse-engineer-software",
+      "path": "skills/reverse-engineer-software/SKILL.md",
+      "description": "Examine an existing software project, recover useful exemplars and lessons from its implementation and records, and develop a successor PRD and supporting documents with the human. Also supports a bounded reference account when that is the requested outcome.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS",
+        "TASK"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS",
+          "TASK"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json",
+        "resources/observed-structure.md",
+        "resources/successor-basis.md",
+        "resources/worked-example.md"
+      ],
+      "packageSha256": "74555b8dc4092a0280abe86ccca0c62275ae4e655d92e026a7eb442937ce6110",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 0,
+        "group": {
+          "key": "research-understand",
+          "label": "Research & understand",
+          "order": 1
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "scope-change",
+      "path": "skills/scope-change/SKILL.md",
+      "description": "Amend an accepted project or software decomposition. Prepare the three human decisions, apply the authorized changes and trace their consequences through setup and independent closure.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": true,
+      "executionRoleIds": [
+        "WORKING_ITEMS"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "WORKING_ITEMS"
+        ],
+        "tools": {
+          "capabilities": [
+            "read",
+            "write",
+            "bash",
+            "delegate_agent",
+            "report_coordination_notice",
+            "send_agent_update",
+            "ack_agent_update"
+          ]
+        }
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json",
+        "resources/current-project.md"
+      ],
+      "packageSha256": "e648ae73c5a64e74aeaeaa12ad75795f5ffd6ff70eaa466fa5f2be43bd3e049a",
+      "navigation": {
+        "category": "core",
+        "tier": "primary",
+        "order": 5
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "scope-of-work",
+      "path": "skills/scope-of-work/SKILL.md",
+      "description": "Initialize, convert, revise under an accepted scope-change amendment, validate, and independently verify one objective-anchored PROJECT/SOFTWARE ScopeOfWork.md under the active SOW_V1 transition contract. Do not use for DOMAIN/KTY or independent schemas, lifecycle changes, or unauthorized corpus conversion.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "TASK",
+        "WORKING_ITEMS",
+        "HELPS_HUMANS"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "TASK",
+          "WORKING_ITEMS",
+          "HELPS_HUMANS"
+        ],
+        "tools": {
+          "commands": [
+            "python3 tools/scope_of_work/check_boundary_owner_resolution.py:{scope_path}/**",
+            "python3 tools/scope_of_work/validate_scope_of_work.py:{scope_path}/**",
+            "python3 tools/scope_of_work/render_scope_of_work.py:{scope_path}/**",
+            "python3 tools/scope_of_work/convert_four_documents_to_scope_of_work.py:{scope_path}/**",
+            "python3 tools/scope_of_work/finalize_scope_of_work.py:{scope_path}/**",
+            "python3 tools/scope_of_work/map_scope_of_work_claims.py:{scope_path}/**",
+            "python3 tools/scope_of_work/report_scope_of_work_parity.py:{scope_path}/**",
+            "python3 tools/scope_of_work/derive_review_checklist.py:{scope_path}/**"
+          ]
+        }
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json",
+        "resources/brief.md",
+        "resources/checks.md",
+        "resources/representation-migration.md",
+        "resources/tools.md"
+      ],
+      "packageSha256": "8fc65ef1f3cd199f3134f13e754e7e8d16f83c788ba56067d4b67331d37caacd",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 3,
+        "group": {
+          "key": "plan-organize",
+          "label": "Plan & organize",
+          "order": 0
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "software-decomp",
+      "path": "skills/software-decomp/SKILL.md",
+      "description": "Divide accepted software intent into cohesive work domains and implementable bounded contexts. Map modules, interfaces and shared changes, then check order, depth and an integrated path before setup.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": true,
+      "executionRoleIds": [
+        "WORKING_ITEMS"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "WORKING_ITEMS"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json",
+        "resources/contract.md",
+        "resources/method.md",
+        "resources/product-structure.md"
+      ],
+      "packageSha256": "488a5afb1d0ea51ec249cfced20fa59091269ad07432806945c180cb3aa95eb5",
+      "navigation": {
+        "category": "core",
+        "tier": "primary",
+        "order": 4
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "software-prd",
+      "path": "skills/software-prd/SKILL.md",
+      "description": "Develop a product requirements document for a new software product or a defined development undertaking with the human, examine the complete candidate independently, and hand the human-accepted PRD to software-decomp as its accepted basis. For a successor PRD formed by examining an existing project, use reverse-engineer-software. Not for maintenance, bug repair, issue-ticket execution, or stand-alone data repair or analysis.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json",
+        "resources/contract.md",
+        "resources/method.md",
+        "resources/product-questions.md",
+        "resources/records-and-review.md"
+      ],
+      "packageSha256": "adabb86bfc282a79dbd7bb2814f8d8fcad8637a3615f8f8a12c87b8480c4cd5b",
+      "navigation": {
+        "category": "core",
+        "tier": "primary",
+        "order": 3
+      }
+    }
+  ],
+  "discoveryContract": {
+    "packageMetadata": "skills/<name>/SKILL.md#yaml-frontmatter",
+    "executionCompanion": "execution.json",
+    "flatProjectMarkdown": "document-only",
+    "malformedHigherPrecedence": "block-identity",
+    "collisionHandling": "expose-all-qualified-candidates",
+    "resourceContainment": "ordinary-package-files-only"
+  }
+}

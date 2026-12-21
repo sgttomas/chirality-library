@@ -30,6 +30,20 @@ def test_flags_home_paths_in_agent_instructions(tmp_path: Path) -> None:
     assert findings[0]["match"] == "/Users/example/repo/agents/AGENT_TASK.md"
 
 
+def test_checks_live_skill_packages_including_resources_and_tools(tmp_path: Path) -> None:
+    paths = [
+        "skills/example/SKILL.md",
+        "skills/example/execution.json",
+        "skills/example/resources/guide.md",
+        "skills/example/tools/check.py",
+    ]
+    for path in paths:
+        write(tmp_path / path, "/home/example/repo\n")
+    write(tmp_path / "preserved/workflows/example/WORKFLOW.md", "/home/example/repo\n")
+
+    assert {finding["path"] for finding in findings_for(tmp_path)} == set(paths)
+
+
 def test_accepts_repo_root_tokens_in_active_prompts(tmp_path: Path) -> None:
     write(
         tmp_path / "projects/example/execution/_Coordination/NEXT_INSTANCE_PROMPT.md",

@@ -14,8 +14,8 @@ needs:
     and fails on malformed input without writing to the project.
   when: Running the declaration checks in the short and full hosted routes
 - from: DEL-03-03
-  condition: Role and workflow validators check the registry and package contracts, reject stale
-    generated indexes and distinguish malformed or unavailable inputs from successful validation.
+  condition: Role and skill validators check the registry, package contracts and integrity evidence,
+    reject stale indexes and distinguish malformed or unavailable inputs from success.
   when: Running the instruction checks in the short and full hosted routes
 - from: DEL-05-01
   condition: The maintained manual renderer, its dependency list and the metadata regression under
@@ -31,8 +31,10 @@ needs:
   when: Rechecking retained suites and registered commands after a coordinated removal under Q2
 - from: DEL-05-01
   condition: Each affected named consumer's maintained reader or fixtures are exercised at an identified
-    revision against the exact candidate. Keep gaps unverified and hold unresolved or incompatible changes
-    for a supported path or coordinated adapter even without a release claim.
+    revision against the exact candidate. Keep gaps unverified and report the v5.0.0 method
+    break under REQ-002. Hold all other unresolved or incompatible changes, including
+    in future releases, until a supported path or coordinated adapter exists, even
+    without a release claim.
   when: A change affects a verification interface or other material a named consumer reads
 - from: DEL-03-06
   condition: The proposed distribution location outside loaders, source type, host prerequisites and
@@ -40,9 +42,10 @@ needs:
     selection and keep any missing TypeScript or authorized host check visible.
   when: Assessing routing, inactive receipt or public coverage for the definition under Q6
 - from: DEL-03-03
-  condition: The earlier and proposed representations identify package roots, validators and tests
-    that distinguish the earlier empty selection from populated selection.
-  when: Checking the route before the first new package or after a change of roots or default
+  condition: The skill package roots, shared integrity inputs, validators and selection and
+    comparison tests are identifiable for local and bundled use. Earlier tests remain
+    evidence only at their own revision.
+  when: Checking routing after a change to skill packages, roots, shared inputs or defaults
 code_paths:
 - .github/workflows/governance-harness.yml
 - .github/workflows/nightly-full-suite.yml
@@ -76,7 +79,7 @@ code_paths:
 - tools/REGISTRY.md
 - tools/EXTERNAL_TOOLS.md
 - README.md
-- workflows/project-setup/resources/software-activation.md
+- skills/project-setup/resources/software-activation.md
 checks:
 - tools/software_workflow/test_tools_test_routing.py
 - tools/software_workflow/test_software_workflow.py
@@ -92,4 +95,4 @@ checks:
 - tools/validation/test_surface_roles.py
 - tools/validation/test_discover_test_surfaces.py
 - tools/publication/test_render_manual_metadata.py
-- workflows/data-app-spec/tools/test_check_design.py
+- skills/data-app-spec/tools/test_check_design.py

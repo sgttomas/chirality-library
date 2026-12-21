@@ -29,17 +29,16 @@ needs:
     limits. Eligibility checks respect the package's explicit restrictions.
   when: Comparing a role or registry change with the selection contract
 - from: DEL-03-03
-  condition: tools/validation/validate_workflow_metadata.py checks package identity, description and
-    execution metadata. Catalog checks cover navigation and required resources, including
-    containment. The selection checks also distinguish explicit skill limits from missing
-    companion data and identify unverified source correspondence.
+  condition: tools/validation/validate_skill_metadata.py checks package identity and description.
+    Package checks cover explicit role and command limits, resource containment, missing
+    support and integrity.
   when: Checking creation, conversion or revision of a bundled method and its supporting
     resources
 - from: DEL-03-03
-  condition: tools/validation/build_workflow_index.py generates workflows/index.json from the
-    catalog and canonical package metadata and fails with --check on a missing or stale
-    index. The index retains the approved origin and intended eligibility across forms.
-  when: Registering an accepted workflow or skill package and checking subsequent discovery
+  condition: tools/validation/build_skill_index.py generates skills/index.json from the catalog and
+    canonical skill metadata. Its --check rejects a missing or stale index. The index retains
+    the approved origin and intended eligibility.
+  when: Registering an accepted skill package and checking subsequent discovery
 - from: DEL-01-01
   condition: The catalog and guide identify the intended method, origin and navigation under the
     tested representation. A discoverable name leads to the selected package and resources.
@@ -56,9 +55,10 @@ needs:
     its change account against the prior edition.
   when: The maintenance guidance sends a maintainer to prepare a publication or inspect updates
 - from: DEL-05-01
-  condition: Each affected named consumer's maintained reader or fixtures are exercised against
-    the exact candidate at an identified revision. Missing results stay unverified. Incompatible
-    changes wait for a supported path or coordinated adapter even without a release claim.
+  condition: Exercise each affected consumer's maintained reader or fixtures at an identified revision
+    against the exact candidate, even without a release claim. Report failures and unverified
+    coverage. Under DEL-05-01/REQ-002 only the v5.0.0 method change is exempt from the
+    compatibility hold.
   when: Reviewing a change to a role, method or other material read by a named consumer
 - from: DEL-03-04
   condition: Check selection and execution identify the actual candidate, checks run, failures,
@@ -69,10 +69,11 @@ needs:
     Establish both, the reserved item and the release or recovery condition before proceeding. Exercise enforcement before relying on it. A simulation cannot
     establish live exclusion and the last integrated material must remain readable.
   when: An operation requires exclusive custody or a maintainer must recover interrupted custody
-- from: DEL-05-01
-  condition: The selected Library 4.1.0 source, package contents, supporting files and relevant
-    notices can be identified and recovered independently of any proposed replacement.
-  when: Establishing the V8 basis for the method authoring skill
+- from: doc:docs/PRD.md#lib-07--support-work-from-intent-through-change
+  condition: LIB-07 identifies the 4.1.0 controls for roles, resources and effective restrictions across
+    the 21 skills, including the prior authoring case. An unavailable comparison stays
+    unverified.
+  when: Checking role eligibility across LIB-07 and the authoring skill under V8
 - from: external:receiving-practitioner
   condition: The recipient can examine the earlier working use alongside the proposed skill,
     identify a lost choice and judge the effect on their actual decision. Respect the
@@ -91,19 +92,18 @@ needs:
   condition: The permitted Q6 observations on the actual build and layout show whether
     saving or discovering the skill installed, enabled or started a workflow.
   when: Checking actual host effects of skill registration separately from author intent
-- from: external:decision-owner
-  condition: The Library owner identifies the supported representation of skill provenance
-    under Q5. Until then keep the source distinguishable and leave the affected recording
-    pending.
-  when: Specifying or relying on a supported form for recording skill derivation
+- from: DEL-05-01
+  condition: The consumer guidance distinguishes attribution from a consumer’s own reconciliation
+    against a verified source. Skill metadata holds only string keys and values.
+  when: Explaining how a consumer records reconciliation of a local skill
 code_paths:
 # Standing rules, role meanings, verification, integration and custody. DEL-04-02 maintains
 # the reflective passages in HELP_HUMAN. DEL-03-03 maintains the metadata readers.
 - AGENTS.md
 - agents/AGENT_*.md
 - agents/registry.json
-- workflows/create-workflow/**
-- workflows/WORKFLOW_TEMPLATE.md
+- skills/create-skill/**
+- skills/SKILL_TEMPLATE.md
 - docs/document-metadata.md
 - docs/document-metadata.schema.json
 # The protected source for the byte comparison in CLM-003.
@@ -112,10 +112,9 @@ checks:
 - tools/validation/validate_agent_instructions.py
 - tools/validation/test_four_role_contract.py
 - tools/validation/test_document_metadata.py
-- tools/validation/validate_workflow_metadata.py
-- tools/validation/build_workflow_index.py
-- tools/validation/test_workflow_catalog.py
-- tools/workflow_runtime/resolve_workflow.py
+- tools/validation/build_skill_index.py
+- tools/validation/test_skill_catalog.py
+- tools/skill_runtime/resolve_skill.py
 - tools/validation/validate_run_record_leaks.py
 - tools/validation/validate_skill_metadata.py
 - docs/PRD.md#verification-against-the-requirements

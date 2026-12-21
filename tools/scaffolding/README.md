@@ -39,10 +39,10 @@ after an interruption or an I/O failure.
 
 The prepared check above requires the numeric folders, a valid declaration
 with matching ID and nonempty name, and matching scope identity if present.
-After [authoring the scope](../../workflows/project-setup/resources/current-project.md),
+After [authoring the scope](../../skills/project-setup/resources/current-project.md),
 omit `--prepared` to require the scope as well. Both checks read the scope
 reader's front matter. Keep inline comments off the schema and ID values.
-Run the [contract validator](../../workflows/scope-of-work/resources/tools.md)
+Run the [contract validator](../../skills/scope-of-work/resources/tools.md)
 separately to examine the production format and contents.
 
 For an existing historical folder, use the unflagged fileset check. It

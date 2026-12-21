@@ -18,7 +18,7 @@ description = "Dependencies of the Chirality library's Python tools and checks"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    # Validators, index builder, deliverables graph, workflow runtime.
+    # Validators, index builder, deliverables graph, skill runtime.
     "pyyaml>=6.0",
 ]
 
@@ -31,7 +31,7 @@ test = [
 ]
 # Python lint gate (pyflakes and bare suppression rules; see [tool.ruff.lint]).
 lint = ["ruff>=0.6"]
-# workflows/data-app-spec/tools specification and design checks.
+# skills/data-app-spec/tools specification and design checks.
 data-app = ["jsonschema>=4.18"]
 ci = ["chirality-library-tools[test,lint]"]
 all = ["chirality-library-tools[ci,data-app]"]

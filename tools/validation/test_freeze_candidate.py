@@ -11,7 +11,7 @@ import pytest
 import yaml
 
 
-PACKAGE = Path(__file__).resolve().parents[2] / "workflows/data-app-spec"
+PACKAGE = Path(__file__).resolve().parents[2] / "skills/data-app-spec"
 
 
 def freeze(root, member, out):
@@ -90,3 +90,37 @@ def test_members_file_cannot_alias_a_locked_destination(closure, paths):
     )
     assert result.returncode == 2 and "duplicate" in result.stderr
     assert not out.exists()
+
+
+@pytest.mark.parametrize("entry", ["check_design.py", "freeze_candidate.py", "test_check_design.py"])
+def test_sibling_checks_read_the_reviewed_sources_even_with_a_warm_cache(tmp_path, entry):
+    """IF-10. A valid Python cache must never supply the package's checked calculations."""
+    tools = tmp_path / "tools"
+    shutil.copytree(PACKAGE / "tools", tools, ignore=shutil.ignore_patterns("__pycache__"))
+    # Prepare ordinary, current caches with the same isolated interpreter used below.
+    subprocess.run([sys.executable, "-I", "-m", "compileall", "-q", str(tools)], check=True)
+    assert list((tools / "__pycache__").glob("check_spec.*.pyc"))
+    probe = """
+from pathlib import Path
+import runpy
+import sys
+
+tools = Path.cwd()
+opened = []
+def observe(event, args):
+    if event == "open" and isinstance(args[0], str):
+        p = Path(args[0]).absolute()
+        if p.is_relative_to(tools):
+            opened.append(p.relative_to(tools))
+
+sys.addaudithook(observe)
+entry = sys.argv[1]
+module = runpy.run_path(str(tools / entry))
+if entry == "freeze_candidate.py":
+    module["load_check_spec"]()
+assert Path("check_spec.py") in opened, opened
+if entry == "test_check_design.py":
+    assert Path("check_design.py") in opened, opened
+assert not any(p.suffix == ".pyc" for p in opened), opened
+"""
+    subprocess.run([sys.executable, "-I", "-c", probe, entry], cwd=tools, check=True)

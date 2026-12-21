@@ -25,7 +25,7 @@ practice (OBJ-008). Apply [D13 and the assigned boundaries](../../_Decomposition
 
 - **OUT-001** — A bounded exercise for each candidate, with the practitioner’s case, a current alternative, a private variation and a use that could expose its limits.
 - **OUT-002** — A supported disposition in the relevant decision, with the responsible recipient, remaining questions and any material permitted to travel.
-- **CLM-001** — Practitioners control the cases, conditions and permitted use of their material. App decides whether to offer its work. DEL-02-01 owns the contribution and authoring route. DEL-08-02 examines later use and benefit independently. The Library owner decides publication under Q7.
+- **CLM-001** — Practitioners control the cases, conditions and permitted use of their material. App decides whether to offer its work. DEL-02-01 owns the contribution and authoring route. DEL-08-02 examines later use and benefit independently. The Library owner decides publication under Q7. The six field trials are separate from the skill transition.
 
 A candidate is a question about a practice. Its working title identifies
 the inquiry. A useful answer might be a revision, example, local method,

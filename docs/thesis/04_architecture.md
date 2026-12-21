@@ -43,7 +43,7 @@ record that states only that two objects are linked loses the condition that
 gives the link its practical meaning. Recording a global completion label can
 hide the fact that one consumer's need is met while another's is not.
 
-In the Library's [current setup method](../../workflows/project-setup/WORKFLOW.md),
+In the Library's [current setup method](../../skills/project-setup/SKILL.md),
 a deliverable has a locality. `ScopeOfWork.md` states what it must achieve
 and how its adequacy will be examined. `deliverable.yaml` identifies the
 deliverable, its needs and relevant code paths, with optional check
@@ -120,7 +120,7 @@ repository is present.
 ### 4.3.1 Project Hierarchy
 
 The Library owns shared components in their functional locations: `agents/`,
-`workflows/`, `.agents/skills/`, `tools/`, `.github/workflows/` and shared
+`skills/`, `tools/`, `.github/workflows/` and shared
 references. It has an [accepted PRD](../PRD.md) that defines its commitments
 and an [accepted decomposition](../../execution/_Decomposition/_LATEST_ACCEPTED.md)
 that allocates its work to deliverable localities under its own `execution/`.
@@ -129,12 +129,12 @@ A shared edit begins from its purpose: the
 from that purpose, or from changes already committed, to the deliverables the
 edit bears on, rather than generating a new decomposition for each change.
 
-The [project entry convention](../../workflows/project-setup/resources/project-entry.md)
+The [project entry convention](../../skills/project-setup/resources/project-entry.md)
 gives the person starting an agent a way to establish which project and
 instructions it has entered. The initial prompt directs it to the checkout,
 its identity and the standing instructions. Those instructions name the
 applicable authority, selected Library and means of locating the work.
-That order matters when two copies of a workflow have the same name.
+That order matters when two copies of a skill have the same name.
 A branch can contain a faithful copy of a method that the project has
 since changed.
 
@@ -191,7 +191,7 @@ references remain where they help the work rather than in compulsory mirror
 files. A record is justified by a concrete consumer, acceptance requirement or
 recovery need.
 
-The [scope method](../../workflows/scope-of-work/WORKFLOW.md#what-a-scope-says)
+The [scope method](../../skills/scope-of-work/SKILL.md#what-a-scope-says)
 makes the four perspectives explicit. Purpose and traceability locate the
 contribution. Ontology defines its outputs and boundary. Epistemology
 states properties by which someone could recognise an adequate result.
@@ -251,8 +251,8 @@ describes the product rather than the work (§4.3.6).
 
 A package groups deliverables. Two deliverables can require changes to
 the same code even when neither uses the other's output. The
-[software decomposition method](../../workflows/software-decomp/WORKFLOW.md)
-therefore examines the [parts of the product](../../workflows/software-decomp/resources/product-structure.md)
+[software decomposition method](../../skills/software-decomp/SKILL.md)
+therefore examines the [parts of the product](../../skills/software-decomp/resources/product-structure.md)
 alongside the division of work. Either proposal can expose a difficulty
 in the other.
 
@@ -296,10 +296,10 @@ project's agents read before choosing work, by default
 `{EXECUTION_ROOT}/PRODUCT_STRUCTURE.md`; records each Module's code locations,
 as they are settled, as directory or package roots; and turns each treatment into needs of the
 deliverables concerned
-([current project setup](../../workflows/project-setup/resources/current-project.md)).
+([current project setup](../../skills/project-setup/resources/current-project.md)).
 Package activation then follows the treatments that apply before deciding which
 deliverables may be worked together
-([package activation](../../workflows/project-setup/resources/package-activation.md)).
+([package activation](../../skills/project-setup/resources/package-activation.md)).
 The [Library's earlier allocation](https://github.com/sgttomas/chirality-library/blob/2fb826235e1d7c859f2498bc3f6e21c31214a7b0/execution/_Decomposition/PROJECT_DECOMP.md)
 described the work without a product structure. Its
 [successor](../../execution/_Decomposition/PROJECT_DECOMP.md#product-structure)
@@ -461,18 +461,18 @@ assignment or a reserved choice.
 ### 4.5.3 Classification and Capability
 
 The Library separates responsibility, method selection and authorization. The role file
-states what contribution is being made, the selected workflow supplies a method,
+states what contribution is being made, the selected skill supplies a method,
 the assignment identifies the authorized work, and the host supplies the actual
-capabilities. None can silently stand in for another: a workflow name cannot
+capabilities. None can silently stand in for another: a skill name cannot
 grant writes, and a broad host capability cannot widen the assignment.
 
 Type numbers identify responsibilities, not model assignments or levels of
-intelligence. Skills and workflows are methods selected for the work. A host's
+intelligence. A skill describes a method. An executable workflow coordinates actions. A host's
 ability to spawn agents does not itself authorize TASK to delegate, and a
 permissive role description cannot expand a read-only host.
 
 The repository resolver represents this distinction when it constructs policy.
-Its [implementation](../../tools/workflow_runtime/resolve_workflow.py) explicitly
+Its [implementation](../../tools/skill_runtime/resolve_skill.py) explicitly
 states that it reports policy rather than acting as a sandbox, so a host must
 actually enforce the relevant permissions. An App release has its own adopted settings; repository role changes do not silently amend them.
 
@@ -624,7 +624,7 @@ so that the assigner can check it against the artifacts
 ([AGENTS.md](../../AGENTS.md#how-agents-are-organised)). WORKING_ITEMS owns the
 integration of its undertaking and TASK a bounded contribution to it. For
 package-based work,
-[package activation](../../workflows/project-setup/resources/package-activation.md)
+[package activation](../../skills/project-setup/resources/package-activation.md)
 derives the undertaking's work graph, sizes concurrency to the budgets
 contributors share, serializes overlapping writes and reconciles the result
 with the affected scopes before integration. An agent
@@ -661,9 +661,9 @@ that matters?
 
 ### 4.8.3 The Working Cycle
 
-Consider a change to a reusable workflow. The producer locates its package and
-actual consumers, follows `create-workflow`, edits the method and rebuilds the
-workflow index when its consumed metadata changes. An affected App bundle is
+Consider a change to a reusable skill. The producer locates its package and
+actual consumers, follows `create-skill`, edits the method, verifies the
+package contents and rebuilds the skill index. An affected App bundle is
 updated only where the product actually adopts the changed source. Examination
 then follows that connecting path. Merely posting a notice neither updates the
 consumer nor establishes what it will execute.

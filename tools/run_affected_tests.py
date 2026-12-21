@@ -32,8 +32,15 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PROFILE = REPO_ROOT / "tools" / "tools-test-routing.json"
 SELECTOR = REPO_ROOT / "tools" / "software_workflow" / "select_affected_checks.py"
+REPOSITORY_COMMANDS = {
+    "deliverables": ("python3 -m tools.deliverables --project . check",),
+    "instructions": (
+        "python3 tools/validation/validate_agent_instructions.py --json",
+        "python3 tools/validation/validate_skill_metadata.py --json",
+    ),
+}
 DATA_APP_NOTE = ("Run data-app design mutations separately with "
-                 "python3 -I workflows/data-app-spec/tools/test_check_design.py")
+                 "python3 -I skills/data-app-spec/tools/test_check_design.py")
 
 
 def _git(*args: str) -> str:
@@ -151,7 +158,13 @@ def main() -> int:
           f"skipping {len(skipped)}: {', '.join(skipped) or '(none)'}", flush=True)
     if selection["repository_checks"]:
         print("[run-affected] repository checks are listed only", flush=True)
-    if not skipped or any(path.startswith("workflows/data-app-spec/") for path in selection["paths"]):
+        for check in selection["repository_checks"]:
+            for command in REPOSITORY_COMMANDS[check]:
+                print(f"[run-affected] {command}", flush=True)
+    if not skipped or any(
+        path.startswith("skills/data-app-spec/") or path == "tools/validation/test_freeze_candidate.py"
+        for path in selection["paths"]
+    ):
         print(f"[run-affected] {DATA_APP_NOTE}", flush=True)
     if os.getenv('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'], 'a') as output:

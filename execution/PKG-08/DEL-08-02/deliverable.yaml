@@ -56,10 +56,11 @@ needs:
   - from: DEL-05-03
     condition: The combined offering shows which retained uses, refusals and recovery routes
       were exercised and which losses remain unresolved.
-    when: Assessing the transition under V5
+    when: Assessing the earlier reduction under V5
   - from: DEL-05-01
-    condition: The identified candidate, comparisons and independent adoption choices distinguish
-      verified compatibility from an unavailable examination or an incompatible change on hold.
+    condition: The candidate, reader revisions and comparisons distinguish verified compatibility,
+      observed breaks, applicable holds and missing evidence. Verify the LIB-10 hold for future
+      releases. Only the v5.0.0 method change is exempt. Each consumer decides adoption.
     when: Assessing evidence for V6 without authorizing publication
   - from: DEL-02-03
     condition: A reader can distinguish a component owner's commitments from a proposed use,
@@ -71,18 +72,18 @@ needs:
       interactions, harm, a tie and an examination that could not run.
     when: Assembling the evidence for product judgment
   - from: DEL-05-04
-    condition: The assembled comparison distinguishes individual V8 cases, earlier selections,
-      omissions, affected recipients, verified recovery and unresolved coverage on the
-      actual candidate.
-    when: Testing whether an earlier use survives conversion and assembly under V8
+    condition: The assembled comparison distinguishes individual skills, working cases, intended legacy
+      refusals, omissions, affected recipients and unresolved coverage on the actual candidate.
+    when: Examining the combined skill transition under V8
   - from: DEL-03-03
     condition: The observed origin, missing-support and comparison cases distinguish what was
       selected from what actually reached or constrained a recipient.
     when: Relating V8 results to a selected package, a private variation or a lost restriction
   - from: DEL-03-06
-    condition: The permitted V8 host check distinguishes direct resolution from the actual absence
-      of a program start. Identify the configuration and leave missing observations open.
-    when: Judging earlier selections on a host with Workflows enabled
+    condition: The permitted V8 host check distinguishes skill selection and refusal of legacy requests
+      from observed non-activation. Identify the configuration and leave unobserved effects
+      open.
+    when: Judging skill and legacy requests on a host with Workflows enabled under Q6
   - from: DEL-06-03
     condition: The independent V9 comparison concerns the same actual amendment and reports what
       each route found, missed, cost and left to the next person, including a tie or a

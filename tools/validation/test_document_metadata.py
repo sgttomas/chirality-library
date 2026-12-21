@@ -1,5 +1,6 @@
 """Shared header compatibility, schema rejection, and live rollout coverage."""
 import json
+import re
 from pathlib import Path
 
 import jsonschema
@@ -17,8 +18,7 @@ def documents():
             *sorted((ROOT / 'agents').glob('AGENT_*.md')),
             *sorted((ROOT / 'tools').rglob('README.md')),
             *sorted(p for p in (ROOT / 'docs').rglob('*.md') if p != HISTORICAL_MANUAL),
-            *sorted((ROOT / 'workflows').glob('*/WORKFLOW.md')),
-            *sorted((ROOT / '.agents/skills').glob('*/SKILL.md'))]
+            *sorted((ROOT / 'skills').glob('*/SKILL.md'))]
 
 
 def header(path):
@@ -33,10 +33,28 @@ def test_live_document_header(path):
 
 
 def test_decomposition_packages_ship_the_same_method():
-    workflows = ROOT / "workflows"
-    source = workflows / "software-decomp/resources/method.md"
-    copy = workflows / "project-decomp/resources/method.md"
+    skills = ROOT / "skills"
+    source = skills / "software-decomp/resources/method.md"
+    copy = skills / "project-decomp/resources/method.md"
     assert source.read_bytes() == copy.read_bytes()
+
+
+def test_maintained_book_reaches_the_same_method_sources_in_both_editions():
+    """DEL-04-02 VER-007. A correct rendering can still point to a removed method."""
+    book = ROOT / "docs/alignment-manual/Chirality_in_Practice_Edition_3.md"
+    links = re.findall(r"\]\((\.\./\.\./[^)]+)\)", book.read_text())
+    rendered = re.findall(r'href="(\.\./\.\./[^"]+)"', book.with_suffix(".html").read_text())
+    assert rendered == links
+    assert any(link.startswith("../../skills/") for link in links)
+    for link in links:
+        path, _, fragment = link.partition("#")
+        target = (book.parent / path).resolve()
+        assert target.is_relative_to(ROOT) and target.is_file(), link
+        if fragment:
+            text = target.read_text()
+            headings = re.findall(r"^#{1,6} (.+)$", text, re.MULTILINE)
+            ids = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
+            assert fragment in ids or f'id="{fragment}"' in text, link
 
 
 def test_metadata_schema_is_valid_and_extensions_survive():
@@ -77,11 +95,11 @@ def test_bootstrap_wrapper_and_claude_entry_are_preserved():
     assert (ROOT / 'CLAUDE.md').read_text() == '@AGENTS.md\n'
 
 
-@pytest.mark.parametrize('edition', ['library-v3.2.1', 'library-v3.3.0'])
+@pytest.mark.parametrize('edition', ['library-v5.0.0', 'library-v5.0.1'])
 def test_adapted_project_header_records_source_and_reconciled_library_edition(edition):
     data = header(ROOT / 'AGENTS.md')
     data['metadata']['upstream'] = {
-        'source': 'workflows/project-setup/resources/project-entry.md',
+        'source': 'skills/project-setup/resources/project-entry.md',
         'edition': edition,
     }
     data['metadata']['applicability'] = 'Project-specific entry instructions'
@@ -89,21 +107,34 @@ def test_adapted_project_header_records_source_and_reconciled_library_edition(ed
 
 
 @pytest.mark.parametrize('upstream', [
-    None, 'library-v3.3.0', {},
-    {'source': 'workflows/project-setup/resources/project-entry.md'},
-    {'edition': 'library-v3.3.0'},
-    {'source': '', 'edition': 'library-v3.3.0'},
-    {'source': ' \t', 'edition': 'library-v3.3.0'},
-    {'source': 'workflows/source.md\n', 'edition': 'library-v3.3.0'},
-    {'source': 'workflows/source.md', 'edition': 'latest'},
-    {'source': 'workflows/source.md', 'edition': '3.3.0'},
-    {'source': 'workflows/source.md', 'edition': 'library-v3.3.0\n'},
-    {'source': 'workflows/source.md', 'edition': 3.3},
-    {'source': 'workflows/source.md', 'edition': 'library-v3.3.0', 'revision': 'local'},
-    {'source': 'workflows/source.md', 'edition': 'library-v3.3.0', 'version': 'local'},
+    None, 'library-v5.0.1', {},
+    {'source': 'skills/project-setup/resources/project-entry.md'},
+    {'edition': 'library-v5.0.1'},
+    {'source': '', 'edition': 'library-v5.0.1'},
+    {'source': ' \t', 'edition': 'library-v5.0.1'},
+    {'source': 'skills/source.md\n', 'edition': 'library-v5.0.1'},
+    {'source': 'skills/source.md', 'edition': 'latest'},
+    {'source': 'skills/source.md', 'edition': '3.3.0'},
+    {'source': 'skills/source.md', 'edition': 'library-v5.0.1\n'},
+    {'source': 'skills/source.md', 'edition': 3.3},
+    {'source': 'skills/source.md', 'edition': 'library-v5.0.1', 'revision': 'local'},
+    {'source': 'skills/source.md', 'edition': 'library-v5.0.1', 'version': 'local'},
 ])
 def test_incomplete_or_malformed_reconciliation_claim_is_rejected(upstream):
     data = header(ROOT / 'AGENTS.md')
     data['metadata']['upstream'] = upstream
+    with pytest.raises(jsonschema.ValidationError):
+        VALIDATOR.validate(data)
+
+
+@pytest.mark.parametrize("change", [
+    {"allowed-tools": "Read"},
+    {"metadata": {"kind": "instruction", "surface": "skill", "upstream": {"source": "a", "edition": "library-v5.0.0"}}},
+    {"metadata": {"kind": "instruction", "surface": "skill", "nested": ["example"]}},
+    {"metadata": {"kind": "instruction", "surface": "workflow"}},
+])
+def test_skill_headers_reject_old_surfaces_preapproval_and_structured_values(change):
+    data = header(ROOT / "skills/project-setup/SKILL.md")
+    data.update(change)
     with pytest.raises(jsonschema.ValidationError):
         VALIDATOR.validate(data)

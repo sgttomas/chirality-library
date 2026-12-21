@@ -31,7 +31,7 @@ relevant declarations and source evidence directly and state the query limit.
 DEL prefix for dependency binding; an accepted suffix-bearing PROJECT identity
 and its metadata remain unchanged. A named DEL folder and that YAML binding
 must agree. The query reader accepts optional `name`, `code_paths` and
-`checks`. Paths and globs are project-relative. [Current preparation](../../workflows/project-setup/resources/current-project.md#structural-preparation)
+`checks`. Paths and globs are project-relative. [Current preparation](../../skills/project-setup/resources/current-project.md#structural-preparation)
 also requires the accepted name. A successful query alone cannot verify
 that name. For example:
 
@@ -59,7 +59,7 @@ claim that the deliverable has no needs or that the set is complete.
 A deliverable locality is `ScopeOfWork.md` and `deliverable.yaml`; keep
 `code_paths` accurate. A need is a condition on what a neighbour observably
 provides, stated in the provider's product terms;
-[dependency-extract](../../workflows/dependency-extract/WORKFLOW.md#state-each-actual-need)
+[dependency-extract](../../skills/dependency-extract/SKILL.md#state-each-actual-need)
 gives the test for one need.
 
 The consumer states native upstream needs; reverse links are generated. A

@@ -76,11 +76,11 @@ jobs:
       - name: Install document-route dependencies
         if: steps.route.outputs.has_code != 'true'
         run: python3 -m pip install --quiet .
-      # Warrant: DEL-01-01 & IF-09 through IF-11 — validate consumed role instruction and workflow package contracts.
-      - name: Consumed role and workflow package contracts
+      # Warrant: DEL-01-01 & IF-09 through IF-11 — validate role instructions, skill packages and the generated skill index.
+      - name: Consumed role and skill package contracts
         run: |
           python3 tools/validation/validate_agent_instructions.py --json
-          python3 tools/validation/validate_workflow_metadata.py --json
+          python3 tools/validation/validate_skill_metadata.py --json
       # Warrant: DEL-03-01 REQ-002 — validate deliverable.yaml declarations and dependency structure.
       - name: Deliverable dependency structure
         run: python3 -m tools.deliverables --project . check
@@ -97,10 +97,12 @@ jobs:
       - name: Python lint (pyflakes and suppression rules)
         if: steps.route.outputs.has_code == 'true'
         run: ruff check .
-      # Warrant: AGENTS.md Verification and authority — verify Python syntax compilation across maintained tools and renderer.
+      # Warrant: AGENTS.md Verification and authority — verify Python syntax compilation across maintained tools, skills and renderer.
       - name: Python syntax compile check
         if: steps.route.outputs.has_code == 'true'
-        run: python3 -m compileall -q tools docs/alignment-manual/render_manual.py
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/library-compile
+        run: python3 -m compileall -q tools skills docs/alignment-manual/render_manual.py
 
   harness:
     name: harness

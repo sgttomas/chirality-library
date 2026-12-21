@@ -10,7 +10,7 @@ revision as experience shows what serves the work and what does not.
 
 [Website](https://chirality.ai) · [Program architecture](docs/SYSTEM_ARCHITECTURE.md) · [Thesis](docs/thesis/README.md) · [Books and reflection](docs/alignment-manual/README.md)
 
-This repository is the Chirality **Library**: the shared roles, workflows, tools
+This repository is the Chirality **Library**: the shared roles, skills, tools
 and publications the Chirality projects draw on. Chirality **Root**, a separate
 private repository, measures how agents deliver work across the Chirality
 projects and improves it. Within work the owner has authorised, its Agent 0
@@ -26,7 +26,7 @@ The library offers working methods and material for understanding and questionin
 those methods. [Chirality in Practice](docs/alignment-manual/README.md#chirality-in-practice)
 is a reflective book for people and agents, grounded in the thesis and
 project experience. For a practical method, choose the
-relevant role or workflow below under your project's own instructions.
+relevant role or skill below under your project's own instructions.
 
 To contribute to this repository, use [Develop and contribute](#develop-and-contribute).
 The steps below are for using library material in your own work or project.
@@ -48,19 +48,18 @@ is not a new library edition.
 
 | I want to… | Start here | How to use it |
 | --- | --- | --- |
-| Work on a project with my agent | [HELP_HUMAN](agents/AGENT_HELP_HUMAN.md) and the [workflow guide](workflows/README.md) | Give your agent the role, your actual problem and intended result; select a method as needed under your project's instructions. |
+| Work on a project with my agent | [HELP_HUMAN](agents/AGENT_HELP_HUMAN.md) and the [skill guide](skills/README.md) | Give your agent the role, your actual problem and intended result; select a method as needed under your project's instructions. |
 | Reflect on how the work is understood and carried out | [Chirality in Practice](docs/alignment-manual/README.md#chirality-in-practice) | Explore the book's reasons and cases; it is material for reflection, not another execution instruction set. |
 | Learn the reasoning | [Thesis](docs/thesis/README.md) and [courses](docs/human-team-courses/README.md) | Read the foundations or follow the learning material for people. |
 | Choose an agent's contribution | [Roles](agents/) | Read the relevant role: HELP_HUMAN, HELPS_HUMANS, WORKING_ITEMS or TASK. A session may also opt in to [INTERLOCUTOR](agents/AGENT_INTERLOCUTOR.md), a second opinion for the agent working with you. |
-| Use a repeatable method | [Workflow guide](workflows/README.md) | Select a workflow and retain its complete package and required resources. |
-| Build a data application | [Design and specification](workflows/data-app-spec/WORKFLOW.md) and [build](workflows/data-app-build/WORKFLOW.md) | Start with a question about your data. Check what a result means and where its coverage ends before relying on it. |
+| Use a repeatable method | [Skill guide](skills/README.md) | Select a skill and retain its complete package and required resources. |
+| Build a data application | [Design and specification](skills/data-app-spec/SKILL.md) and [build](skills/data-app-build/SKILL.md) | Start with a question about your data. Check what a result means and where its coverage ends before relying on it. |
 | Study the semantic lenses | [Preserved sources](preserved/workflows/README.md) | Examine the matrices, questions and examples. The historical sequence needs inputs current setup does not create. |
-| Recover an earlier workflow or skill | [Changes in 4.0](workflows/README.md#moving-from-3110-to-400) | Follow the earlier name to its edition. Check callers and resources before changing your selection. |
-| Run a library tool | [Workflow resolver](tools/workflow_runtime/README.md), [deliverable queries](tools/deliverables/README.md), or [tool registry](tools/REGISTRY.md) | Follow the selected tool's guide for commands, dependencies, outputs and limits. |
+| Run a library tool | [Skill resolver](tools/skill_runtime/README.md), [deliverable queries](tools/deliverables/README.md), or [tool registry](tools/REGISTRY.md) | Follow the selected tool's guide for commands, dependencies, outputs and limits. |
 
 Read on GitHub, download the source archive from the release, or clone the
 repository. Reading alone needs no Git installation. Tools have their own
-prerequisites; the workflow resolver selects instruction files and reports source
+prerequisites; the skill resolver selects instruction files and reports source
 identity, but does not launch an agent or grant host permissions.
 
 When copying material, keep its original relative paths, required resources and
@@ -69,6 +68,24 @@ revision alongside your project's existing instructions or source record, and
 mark local adaptations. You can use selected material without adopting the whole
 library. Your project keeps its own authority and operating instructions;
 the Library's `AGENTS.md` and execution rules govern work on this repository.
+
+### Select a skill in v5.0.0
+
+The 21 methods in this breaking release each have one source under
+[`skills/`](skills/README.md). Pick a method from the guide or the
+[generated index](skills/index.json). Read its instructions and limits.
+From the Library root with Python 3.12+ and PyYAML, try
+
+```sh
+python3 tools/skill_runtime/resolve_skill.py --root . --role WORKING_ITEMS \
+  --skill project-setup --resource resources/current-project.md
+```
+
+This reads instructions. It makes no project changes. A structured brief
+uses `Skill: project-setup`. To develop a new skill start with
+[create-skill](skills/create-skill/SKILL.md). The earlier `Workflow:` selector,
+workflow packages and legacy method readers have been removed. A T3 Code
+Workflow is an executable program. This release installs and starts none.
 
 ### 3. Stay informed
 
@@ -96,11 +113,12 @@ check the update through your own change process. For an unpublished development
 revision, use its merged PR description as the change account.
 
 When adopting a Library release, or for an explicitly selected comparison of
-adapted project instructions or workflows, use
-[Compare Library derivations](workflows/compare-library-derivations/WORKFLOW.md).
-It preserves deliberate local adaptations. Add optional
+adapted project instructions or skills, use
+[Compare Library derivations](skills/compare-library-derivations/SKILL.md).
+It distinguishes deliberate local adaptations. Use optional
 [upstream metadata](docs/document-metadata.md#library-derivation) for documents
-actually reconciled against the published edition; adoption alone does not set it.
+actually reconciled against the published edition. In skills, metadata
+values are strings. Keep adoption decisions with the project.
 
 GitHub's comparison view or `git diff` can show the differences. A failed comparison
 is not “no change”; a path-limited comparison says nothing about other material.
@@ -144,7 +162,7 @@ document survives.
 
 Chirality makes more of that understanding available for reuse: the method, its
 references, and the checks that help someone evaluate the result. Some work
-becomes a repeatable workflow. Some leads to a purpose-built tool that no longer
+becomes a reusable skill. Some leads to a purpose-built tool that no longer
 needs an agent to run it.
 
 ## What it holds to
@@ -169,9 +187,9 @@ longer serve them. The [thesis](docs/thesis/README.md) develops the argument.
 Applications built on these principles live in their own repositories, each with
 its own instructions, releases and support:
 
-- [Chirality App](https://github.com/sgttomas/chirality-app): the workflow-authoring
-  application, where a person works with Help Human to plan, carry out and reuse
-  their work. Downloads and App issue reports live there.
+- [Chirality App](https://github.com/sgttomas/chirality-app): a custom frontend for
+  T3 Code and a standalone workspace for developing and trying skills. App
+  selects its own Library inputs and makes its own releases.
 - [SWBPIPE](https://github.com/sgttomas/SWBPIPE): an analysis-grade piping design
   engine and stress-model authoring environment.
 

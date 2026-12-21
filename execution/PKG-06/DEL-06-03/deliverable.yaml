@@ -2,10 +2,10 @@ id: DEL-06-03
 name: Establishing and changing a locality
 needs:
 - from: DEL-02-01
-  condition: The instructions for revising a method preserve the predecessor, require scrutiny
-    proportionate to consequence and describe the blind comparison for a change in
-    behaviour. The covered skills must preserve the earlier decision and examination routes
-    without requiring the workflow server.
+  condition: The skill authoring instructions identify the governing predecessor, require scrutiny
+    proportionate to consequence and describe the blind comparison for a change in behaviour.
+    The skills retain the decision and examination routes without requiring the workflow
+    server.
   when: Revising setup, scope authoring, amendment or closure
 - from: DEL-06-02
   condition: Both decomposition routes identify the accepted scope, stable identities,
@@ -16,7 +16,7 @@ needs:
   condition: The explicit current helpers and their usage guidance preserve existing
     files on repeat, refuse conflicting identities without writes and distinguish a
     prepared locality from an authored one. The empty list conveys no completeness claim.
-  when: Bringing preparation into setup and trying the route without the skill
+  when: Bringing preparation into setup and trying the route without the retired preparation skill
 - from: DEL-03-01
   condition: The scope tools and their usage contracts distinguish valid current and
     historical formats, reject ambiguous input, check the contract and derive its exact
@@ -66,13 +66,14 @@ needs:
     limits reliance on that clause without making private access a setup prerequisite.
   when: Interpreting a historical format or lifecycle citation in scope or amendment guidance
 - from: DEL-05-01
-  condition: The affected consumer's maintained reader or fixtures exercise the candidate
-    at a stated revision, including affected resource paths. Incompatibility holds the
-    change until a supported path or coordinated adapter exists.
+  condition: Exercise each affected consumer's maintained reader or fixtures at an identified revision
+    against the exact candidate, even without a release claim. Include affected resource paths.
+    Report failures and unverified coverage. Under DEL-05-01/REQ-002 only the v5.0.0 method
+    change is exempt from the compatibility hold.
   when: Changing material a named consumer reads, including old setup pointers
-- from: DEL-05-01
-  condition: The selected Library 4.1.0 source, package contents, supporting files and relevant
-    notices can be identified and recovered independently of any proposed replacement.
+- from: doc:docs/PRD.md#lib-07--support-work-from-intent-through-change
+  condition: The identified Library 4.1.0 case gives the method, its working inputs, required resources
+    and limits for comparison. An unavailable comparison stays unverified.
   when: Establishing the V8 basis for setup, scope authoring, amendment and closure
 - from: external:receiving-practitioner
   condition: The recipient can examine the earlier working use alongside the proposed skill,
@@ -100,14 +101,13 @@ code_paths:
 # DEL-04-01 owns reconciliation and its invocation in setup. DEL-03-01 owns
 # the locality commands and their usage in setup and scope authoring.
 # DEL-03-04 supplies the verification commands and limits in software activation.
-- workflows/project-setup/**
-- workflows/scope-of-work/**
-- workflows/scope-change/**
-- workflows/audit-scope-closure/**
+- skills/project-setup/**
+- skills/scope-of-work/**
+- skills/scope-change/**
+- skills/audit-scope-closure/**
 checks:
-- tools/validation/validate_workflow_metadata.py
-- tools/validation/build_workflow_index.py
-- tools/workflow_runtime/resolve_workflow.py
+- tools/validation/build_skill_index.py
+- tools/skill_runtime/resolve_skill.py
 - tools/validation/check_min_viable_fileset.sh
 - tools/scaffolding/test_current_locality.py
 - tools/scope_of_work/validate_scope_of_work.py

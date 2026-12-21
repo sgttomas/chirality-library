@@ -58,6 +58,20 @@ def test_single_required_result_fails_for_any_unsuccessful_child():
         assert (process.returncode == 0) == (state == "success")
 
 
+def test_both_routes_check_the_full_skill_catalog_and_index_unconditionally():
+    for filename, job in (
+        ("governance-harness.yml", "repository-checks"),
+        ("nightly-full-suite.yml", "full-suite"),
+    ):
+        steps = workflow(filename)["jobs"][job]["steps"]
+        step = step_by_name(steps, "Consumed role and skill package contracts")
+        assert "if" not in step and "continue-on-error" not in step
+        assert step["run"].splitlines() == [
+            "python3 tools/validation/validate_agent_instructions.py --json",
+            "python3 tools/validation/validate_skill_metadata.py --json",
+        ]
+
+
 def test_governance_harness_is_narrow_and_excludes_product_tests():
     job = workflow("governance-harness.yml")["jobs"]["repository-checks"]
     steps = job["steps"]
@@ -86,8 +100,6 @@ def test_governance_harness_is_narrow_and_excludes_product_tests():
         ("Declarative execution boundary", "python3 tools/validation/check_execution_boundary.py"),
         ("Unresolved conflict markers", "validate_conflict_markers.py"),
         ("Credential and escaping-link scan", "validate_run_record_leaks.py"),
-        ("Consumed role and workflow package contracts", "validate_agent_instructions.py"),
-        ("Consumed role and workflow package contracts", "validate_workflow_metadata.py"),
         ("Deliverable dependency structure", "python3 -m tools.deliverables --project . check"),
         ("CI step warrants", "python3 tools/validation/validate_ci_warrants.py"),
     ]:
@@ -115,7 +127,8 @@ def test_governance_harness_is_narrow_and_excludes_product_tests():
 
     compile_step = step_by_name(steps, "Python syntax compile check")
     assert compile_step["if"] == "steps.route.outputs.has_code == 'true'"
-    assert "python3 -m compileall -q tools docs/alignment-manual/render_manual.py" in compile_step["run"]
+    assert compile_step["env"]["PYTHONPYCACHEPREFIX"] == "${{ runner.temp }}/library-compile"
+    assert "python3 -m compileall -q tools skills docs/alignment-manual/render_manual.py" in compile_step["run"]
 
 
 def test_nightly_full_suite_triggers_permissions_and_concurrency():
@@ -160,17 +173,17 @@ def test_nightly_full_suite_jobs_and_contracts():
         "-r docs/alignment-manual/requirements.txt",
         "zsh",
         "python3 tools/validation/check_execution_boundary.py",
-        "validate_agent_instructions.py --json",
-        "validate_workflow_metadata.py --json",
         "python3 -m tools.deliverables --project . check",
         "python3 tools/validation/validate_ci_warrants.py",
         "python3 tools/validation/validate_python_comments.py --base 4b825dc642cb6eb9a060e54bf8d69288fbee4904 --head HEAD",
         "ruff check .",
-        "python3 -m compileall -q tools docs/alignment-manual/render_manual.py",
+        "python3 -m compileall -q tools skills docs/alignment-manual/render_manual.py",
         "python3 tools/run_affected_tests.py --all",
     ):
         assert expected in full_runs, f"missing {expected!r} in nightly-full-suite.yml full-suite job"
 
+    compile_step = step_by_name(full_suite["steps"], "Python syntax compile check")
+    assert compile_step["env"]["PYTHONPYCACHEPREFIX"] == "${{ runner.temp }}/library-compile"
     suite_step = step_by_name(full_suite["steps"], "Full tool test suite")
     assert suite_step["env"]["CHIRALITY_REQUIRE_LIVE_TESTS"] == "1"
 

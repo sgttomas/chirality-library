@@ -16,16 +16,18 @@ recover what was withdrawn. A maintainer can establish the last use of
 each operation before removing it. [PRD](../../../docs/PRD.md) LIB-08,
 LIB-10, LIB-11 and V5 govern this finite contribution to the
 [transition](../../_Decomposition/PROJECT_DECOMP.md#conditions-for-implementation).
-It ends with the selected removals and their last uses.
+It ends with the selected removals and their last uses. The later
+skill transition belongs to DEL-05-04.
 
 ## Deliverable Definition — Ontology
 
 The [reviewed index](https://github.com/sgttomas/chirality-library/blob/031716443c329e8a412071674da62bbc48703a5e/workflows/index.json)
-fixes the population by origin, kind and name. Of 70 workflows, retain
-the 21 in LIB-07 and preserve the three lenses in LIB-08 under Q4.
-Withdraw the other 46 and the five bundled skills. A **dedicated**
-operation or test serves only departing uses. A directory can contain both
-dedicated and shared operations.
+fixes the population by origin, kind and name. Of 70 workflows, the
+[earlier reduction](../../../docs/PRD.md#lib-08--reduce-the-offering-without-losing-the-work)
+retains the 21 methods identified by the 4.1.0 control and preserves the
+three lenses under Q4. It withdraws the other 46 and the five bundled skills.
+A **dedicated** operation or test serves only departing uses. A directory
+can contain both dedicated and shared operations.
 
 - **OUT-001** — Withdrawal of the selected packages and their active instructions, with accurate tool registry entries and historical routes (SOW-0066, SOW-0068).
 - **OUT-002** — Removal of dedicated tools, fixtures and tests at their last use, with shared operations and protected material intact (SOW-0067).
@@ -60,7 +62,7 @@ absent. An independent reviewer repeats decisive comparisons at the reviewed
 commit. Missing access, a skipped test or an unexercised consumer remains
 unverified.
 
-- **VER-001** — Comparison with a named reference (reviewed index, LIB-07 and LIB-08) and executable check (selection and recovery). Compare both ways with the changed tree, guides, registry and regenerated index. Try each retired identity by direct and indexed selection, including qualified names. Recover its files from a prior edition. Follow repaired steps and teaching links, validate an older skill format and index and resolve a supplied local skill with none bundled.
+- **VER-001** — Comparison with a named reference (reviewed index and earlier reduction in LIB-08) and executable check (selection and recovery). Compare both ways with the changed tree, guides, registry and regenerated index. Try each retired identity by direct and indexed selection, including qualified names. Recover its files from a prior edition. Follow repaired steps and teaching links. Assess the earlier selection tests at their historical basis only. DEL-03-03 examines local skills and refusal of earlier formats in v5.0.0.
 - **VER-002** — Judgment by the independent reviewer (trace the prior operations and tests to their last uses and every deletion back to those uses) and executable check (run surviving callers and shared tests). Obtain DEL-03-04's comparison with discovery absent before withdrawing `discover_repository.py`. Repeat selection and registered execution on known, excluded and unknown paths and the full route. Trace equation correction to PDF assembly, source retrieval to audits and DOMAIN records, DBM publication to section and supersession maps, and evaluation to lifecycle readers and queries. Check residual uses of profile helpers and optional telemetry. Exercise surviving preparation, memorandum, readiness, rendering, query, snapshot and historical inspection routes and run data application checks separately.
 - **VER-003** — Comparison with a named reference (the pre-withdrawal Git tree and frozen interface sources) and judgment by the evidence holder (identify originals, permissions and recoverability). Before PDF removal compare `tools/pdf2md/PILOT_ORCHESTRATOR_BRIEF.md` with its protected Git blob under DEL-02-01/CLM-003 and repeat on the result. Follow the recovery routes for manifests, decisions, sidecars, databases, DOMAIN and estimate records, publications and lifecycle inputs. Check disclosure and custody without copying private evidence.
 - **VER-004** — Comparison with a named reference (the public transfer tree and account linked in DEL-03-02/CLM-006) and judgment by an independent examiner (check the withdrawal maintainer's and Library Agent 0's comparison with Root's position on the exact withdrawal). Inspect surviving references, registry, imports and registered checks for obsolete reliance. Repeat DEL-03-02/VER-007 and DEL-03-02/VER-008 where their basis changes.

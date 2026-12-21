@@ -28,10 +28,14 @@ import sys
 
 import yaml
 
-from build_workflow_index import _frontmatter
-from method_eligibility import parse_json
 from dataclasses import asdict, dataclass
 from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from tools.validation.skill_package import frontmatter as _frontmatter
+from tools.validation.method_eligibility import parse_json
 
 
 # Canonical roles and their agent types. INTERLOCUTOR is the opt-in Type 2
@@ -100,11 +104,11 @@ def validate_registry(repo_root: Path) -> list[Finding]:
     if (type(registry.get('schema_version')) is not int or registry['schema_version'] != 1
             or set(roles) != set(expected)):
         error('ROLE_REGISTRY', f'schema_version 1 and exactly the canonical roles required: {", ".join(expected)}')
-    catalog = registry.get('workflow_catalog')
+    catalog = registry.get('skill_catalog')
     if not isinstance(catalog, dict) or set(catalog) != {'schema','catalog','index'}:
-        error('WORKFLOW_CATALOG_REF', 'workflow_catalog must contain stable schema, catalog, and index references')
-    elif catalog.get('schema') != 'chirality-method-index/v1' or catalog.get('catalog') != 'workflows/catalog.yaml' or catalog.get('index') != 'workflows/index.json':
-        error('WORKFLOW_CATALOG_REF', 'workflow_catalog references do not match the Root catalog contract')
+        error('SKILL_CATALOG_REF', 'skill_catalog must contain stable schema, catalog, and index references')
+    elif catalog.get('schema') != 'chirality-skill-index/v1' or catalog.get('catalog') != 'skills/catalog.yaml' or catalog.get('index') != 'skills/index.json':
+        error('SKILL_CATALOG_REF', 'skill_catalog references do not match the Library catalog contract')
     for name, config in roles.items():
         if not isinstance(config, dict):
             error('ROLE_SHAPE', f'{name}: role configuration must be a mapping')

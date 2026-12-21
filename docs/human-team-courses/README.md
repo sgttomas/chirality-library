@@ -11,7 +11,7 @@ This series has twelve courses in project management and project engineering for
 
 Use the courses to prepare, carry out, examine, and coordinate professional work. Develop your discipline's technical knowledge alongside them.
 
-You are the learner. An agent can use the [teaching guide](instructor-guide.html) to teach you from your own questions and the work you produce. [Chirality in Practice](../alignment-manual/README.md#chirality-in-practice) explores why the methods take the forms they do. Where a course cites the Project Management Manual, the reference is to the retained Edition 9. For work on a project, select the relevant [roles and methods](../../workflows/README.md) under that project's instructions.
+You are the learner. An agent can use the [teaching guide](instructor-guide.html) to teach you from your own questions and the work you produce. [Chirality in Practice](../alignment-manual/README.md#chirality-in-practice) explores why the methods take the forms they do. Where a course cites the Project Management Manual, the reference is to the retained Edition 9. For work on a project, select the relevant [roles and methods](../../skills/README.md) under that project's instructions.
 
 Bring what you learn here into that work. Examine what the agent contributes, talk through the interpretations that matter, make the decisions that are yours, and have the agent carry the agreed work forward. You and your agent develop a shared way of working by producing, examining, and improving the result. When experience raises a question you need to understand, return to the lessons and the manuals.
 

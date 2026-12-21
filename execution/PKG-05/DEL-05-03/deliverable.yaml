@@ -7,17 +7,18 @@ needs:
   when: Exercising the combined offering and its recovery
 - from: DEL-01-01
   condition: The entry and guides reach each active package, distinguish the three preserved lenses
-    from current methods and direct readers of retired names to their historical sources.
-  when: Trying the transition through a new recipient's navigation
+    from active methods and identify the historical basis for the earlier exclusions.
+  when: Trying the reduced edition through a new recipient's navigation
 - from: DEL-02-03
   condition: All three lens packages, attributed algebra, resources, examples and earlier setup remain
     accessible for inquiry with their prerequisites, limits and open questions clear.
   when: Comparing the Q4 move with the earlier sources
 - from: DEL-03-03
   condition: The assembled catalog, rebuilt index and resolver agree on identities and resources,
-    exclude preserved packages, reject retired names and support local and historical skills.
-    Combined origins require a separate reader or independent fixture under I5.
-  when: Comparing the combined selection with LIB-07 and LIB-08
+    exclude preserved packages and reject retired names. Use the earlier tests as
+    evidence of the reduced edition only. Combined origins require a separate reader
+    or independent fixture under I5.
+  when: Comparing the 4.1.0 control with the earlier reduction under LIB-08
 - from: DEL-03-05
   condition: Each selected removal accounts for actual callers, dedicated tests, recovery and retained
     uses, including protected evidence and Root's reconciliation against the public transfer state.
@@ -50,23 +51,23 @@ needs:
   condition: Each affected consumer's maintained reader or fixtures exercise the exact change and final
     candidate at identified revisions. Missing evidence stays unverified. Hold unresolved or broken
     compatibility for a supported path or coordinated adapter, even without a selected release claim.
-  when: Combining changed packages and resources, including App's edition-specific selection
+  when: Examining the earlier reduction and App's use of that edition
 code_paths:
 # Shared selection and migration passages and inputs to the one combined comparison.
 - README.md
-- workflows/README.md
+- skills/README.md
 - tools/REGISTRY.md
 - agents/registry.json
-- workflows/catalog.yaml
-- workflows/index.json
+- skills/catalog.yaml
+- skills/index.json
 - preserved/workflows/lens-register/**
 - preserved/workflows/semantic-lensing/**
 - preserved/workflows/semantic-matrix-build/**
 - preserved/workflows/README.md
 checks:
-- tools/validation/build_workflow_index.py
-- tools/validation/test_workflow_catalog.py
-- tools/workflow_runtime/test_resolve_workflow.py
+- tools/validation/build_skill_index.py
+- tools/validation/test_skill_catalog.py
+- tools/skill_runtime/test_resolve_skill.py
 - tools/validation/test_semantic_artifact_validators.py
 - tools/scaffolding/test_current_locality.py
 - tools/scaffolding/test_scaffold.py
@@ -74,4 +75,4 @@ checks:
 - tools/software_workflow/test_tools_test_routing.py
 - tools/publication/test_render_manual_metadata.py
 - tools/release/test_build_release_archive.py
-- workflows/data-app-spec/tools/test_check_design.py
+- skills/data-app-spec/tools/test_check_design.py

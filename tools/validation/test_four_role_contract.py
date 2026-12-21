@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 import validate_agent_instructions as agents
-import validate_workflow_metadata as workflows
+import validate_skill_metadata as skills
 import validate_enum
 
 
@@ -27,12 +27,18 @@ def test_roster_entry_and_non_delegation(tmp_path):
     assert 'ROLE_ROSTER' in {x.code for x in agents.validate_registry(tmp_path)}
 
 
-def test_optional_workflow_resources_and_restricted_metadata(tmp_path):
-    folder=tmp_path/'workflows/example';folder.mkdir(parents=True)
-    (folder/'WORKFLOW.md').write_text('---\nname: example\ndescription: Example work\n---\nMethod')
-    assert workflows.validate_workflow_dir(folder,tmp_path)['valid']
-    (folder/'execution.json').write_text(json.dumps({'schema_version':1,'compatible_roles':['OLD']}))
-    assert not workflows.validate_workflow_dir(folder,tmp_path)['valid']
+def test_skill_requires_an_explicit_recognized_role_list(tmp_path):
+    folder = tmp_path / "skills/example"
+    folder.mkdir(parents=True)
+    (tmp_path / "skills/catalog.yaml").write_text(json.dumps({
+        "schema": "chirality-skill-catalog/v1",
+        "library": {"source": "project", "sourceRootId": "example"}
+    }))
+    (folder / "SKILL.md").write_text("---\nname: example\ndescription: Example work\n---\nMethod")
+    assert not skills.validate_skill_dir(folder, tmp_path)["valid"]
+    for role, valid in [("TASK", True), ("OLD", False)]:
+        (folder / "execution.json").write_text(json.dumps({"schema_version": 1, "compatible_roles": [role]}))
+        assert skills.validate_skill_dir(folder, tmp_path)["valid"] is valid
 
 
 def test_retired_is_a_valid_lifecycle_state():
