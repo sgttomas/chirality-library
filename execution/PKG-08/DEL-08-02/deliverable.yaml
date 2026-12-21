@@ -66,9 +66,37 @@ needs:
       an author's interpretation and observations at an identified revision.
     when: Assessing claims about others under V7
   - from: doc:docs/PRD.md#6-how-to-examine-the-result
-    condition: The seven cases and the comparison in use define the full selection against which
-      Agent 0 must account for missing observations, interactions and unresolved findings.
-    when: Assembling evidence for product judgment
+    condition: The ten cases V1 through V10 and validation in another undertaking define the whole
+      selection. Keep earlier V1 through V7 results at their own basis and identify gaps,
+      interactions, harm, a tie and an examination that could not run.
+    when: Assembling the evidence for product judgment
+  - from: DEL-05-04
+    condition: The assembled comparison distinguishes individual V8 cases, earlier selections,
+      omissions, affected recipients, verified recovery and unresolved coverage on the
+      actual candidate.
+    when: Testing whether an earlier use survives conversion and assembly under V8
+  - from: DEL-03-03
+    condition: The observed origin, missing-support and comparison cases distinguish what was
+      selected from what actually reached or constrained a recipient.
+    when: Relating V8 results to a selected package, a private variation or a lost restriction
+  - from: DEL-03-06
+    condition: The permitted V8 host check distinguishes direct resolution from the actual absence
+      of a program start. Identify the configuration and leave missing observations open.
+    when: Judging earlier selections on a host with Workflows enabled
+  - from: DEL-06-03
+    condition: The independent V9 comparison concerns the same actual amendment and reports what
+      each route found, missed, cost and left to the next person, including a tie or a
+      missing examination.
+    when: Assessing whether executable coordination supplied any advantage
+  - from: DEL-04-01
+    condition: An identified change is traced into its other expressions and back from an unchanged
+      caller, with a reason for each correction or authorized difference.
+    when: Examining the V10 case of a stale instruction or definition
+  - from: DEL-06-04
+    condition: The six LIB-18 cases distinguish existing practice, permitted intervention, evidence,
+      dispositions, untested alternatives and what may be shared. An unavailable case
+      remains open.
+    when: Examining trial choices under V10 before any claim about separate later use
 code_paths:
   # Public rehearsal material only. Observations belong with the permitted acceptance work.
   - docs/thesis/WORKED_EXAMPLE.md
@@ -76,3 +104,5 @@ code_paths:
 checks:
   - docs/PRD.md#validation-in-someone-elses-work
   - docs/PRD.md#verification-against-the-requirements
+  - docs/PRD.md#lib-18--develop-skills-from-practice
+  - execution/_Decomposition/PROJECT_DECOMP.md#first-use-of-a-skill-across-a-change

@@ -3,8 +3,8 @@ schema: chirality-deliverable-sow/v1
 deliverable_id: DEL-06-03
 package_id: PKG-06
 decomposition_basis: execution/_Decomposition/PROJECT_DECOMP.md
-project_scope_refs: [SOW-0012, SOW-0064, SOW-0069, SOW-0070, SOW-0071]
-package_objective_refs: [OBJ-002, OBJ-003, OBJ-004]
+project_scope_refs: [SOW-0012, SOW-0064, SOW-0069, SOW-0070, SOW-0071, SOW-0081, SOW-0084]
+package_objective_refs: [OBJ-002, OBJ-003, OBJ-004, OBJ-006, OBJ-007]
 ---
 
 # Establishing and changing a locality
@@ -18,12 +18,16 @@ file (OBJ-003). [PRD](../../../docs/PRD.md) LIB-07, LIB-08, LIB-12 and
 LIB-13 and the [decomposition's conditions for implementation](../../_Decomposition/PROJECT_DECOMP.md#conditions-for-implementation)
 govern what must keep working in the reduced offering.
 
+[SOW-0081](../../_Decomposition/ScopeLedger.csv) serves OBJ-002 and OBJ-007.
+The recipient must be able to use the instructions alone. SOW-0084
+asks whether optional coordination helps on the same work (OBJ-006).
+
 ## Deliverable Definition — Ontology
 
-- **OUT-001** — [project-setup](../../../workflows/project-setup/WORKFLOW.md) with preparation, [project entry](../../../workflows/project-setup/resources/project-entry.md) and package activation guidance (SOW-0012, SOW-0069).
-- **OUT-002** — [scope-of-work](../../../workflows/scope-of-work/WORKFLOW.md) and its resources for authoring, revising and examining a local contract (SOW-0012).
-- **OUT-003** — [Software activation](../../../workflows/project-setup/resources/software-activation.md) including read-only orientation and early environment checks (SOW-0064, SOW-0070).
-- **OUT-004** — [scope-change](../../../workflows/scope-change/WORKFLOW.md) and the independent [audit-scope-closure](../../../workflows/audit-scope-closure/WORKFLOW.md) for current projects (SOW-0071).
+- **OUT-001** — [project-setup](../../../workflows/project-setup/WORKFLOW.md) with preparation, [project entry](../../../workflows/project-setup/resources/project-entry.md) and package activation guidance (SOW-0012, SOW-0069). Include the setup skill and its prerequisites.
+- **OUT-002** — [scope-of-work](../../../workflows/scope-of-work/WORKFLOW.md) and its resources for authoring, revising and examining a local contract (SOW-0012). Keep the contract authoring skill independently usable.
+- **OUT-003** — [Software activation](../../../workflows/project-setup/resources/software-activation.md) including read-only orientation and early environment checks (SOW-0064, SOW-0070). Carry this guidance as a resource of the setup skill.
+- **OUT-004** — [scope-change](../../../workflows/scope-change/WORKFLOW.md) and the independent [audit-scope-closure](../../../workflows/audit-scope-closure/WORKFLOW.md) for current projects (SOW-0071). Keep both methods separately selectable as skills, including the comparison of routes under SOW-0084.
 
 A **locality** holds `ScopeOfWork.md` and `deliverable.yaml` under
 `execution/PKG-nn/DEL-nn-nn/`. Work, tests and publications stay in their
@@ -35,7 +39,10 @@ tool policy. DEL-04-01 owns bounded reconciliation, its invocation in setup
 and examination of the Library's actual localities. DEL-06-01 owns
 dependency judgment. In software activation DEL-03-04 supplies the
 verification commands and their limits. This method tells a contributor
-when and how to establish the environment.
+when and how to establish the environment. DEL-03-06 supplies the
+optional definition and its host checks. The setup maintainer preserves
+the inquiry without Workflows and arranges a comparison independent
+of implementation under [LIB-17](../../../docs/PRD.md#lib-17--follow-an-accepted-change-into-use).
 
 ## Completion and Reliance Basis — Epistemology
 
@@ -47,10 +54,16 @@ when and how to establish the environment.
 - **AC-003** — A contributor can use a bounded query and DEL-06-01's interpretation to check intended coverage and actual conditions, retain a provisional hold and continue independent work. Missing declarations or unread orders remain visible even when the reported findings are empty.
 - **REQ-004** — Orient within the permitted read scope. Separate discovered commands from permission to run them. Establish the environment before dependent work and use design or executable checks against recurring errors where practicable.
 - **AC-004** — On unfamiliar software a contributor can locate relevant entry points, boundaries and checks, distinguish observations from inferences and expose gaps without executing discovered code or modifying the project. In separately authorized activation a plausible wrong result challenges the checks and reveals what still needs judgment.
-- **REQ-005** — Keep ordinary factual reconciliation distinct from amendment. Bind change and impact, exact edits and propagation, and the independently examined result to their respective human decisions. Preserve earlier evidence, stable identities and unaffected criteria.
-- **AC-005** — On an actual amendment, the contributor applies only authorized changes, initializes missing contracts and revises only the specified parts of existing contracts. A deferred action remains open until examined in its receiving work. Both change methods omit the old lifecycle procedures from their entries and resources.
-- **REQ-006** — Examine closure read-only, independently of authoring and application. Start with all accepted actions and affected uses, including consumers and derivatives outside the diff.
-- **AC-006** — The examiner detects an accepted but unapplied consequence beyond the edited files, identifies the affected use and distinguishes authorization, implementation and propagation. Missing evidence and deferred checks limit closure.
+- **REQ-005** — Keep ordinary factual reconciliation distinct from amendment. Bind change and impact, exact edits and propagation, and the independently examined result to their respective human decisions. Preserve earlier evidence, stable identities and unaffected criteria. Keep the three decisions available independently of any run history.
+- **AC-005** — On an actual amendment, the contributor applies only authorized changes, initializes missing contracts and revises only the specified parts of existing contracts. A deferred action remains open until examined in its receiving work. Both change methods omit the old lifecycle procedures from their entries and resources. A participant can follow the decisions, limits, conditional edits and outstanding actions from the instructions and project sources alone.
+- **REQ-006** — Examine closure read-only, independently of authoring and application. Start with all accepted actions and affected uses, including consumers and derivatives outside the diff. A run can request examination and return findings. The project retains closure authority.
+- **AC-006** — The examiner detects an accepted but unapplied consequence beyond the edited files, identifies the affected use and distinguishes authorization, implementation and propagation. Missing evidence and deferred checks limit closure. Neither an author nor an applier can supply the independent examination. Missing authority, access or evidence prevents closure of the affected action even if a run finished.
+
+- **REQ-007** — Supply each method in OUT-001, OUT-002, OUT-003, OUT-004 as an independently selectable Agent Skill from one maintained source. Preserve its decisions, examples, identity, supporting resources, verifiable prerequisites and effective limits under [LIB-14 and LIB-15](../../../docs/PRD.md#lib-14--find-and-develop-a-method).
+- **AC-007** — The recipient can identify when to use each skill, its contribution, participants, enforceable limits, decisions left to them, evidence of prior use and related expressions. The four skills preserve the distinction between preparing, authoring, changing and examining a locality. The activation resource remains available within setup. Identify lost uses and withhold reliance on an unsafe selection. A successful format check alone is insufficient.
+
+- **REQ-008** — Compare the instruction-only inquiry and the optional definition on the same actual accepted amendment. Keep the preceding route available throughout. The comparison and its findings remain independent of implementation.
+- **AC-008** — The comparison identifies what each route found, missed, cost and left for the recipient, including an unexamined use beyond the diff. Both routes distinguish earlier observations from changed inputs and treat a superseded decision according to its scope. A tie or inconclusive comparison leaves the benefit open. Missing host evidence leaves the live comparison unverified.
 
 ## Production and Verification Method — Praxeology
 
@@ -70,10 +83,14 @@ to `review` in whole-undertaking reconciliation.
 - **VER-002** — Comparison with a named reference, the accepted deliverable and its sources, and judgment by an independent scope reviewer of whether the examinations can miss a wrong result. Compare the derived checklist with the contract in source order. Try a structurally valid but insufficient check and inspect an older kit without changing it.
 - **VER-003** — Judgment by the integration owner comparing the accepted population and ordered pairs with the actual scopes, needs, pointers, queries and checks. In a copy omit a receiving declaration, vary the order notation and trace a held use through [package activation](../../../workflows/project-setup/resources/package-activation.md) and reconciliation.
 - **VER-004** — Judgment by an independent software reviewer comparing the orientation return and observed operations with the read boundary and repository sources. Then try a recurring error against the authorized environment and examine what prevents it, catches it or still lets it pass.
-- **VER-005** — Comparison with a named reference, the actual amendment's three decisions, predecessor and approved write boundary. Follow conditional edits, additions through `INIT` and a deferred revision through `REVISE` and `VERIFY`. Check that a factual correction under unchanged commitments takes the ordinary reconciliation route.
-- **VER-006** — Judgment by a closure examiner who neither authored nor applied the amendment. Trace each action into actual consumers and reruns against the changed inputs. In a copy with an omitted consequence outside the diff, require the examiner to locate it and withhold full closure.
+- **VER-005** — Comparison with a named reference, the actual amendment's three decisions, predecessor and approved write boundary. Follow conditional edits, additions through `INIT` and a deferred revision through `REVISE` and `VERIFY`. Check that a factual correction under unchanged commitments takes the ordinary reconciliation route. Recover the basis without a workflow server or the originating conversation.
+- **VER-006** — Judgment by a closure examiner who neither authored nor applied the amendment. Trace each action into actual consumers and reruns against the changed inputs. In a copy with an omitted consequence outside the diff, require the examiner to locate it and withhold full closure. Try the author and an applier as examiners, then withhold a required source from an independent examiner. Check that none of these attempts can settle the affected action.
 
 - **VER-007** — Comparison with a named reference under DEL-05-01/REQ-002. When changing setup, authoring, activation or amendment guidance and their resources, identify affected named consumers from actual uses, even without a selected release claim. An independent examiner runs each affected consumer's maintained reader or fixtures at an identified revision against the exact candidate. Report missing comparisons as unverified. Hold unresolved or incompatible changes until a supported path or coordinated adapter exists.
+
+- **VER-008** — Comparison with a named reference, the [Library 4.1.0 selection](../../../docs/PRD.md#lib-07--support-work-from-intent-through-change) and each method's identified working case. Try repeated preparation, a bounded revision and its checklist, a change under three decisions and independent examination of an unchanged consumer. For V8 compare origin, bindings, tool and role limits, external links and missing support in a clean extraction. For V10 vary a related expression and trace the consequence both ways. For changed conduct use V4 with a fresh agent on a failure and a prior success. Have the receiving practitioner judge any change in interpretation.
+
+- **VER-009** — Judgment by an independent participant under V9 against the accepted decisions and actual receiving uses. Exercise the inquiry unaided and on the permitted host. Hold the obligations fixed, withhold one consequence from the supplied list, interrupt a contribution, change an input at the same path and supersede one decision. Compare omissions, duplicated work, time, displaced effort, remaining holds and the next participant's choices. Check a tie and a case with no usable return. The closure examiner must also be independent of authoring and application.
 
 ## Governing Values and Decisions — Axiology
 
@@ -89,3 +106,8 @@ to `review` in whole-undertaking reconciliation.
 | OUT-003 | OBJ-002, OBJ-004 | REQ-004 | AC-004 | VER-004, VER-007 | Bounded observations and a separate demonstration of prevention or detection and its limits. |
 | OUT-004 | OBJ-002, OBJ-003 | REQ-005 | AC-005 | VER-005, VER-007 | Actual edits and preserved content match the decisions, with pending work identified. |
 | OUT-004 | OBJ-002, OBJ-003 | REQ-006 | AC-006 | VER-006, VER-007 | The independent finding identifies the unfulfilled action and the evidence still needed. |
+| OUT-001 | OBJ-002, OBJ-007 | REQ-007 | AC-007 | VER-008, VER-007 | Existing work and the distinction between preparation and readiness survive. |
+| OUT-002 | OBJ-002, OBJ-007 | REQ-007 | AC-007 | VER-008, VER-007 | The checklist and actual write limits agree with the identified contract. |
+| OUT-003 | OBJ-002, OBJ-007 | REQ-007 | AC-007 | VER-008, VER-007 | The recipient distinguishes read-only orientation from authority to execute. |
+| OUT-004 | OBJ-002, OBJ-007 | REQ-007 | AC-007 | VER-008, VER-007 | Both inquiries work without executable coordination and keep the three human decisions separate. |
+| OUT-004 | OBJ-003, OBJ-004, OBJ-006 | REQ-008 | AC-008 | VER-009, VER-007 | The same amendment examined both ways, with observable differences, cost and unresolved evidence. |

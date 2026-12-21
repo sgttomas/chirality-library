@@ -3,8 +3,8 @@ schema: chirality-deliverable-sow/v1
 deliverable_id: DEL-07-02
 package_id: PKG-07
 decomposition_basis: execution/_Decomposition/PROJECT_DECOMP.md
-project_scope_refs: [SOW-0040, SOW-0042, SOW-0055, SOW-0056, SOW-0057, SOW-0058]
-package_objective_refs: [OBJ-005, OBJ-006, OBJ-007, OBJ-008]
+project_scope_refs: [SOW-0040, SOW-0042, SOW-0055, SOW-0056, SOW-0057, SOW-0058, SOW-0081]
+package_objective_refs: [OBJ-002, OBJ-005, OBJ-006, OBJ-007, OBJ-008]
 ---
 
 # A result a practitioner can question
@@ -17,9 +17,13 @@ result test of OBJ-007 in the [integrated path](../../_Decomposition/PROJECT_DEC
 The application method maintainer carries [PRD](../../../docs/PRD.md)
 LIB-02, LIB-03, LIB-06 and LIB-07 through V3.
 
+[SOW-0081](../../_Decomposition/ScopeLedger.csv) serves OBJ-002 and OBJ-007.
+A recipient can exercise the build skill while the accepted input
+boundary and the independence of the conformance cases remain intact.
+
 ## Deliverable Definition — Ontology
 
-- **OUT-001** — The [build method](../../../workflows/data-app-build/WORKFLOW.md) and [builder input contract](../../../workflows/data-app-build/resources/builder-input-contract.md) for App and independent use (SOW-0055, SOW-0056).
+- **OUT-001** — The [build method](../../../workflows/data-app-build/WORKFLOW.md) and [builder input contract](../../../workflows/data-app-build/resources/builder-input-contract.md) for App and independent use (SOW-0055, SOW-0056). Include the build skill and its isolated handoff.
 - **OUT-002** — Independently prepared conformance cases and exercised example builds showing what reaches the practitioner before and after a change (SOW-0040, SOW-0042, SOW-0057, SOW-0058).
 - **CLM-001** — DEL-07-01 supplies the specification, its locked resources and the route for revision. The host chooses presentation, the practitioner judges reliance and the application owner decides acceptance, deployment and release separately.
 
@@ -34,6 +38,9 @@ LIB-02, LIB-03, LIB-06 and LIB-07 through V3.
 - **AC-003** — The whole frozen suite passes on the identified tree. An independent examiner traces elements to code and tests, finds any unexplained behaviour and shows that the tests detect plausible defects in the actual application.
 - **AC-004** — From the delivered view a practitioner can recover sources, observations, coverage, rule, assumptions and limits, distinguish tested below the limit from no results returned and explain when a correct computation no longer answers the question.
 - **AC-005** — A material challenge returns to DEL-07-01. A newly accepted specification, independently updated and examined tests frozen before rebuilding, and a conforming revised build let another user recognize the changed distinction and remaining limits.
+
+- **REQ-004** — Supply each method in OUT-001 as an independently selectable Agent Skill from one maintained source. Preserve its decisions, examples, identity, supporting resources, verifiable prerequisites and effective limits under [LIB-14 and LIB-15](../../../docs/PRD.md#lib-14--find-and-develop-a-method).
+- **AC-006** — The recipient can identify when to use each skill, its contribution, participants, enforceable limits, decisions left to them, evidence of prior use and related expressions. The builder still works from the admitted handoff alone. The recipient can distinguish missing observations from tested results without consulting the author. Identify lost uses and withhold reliance on an unsafe selection. A successful format check alone is insufficient.
 
 ## Production and Verification Method — Praxeology
 
@@ -51,6 +58,8 @@ requires a successor specification.
 
 - **VER-006** — Comparison with a named reference under DEL-05-01/REQ-002. When changing build guidance, supplied cases or how the builder reads the locked specification, identify affected named consumers from actual uses, even without a selected release claim. An independent examiner runs each affected consumer's maintained reader or fixtures at an identified revision against the exact candidate. Report missing comparisons as unverified. Hold unresolved or incompatible changes until a supported path or coordinated adapter exists.
 
+- **VER-007** — Comparison with a named reference, the [Library 4.1.0 selection](../../../docs/PRD.md#lib-07--support-work-from-intent-through-change) and each method's identified working case. Try the accepted build with its frozen independent suite. Withhold a locked member and vary one assumption in the well case. Compare what the recipient can see before and after the revision. For V8 compare origin, bindings, tool and role limits, external links and missing support in a clean extraction. For V10 vary a related expression and trace the consequence both ways. For changed conduct use V4 with a fresh agent on a failure and a prior success. Have the receiving practitioner judge any change in interpretation.
+
 ## Governing Values and Decisions — Axiology
 
 - **AX-001** — Shorten the route from a displayed number to its grounds without hiding missing observations, weakening independent tests or taking the decision from the practitioner.
@@ -64,3 +73,4 @@ requires a successor specification.
 | OUT-002 | OBJ-007 | REQ-002 | AC-003 | VER-003, VER-006 | Tree and suite identities, rerun, mutation failures and examined discrepancies |
 | OUT-002 | OBJ-006, OBJ-007 | REQ-003, CLM-001 | AC-004 | VER-004, VER-006 | The recipient's interpretation against actual sampling coverage and the changed use |
 | OUT-002 | OBJ-007, OBJ-008 | REQ-001, REQ-002, REQ-003 | AC-005 | VER-005, VER-006 | Successor tests and results tied to the change and the next user's account |
+| OUT-001 | OBJ-002, OBJ-007 | REQ-004 | AC-006 | VER-007, VER-006 | An isolated build preserves the handoff, independent suite and recipient challenge. |

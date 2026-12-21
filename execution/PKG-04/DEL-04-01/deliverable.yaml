@@ -3,8 +3,10 @@ name: Reconciliation within a change
 needs:
 - from: DEL-04-02
   condition: The acceptance pointer distinguishes founding, predecessor and successor allocations.
-    The applicable decomposition and registers give the goal, scope items, objectives, anticipated
-    outputs, examination and boundary for each selected identity.
+    The applicable decomposition and registers give the goal, scope items, objectives,
+    anticipated outputs, examination and boundary for each selected identity. The amended
+    selection and prior contracts are recoverable separately. The decisions distinguish the
+    four reviewed files from conditional installation and deferred setup.
   when: Forming a locality or comparing a scope with the allocation governing that use
 - from: DEL-04-02
   condition: The reflect-on-work method takes a finding that questions a purpose, a commitment or the chosen
@@ -23,8 +25,10 @@ needs:
     coverage.
   when: Checking localities and needs together, or tracing the uses a change affects
 - from: DEL-02-01
-  condition: The create-workflow method governs creating or revising a reusable workflow, and a replacement is
-    reviewed under the text that preceded it while that text stays recoverable.
+  condition: The create-workflow method governs creating or revising a reusable workflow, and a
+    replacement is reviewed under the text that preceded it while that text stays
+    recoverable. The proposed skill preserves that prior control and makes any decision to
+    commission executable coordination explicit.
   when: Revising the reconciliation method or one of its invocation points
 - from: DEL-02-02
   condition: The shared-reference comparison is carried with the bounded-reconciliation method in the pull
@@ -48,8 +52,10 @@ needs:
   when: Applying setup to an addition or revision or checking its reconciliation steps
 - from: DEL-03-01
   condition: The setup comparison identifies the declarations and order pairs it read or skipped,
-    including missing receiving declarations and nonnumeric phase hints, for comparison with the
-    expected population. Unread pairs supply no passing result.
+    including missing receiving declarations and nonnumeric phase hints, for comparison
+    with the expected population. Unread pairs supply no passing result. The comparison
+    must expose which identities were actually read. Missing localities require a separate
+    check against the full register.
   when: Checking selected successor references and the two declared orders
 - from: DEL-06-03
   condition: The current audit-scope-closure method directs an examiner independent of authorship
@@ -165,6 +171,38 @@ needs:
   condition: The contributor's scope and declaration at the examined basis give the allocated
     work, actual consumer needs and source, code and check pointers for evidence from another undertaking.
   when: Checking the formed localities and their needs together
+- from: DEL-05-01
+  condition: The selected Library 4.1.0 source, package contents, supporting files and relevant
+    notices can be identified and recovered independently of any proposed replacement.
+  when: Establishing the V8 basis for bounded reconciliation
+- from: DEL-03-03
+  condition: The complete package has a verified correspondence to its source, with expected
+    eligibility, resources and effective restrictions observable even without an index. A
+    missing binding leaves verified selection open.
+  when: Comparing the earlier use of bounded reconciliation with a converted package
+- from: external:receiving-practitioner
+  condition: The recipient can examine the earlier working use alongside the proposed skill,
+    identify a lost choice and judge the effect on their actual decision. Respect the
+    limits on disclosing their material.
+  when: Interpretation changes while comparing bounded reconciliation under V8
+- from: DEL-05-04
+  condition: The comparison of the assembled selection exposes changed and untouched callers,
+    losses, holds, recovery and the disposition of each issue.
+  when: Checking a change that affects the combined skill transition rather than the earlier
+    reduction
+- from: DEL-03-06
+  condition: The workflow scope and declaration identify the authorized read boundary, inputs,
+    prospective host checks and the decisions held for Q6.
+  when: Checking the new workflow locality and its actual pointers against the amended register
+- from: DEL-05-04
+  condition: The transition scope and declaration distinguish the ten owner contributions, the exact
+    assembled candidate, affected readers and outstanding checks.
+  when: Checking the new integration locality and its actual pointers against the amended
+    register
+- from: DEL-06-04
+  condition: The trial scope and declaration distinguish practitioner permission, prior practice,
+    the six cases, independent examination and disposition.
+  when: Checking the new trials locality and its actual pointers against the amended register
 code_paths:
 - workflows/bounded-reconciliation/**
 # The working cycle's reconciliation rule and pointer are shared with navigation and maintenance.
@@ -181,3 +219,7 @@ checks:
 - tools/deliverables/cli.py
 - tools/validation/validate_setup_crosschecks.py
 - tools/validation/validate_run_record_leaks.py
+- tools/validation/validate_skill_metadata.py
+- tools/validation/build_workflow_index.py
+- tools/workflow_runtime/resolve_workflow.py
+- docs/PRD.md#verification-against-the-requirements

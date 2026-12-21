@@ -16,9 +16,12 @@ needs:
     use condition, finding, changed route or understanding and examined neighbouring uses.
   when: Supplying the reflective side of the earlier PRD A3 case
 - from: DEL-02-01
-  condition: The create-workflow method governs creating or revising a reusable workflow, and a replacement of
-    a role or method is reviewed under the text that preceded it while that text stays recoverable.
-  when: Revising reflect-on-work or a reflective passage, or sending a method change that a reflection warrants
+  condition: The create-workflow method governs creating or revising a reusable workflow, and a
+    replacement of a role or method is reviewed under the text that preceded it while that
+    text stays recoverable. Keep the draft private, identify related expressions and
+    preserve the earlier instructions for a comparison of conduct.
+  when: Revising reflect-on-work or a reflective passage, or sending a method change that a
+    reflection warrants
 - from: DEL-01-01
   condition: README.md links to the manual index, and the manual index presents Chirality in Practice as
     material for reflection, with its edition and source paths, separate from execution instructions and
@@ -53,13 +56,17 @@ needs:
   when: Forming or examining the Library's mixed division of work under the applicable method
 - from: DEL-06-03
   condition: The amendment method binds the exact changed allocation, decisions, independent
-    examination and authorised propagation while preserving the preceding basis.
+    examination and authorised propagation while preserving the preceding basis. The
+    reviewed commits and authorized conditional differences distinguish installation from
+    later setup and implementation.
   when: Changing the accepted division of work
 - from: DEL-03-01
-  condition: The register checks compare scope and objective links. The structure checks
-    report missing allocation and examination entries, uncovered proposed or accepted
-    modules and checks skipped. The independent formation examiner compares stewards,
-    interface definitions and shared treatments with the accepted basis.
+  condition: The register checks compare scope and objective links. The structure checks report
+    missing allocation and examination entries, uncovered proposed or accepted modules and
+    checks skipped. The independent formation examiner compares stewards, interface
+    definitions and shared treatments with the accepted basis. The intended population and
+    actual locality set have to be compared independently of the number of structural
+    findings.
   when: Checking the formation sources and the maintained product structure
 - from: DEL-02-01
   condition: The preceding rules distinguish a proposal from an adopted revision and call for an
@@ -78,6 +85,20 @@ needs:
     candidate at an identified revision. Incompatibility holds the change for a supported path or
     coordinated adapter, even if no release claim is selected.
   when: Changing a passage, method or other material a named interface consumes
+- from: DEL-05-01
+  condition: The selected Library 4.1.0 source, package contents, supporting files and relevant
+    notices can be identified and recovered independently of any proposed replacement.
+  when: Establishing the V8 basis for reflection on practice
+- from: DEL-03-03
+  condition: The complete package has a verified correspondence to its source, with expected
+    eligibility, resources and effective restrictions observable even without an index. A
+    missing binding leaves verified selection open.
+  when: Comparing the earlier use of reflection on practice with a converted package
+- from: external:receiving-practitioner
+  condition: The recipient can examine the earlier working use alongside the proposed skill,
+    identify a lost choice and judge the effect on their actual decision. Respect the
+    limits on disclosing their material.
+  when: Interpretation changes while comparing reflection on practice under V8
 code_paths:
 # Reconcile changes to the accepted requirements with their allocation. The owner decides them.
 - docs/PRD.md
@@ -94,3 +115,7 @@ checks:
 - tools/validation/validate_decomposition_registers.py
 - tools/validation/validate_run_record_leaks.py
 - docs/alignment-manual/render_manual.py
+- tools/validation/validate_skill_metadata.py
+- tools/validation/build_workflow_index.py
+- tools/workflow_runtime/resolve_workflow.py
+- docs/PRD.md#verification-against-the-requirements

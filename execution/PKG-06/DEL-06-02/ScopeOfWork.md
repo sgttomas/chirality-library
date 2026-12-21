@@ -3,7 +3,7 @@ schema: chirality-deliverable-sow/v1
 deliverable_id: DEL-06-02
 package_id: PKG-06
 decomposition_basis: execution/_Decomposition/PROJECT_DECOMP.md
-project_scope_refs: [SOW-0011, SOW-0059, SOW-0060, SOW-0061]
+project_scope_refs: [SOW-0011, SOW-0059, SOW-0060, SOW-0061, SOW-0081]
 package_objective_refs: [OBJ-002, OBJ-004, OBJ-007]
 ---
 
@@ -22,11 +22,15 @@ and the [decomposition](../../_Decomposition/PROJECT_DECOMP.md#8-deliverables-an
 settle the division. Under Q1 use project decomposition for the mixed
 undertaking and software examinations for its executable parts.
 
+[SOW-0081](../../_Decomposition/ScopeLedger.csv) serves OBJ-002 and OBJ-007.
+A mixed undertaking can use both skills without changing its project
+identities or conflating the two acceptance decisions.
+
 ## Deliverable Definition — Ontology
 
-- **OUT-001** — Common guidance derived from [software-decomp](../../../workflows/software-decomp/WORKFLOW.md), reached through both named methods with their contracts, resources and representative cases (SOW-0011, SOW-0059).
-- **OUT-002** — [project-decomp](../../../workflows/project-decomp/WORKFLOW.md) for accountable disciplines, kinds of work product and individual artifacts (SOW-0060).
-- **OUT-003** — The software specialization, including [product structure](../../../workflows/software-decomp/resources/product-structure.md), allocation, order, depth and examination of a working path (SOW-0061).
+- **OUT-001** — Common guidance derived from [software-decomp](../../../workflows/software-decomp/WORKFLOW.md), reached through both named methods with their contracts, resources and representative cases (SOW-0011, SOW-0059). Include the shared method in both skills from one maintained source.
+- **OUT-002** — [project-decomp](../../../workflows/project-decomp/WORKFLOW.md) for accountable disciplines, kinds of work product and individual artifacts (SOW-0060). Preserve the project skill and its register bindings.
+- **OUT-003** — The software specialization, including [product structure](../../../workflows/software-decomp/resources/product-structure.md), allocation, order, depth and examination of a working path (SOW-0061). Preserve the software skill and its structural examinations.
 
 The project using a method owns its division and acceptance decisions.
 DEL-04-02 maintains this Library's formation basis. DEL-06-03 receives
@@ -46,6 +50,9 @@ when every readable row passes.
 - **REQ-004** — Connect the proposed examinations to an integrated result. Identify the objective checks, their carriers, the thin end-to-end path where applicable and any core whose members can only be examined together.
 - **AC-004** — On a software case with an integrated path, the receiving team can exercise the path through a real caller and distinguish what it proves from component checks, skipped comparisons and the order in which work was done.
 
+- **REQ-005** — Supply each method in OUT-001, OUT-002, OUT-003 as an independently selectable Agent Skill from one maintained source. Preserve its decisions, examples, identity, supporting resources, verifiable prerequisites and effective limits under [LIB-14 and LIB-15](../../../docs/PRD.md#lib-14--find-and-develop-a-method).
+- **AC-005** — The recipient can identify when to use each skill, its contribution, participants, enforceable limits, decisions left to them, evidence of prior use and related expressions. The project entry preserves discipline, individual artifacts and project identifiers. The software entry retains work and product distinctions, order, depth and integrated examination. Identify lost uses and withhold reliance on an unsafe selection. A successful format check alone is insufficient.
+
 ## Production and Verification Method — Praxeology
 
 Start from the [software method](../../../workflows/software-decomp/resources/method.md)
@@ -61,6 +68,8 @@ available to examine the result, and what later change could invalidate it?
 
 - **VER-005** — Comparison with a named reference under DEL-05-01/REQ-002. When changing either decomposition entry, shared guidance or register contracts, identify affected named consumers from actual uses, even without a selected release claim. An independent examiner runs each affected consumer's maintained reader or fixtures at an identified revision against the exact candidate. Report missing comparisons as unverified. Hold unresolved or incompatible changes until a supported path or coordinated adapter exists.
 
+- **VER-006** — Comparison with a named reference, the [Library 4.1.0 selection](../../../docs/PRD.md#lib-07--support-work-from-intent-through-change) and each method's identified working case. Compare the shared source and both distributed copies. Vary the number of drawings in a project case and a shared interface in a software case. For V8 compare origin, bindings, tool and role limits, external links and missing support in a clean extraction. For V10 vary a related expression and trace the consequence both ways. For changed conduct use V4 with a fresh agent on a failure and a prior success. Have the receiving practitioner judge any change in interpretation.
+
 ## Governing Values and Decisions — Axiology
 
 - **AX-001** — Prefer less duplicated guidance and fewer distinctions a caller must learn. Keep every responsibility, specialist judgment and condition needed to examine the result, even when that warrants a separate treatment.
@@ -73,3 +82,6 @@ available to examine the result, and what later change could invalidate it?
 | OUT-002 | OBJ-004, OBJ-007 | REQ-002 | AC-002 | VER-002, VER-005 | The discipline and kind explain the division as instances vary. |
 | OUT-003 | OBJ-004, OBJ-007 | REQ-003 | AC-003 | VER-003, VER-005 | Separate traces of work and behaviour expose order and depth findings and their disposition. |
 | OUT-003 | OBJ-004, OBJ-007 | REQ-004 | AC-004 | VER-004, VER-005 | Observed end-to-end results and omissions are attributable to the checks and their carriers. |
+| OUT-001 | OBJ-002, OBJ-007 | REQ-005 | AC-005 | VER-006, VER-005 | Both packages carry the same common method and their own resources. |
+| OUT-002 | OBJ-002, OBJ-007 | REQ-005 | AC-005 | VER-006, VER-005 | Discipline and artifact identity survive a change in instance count. |
+| OUT-003 | OBJ-002, OBJ-007 | REQ-005 | AC-005 | VER-006, VER-005 | A changed interface reaches a builder, caller and integrated check. |

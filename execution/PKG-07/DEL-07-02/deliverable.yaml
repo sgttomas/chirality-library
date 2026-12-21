@@ -30,6 +30,25 @@ needs:
     condition: The affected reader or maintained fixtures exercise the exact candidate at an identified
       consumer revision. Hold incompatible changes until a supported path or coordinated adapter exists.
     when: Changing build guidance or resources a named consumer reads
+  - from: DEL-05-01
+    condition: The selected Library 4.1.0 source, package contents, supporting files and relevant
+      notices can be identified and recovered independently of any proposed replacement.
+    when: Establishing the V8 basis for the isolated application build
+  - from: DEL-02-01
+    condition: The predecessor governs review of the proposed skill. The author can identify
+      expected resources, role limits, permission to share and the earlier working control.
+    when: Preparing and examining the isolated application build as independently selectable
+      material
+  - from: DEL-03-03
+    condition: The complete package has a verified correspondence to its source, with expected
+      eligibility, resources and effective restrictions observable even without an index. A
+      missing binding leaves verified selection open.
+    when: Comparing the earlier use of the isolated application build with a converted package
+  - from: external:receiving-practitioner
+    condition: The recipient can examine the earlier working use alongside the proposed skill,
+      identify a lost choice and judge the effect on their actual decision. Respect the
+      limits on disclosing their material.
+    when: Interpretation changes while comparing the isolated application build under V8
 code_paths:
   - workflows/data-app-build/WORKFLOW.md
   - workflows/data-app-build/execution.json
@@ -39,3 +58,7 @@ checks:
   - workflows/data-app-build/resources/checks.md
   - workflows/data-app-spec/tools/check_spec.py
   - workflows/analysis-binding/resources/kat.md
+  - tools/validation/validate_skill_metadata.py
+  - tools/validation/build_workflow_index.py
+  - tools/workflow_runtime/resolve_workflow.py
+  - docs/PRD.md#verification-against-the-requirements
