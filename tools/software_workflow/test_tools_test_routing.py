@@ -218,6 +218,8 @@ def test_mixed_documentation_and_skill_edits_keep_their_consumers_without_code_s
 @pytest.mark.parametrize('path,checks,contracts', [
     ('tools/software_workflow/README.md', {'validation'}, set()),
     ('docs/document-metadata.schema.json', {'validation'}, set()),
+    ('docs/alignment-manual/Chirality_in_Practice_Edition_3.md', {'validation'}, set()),
+    ('docs/alignment-manual/Chirality_in_Practice_Edition_3.html', {'validation'}, set()),
     ('init-prompt.md', {'validation'}, set()),
     ('tools/skill_runtime/README.md', {'validation'}, set()),
     ('tools/skill_runtime/test_resolve_skill.py', {'skill_runtime'}, set()),

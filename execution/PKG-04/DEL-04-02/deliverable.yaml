@@ -114,6 +114,7 @@ checks:
 - tools/validation/validate_decomposition_registers.py
 - tools/validation/validate_run_record_leaks.py
 - docs/alignment-manual/render_manual.py
+- tools/validation/test_document_metadata.py
 - tools/validation/validate_skill_metadata.py
 - tools/validation/build_skill_index.py
 - tools/skill_runtime/resolve_skill.py

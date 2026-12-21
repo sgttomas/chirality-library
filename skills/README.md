@@ -42,7 +42,8 @@ no write access, starts no agent and runs no program. A standalone Markdown
 file establishes no package identity. The [resolver guide](../tools/skill_runtime/README.md)
 covers structured assignments, command targets and local roots.
 
-The [catalog](catalog.yaml) specifies navigation. The [index](index.json)
+Use strict JSON syntax for `skills/catalog.yaml` in every root. The
+[bundled catalog](catalog.yaml) specifies navigation. The [index](index.json)
 lists each package once with its source, source root, kind, name, entry,
 restrictions, inventory and package digest. A qualified identity looks like
 `chirality-library:bundled:skill:scope-change`. For a caller combining roots,

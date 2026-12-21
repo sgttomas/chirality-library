@@ -265,9 +265,10 @@ Before a pull request merges, three things apply:
 1. **One required short hosted check (`harness`).** Safety scans run on every
    change (credentials, escaping links, conflict markers, declarative
    execution boundary, and structural, metadata and instruction validators),
-   plus lint and syntax compile-check for a change to code, skills or CI workflows. No
-   product or tool test suite runs on pull requests; a document-only change
-   runs the scans and structural checks alone.
+   plus Python comment checks, lint and compilation on the
+   [code route](tools/software_workflow/select_pr_route.py). Skill text and
+   metadata alone take the document route. Code and CI workflows take the
+   code route. No product or tool test suite runs on pull requests.
 2. **Evidence by use.** The author exercises what the change bears on locally
    at the head commit and records in the pull request that commit, the
    commands and what they showed, in a form safe to publish. Private evidence

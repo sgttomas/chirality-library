@@ -186,10 +186,11 @@
       ]
     },
     {
-      "description": "Maintained headers and bootstrap wrapper are read by test_document_metadata.",
+      "description": "Validate maintained headers, the bootstrap wrapper and method links in both forms of the maintained book.",
       "paths": [
         "tools/*/README.md",
         "docs/*.md",
+        "docs/alignment-manual/Chirality_in_Practice_Edition_3.html",
         "docs/document-metadata.schema.json",
         "init-prompt.md",
         "CLAUDE.md"
@@ -239,14 +240,14 @@
       ]
     },
     {
-      "description": "Published prose, the frozen campaign brief, rendered editions and illustration have no tool tests.",
+      "description": "Published prose, the frozen campaign brief, historical manual, course pages and illustration have no tool tests.",
       "paths": [
         "README.md",
         "LICENSE.md",
         "tools/EXTERNAL_TOOLS.md",
         "tools/REGISTRY.md",
         "tools/pdf2md/PILOT_ORCHESTRATOR_BRIEF.md",
-        "docs/alignment-manual/*.html",
+        "docs/alignment-manual/Project_Management_for_Human_Agent_Teams_Consolidated_v9.html",
         "docs/human-team-courses/*.html",
         "docs/alignment-manual/assets/Figure_1_1.png"
       ],

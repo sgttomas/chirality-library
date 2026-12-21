@@ -182,7 +182,7 @@
         "SKILL.md",
         "execution.json"
       ],
-      "packageSha256": "661e86dca61be51b7c143290ee7ac4e318e97568423951035e65b1a5bf8a6beb",
+      "packageSha256": "73b5a407e4b0b23031cef5c2ff164a2eacfc7688ef13374dd79fcbfa0339f086",
       "navigation": {
         "category": "specialist",
         "tier": "primary",
@@ -372,7 +372,7 @@
         "tools/project_schema.py",
         "tools/test_check_design.py"
       ],
-      "packageSha256": "a435c9425aeabbec15e734d829c1f42aff625d2bbcf93359fbc251cc5ffae7d1",
+      "packageSha256": "d97f35db406a8912bffb232bce6c374379e48100fdfd583df93b1bf57f95ca82",
       "navigation": {
         "category": "specialist",
         "tier": "primary",

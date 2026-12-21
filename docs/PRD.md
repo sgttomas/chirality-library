@@ -1047,7 +1047,7 @@ Q5 settles method selection. Q8 distinguishes release from product acceptance.
 [formation-prd]: https://github.com/sgttomas/chirality-library/blob/2fb826235e1d7c859f2498bc3f6e21c31214a7b0/docs/PRD.md
 [old-transition]: https://github.com/sgttomas/chirality-library/blob/1e8b95aad5aaf43091f57c929156c3675041289b/docs/PRD.md#7-passage-to-the-successor
 [agent-skills]: https://github.com/agentskills/agentskills/blob/217be548739f21d6008915c29aefe320ea1a90af/docs/specification.mdx
-[app-environment]: https://github.com/sgttomas/chirality-app/blob/833bc3afa862978c32da48ee058dfb772d55de7f/docs/PRD.md#engineering-the-environment
+[app-environment]: https://github.com/sgttomas/chirality-app/blob/f0e2a5cc80d5d4d7e08bc7f322cec9c4f76fb021/docs/PRD.md#engineering-the-environment
 [app-transition]: https://github.com/sgttomas/chirality-app/blob/f0e2a5cc80d5d4d7e08bc7f322cec9c4f76fb021/docs/PRD.md#L296-L335
 [t3-workflows]: https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/docs/user/workflows.md
 [t3-policy]: https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/TRADEMARK.md

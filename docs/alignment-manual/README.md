@@ -46,7 +46,7 @@ Stable discovery link: `docs/alignment-manual/README.md#chirality-in-practice`.
 The [thesis](../thesis/README.md) develops the argument, and the book examines
 its relationship to practice. Their contents allow a reader to explore relationships beyond the occasion that first prompted reading.
 
-An external project's agent can use a selected role and workflow under the
+An external project's agent can use a selected role and skill under the
 project's actual instructions. The books offer explanations and examples for
 examination. The courses retain their own identified sources. In the Library, current
 execution practice remains in AGENTS.md, the selected method and project instructions.

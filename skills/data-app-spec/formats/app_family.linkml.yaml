@@ -1276,7 +1276,7 @@ classes:
         range: TextBlock
 
   KnowledgePackRef:
-    description: Reference to an accepted, versioned domain knowledge pack (workflow domain-knowledge-intake).
+    description: Reference to an accepted, versioned domain knowledge pack (skill domain-knowledge-intake).
     annotations:
       level: domain
     attributes:

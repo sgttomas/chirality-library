@@ -159,6 +159,7 @@ checks:
 - tools/validation/validate_run_record_leaks.py
 - docs/alignment-manual/render_manual.py
 - tools/publication/test_render_manual_metadata.py
+- tools/validation/test_document_metadata.py
 - tools/release/test_build_release_archive.py
 - tools/release/test_check_release_readiness.py
 - tools/validation/validate_skill_metadata.py

@@ -1,5 +1,6 @@
 """Shared header compatibility, schema rejection, and live rollout coverage."""
 import json
+import re
 from pathlib import Path
 
 import jsonschema
@@ -36,6 +37,24 @@ def test_decomposition_packages_ship_the_same_method():
     source = skills / "software-decomp/resources/method.md"
     copy = skills / "project-decomp/resources/method.md"
     assert source.read_bytes() == copy.read_bytes()
+
+
+def test_maintained_book_reaches_the_same_method_sources_in_both_editions():
+    """DEL-04-02 VER-007. A correct rendering can still point to a removed method."""
+    book = ROOT / "docs/alignment-manual/Chirality_in_Practice_Edition_3.md"
+    links = re.findall(r"\]\((\.\./\.\./[^)]+)\)", book.read_text())
+    rendered = re.findall(r'href="(\.\./\.\./[^"]+)"', book.with_suffix(".html").read_text())
+    assert rendered == links
+    assert any(link.startswith("../../skills/") for link in links)
+    for link in links:
+        path, _, fragment = link.partition("#")
+        target = (book.parent / path).resolve()
+        assert target.is_relative_to(ROOT) and target.is_file(), link
+        if fragment:
+            text = target.read_text()
+            headings = re.findall(r"^#{1,6} (.+)$", text, re.MULTILINE)
+            ids = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
+            assert fragment in ids or f'id="{fragment}"' in text, link
 
 
 def test_metadata_schema_is_valid_and_extensions_survive():
