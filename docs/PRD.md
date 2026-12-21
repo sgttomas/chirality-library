@@ -169,30 +169,31 @@ improvement needs evidence from subsequent work.
 
 ### LIB-06 · Keep the contributions distinct and usable together
 
-The Library maintains the [Program's account of its architecture](SYSTEM_ARCHITECTURE.md).
-Revise that account when the work gives reason to redraw a boundary.
-Check claims about another component against its owner's terms and the
-evidence available at an identified revision. Distinguish intent,
-commitment and observed behaviour. Label possible compositions as
-possibilities.
+The Library holds the Program's account of how its parts relate. Revise
+that account when the work gives reason to redraw a boundary. Check
+claims about another component against what its owner has undertaken
+or what can be observed at an identified revision. Label possible
+compositions as possibilities.
 
-The Program owner has designated **Chirality App, EPC Project and SWBPIPE**
-for persistent development. Support each according to its purpose as
-practitioners work directly and with agents to develop their instruments.
+Under the [Program owner's direction](https://github.com/sgttomas/chirality-library/pull/96),
+**Chirality App, EPC Project and SWBPIPE** are in persistent development.
+Each has its own purpose. The table describes how the Library can serve
+practitioners working directly and with agents in each application.
 
 | Application and purpose | What the Library can contribute | What the application owner determines |
 | --- | --- | --- |
 | [App](https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#2-what-the-person-can-develop) · Develop instruments, applications and the working environment itself in a general-purpose workspace | Roles, workflows and examples a person can select, try, adapt and use again | What the workspace offers and bundles, and how people can change the tools and methods their agents use |
-| [EPC Project](SYSTEM_ARCHITECTURE.md#one-possible-composition) · Develop a capital project and the means to engineer it | Methods to relate the design basis, scope, deliverables and required inputs to the work being estimated and scheduled | How the workbench represents the project, estimates cost, schedules resources and compares alternatives |
+| [EPC Project](SYSTEM_ARCHITECTURE.md#the-surfaces-of-the-program) · Develop a capital project and the means to engineer it | Methods to relate the design basis, scope, deliverables and required inputs to the work being estimated and scheduled | How the application represents the project, estimates cost, schedules resources and compares alternatives |
 | [SWBPIPE](https://github.com/sgttomas/SWBPIPE/blob/b826901757552b0d1c341e54dc76524ab0475822/docs/PRD.md#1-purpose) · Design piping systems and examine their behaviour | Methods and examples for tracing a result to the model, assumptions and checks behind it | How the application models piping, calculates stresses, displacements and support loads, and presents results for examination |
 
-**Composition.** Help practitioners combine independently useful
-contributions into larger systems they can understand, examine and
-change at the scale their question requires. For example, a planner
-could compare a piping study with a schedule. Can a colleague identify
-the restraint the study relies on, check its match to the planned work
-and tell whether a change calls for repeating the study? The team making
-the connection decides what it means and who will maintain it.
+**Composition.** The [Program architecture](SYSTEM_ARCHITECTURE.md)
+asks whether practitioners can combine independently useful contributions
+into larger systems they can understand, examine and change at the scale
+their question requires. For example, a planner could compare a piping
+study with a schedule. Can a colleague identify the restraint the study
+relies on, check its match to the planned work and tell whether a change
+calls for repeating the study? The team making the connection decides
+what it means and who will maintain it.
 
 **Root** examines how the Program works and learns across projects.
 The Library can supply an identifiable method, the claim under examination
@@ -204,12 +205,12 @@ has ended. The [direction for agent work](SYSTEM_ARCHITECTURE.md#system-architec
 leaves each application owner free to keep or replace its dependencies.
 No maintenance obligation transfers.
 
-Keep methods for examining exchanges available to practitioners in any
-setting. Help them distinguish a dependency, an offer, a commitment and
-the consequences for others. Someone may use an ordinary worksheet to
-show a relationship the Library's methods missed. The Library can make
-the resulting question available to the next team without taking custody
-of the worksheet or assuming control of that work.
+The Library can also offer practitioners methods for examining an
+exchange and distinguishing a dependency, an offer, a commitment and
+the consequences for others. Someone may use an ordinary worksheet
+to show a relationship the Library's methods missed. The Library can
+make the resulting question available to the next team without taking
+custody of the worksheet or assuming control of that work.
 
 <a id="23-boundaries"></a>
 
