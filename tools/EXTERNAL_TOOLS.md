@@ -15,8 +15,8 @@ root in a Python 3.12 or newer virtual environment.
 | --- | --- |
 | Current preparation and declaration checks | Install PyYAML with `python3 -m pip install .`. The shell helpers require zsh. |
 | [Queries](deliverables/README.md) | Also use Git with a resolvable HEAD. The pull request form of `touches` needs access to its host. Without Git, inspect the source declarations directly. |
-| [Method selection](workflow_runtime/README.md) | Python 3 and the declared source root. Install PyYAML for structured briefs and index generation. |
-| [Data application checks](../workflows/data-app-spec/WORKFLOW.md) | `python3 -m pip install ".[data-app]"` provides the YAML and JSON Schema readers. |
+| [Method selection](skill_runtime/README.md) | Python 3.12+, PyYAML and the declared skill root. |
+| [Data application checks](../skills/data-app-spec/SKILL.md) | `python3 -m pip install ".[data-app]"` provides the YAML and JSON Schema readers. |
 | [Source archive](release/README.md) | Git and Python 3. The archive builder uses only the standard library. |
 | Tests and development | `python3 -m pip install ".[all]"` and `python3 -m pip install -r docs/alignment-manual/requirements.txt` for the renderer and its tests. |
 

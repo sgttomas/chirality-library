@@ -122,7 +122,7 @@ def test_whole_library_tree_passes():
     # Walk all maintained Python surfaces from disk so this test runs in extracted archives without .git.
     py_files = sorted(
         str(p.relative_to(REPO_ROOT))
-        for root in ("tools", "docs", "workflows")
+        for root in ("tools", "docs", "skills")
         if (REPO_ROOT / root).is_dir()
         for p in (REPO_ROOT / root).rglob("*.py")
         if "__pycache__" not in p.parts
@@ -130,7 +130,7 @@ def test_whole_library_tree_passes():
     assert {
         "docs/alignment-manual/render_manual.py",
         "tools/validation/validate_python_comments.py",
-        "workflows/data-app-spec/tools/check_spec.py",
+        "skills/data-app-spec/tools/check_spec.py",
     } <= set(py_files)
     if (REPO_ROOT / ".git").exists():
         tracked = _git(REPO_ROOT, "ls-files", "-z", "--", "*.py").rstrip("\0").split("\0")

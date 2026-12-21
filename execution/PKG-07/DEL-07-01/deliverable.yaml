@@ -38,12 +38,14 @@ needs:
       and its consequence for the observed result. The affected build waits for resolution.
     when: The suite, build or practitioner exposes a material specification defect
   - from: DEL-05-01
-    condition: A comparison on the exact candidate identifies the maintained reader or fixtures,
-      consumer revision and limits. Hold an incompatibility for a supported path or coordinated adapter.
+    condition: Exercise each affected consumer's maintained reader or fixtures at an identified revision
+      against the exact candidate, even without a release claim. Report failures and unverified
+      coverage. Under DEL-05-01/REQ-002 only the v5.0.0 method change is exempt from the
+      compatibility hold.
     when: Changing material a named consumer reads, independently of release qualification
-  - from: DEL-05-01
-    condition: The selected Library 4.1.0 source, package contents, supporting files and relevant
-      notices can be identified and recovered independently of any proposed replacement.
+  - from: doc:docs/PRD.md#lib-07--support-work-from-intent-through-change
+    condition: The identified Library 4.1.0 case gives the method, its working inputs, required
+      resources and limits for comparison. An unavailable comparison stays unverified.
     when: Establishing the V8 basis for domain inquiry, analysis binding and specification
   - from: DEL-02-01
     condition: The predecessor governs review of the proposed skill. The author can identify
@@ -52,8 +54,7 @@ needs:
       independently selectable material
   - from: DEL-03-03
     condition: The complete package has a verified correspondence to its source, with expected
-      eligibility, resources and effective restrictions observable even without an index. A
-      missing binding leaves verified selection open.
+      eligibility, resources and effective restrictions observable even without an index. Missing required bindings block selection.
     when: Comparing the earlier use of domain inquiry, analysis binding and specification with
       a converted package
   - from: external:receiving-practitioner
@@ -63,40 +64,39 @@ needs:
     when: Interpretation changes while comparing domain inquiry, analysis binding and
       specification under V8
   - from: DEL-03-04
-    condition: Path routing preserves validation at the existing tool and format roots. The
-      standalone design mutations and relocation checks need their own evidence even when a
-      suite is selected.
+    condition: Path routing exercises the formats and tools under skills/data-app-spec/. Run the
+      standalone design mutations and relocation checks directly even when a suite is selected.
     when: Verifying that the skill conversion preserves the numerical and design examination
       routes
 code_paths:
-  - workflows/domain-knowledge-intake/**
-  - workflows/analysis-binding/**
-  - workflows/data-app-spec/WORKFLOW.md
-  - workflows/data-app-spec/execution.json
-  - workflows/data-app-spec/resources/**
-  - workflows/data-app-spec/examples/**
+  - skills/domain-knowledge-intake/**
+  - skills/analysis-binding/**
+  - skills/data-app-spec/SKILL.md
+  - skills/data-app-spec/execution.json
+  - skills/data-app-spec/resources/**
+  - skills/data-app-spec/examples/**
   # MOD-10 projects the design, catalogue and specification schemas.
-  - workflows/data-app-spec/formats/**
-  - workflows/data-app-spec/tools/project_schema.py
+  - skills/data-app-spec/formats/**
+  - skills/data-app-spec/tools/project_schema.py
   # MOD-11 reads those formats and freezes the candidate.
-  - workflows/data-app-spec/tools/check_design.py
-  - workflows/data-app-spec/tools/check_spec.py
-  - workflows/data-app-spec/tools/freeze_candidate.py
-  - workflows/data-app-spec/tools/test_check_design.py
+  - skills/data-app-spec/tools/check_design.py
+  - skills/data-app-spec/tools/check_spec.py
+  - skills/data-app-spec/tools/freeze_candidate.py
+  - skills/data-app-spec/tools/test_check_design.py
   - tools/validation/test_freeze_candidate.py
 checks:
   - tools/validation/test_freeze_candidate.py
-  - workflows/domain-knowledge-intake/resources/checks.md
-  - workflows/analysis-binding/resources/checks.md
-  - workflows/analysis-binding/resources/kat.md
-  - workflows/data-app-spec/resources/checks.md
-  - workflows/data-app-spec/formats/PROJECTION.md
-  - workflows/data-app-spec/tools/project_schema.py
-  - workflows/data-app-spec/tools/check_design.py
-  - workflows/data-app-spec/tools/test_check_design.py
-  - workflows/data-app-spec/tools/check_spec.py
-  - workflows/data-app-spec/tools/freeze_candidate.py
+  - skills/domain-knowledge-intake/resources/checks.md
+  - skills/analysis-binding/resources/checks.md
+  - skills/analysis-binding/resources/kat.md
+  - skills/data-app-spec/resources/checks.md
+  - skills/data-app-spec/formats/PROJECTION.md
+  - skills/data-app-spec/tools/project_schema.py
+  - skills/data-app-spec/tools/check_design.py
+  - skills/data-app-spec/tools/test_check_design.py
+  - skills/data-app-spec/tools/check_spec.py
+  - skills/data-app-spec/tools/freeze_candidate.py
   - tools/validation/validate_skill_metadata.py
-  - tools/validation/build_workflow_index.py
-  - tools/workflow_runtime/resolve_workflow.py
+  - tools/validation/build_skill_index.py
+  - tools/skill_runtime/resolve_skill.py
   - docs/PRD.md#verification-against-the-requirements

@@ -28,9 +28,9 @@ identities or conflating the two acceptance decisions.
 
 ## Deliverable Definition — Ontology
 
-- **OUT-001** — Common guidance derived from [software-decomp](../../../workflows/software-decomp/WORKFLOW.md), reached through both named methods with their contracts, resources and representative cases (SOW-0011, SOW-0059). Include the shared method in both skills from one maintained source.
-- **OUT-002** — [project-decomp](../../../workflows/project-decomp/WORKFLOW.md) for accountable disciplines, kinds of work product and individual artifacts (SOW-0060). Preserve the project skill and its register bindings.
-- **OUT-003** — The software specialization, including [product structure](../../../workflows/software-decomp/resources/product-structure.md), allocation, order, depth and examination of a working path (SOW-0061). Preserve the software skill and its structural examinations.
+- **OUT-001** — Common guidance derived from [software-decomp](../../../skills/software-decomp/SKILL.md), reached through both named methods with their contracts, resources and representative cases (SOW-0011, SOW-0059). Include the shared method in both skills from one maintained source.
+- **OUT-002** — [project-decomp](../../../skills/project-decomp/SKILL.md) for accountable disciplines, kinds of work product and individual artifacts (SOW-0060). Preserve the project skill and its register bindings.
+- **OUT-003** — The software specialization, including [product structure](../../../skills/software-decomp/resources/product-structure.md), allocation, order, depth and examination of a working path (SOW-0061). Preserve the software skill and its structural examinations.
 
 The project using a method owns its division and acceptance decisions.
 DEL-04-02 maintains this Library's formation basis. DEL-06-03 receives
@@ -50,25 +50,25 @@ when every readable row passes.
 - **REQ-004** — Connect the proposed examinations to an integrated result. Identify the objective checks, their carriers, the thin end-to-end path where applicable and any core whose members can only be examined together.
 - **AC-004** — On a software case with an integrated path, the receiving team can exercise the path through a real caller and distinguish what it proves from component checks, skipped comparisons and the order in which work was done.
 
-- **REQ-005** — Supply each method in OUT-001, OUT-002, OUT-003 as an independently selectable Agent Skill from one maintained source. Preserve its decisions, examples, identity, supporting resources, verifiable prerequisites and effective limits under [LIB-14 and LIB-15](../../../docs/PRD.md#lib-14--find-and-develop-a-method).
+- **REQ-005** — Supply each method in OUT-001, OUT-002, OUT-003 as an independently selectable Agent Skill with one maintained `SKILL.md` and explicit `execution.json`. Retain its decisions, examples, method identity under LIB-07, supporting resources, verifiable prerequisites and effective limits under [LIB-14 and LIB-15](../../../docs/PRD.md#lib-14--find-and-develop-a-method).
 - **AC-005** — The recipient can identify when to use each skill, its contribution, participants, enforceable limits, decisions left to them, evidence of prior use and related expressions. The project entry preserves discipline, individual artifacts and project identifiers. The software entry retains work and product distinctions, order, depth and integrated examination. Identify lost uses and withhold reliance on an unsafe selection. A successful format check alone is insufficient.
 
 ## Production and Verification Method — Praxeology
 
-Start from the [software method](../../../workflows/software-decomp/resources/method.md)
-and compare the [project method](../../../workflows/project-decomp/resources/method.md)
+Start from the [software method](../../../skills/software-decomp/resources/method.md)
+and compare the [project method](../../../skills/project-decomp/resources/method.md)
 before sharing guidance. Keep each route's decision evidence usable.
 Try the order question from this division on both cases. What must be
 available to examine the result, and what later change could invalidate it?
 
 - **VER-001** — Judgment by an independent reviewer under V4. Trace shared guidance to the software method. Give a fresh agent at each revised entry a representative task without the author's conclusions. Compare each revision with its predecessor on a contested case and one that worked. Follow one item through both to its responsible contribution, inputs and examination. Check coverage both ways against the accepted scope, decisions and audit, then compare the handoff with what the register and setup checks read.
 - **VER-002** — Comparison with a named reference, the project's design brief, discipline assignments and drawing list. Vary the number of sheets and introduce an interface with another discipline. Check responsibility, output kinds, instances and the separate study decision.
-- **VER-003** — Judgment by an independent software reviewer comparing the proposed allocation with actual imports, callers, interfaces and checks. Try a shared edit, a missing prerequisite, a changed default and a duplicated rule. For the [specification handoff](../../../workflows/data-app-spec/resources/contract.md#handoff-to-software-decomp), follow a missing component to the work that would establish its behaviour. Examine what each caller must know and how findings affect the proposal.
+- **VER-003** — Judgment by an independent software reviewer comparing the proposed allocation with actual imports, callers, interfaces and checks. Try a shared edit, a missing prerequisite, a changed default and a duplicated rule. For the [specification handoff](../../../skills/data-app-spec/resources/contract.md#handoff-to-software-decomp), follow a missing component to the work that would establish its behaviour. Examine what each caller must know and how findings affect the proposal.
 - **VER-004** — Judgment by the integration owner following a caller's request through the running product to the observed result against the accepted objective. Withhold one required comparison and check whether the recipient can detect the loss. Inspect the shared check for any coupled core.
 
-- **VER-005** — Comparison with a named reference under DEL-05-01/REQ-002. When changing either decomposition entry, shared guidance or register contracts, identify affected named consumers from actual uses, even without a selected release claim. An independent examiner runs each affected consumer's maintained reader or fixtures at an identified revision against the exact candidate. Report missing comparisons as unverified. Hold unresolved or incompatible changes until a supported path or coordinated adapter exists.
+- **VER-005** — Comparison with a named reference under DEL-05-01/REQ-002. When changing either decomposition entry, shared guidance or register contracts, identify affected named consumers from actual uses, even without a selected release claim. An independent examiner runs each affected consumer's maintained reader or fixtures at an identified revision against the exact candidate. Report reader failures and unverified coverage. Except for the v5.0.0 method change, hold unresolved or incompatible changes until a supported path or coordinated adapter exists.
 
-- **VER-006** — Comparison with a named reference, the [Library 4.1.0 selection](../../../docs/PRD.md#lib-07--support-work-from-intent-through-change) and each method's identified working case. Compare the shared source and both distributed copies. Vary the number of drawings in a project case and a shared interface in a software case. For V8 compare origin, bindings, tool and role limits, external links and missing support in a clean extraction. For V10 vary a related expression and trace the consequence both ways. For changed conduct use V4 with a fresh agent on a failure and a prior success. Have the receiving practitioner judge any change in interpretation.
+- **VER-006** — Comparison with a named reference, the [Library 4.1.0 selection](../../../docs/PRD.md#lib-07--support-work-from-intent-through-change) and each method's identified working case. Compare the shared source and both distributed copies. Vary the number of drawings in a project case and a shared interface in a software case. For V8 select each skill in a clean extraction. Compare its origin, resources, external links, command bindings, eligible roles and effective limits with the identified control. Require refusal without fallback on missing support, a lost restriction or a legacy selection. For V10 vary a related expression and trace the consequence both ways. For changed conduct use V4 with a fresh agent on a failure and a prior success. Have the receiving practitioner judge any change in interpretation.
 
 ## Governing Values and Decisions — Axiology
 

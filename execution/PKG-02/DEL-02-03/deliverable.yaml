@@ -52,8 +52,9 @@ needs:
   when: Comparing the proposed preservation with the original methods and their historical inputs
 - from: DEL-05-01
   condition: Exercise each affected named consumer's maintained reader or fixtures at an identified
-    revision against the exact candidate. Missing evidence stays unverified. Hold incompatibility
-    for a supported path or coordinated adapter even without a release claim.
+    revision against the exact candidate, even without a release claim. Report missing evidence
+    as unverified. Hold an incompatible lens relocation for a supported path or coordinated
+    adapter under Q2.
   when: Moving a lens or changing material a named consumer reads
 - from: DEL-03-04
   condition: The credential and disclosure checks identify the revisions screened, any findings
@@ -71,10 +72,10 @@ code_paths:
 - preserved/workflows/README.md
 checks:
 - tools/validation/validate_run_record_leaks.py
-- tools/validation/build_workflow_index.py
-- tools/validation/test_workflow_catalog.py
-- tools/workflow_runtime/resolve_workflow.py
-- tools/workflow_runtime/test_resolve_workflow.py
+- tools/validation/build_skill_index.py
+- tools/validation/test_skill_catalog.py
+- tools/skill_runtime/resolve_skill.py
+- tools/skill_runtime/test_resolve_skill.py
 - tools/validation/validate_semantic_matrix.py
 - tools/validation/validate_lens_register.py
 - tools/validation/validate_semantic_pipeline_scope.py

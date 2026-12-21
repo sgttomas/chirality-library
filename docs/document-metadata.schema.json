@@ -61,7 +61,6 @@
             "standing",
             "operating-entry",
             "role",
-            "workflow",
             "skill",
             "tool",
             "reference",
@@ -103,5 +102,55 @@
       "additionalProperties": true
     }
   },
-  "additionalProperties": true
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "surface": {
+                "const": "skill"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "propertyNames": {
+          "enum": [
+            "name",
+            "description",
+            "metadata",
+            "license",
+            "compatibility"
+          ]
+        },
+        "properties": {
+          "description": {
+            "maxLength": 1024
+          },
+          "metadata": {
+            "properties": {
+              "kind": {
+                "const": "instruction"
+              }
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1
+          },
+          "compatibility": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      }
+    }
+  ]
 }

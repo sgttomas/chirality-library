@@ -7,14 +7,14 @@ metadata:
 ---
 # Chirality Library repository instructions
 
-This repository owns the Chirality Library: the shared roles, workflows, tools
+This repository owns the Chirality Library: the shared roles, skills, tools
 and tool-use instructions its products and projects consume. Enter through the
 [development entry](#chirality-library-development-entry) below.
 
 <a id="library-and-root"></a>
 **Library and Root.** This repository is the Chirality **Library**
 (`sgttomas/chirality-library`): reference material for the whole Chirality
-Project, namely the roles, workflows, tools and publications used by Root, App,
+Project, namely the roles, skills, tools and publications used by Root, App,
 SWBPIPE and other applications built for the App's agent harness. Chirality
 **Root** is the separate private repository `sgttomas/chirality`.
 Accepted commitments, decomposition and other records written before
@@ -24,7 +24,7 @@ Accepted commitments, decomposition and other records written before
 
 | Scope | Entry | Standing |
 |---|---|---|
-| Library: shared instructions, workflows, skills, tools and CI | [Development entry](#chirality-library-development-entry) | Work as steered |
+| Library: shared instructions, skills, tools and CI | [Development entry](#chirality-library-development-entry) | Work as steered |
 | Root: measures and improves agent delivery across projects; hosts shared services | Private `sgttomas/chirality` | Its own instructions; its Agent 0 and agents working under its assignment may change files here within owner-authorised work, through a PR under these instructions; may open owner-approved issues |
 | App v4: independent project | [chirality-app](https://github.com/sgttomas/chirality-app) | Consult its local instructions |
 | SWBPIPE: independent project | [SWBPIPE](https://github.com/sgttomas/SWBPIPE) | Consult its local instructions |
@@ -102,7 +102,7 @@ round is normal. When blocking findings require repair, at most one second
 check runs, by a fresh agent given the findings and the repair, and re-runs
 only what failed, including any landed defect check. Stop at two rounds: the integrator then
 decides what is unresolved within its authority, and that waives no required
-check or reserved choice. For an instruction or workflow change that claims
+check or reserved choice. For an instruction or skill change that claims
 agents will act differently, normal evidence by use is a blind trial alongside
 review, commissioned by the author or reviewer: a fresh agent tries it on a
 representative case without the author's conclusions. Removing redundant text
@@ -116,7 +116,7 @@ answers. It is not consulted on pull requests or in review rounds. Agent 0
 keeps the decision: the advice needs no sign-off, changes no reserved choice,
 hold or required check, and does not replace independent review.
 
-## Roles and workflows
+## Roles and skills
 
 The Library is its own source and selects no edition: here the selected
 Library is this repository at the revision checked out, and each role text is
@@ -124,14 +124,14 @@ read from its `agents/`. Roles, methods and limits come from these repository
 files, never from host-side agent definitions, harness configuration or
 instruction files kept outside the repository. Holding Agent 0's
 responsibilities, or any role, grants no additional host permissions. Other
-role, workflow and skill bodies are on demand. An assignment refers only to
+role and skill bodies are on demand. An assignment refers only to
 repository files and host facts. Scratch space holds evidence, outputs and
 logs, never instructions.
 
-Methods are indexed in `workflows/index.json`; load only a selected method and
-the resources needed for the stage in hand. Select with `Workflow: <name>` or a source-qualified identity;
-retain the selected origin and expose collisions rather than silently switching.
-Before creating or revising a reusable workflow, follow `create-workflow`.
+Methods are indexed in `skills/index.json`. Load only a selected method and
+the resources needed for the stage in hand. Select with `Skill: <name>` or a source-qualified identity.
+Retain the selected origin and expose collisions rather than silently switching.
+Before creating or revising a reusable skill, follow `create-skill`.
 
 ## Coordination between projects
 
@@ -159,7 +159,7 @@ act on it, as with a message.
 
 [How the work is organised](#how-the-work-is-organised) gives the way from a
 purpose to a scope, and when a scope, a need or a criterion is corrected or
-taken to the owner; the [scope method](workflows/scope-of-work/WORKFLOW.md#what-a-scope-says)
+taken to the owner; the [scope method](skills/scope-of-work/SKILL.md#what-a-scope-says)
 says what a scope's six parts hold. Describe the change at a high level in the
 PR. The session ends there and discovery starts anew next session.
 
@@ -265,7 +265,7 @@ Before a pull request merges, three things apply:
 1. **One required short hosted check (`harness`).** Safety scans run on every
    change (credentials, escaping links, conflict markers, declarative
    execution boundary, and structural, metadata and instruction validators),
-   plus lint and syntax compile-check for a change to code or workflows. No
+   plus lint and syntax compile-check for a change to code, skills or CI workflows. No
    product or tool test suite runs on pull requests; a document-only change
    runs the scans and structural checks alone.
 2. **Evidence by use.** The author exercises what the change bears on locally
@@ -369,12 +369,13 @@ Obtain the required Library content approval before integration. The
 contributing project owns its adoption and product work.
 
 Before changing a holding, inspect the uses and required resources the change
-affects. Regenerate and check consumed indexes when their owning sources
+affects. Follow the [package checks](skills/README.md#change-a-bundled-skill) for a skill edit.
+Regenerate and check consumed indexes when their owning sources
 change; do not hand-edit derived catalogs or invent an index change when
 generated bytes stay the same.
 
-The [reconciliation method](workflows/bounded-reconciliation/WORKFLOW.md)
-compares results under commitments; [reflect-on-work](workflows/reflect-on-work/WORKFLOW.md)
+The [reconciliation method](skills/bounded-reconciliation/SKILL.md)
+compares results under commitments; [reflect-on-work](skills/reflect-on-work/SKILL.md)
 examines whether that basis or practice still serves the purpose. When a finding
 calls purpose, commitments, explanatory framing or the chosen practice into
 question, use reflection with the human and Agent 0.
@@ -384,7 +385,7 @@ question, use reflection with the human and Agent 0.
 `harness` supplies the required short hosted check on pull requests and on
 pushes to `main`; `tools/run_affected_tests.py` selects tool suites for local
 focused runs and runs `--all` in the nightly and dispatched full suite on
-`main`. The [workflow guide](workflows/README.md) covers metadata and index
+`main`. The [skill guide](skills/README.md) covers metadata and index
 checks.
 
 Integration on `main`, publication of an edition and a consumer's adoption are

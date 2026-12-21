@@ -23,37 +23,37 @@ needs:
       and the limits of the result. A zero finding count alone cannot establish coverage.
     when: Following an order question from the public entry to the check in the first integrated path
   - from: DEL-03-03
-    condition: Resolution matches tools/workflow_runtime/README.md on invocation, prerequisites,
-      outputs, effects and limits. It identifies the selected role, origin, method and
-      requested resources and rejects missing resources, wrong origins and ineligible
-      selections. Show the earlier correspondence, version and effective restrictions, the
-      limits of delivery evidence and what recovery is possible without execution.
+    condition: Resolution matches tools/skill_runtime/README.md on invocation, prerequisites, outputs,
+      effects and limits. Verify the selected role, origin, skill, resources and effective
+      restrictions. Reject legacy input, missing support, wrong origins and ineligible roles.
+      Keep delivery and enforcement evidence separate.
     when: Showing how to select a method or explaining what the resolver returns
   - from: DEL-03-03
-    condition: tools/validation/build_workflow_index.py regenerates workflows/index.json from
-      the assembled catalog and canonical package metadata. Its --check rejects a missing or stale index.
+    condition: tools/validation/build_skill_index.py regenerates skills/index.json from the catalog and
+      verified skill packages. Its --check rejects missing or stale output. Verify bundled
+      packages against skills/integrity.json even for direct selection.
     when: Package metadata or catalog inputs change, or the route checks the index against its sources
   - from: DEL-03-03
-    condition: The proposed catalog representation has been tried through the generator, resolver
-      and affected readers before production navigation changes. Recheck the assembled
-      navigation, generated index and selected packages together. Coordinate reader and
-      content changes if the reader cannot also read the earlier form. Hold incompatibility
-      for a supported path or adapter. Exercise both the earlier and populated selections
-      and detect stale or missing support before relying on a new route.
+    condition: Try the proposed catalog through the generator, resolver and affected readers before
+      production navigation changes. Recheck the assembled navigation, index and packages
+      together. Exercise valid skills and rejection of legacy input and stale or missing
+      support. Apply the reader checks and holds in DEL-05-01/REQ-002.
     when: Editing production catalog navigation in MOD-06
   - from: DEL-03-03
     condition: A combining reader or independent fixture shows qualified collisions and the selected
       origin in project, user and bundled precedence. A malformed higher entry blocks
-      unqualified fallback. Evidence from one root leaves this behaviour unverified under
-      I5. The reader can distinguish a private variation, a registered namesake and the
-      earlier source after reopening.
+      unqualified fallback. Evidence from one root leaves this behaviour unverified under I5.
+      The reader can distinguish a private variation from a registered namesake after
+      reopening.
     when: Relying on combined discovery in V1
   - from: DEL-02-01
     condition: Role instructions and registry values agree on identity, entry, assignment and delegation
       limits. The reader can distinguish role eligibility from authority to act.
     when: Routing a brief to a shared role
   - from: DEL-02-01
-    condition: The maintenance guidance states that a change to the entry is reviewed under the text that preceded it, that both the changed holding and the means used to change it are verified, that the preceding text stays usable and recoverable until the replacement is verified and adopted by someone with authority to adopt it, and that proposed text does not authorise itself or redefine the basis of its own review.
+    condition: The preceding rules govern review of the entry and verification of the change and the
+      means used to make it. Apply the review and retention conditions of LIB-13 through
+      authorised adoption. Proposed instructions cannot authorise themselves.
     when: The entry is revised
   - from: DEL-05-01
     condition: README.md and the consumer guides state how a reader selects a published edition or a development revision and how material is obtained and copied with its resources and licence notices, at a place the entry can link to.
@@ -78,9 +78,10 @@ needs:
       sources. Retained steps work without redirection to a different method.
     when: Reconciling current instructions and historical links with a withdrawal under Q2
   - from: DEL-05-01
-    condition: Each affected named consumer's maintained reader or fixtures exercise the exact
-      candidate at an identified revision. A missing comparison stays unverified and an incompatible
-      change waits for a supported path or coordinated adapter, regardless of release claims.
+    condition: Exercise each affected consumer's maintained reader or fixtures at an identified revision
+      against the exact candidate, even without a release claim. Report failures and unverified
+      coverage. Under DEL-05-01/REQ-002 only the v5.0.0 method change is exempt from the
+      compatibility hold.
     when: Changing an entry, anchor, catalog or other material a named consumer reads
   - from: DEL-03-04
     condition: The credential scan identifies its revision range and coverage and fails on detected
@@ -97,8 +98,8 @@ needs:
       other work, including a use outside the original categories.
     when: Examining V10 discovery on a practitioner case when the trial is available
   - from: DEL-03-06
-    condition: The permitted host observations distinguish skill discovery and earlier
-      method selection from workflow activation. Without them leave host effects unknown.
+    condition: Permitted host observations distinguish skill discovery and the rejection of legacy
+      requests from workflow activation. Leave unobserved host effects unknown.
     when: Relying on actual non-activation in the identified host under Q6
 code_paths:
   - init-prompt.md
@@ -113,21 +114,22 @@ code_paths:
   - README.md
   # Shared with DEL-05-01. Here: how a method is selected, loaded and identified, and how the catalog
   # and index relate to package metadata. Package copying and private-archive citations are DEL-05-01's.
-  - workflows/README.md
+  - skills/README.md
   - preserved/workflows/README.md
-  - workflows/catalog.yaml
+  - skills/catalog.yaml
   # Navigation relies on this generated output. DEL-03-03 regenerates it.
-  - workflows/index.json
+  - skills/index.json
   # Shared with DEL-05-01. Here: what each publication is for, its standing, and discovery link versus
   # relied-on edition. "Read and render" and edition recovery are DEL-05-01's.
   - docs/alignment-manual/README.md
   - docs/thesis/README.md
   - docs/human-team-courses/README.md
 checks:
-  - tools/validation/build_workflow_index.py
-  - tools/validation/test_workflow_catalog.py
-  - tools/workflow_runtime/resolve_workflow.py
-  - tools/workflow_runtime/test_resolve_workflow.py
+  - tools/validation/build_skill_index.py
+  - tools/validation/test_skill_catalog.py
+  - tools/skill_runtime/resolve_skill.py
+  - tools/skill_runtime/test_resolve_skill.py
+  - tools/skill_runtime/test_normalize_brief.py
   - tools/deliverables/cli.py
   - tools/validation/check_min_viable_fileset.sh
   - tools/validation/validate_setup_crosschecks.py

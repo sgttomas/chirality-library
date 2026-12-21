@@ -24,9 +24,9 @@
         "tools/validation"
       ]
     },
-    "workflow_runtime": {
+    "skill_runtime": {
       "pytest_paths": [
-        "tools/workflow_runtime"
+        "tools/skill_runtime"
       ]
     },
     "scaffolding": {
@@ -70,10 +70,10 @@
     },
     {
       "paths": [
-        "tools/workflow_runtime/*"
+        "tools/skill_runtime/*"
       ],
       "checks": [
-        "workflow_runtime"
+        "skill_runtime"
       ],
       "exclude_paths": [
         "tools/*/README.md"
@@ -95,7 +95,7 @@
         "scope_of_work",
         "software_workflow",
         "validation",
-        "workflow_runtime",
+        "skill_runtime",
         "scaffolding",
         "deliverables",
         "publication"
@@ -109,9 +109,9 @@
       ]
     },
     {
-      "description": "Check active discovery and resolution, including exclusion of preserved workflows.",
+      "description": "Check skill discovery and resolution, including exclusion of preserved workflows.",
       "paths": [
-        "workflows/*",
+        "skills/*",
         "agents/*",
         "preserved/workflows/README.md",
         "preserved/workflows/*/WORKFLOW.md",
@@ -119,7 +119,7 @@
         "preserved/workflows/*/resources/*.md"
       ],
       "checks": [
-        "workflow_runtime",
+        "skill_runtime",
         "validation"
       ],
       "repository_checks": [
@@ -154,9 +154,7 @@
     {
       "paths": [
         "tools/validation/**",
-        "AGENTS.md",
-        "agents/**",
-        "workflows/**"
+        "AGENTS.md"
       ],
       "checks": [
         "validation"
@@ -201,27 +199,22 @@
       ]
     },
     {
-      "description": "Skill metadata, companions and resources are consumed by catalog validation and workflow resolution.",
+      "description": "Check the shared skill package, index and selection rules through both validation and runtime tests.",
       "paths": [
-        ".agents/skills/*"
+        "tools/validation/method_eligibility.py",
+        "tools/validation/skill_package.py",
+        "tools/validation/build_skill_index.py",
+        "tools/validation/validate_skill_metadata.py",
+        "tools/skill_runtime/resolve_skill.py",
+        "tools/skill_runtime/normalize_brief.py",
+        "tools/skill_runtime/compare_skills.py"
       ],
       "checks": [
         "validation",
-        "workflow_runtime"
+        "skill_runtime"
       ],
       "repository_checks": [
         "instructions"
-      ]
-    },
-    {
-      "description": "Catalog tests compare eligibility with the resolver. Both readers use the shared policy.",
-      "paths": [
-        "tools/validation/method_eligibility.py",
-        "tools/workflow_runtime/resolve_workflow.py"
-      ],
-      "checks": [
-        "validation",
-        "workflow_runtime"
       ]
     },
     {
@@ -293,7 +286,7 @@
         "scope_of_work",
         "software_workflow",
         "validation",
-        "workflow_runtime",
+        "skill_runtime",
         "scaffolding",
         "deliverables",
         "publication"

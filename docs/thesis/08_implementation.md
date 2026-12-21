@@ -66,7 +66,7 @@ Library adds the optional INTERLOCUTOR (§4.5.1).
 | Role | Contribution |
 |---|---|
 | HELP_HUMAN / Agent 0 | Purpose, alignment and continuity with the person |
-| HELPS_HUMANS | Design workflows, tools and projects with the person |
+| HELPS_HUMANS | Design skills, tools and projects with the person |
 | WORKING_ITEMS | Own implementation, assignments and integration |
 | TASK | Execute a bounded assignment without delegation |
 
@@ -86,7 +86,7 @@ symlink escapes. This supports the resolver behaviour under the examined conditi
 That result does not establish containment of every command, host or App entry
 point. An instruction, a tested path predicate and an operating-system sandbox
 have different coverage. The October App's role configuration concerned that product revision.
-The [workflow resolver contract](../../tools/workflow_runtime/README.md) defines
+The [skill resolver contract](../../tools/skill_runtime/README.md) defines
 its own operations; a claim about broader containment requires evidence about
 broader paths.
 
@@ -134,14 +134,15 @@ readiness label would lose part of the relationship.
 
 ### 8.3.3 Method Selection and Actual Consumers
 
-Methods are indexed in `workflows/index.json` and selected as needed. The resolver
-specifies ordered selection, explicit resources and source identities. Missing
-or escaping selected resources fail resolution; omitted resources are not read.
+Methods are indexed in `skills/index.json` and selected as needed. The resolver
+specifies ordered selection, explicit resources and source identities. Package
+verification checks the complete inventory and file digests. Only requested
+resources join the entry in the returned instructions.
 Returned hashes identify the inputs read by the resolver, but they do not
 establish that the host delivered them to an agent or that the agent applied the
 method.
 
-The [workflow index builder](../../tools/validation/build_workflow_index.py)
+The [skill index builder](../../tools/validation/build_skill_index.py)
 connects package metadata to the catalog; an adopted App bundle is a separate
 consumer. The useful evidence concerns the saved source, selected identity,
 affected consumer and checked connection. Updating a shared source alone cannot
@@ -156,7 +157,7 @@ carried by [AGENTS.md](../../AGENTS.md#how-agents-are-organised) and the role
 texts: an assignment travels whole and a return leads with the result;
 WORKING_ITEMS owns integration and TASK a bounded contribution; and for
 package-based work,
-[package activation](../../workflows/project-setup/resources/package-activation.md)
+[package activation](../../skills/project-setup/resources/package-activation.md)
 derives the work graph, sizes concurrency to shared budgets and serializes
 overlapping writes. Owners continue
 through ordinary repairs. Independent work can continue while an unrelated

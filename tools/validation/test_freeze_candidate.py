@@ -11,7 +11,7 @@ import pytest
 import yaml
 
 
-PACKAGE = Path(__file__).resolve().parents[2] / "workflows/data-app-spec"
+PACKAGE = Path(__file__).resolve().parents[2] / "skills/data-app-spec"
 
 
 def freeze(root, member, out):

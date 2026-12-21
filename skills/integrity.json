@@ -1,0 +1,26 @@
+{
+  "schema": "chirality-skill-integrity/v1",
+  "packages": {
+    "analysis-binding": "2e22b39702e0d4689612cf87fcb983fef62294efae41e8ce6fb41a613aaa4ef2",
+    "audit-scope-closure": "12edc2a52ef8a12d2dd5f8e868b2a7cc299f8a92c64de37c6ddb2daf7c17d55b",
+    "bounded-reconciliation": "9b32848831413d33af329dbadae81d2febb80d512f2f13615cc858f39faa215f",
+    "compare-library-derivations": "e30346a1209da25889682db18bad6bbcb3177ba9464505131d062411e16e523d",
+    "construct-local-work-graph": "d56622c36aac519be5022007fafb27d2f36cbc7fb03eb1a1f7cc26a741b6f1e8",
+    "create-skill": "573ad0773dfdbb0680d8d7d09f45967db80e9f9a0fca72fcdada26f089fa1e30",
+    "data-app-build": "3bf486f524767d3ce7190879bb14181684036562deae673ea3e591986374f49a",
+    "data-app-spec": "a435c9425aeabbec15e734d829c1f42aff625d2bbcf93359fbc251cc5ffae7d1",
+    "define-work": "325678a6a83458fdbf7149928964948aaed353f18ee436d4bd358fcd47670902",
+    "dependency-extract": "e78c9f8325e8dbb38321e60fcfc791d8c543846a74c1cd0a72a048947e1d7fc9",
+    "domain-knowledge-intake": "f8771ffc2f6c83cb7001c4e085738ae5d74e3792a831173ce28c3cfcef00c459",
+    "prepare-sources-and-dbm": "f3ced52acc3c04b5f0aa44fbf68f20b01bbb5808f01b8a087f018277f2f554b0",
+    "project-decomp": "66bcd3f0c7e1cca5b727e4f39f88f9756d912e1b2a7ce1311a41f4ad0cd95e73",
+    "project-setup": "38e3dfabad58953c689620ab662662d4bb50431e400ab9793b21d961e1387af9",
+    "reconciliation": "ca74282645249566546971a4158e9b671ecc2510c90155b2445411aa2f40ad2b",
+    "reflect-on-work": "28725a3a584f4c6cf9879fe08c51652605380ffb359e908ba249300295351ec1",
+    "reverse-engineer-software": "74555b8dc4092a0280abe86ccca0c62275ae4e655d92e026a7eb442937ce6110",
+    "scope-change": "e648ae73c5a64e74aeaeaa12ad75795f5ffd6ff70eaa466fa5f2be43bd3e049a",
+    "scope-of-work": "8fc65ef1f3cd199f3134f13e754e7e8d16f83c788ba56067d4b67331d37caacd",
+    "software-decomp": "488a5afb1d0ea51ec249cfced20fa59091269ad07432806945c180cb3aa95eb5",
+    "software-prd": "adabb86bfc282a79dbd7bb2814f8d8fcad8637a3615f8f8a12c87b8480c4cd5b"
+  }
+}

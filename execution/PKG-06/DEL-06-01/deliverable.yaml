@@ -2,7 +2,7 @@ id: DEL-06-01
 name: Defining work from evidence
 needs:
 - from: DEL-02-01
-  condition: The workflow authoring and review instructions identify the governing predecessor and
+  condition: The skill authoring and review instructions identify the governing predecessor and
     how to compare a behavioural revision blind on both disputed and working cases. A skill
     keeps the source, role, support files and permission to reuse it distinct from the
     original assignment.
@@ -35,13 +35,14 @@ needs:
     ran, were missed or could not be read, including when counts match or no pair ran.
   when: Judging whether order evidence supports a proposed use
 - from: DEL-05-01
-  condition: The named consumer's maintained reader or fixtures have been exercised at an
-    identified revision against the exact candidate. An incompatible change waits for a
-    supported path or coordinated adapter.
+  condition: Exercise each affected consumer's maintained reader or fixtures at an identified revision
+    against the exact candidate, even without a release claim. Report failures and unverified
+    coverage. Under DEL-05-01/REQ-002 only the v5.0.0 method change is exempt from the
+    compatibility hold.
   when: A method or resource change affects material a named consumer reads
-- from: DEL-05-01
-  condition: The selected Library 4.1.0 source, package contents, supporting files and relevant
-    notices can be identified and recovered independently of any proposed replacement.
+- from: doc:docs/PRD.md#lib-07--support-work-from-intent-through-change
+  condition: The identified Library 4.1.0 case gives the method, its working inputs, required resources
+    and limits for comparison. An unavailable comparison stays unverified.
   when: Establishing the V8 basis for the six work definition methods
 - from: external:receiving-practitioner
   condition: The recipient can examine the earlier working use alongside the proposed skill,
@@ -49,18 +50,17 @@ needs:
     limits on disclosing their material.
   when: Interpretation changes while comparing the six work definition methods under V8
 code_paths:
-- workflows/define-work/**
-- workflows/prepare-sources-and-dbm/**
-- workflows/software-prd/**
-- workflows/reverse-engineer-software/**
-- workflows/dependency-extract/**
-- workflows/construct-local-work-graph/**
+- skills/define-work/**
+- skills/prepare-sources-and-dbm/**
+- skills/software-prd/**
+- skills/reverse-engineer-software/**
+- skills/dependency-extract/**
+- skills/construct-local-work-graph/**
 # DEL-03-01 owns query behaviour and command usage here and in dependency-extract.
 - tools/deliverables/README.md
 checks:
-- tools/validation/validate_workflow_metadata.py
-- tools/validation/build_workflow_index.py
-- tools/workflow_runtime/resolve_workflow.py
+- tools/validation/build_skill_index.py
+- tools/skill_runtime/resolve_skill.py
 - tools/deliverables/cli.py
 - tools/validation/validate_setup_crosschecks.py
 - tools/validation/validate_skill_metadata.py

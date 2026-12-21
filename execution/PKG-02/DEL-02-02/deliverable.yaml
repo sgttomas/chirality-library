@@ -34,9 +34,10 @@ needs:
     command restrictions from any host's actual enforcement. Behaviour claims need observed results.
   when: Checking a claim about discovery or selection against the historical Runtime reading
 - from: DEL-05-01
-  condition: Each affected named consumer's maintained reader or fixtures exercise the exact
-    candidate at an identified revision, even without a release claim. Missing comparisons stay
-    unverified and incompatible changes stay held.
+  condition: Each affected named consumer's maintained reader or fixtures exercise the exact candidate
+    at an identified revision, even without a release claim. Report missing comparisons as
+    unverified and apply LIB-10. An incompatible change to an adopted clause remains held under
+    REQ-004.
   when: Changing material a named consumer reads
 - from: DEL-05-01
   condition: Establish the named consumer's maintained contract or fixtures at an exact revision
@@ -57,5 +58,5 @@ checks:
 - docs/alignment-manual/render_manual.py
 - tools/scope_of_work/validate_scope_of_work.py
 - tools/scope_of_work/test_scope_of_work_tools.py
-- tools/workflow_runtime/resolve_workflow.py
+- tools/skill_runtime/resolve_skill.py
 - tools/validation/validate_run_record_leaks.py

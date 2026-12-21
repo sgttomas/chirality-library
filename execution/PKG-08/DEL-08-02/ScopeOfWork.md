@@ -20,6 +20,8 @@ LIB-03 to LIB-06, LIB-11 and LIB-13 govern the use, comparison and return.
 SOW-0085 joins the [practice trials](../../../docs/PRD.md#lib-18--develop-skills-from-practice)
 to the examination of what another participant can use (OBJ-007).
 DEL-06-04 owns the cases. The inquiry here concerns their transfer and cost.
+Publication of Library v5.0.0 establishes neither product acceptance
+nor evidence of field use or live host effects.
 
 ## Deliverable Definition — Ontology
 
@@ -50,7 +52,7 @@ Obtain permission before using evidence and keep private material with its holde
 - **VER-002** — Judgment by the practitioner and recipient on what each received and could decide. Trace the distinction from the identified Library contribution through the actual product to the recipient's explanation without the original conversation.
 - **VER-003** — Judgment by an independent examiner who did not prepare the account. Compare it with affected people's own accounts and permitted observations of both attempts. Examine missed alternatives, misleading advice, displaced work, maintenance, checking and correction costs. Test another explanation for each claimed gain. Compare the actual time and burden on the practitioner, reviewer and later maintainer, including the effort of checking or undoing work.
 - **VER-004** — Comparison with a named reference, the earlier method on the returned and previously working cases. Examine the response on both. Judgment by the later participant after trying the method on fresh work, including where it breaks or why retaining the earlier practice is justified. Trace a LIB-18 case into a different undertaking with a willing participant. Check whether the person can reject or revise the method without coaching. Withhold a benefit claim when the use or its evidence cannot be examined.
-- **VER-005** — Judgment by the Library owner on evidence assembled against the full PRD §6 selection, including unobserved uses, disagreements and limits on disclosure. Check which claims lack a comparison and what decision each gap affects. For V8 follow an individual conversion and the combined selection into actual use. For V9 compare the same amendment by both routes. For V10 check a stale expression, each trial disposition and the separate evidence of unfamiliar use. Inspect the effects together and reject a host or field claim based on simulation alone.
+- **VER-005** — Judgment by the Library owner on evidence assembled against the full PRD §6 selection, including unobserved uses, disagreements and limits on disclosure. Check which claims lack a comparison and what decision each gap affects. For V8 follow an individual skill and the combined selection into actual use. Distinguish deliberate legacy refusals, broken readers and missing evidence. For V9 compare the same amendment by both routes when Q6 permits a trial. For V10 check a stale expression, each trial disposition and the separate evidence of unfamiliar use. Inspect the effects together and reject a host or field claim based on simulation alone.
 
 ## Governing Values and Decisions — Axiology
 

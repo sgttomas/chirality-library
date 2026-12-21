@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "workflow_catalog": {
-    "schema": "chirality-method-index/v1",
-    "catalog": "workflows/catalog.yaml",
-    "index": "workflows/index.json"
+  "skill_catalog": {
+    "schema": "chirality-skill-index/v1",
+    "catalog": "skills/catalog.yaml",
+    "index": "skills/index.json"
   },
   "roles": {
     "HELP_HUMAN": {
@@ -29,7 +29,7 @@
       "write_scope": "explicit brief targets within authorized working root"
     },
     "HELPS_HUMANS": {
-      "description": "Design and maintain workflows, tools, agents, and runtime interfaces.",
+      "description": "Design and maintain skills, tools, agents, and runtime interfaces.",
       "instruction": "agents/AGENT_HELPS_HUMANS.md",
       "type": 1,
       "direct_entry": true,

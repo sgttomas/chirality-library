@@ -12,13 +12,13 @@ needs:
     its output and evaluation matrix.
   when: Changing what contract validation accepts or rejects
 - from: DEL-02-01
-  condition: The create-workflow method governs creating or revising a reusable workflow, and a replacement is
-    reviewed under the text that preceded it while that text stays recoverable.
-  when: Revising a command contract in a workflow or transferring preparation guidance into setup
+  condition: The create-skill method governs creating or revising a reusable skill. Review a
+    proposed replacement against the preceding practice and the applicable decisions.
+  when: Revising a command contract in a skill or transferring preparation guidance into setup
 - from: DEL-06-03
-  condition: Setup carries the preparation commands and their limits without the skill. It distinguishes
+  condition: Setup carries the preparation commands and limits without the retired preparation skill. It distinguishes
     structural preparation, authored identity and validation, and treats empty needs as undeclared.
-  when: Exercising current preparation through its caller before withdrawing the skill
+  when: Exercising current preparation through its caller without the retired package
 - from: DEL-06-01
   condition: The dependency method distinguishes separate uses, unknown sources, reciprocal needs and
     technical holds, and tells a recipient what a query can establish for each use.
@@ -48,8 +48,10 @@ needs:
   when: Screening public examples and fixtures
 - from: DEL-05-01
   condition: Each affected named consumer's maintained reader or fixtures are exercised at an identified
-    revision against the exact candidate. Missing comparisons remain unverified. Hold unresolved or incompatible changes
-    until a supported path or coordinated adapter exists, even without a release claim.
+    revision against the exact candidate. Missing comparisons remain unverified. Apply
+    REQ-002 to report the v5.0.0 method break. Hold other incompatible or unresolved
+    changes, including future releases, until a supported path or coordinated adapter
+    exists, even without a release claim.
   when: Changing a declaration format, query JSON or other interface or material a named consumer reads
 code_paths:
 - tools/scaffolding/README.md
@@ -81,10 +83,10 @@ code_paths:
 # Command contracts only. DEL-06-03 owns setup and scope authoring, DEL-04-01 reconciliation.
 - tools/REGISTRY.md
 - tools/validation/README.md
-- workflows/project-setup/resources/current-project.md
-- workflows/scope-of-work/**
-- workflows/dependency-extract/resources/tools.md
-- workflows/software-decomp/resources/contract.md
+- skills/project-setup/resources/current-project.md
+- skills/scope-of-work/**
+- skills/dependency-extract/resources/tools.md
+- skills/software-decomp/resources/contract.md
 checks:
 - tools/scaffolding/test_current_locality.py
 - tools/scaffolding/test_scaffold.py

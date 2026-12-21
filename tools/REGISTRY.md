@@ -28,7 +28,7 @@ Existing files are preserved. The deliverable helper creates the initial
 declaration only where absent. An empty needs list means none declared yet.
 An identity conflict or legacy creation request must fail without writing.
 Check the reported path and existing identity before retrying. Use the
-[setup method](../workflows/project-setup/WORKFLOW.md) for authoring and
+[setup method](../skills/project-setup/SKILL.md) for authoring and
 the prepared and authored checks. The unflagged fileset **reader** remains
 available for earlier projects.
 
@@ -80,7 +80,7 @@ Both reject duplicate keys and exit 2 for invalid input.
 | `check_min_viable_fileset.sh` | zsh + Python 3/PyYAML | Check the selected locality structure and identities | `--current [--prepared] DEL_PATH [ACCEPTED_DEL_ID]`; unflagged checks retain legacy metadata requirements | Current preparation requires valid native YAML; authored structure also requires matching ScopeOfWork frontmatter. Substantive contract validation remains separate; no readiness/acceptance claim |
 | `check_four_documents.sh` | zsh | Compatibility-only validation of an existing complete `LEGACY_FOUR_DOC`; not a new-initialization route | DELIVERABLE_PATH | PASS/FAIL (exit code) + missing list |
 | `scan_deliverable_consistency.py` | Python 3 | Resolve the production format fail-closed and scan the selected contract for missing files, unresolved markers, identity mismatches, and unsourced numeric lines | deliverable_path, format-authority options, [--output-json], [--focus-doc], [--strictness], [--max-findings], [--check-identity], [--check-unsourced-numerics] | JSON report to stdout or file |
-| `validate_skill_metadata.py` | Python 3 | Compatibility entrypoint: defaults to workflow metadata validation; explicit historical skill folders retain the old contract | [skills_root], [--json] | PASS/FAIL summary or JSON report |
+| `validate_skill_metadata.py` | Python 3.12+, PyYAML | Check skill packages, roles, resources, integrity and index | [--root ROOT], [--json] | Findings with a failing exit on invalid input |
 | `validate_agent_instructions.py` | Python 3 | Validate four-section `AGENT_*.md` role prose, registry types, direct entry, delegation and capability configuration from `agents/registry.json` (absent registry → exit 2) | [agent paths], [--repo-root], [--json] | Findings + summary; exit 0 no errors / 1 errors / 2 operational failure |
 | `discover_test_surfaces.py` | Python 3 | Read-only discovery of test surfaces by repository convention across root tools, Chirality app frontend tests, OpenPipeStress Python tests, OpenPipeStress desktop Vitest tests, and OpenPipeStress Rust test attributes | [repo_root], [--json], [--text] | JSON or text report with discovered paths, runner family, suggested command, and generated counts |
 | `validate_path_anchors.py` | Python 3 | Validate live agent instruction and executable handoff surfaces for literal machine-local home-dir absolute paths while ignoring archives, run records, generated decomposition/source provenance, exports, and plans | [repo_root], [--json], [--text] | PASS/FAIL text or JSON report; exit 0/1 |
@@ -123,10 +123,10 @@ change, ISSUED replacement, integration, or legacy retirement.
 
 ## Data applications
 
-The [specification package](../workflows/data-app-spec/WORKFLOW.md) includes
-its own [schema projection](../workflows/data-app-spec/formats/PROJECTION.md),
+The [specification package](../skills/data-app-spec/SKILL.md) includes
+its own [schema projection](../skills/data-app-spec/formats/PROJECTION.md),
 design and specification checks and freezing tool under
-`workflows/data-app-spec/tools/`. Run `python3 -I tools/test_check_design.py`
+`skills/data-app-spec/tools/`. Run `python3 -I tools/test_check_design.py`
 from that package directory to exercise the design checker against mutations.
 Read the verdicts as well as the exits. A complete trace can coexist with
 blocking gaps.
@@ -162,16 +162,14 @@ Those tools, `evaluation-protocol` and `evaluation-report` left the offering
 in 4.0.0. Each project examines its own work against its criteria. No
 common report or reader is required.
 
-## Role registry and workflow runtime (D-GOV-41)
+## Role registry and skills
 
-- `tools/workflow_runtime/resolve_workflow.py`: explicit workflow and method resolution, selected context fingerprints and independent policy intersections.
-- `tools/workflow_runtime/normalize_brief.py`: structured inline/file brief normalization and explicit writable-root containment; imported by the resolver.
-- `tools/validation/validate_workflow_metadata.py`: workflow entrypoint and optional execution-policy validation.
-- `tools/validation/validate_agent_instructions.py`: canonical role registry (four core roles plus opt-in INTERLOCUTOR) and four-section instruction validation; requires `agents/registry.json`.
-- `tools/validation/validate_skill_metadata.py`: compatibility CLI; defaults to the workflow validator, while explicit historical skills directories use historical validation.
+- [Role validation](validation/validate_agent_instructions.py) checks the registry, five role instructions and their delegation limits.
+- [Skill validation](validation/validate_skill_metadata.py) checks the skill packages and generated index. The [index builder](validation/build_skill_index.py) uses the [shared package checks](validation/skill_package.py).
+- [Selection](skill_runtime/resolve_skill.py) resolves declared sources and limits. The [brief reader](skill_runtime/normalize_brief.py) binds paths and explicit write targets.
+- [Skill comparison](skill_runtime/compare_skills.py) compares two or three identified sources without writing or adopting changes.
 
-For invocation and returned policy semantics, see `tools/workflow_runtime/README.md`.
-
+See the [selection and comparison guide](skill_runtime/README.md) for arguments, dependencies, exits and limitations.
 
 ### Historical tool inputs
 
@@ -182,5 +180,3 @@ authority to launch work. To reproduce earlier operations consult
 with its own dependencies. For the exact last integrated sources before
 the reduction, including later publication-tool annotations, see the
 [previous tool tree](https://github.com/sgttomas/chirality-library/tree/ec3f0bdf8d03fee36f35c3d85dd65eb1d8c4448f/tools).
-See the [migration guide](../workflows/README.md#moving-from-3110-to-400)
-for the change to callers, skills and workflows.

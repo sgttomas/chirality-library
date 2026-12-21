@@ -17,12 +17,12 @@ there come to understand through the Library?** What can the person working
 with it now question, try, entrust to others or decide? A discovery there
 can change what the Library teaches here.
 
-For the next edition, **keep the method within reach of the person
-using it**. Let an agent draw on it as a skill. Where work crosses
-sessions or depends on contributions still to come, let a team choose
-an executable workflow to coordinate it. The [first workflow](#lib-17--follow-an-accepted-change-into-use)
-will help a team follow an accepted change into use. Our own transition
-offers a first case.
+In **Library v5.0.0**, each method has one [Agent Skill](#lib-15--use-and-adapt-a-complete-skill)
+that a participant can use directly. Where work crosses sessions or
+depends on contributions still to come, a team may also want executable
+coordination. The [first workflow](#lib-17--follow-an-accepted-change-into-use)
+is separate work. The v5.0.0 edition includes no executable T3 Code
+workflow.
 
 ## 1. What did the check examine?
 
@@ -76,9 +76,9 @@ way of working. A **skill** is a package of instructions and resources
 an agent can draw on. A **workflow** in the T3 Code sense is a program
 that coordinates work. A **tool** performs an operation.
 
-A method may appear in a worked example, a skill, a workflow or all
-three. One skill can support several methods. It can include a tool,
-help someone write a workflow or guide an agent in one of its steps.
+One method can inform several examples, tools or steps in a workflow.
+Keep its reusable instructions together in one skill. A skill can help
+someone write a workflow or guide an agent in one of its steps.
 A workflow can also run entirely in code. A run is one execution of
 a particular definition.
 
@@ -90,9 +90,8 @@ what reached the recipient and what the recipient can responsibly do
 with it each need their own evidence. Supplying a skill package alone
 tells us little about the skill a participant develops.
 
-Earlier Library editions use **workflow** for a readable method. In
-particular, a 4.1.0 `WORKFLOW.md` is an instruction document. A reader
-following an earlier selection needs its original meaning and source.
+In earlier editions **workflow** also meant a readable method.
+The [v5 decision](#7-passage-to-the-successor) ends that use in selection.
 
 ### LIB-01 · Find a way into the work
 
@@ -212,7 +211,7 @@ practitioners working directly and with agents in each application.
 
 | Application and purpose | What the Library can contribute | What the application owner determines |
 | --- | --- | --- |
-| [App](https://github.com/sgttomas/chirality-app/blob/833bc3afa862978c32da48ee058dfb772d55de7f/docs/PRD.md#2-what-the-person-can-develop) · Develop instruments, applications and the working environment itself in a general-purpose workspace | Roles, skills, examples and optional workflow definitions | What the workspace offers and bundles, and how people can change the tools and methods their agents use |
+| [App](https://github.com/sgttomas/chirality-app/blob/f0e2a5cc80d5d4d7e08bc7f322cec9c4f76fb021/docs/PRD.md#2-what-the-person-can-develop) · Develop instruments, applications and the working environment itself in a general-purpose workspace | Roles, skills, examples and optional workflow definitions | What the workspace offers and bundles, and how people can change the tools and methods their agents use |
 | [EPC Project](SYSTEM_ARCHITECTURE.md#the-surfaces-of-the-program) · Develop a capital project and the means to engineer it | Methods to relate the design basis, scope, deliverables and required inputs to the work being estimated and scheduled | How the application represents the project, estimates cost, schedules resources and compares alternatives |
 | [SWBPIPE](https://github.com/sgttomas/SWBPIPE/blob/b826901757552b0d1c341e54dc76524ab0475822/docs/PRD.md#1-purpose) · Design piping systems and examine their behaviour | Methods and examples for tracing a result to the model, assumptions and checks behind it | How the application models piping, calculates stresses, displacements and support loads, and presents results for examination |
 
@@ -270,15 +269,15 @@ examined and changed. Let a small contribution begin with a sufficient
 brief. Let a larger project follow a decision from its intent through
 the work and the product to the use it was intended to serve.
 
-Carry forward all 21 methods from the
-[4.1.0 index](https://github.com/sgttomas/chirality-library/blob/3d7f6794cc0c180bff71706fe55ca86e71c3edaa/workflows/index.json)
-as independently selectable [Agent Skills](#lib-15--use-and-adapt-a-complete-skill).
-The table identifies the sources to account for. The names are those
-of the earlier edition. The selection sets no quota for later additions.
+Offer these 21 [Agent Skills](#lib-15--use-and-adapt-a-complete-skill)
+independently. The [4.1.0 index](https://github.com/sgttomas/chirality-library/blob/3d7f6794cc0c180bff71706fe55ca86e71c3edaa/workflows/index.json)
+identifies the comparison set for V8. Only the authoring method changes
+name, from `create-workflow` to `create-skill`. This selection sets no
+quota for later additions.
 
-| What the practitioner needs to do | Methods in 4.1.0 |
+| What the practitioner needs to do | Skills in v5.0.0 |
 | --- | --- |
-| Make a useful way of working available again | `create-workflow` |
+| Make a useful way of working available again | `create-skill` |
 | Develop a working design basis memorandum from sources | `prepare-sources-and-dbm` |
 | Design a data application, establish its domain basis, bind its calculations and build it | `data-app-spec`, `domain-knowledge-intake`, `analysis-binding`, `data-app-build` |
 | Form software intent or recover a basis for a successor | `software-prd`, `reverse-engineer-software` |
@@ -287,8 +286,8 @@ of the earlier edition. The selection sets no quota for later additions.
 | Establish the working environment, author scopes, amend them and examine the effects | `project-setup`, `scope-of-work`, `scope-change`, `audit-scope-closure` |
 | Compare a change or a whole undertaking with its commitments, reconsider the practice and examine local adaptations | `bounded-reconciliation`, `reconciliation`, `reflect-on-work`, `compare-library-derivations` |
 
-Carry forward the practice of developing a reusable method from a
-conversation in `create-workflow`. Teach the author how to prepare and
+Use [create-skill](../skills/create-skill/SKILL.md) to develop a reusable
+method from a conversation. Teach the author how to prepare and
 examine a skill and how to decide whether any coordination deserves
 its own program. Make the intended form explicit before saving or
 offering either. A request to retain a method authorizes no deployment.
@@ -303,7 +302,7 @@ specification that can be built, a build that conforms, a method appropriate
 to the data and a result adequate for the decision. App decides how these
 methods appear in its product.
 
-For example, extend the [illustrative groundwater review](../workflows/data-app-spec/examples/gw-review.design.yaml).
+For example, extend the [illustrative groundwater review](../skills/data-app-spec/examples/gw-review.design.yaml).
 Two wells show no recorded exceedances. For one, every scheduled sample
 was tested and fell below the limit. For the other, the lab returned no
 results. What would a person preparing next year's sampling plan need
@@ -335,7 +334,7 @@ Keep ordinary reconciliation within the change doing the work.
 The [earlier reduction](https://github.com/sgttomas/chirality-library/blob/1e8b95aad5aaf43091f57c929156c3675041289b/docs/PRD.md#lib-08--reduce-the-offering-without-losing-the-work)
 governs the holdings withdrawn or preserved at that time. Its five
 retired skills are distinct from the new expressions of the 21 retained
-methods. Keep the earlier selection and its exclusions reproducible.
+methods. Check those exclusions against the evidence of that reduction.
 
 Preserve `semantic-matrix-build`, `lens-register` and `semantic-lensing`
 with their [semantic algebra](https://github.com/sgttomas/chirality-library/blob/031716443c329e8a412071674da62bbc48703a5e/workflows/semantic-matrix-build/WORKFLOW.md#semantic-algebra),
@@ -377,9 +376,9 @@ untouched.
 Current preparation must preserve existing work, including empty files,
 on first use and on repetition. Refuse conflicting identities without writing.
 
-Keep the existing readers and checks for historical layouts, four-document
-kits and earlier skill formats available in the current tools. Recognize
-older inputs and reject incomplete, ambiguous or unauthorized mixed inputs.
+Keep the existing readers and checks for historical project layouts and
+four-document kits. Recognize older project inputs and reject incomplete,
+ambiguous or unauthorized mixed inputs.
 Opening or checking a project must never convert or overwrite it. Conversion
 requires its own authorization. Ending legacy creation leaves those
 obligations in force.
@@ -417,18 +416,22 @@ its earlier source and the proposed replacement where available.
 
 ### LIB-10 · Change and publish dependably
 
-Before retiring or moving a holding, identify the affected uses, authority,
-replacement or historical standing and a verified recovery route. Account
-for callers outside the changed files. Preserve original identifiers,
-accepted records and earlier editions.
+Before retiring or moving a holding, identify the affected uses,
+authority and replacement or historical standing. Account for callers
+outside the changed files. Keep accepted records and earlier editions
+at their own revisions. Preserve original identifiers and verify recovery
+for moves and retirements outside the [v5.0.0 method change](#7-passage-to-the-successor).
 
 Whenever a change affects an interface a named consumer uses or the
-material it reads, exercise that consumer's maintained reader or fixtures at an
-identified revision against the exact Library candidate. Hold an
-incompatible change until a supported path or coordinated adapter exists.
-Continue unaffected work. State exactly what was exercised and what
-remains unverified. This protection applies whether or not a release
-compatibility claim has been selected.
+material it reads, exercise that consumer's maintained reader or fixtures
+at an identified revision against the exact Library candidate. State what
+worked, what broke and what remains unverified, even without a release
+compatibility claim. For the v5.0.0 method change, report the consequences
+for earlier readers. Their incompatibility does not hold integration or
+publication. Each consumer decides whether and how to adapt. This is
+a one-release exception. For all other changes and every later release,
+including later 5.x releases, hold an incompatible change until a
+supported path or coordinated adapter exists. Continue unaffected work.
 
 The owner publishes named editions from verified revisions. Build the
 complete source archive from committed Git objects. Preserve file contents
@@ -496,8 +499,9 @@ or identify the earlier basis that a preserved account describes. Bring
 changes of purpose, commitment, acceptance criteria, risk or holds to
 the person who can decide. Keep independent work moving.
 
-Use the preceding instructions to examine their own replacement. Keep
-them recoverable and usable until the replacement is checked and adopted.
+Use the preceding instructions to examine their own replacement. For the
+v5.0.0 method change use the identified prior revision for that examination.
+Otherwise keep those instructions usable and recoverable through adoption.
 Exercise the actual candidate in proportion to the consequences. Require
 independent scrutiny and focused regression checks where changes affect
 numerical meaning, persistence, destructive operations, authority, access,
@@ -556,22 +560,20 @@ warrants. Give the reader a case that can expose such a difference.
 
 ### LIB-15 · Use and adapt a complete skill
 
-Use the [Agent Skills specification][agent-skills] for the readable
-packages. Identify the specification examined for each edition.
-Let a participant discover a skill by name and description,
-read its `SKILL.md` when selected and obtain the supporting material
-needed for the work at hand. Each maintained instruction has one source.
-Keep any distributed forms consistent with it. Include the necessary
-resources and identify how to obtain and check external prerequisites,
-including shared tools. Identify a missing part and the use it prevents.
+Use the [Agent Skills specification][agent-skills] and identify the
+revision examined for each edition. Maintain one `skills/<name>/SKILL.md`
+per method. Use string keys and values in skill metadata. Let a participant
+discover a skill by name and description, read that file when selected and
+obtain the supporting material needed for the work at hand. Include the
+necessary resources and identify how to obtain and check external
+prerequisites, including shared tools. Identify a missing part and the
+use it prevents.
 
-**Preserve the meaning of a selection.** Account for every earlier
-origin, library root, kind, name, path and revision when carrying a
-selection forward. Make the correspondence inspectable. Keep the earlier
-edition usable. An old `Workflow:` instruction must resolve on its
-supported terms or explain how to recover the original. It must never
-launch a program or silently substitute another method. A path in an
-earlier conversation alone cannot establish the text the agent received.
+**Identify the selection.** Accept `Skill: <name>` or a qualified skill
+identity. Make the origin, root, name, selected files and revision or
+content identity clear. A path in an earlier conversation alone cannot
+establish what the agent received. Reject earlier forms and retired
+names without substitution or execution.
 
 A person can inspect a package, try an adaptation privately, decline it
 or retain a distinct local version for a fresh session. Keep drafts
@@ -581,12 +583,14 @@ Identify which clients could discover it. Preserve the source and
 distinguish a variation even if the names match. An agent recognizing
 a skill from its description acquires no assignment or permission to act.
 
-**Preserve the limits.** Check the package as a whole against its source.
-Account for eligibility by role, command and tool restrictions, required
-bindings and supporting files. [Library 4.1.0][earlier-roles] applies
-default eligibility when `execution.json` is absent. The new edition
-must distinguish a package that never required that file from one
-that lost it. A missing restriction must never broaden eligibility.
+**Preserve the limits.** Each package must state the eligible roles in
+`execution.json`. Check the instructions, resources, command bindings,
+tool limits and role restrictions. Verify bundled skills against a trusted
+reference outside the editable package. Identify independently supplied
+skills by their own project or user catalog. Use the same checks for
+indexing and direct selection. Withhold a selection if a required file
+or restriction is missing or unverifiable. Never infer a grant from an
+omission.
 
 Make the limits intelligible even where the host cannot read a
 companion file. Never translate a restriction into the specification's
@@ -596,12 +600,13 @@ established. Leave the rest unconfirmed.
 
 For a local adaptation, let the adopting project compare the earlier
 source, its own variation and a proposed replacement. Supply a tool for
-the repeatable comparisons of content, dependencies and effective
+repeatable comparisons of skill content, dependencies and effective
 restrictions. Use the skill to examine what differences mean and what
 to keep. Report missing or ambiguous correspondences. Without the earlier
 source, limit the comparison to what is available. A candidate comparison
 alone cannot advance a project's recorded adoption. Check the actual
 published source before recording reconciliation with a named edition.
+The adopting project owns that record.
 
 ### LIB-16 · Choose executable coordination
 
@@ -650,8 +655,8 @@ limits. A run history conveys no engineering approval.
 
 The first executable workflow follows an accepted scope amendment
 through implementation and independent examination. It coordinates
-parts of [`scope-change`](../workflows/scope-change/WORKFLOW.md) and
-[`audit-scope-closure`](../workflows/audit-scope-closure/WORKFLOW.md).
+parts of [`scope-change`](../skills/scope-change/SKILL.md) and
+[`audit-scope-closure`](../skills/audit-scope-closure/SKILL.md).
 A new skill package may validate even while an unchanged caller still
 selects its predecessor. **Which uses have we actually examined?**
 
@@ -780,14 +785,13 @@ the recipient to do and what it may have broken.
 
 **V5 · Reduce and recover** (LIB-06 to LIB-11, LIB-13)
 
-Compare the transition selection with what a new recipient can find and
-use. A retired name fails as unknown without redirection. Recover its
-earlier source from a prior edition. The three preserved lenses and their
-resources remain findable with their limits clear, outside active use.
-A retained method that previously called a retired one must work without
-a broken reference. Check its shared tools. In an arrangement with no
-bundled skills, index and resolve a supplied local skill. Repeat with
-the new bundled skills present. Check an earlier skill format.
+Check the exclusions from the earlier reduction against LIB-08.
+A retired name fails as unknown without redirection. The three preserved
+lenses and their resources remain findable for inquiry, outside active
+discovery. A retained method that previously called a retired one must
+work without a broken reference. Check its shared tools. Index and
+resolve a supplied skill in a standalone project or user catalog, then
+alongside the bundled skills. Reject earlier package formats.
 
 Try legacy creation in empty and occupied destinations. Refusal must leave
 the entire tree unchanged, including directories. Run current preparation
@@ -812,10 +816,11 @@ account to preserve a deliberate local adaptation.
 
 Identify the affected interfaces and named consumers independently of
 any release claims. Exercise each affected reader or maintained fixture
-as LIB-10 requires. Try an incompatible change and demonstrate the hold
-or the supported route. Report an unavailable examination as unverified
-for owner disposition. Where no consumer comparison ran, say so. There
-is no passing compatibility result to claim.
+as LIB-10 requires. For v5.0.0 show what an incompatible reader cannot use
+and distinguish that result from refusal at an edition pin. For changes
+outside this transition demonstrate the hold or supported route on an
+incompatible change. Report an unavailable examination as unverified for
+owner disposition. A missing comparison supplies no compatibility result.
 
 **V7 · Attribute a claim** (LIB-02, LIB-06, LIB-11)
 
@@ -828,50 +833,54 @@ leaves the original intact.
 
 **V8 · Carry a method across** (LIB-01, LIB-07 to LIB-11, LIB-14, LIB-15)
 
-Start from the 21 source packages and account for each in the new
-offering. Compare each skill with its predecessor on a case that
-worked. Check its name, description, instructions, resources, links,
-tool prerequisites, applicable roles and effective restrictions. Examine
-any change in what a participant has to decide. An unexplained loss of
-a previously supported use blocks the affected transition under LIB-10.
+Compare the 21 skills in LIB-07 with the identified 4.1.0 controls.
+Use a case each method handled well. Check the name, description,
+instructions, resources, links, tool prerequisites, roles and effective
+restrictions. Account for changes of origin, root, kind and path. Examine
+any change in what a participant has to decide. Identify missing uses,
+duplicates and unexplained substitutions even if the count is correct.
+An omitted safeguard or missing required resource fails the affected use.
 
-With Workflows enabled in an authorized T3 Code test environment, try
-`Workflow: scope-change` and the retired `Workflow: project-setup-retained`.
-Repeat with their source-qualified identities. The first must lead to
-the intended instructions or explain recovery. The second must fail as
-unknown in the new edition. Neither may start a program.
+In a clean extraction, try `Skill: scope-change` and the retired
+`Skill: project-setup-retained`, both bare and source-qualified. The
+first selects the intended instructions for an eligible role. The second
+fails as unknown. Reject the earlier selection syntax and the former
+authoring name. None of these requests may start a program. Repeat the
+inactivity check with Workflows enabled only on a separately authorized
+T3 Code test host under Q6. Report host effects as unverified without
+that trial.
 
-Try a clean extraction away from the authoring checkout. Select a
-project variation alongside a bundled copy of the same name. Change
-one supporting file while leaving the entry text alone. Omit the
-restrictive companion from `project-setup` and contrast a method that
-never had one. Try `scope-of-work` with an unavailable shared tool and
-an unbound command target. Reject an unsafe or incomplete use and
-identify what would make it possible.
+Select a project variation alongside a bundled copy of the same name.
+Change a supporting file while leaving the entry text alone. Remove
+`execution.json` from `project-setup` and from a skill whose control
+relied on defaults. Neither may resolve. Try `scope-of-work` with an
+unavailable shared tool and an unbound command target. Test with and
+without the index. Reject an unsafe or incomplete use and explain why.
 
 Use the comparison tool on a deliberate local difference, a missing
-predecessor and a selection that compared nothing. Distinguish each from
-a complete comparison with no differences. Try declining the new version
-and returning to the old one. Follow one changed copy into a fresh agent
-session. Can the person tell which source was selected, which content
+baseline and a selection that compared nothing. Distinguish each from
+a complete comparison with no differences. Decline an adaptation and
+check that the user's selection is unchanged. Follow one changed copy
+into a fresh agent session. Which source was selected, which content
 reached the agent where observable and which effects were possible?
 A host discovery list alone cannot answer these questions.
 
-Check the [earlier App reader][app-reader] on its pinned edition. It
-compares every indexed name with the directories containing `WORKFLOW.md`.
-Examine the effect of indexing skills as well. A refusal at the edition
-pin alone cannot establish what the reader understands. Test a proposed
-successor separately with the consumer's maintained reader or fixtures
-under LIB-10. Preserve the earlier path for those who keep their edition.
+Check the [current App catalog reader][app-catalog] on its pinned edition
+as a control. It verifies the full export before adapting its methods.
+The [earlier App test][app-reader] illustrates a distinct assumption
+about the agreement between indexed names and package directories.
+Examine the actual v5 candidate separately with each affected consumer's
+maintained reader or fixtures under LIB-10. A refusal at the edition pin
+alone cannot establish what a reader understands.
 
 **V9 · Follow a change across a wait** (LIB-10 to LIB-13, LIB-15 to LIB-17)
 
 Exercise the workflow on an actual accepted amendment, using the
 Library's own transition when available. Have someone independent of
 the implementation compare it with the same inquiry conducted from
-the instructions and project sources alone. Keep the preceding route in
-force while examining its proposed replacement. The candidate cannot
-supply the sole grounds for accepting its own change.
+the instructions and project sources alone. Keep that independent route
+available. The candidate cannot supply the sole grounds for accepting its
+own change.
 
 Inspect the definition without evaluating it. Obtain the edition and
 make the skill discoverable. Check that neither action registered a
@@ -982,37 +991,33 @@ learned in the process.
 
 ## 7. Passage to the successor
 
-On owner acceptance, LIB-01 through LIB-18 and the examinations in
-section 6 guide the next undertaking. The current basis for comparison is
-[the PRD at `1e8b95a`][previous-prd], including the
-[application identities](https://github.com/sgttomas/chirality-library/pull/96).
-[Library 4.1.0][previous-edition] supplies the released methods. Earlier
-selections keep their own sources and terminology. This text sets
-requirements for work ahead. It makes no claim of implementation or use.
+The owner chose **one SKILL.md per method** and directed publication as
+**Library v5.0.0**. This is a breaking change. The Library offers no
+backwards compatibility, preservation or recovery of earlier method
+packages, selection syntax or paths. Update the Library’s callers as
+those routes are removed. Earlier evidence remains at its own revision. Use
+[the pre-v5 requirements][previous-prd] and [Library 4.1.0][previous-edition]
+as comparison sources only.
 
-The [accepted decomposition](../execution/_Decomposition/_LATEST_ACCEPTED.md)
-and its scopes remain in force until amended. Use the project division
-for the whole and the software examinations for its executable parts.
-Carry the change through the [existing amendment route](../workflows/scope-change/WORKFLOW.md).
-Reconcile the earlier selection, the method and consumer interfaces,
-the affected work, tests, guides and release contents before changing
-them. Distinguish the Library's examination of a definition from an
-adopting project's decision to run it. Preserve the old route through
-that examination. A PRD decision alone changes no installation, retires
-no files, starts no workflow and publishes no edition.
+The [accepted allocation](../execution/_Decomposition/_LATEST_ACCEPTED.md)
+continues with the same owners. Reconcile the affected contracts, skill
+sources, tools, tests, guides and distribution under this decision. Use
+the project division for the whole and the software examinations for
+its executable parts. The [amendment method](../skills/scope-change/SKILL.md)
+governs changes to the allocation.
 
-Two consequences already follow. The [current index requirements][earlier-index]
-cover a selection with no bundled skills. Preserve that case and add
-the populated selection. The [current validation scope][earlier-validation]
-calls for V1–V7. Account for V8–V10 as additional work before relying
-on the combined results. Neither change alters the earlier evidence.
+The release decision grants no permission to install or run a workflow.
+It establishes neither product acceptance nor consumer adoption. Keep
+V1–V10 and validation in another undertaking for the owner's judgment
+of the product, with unverified uses and limits visible.
 
 **Earlier bases.** Preserve the [original successor requirements][formation-prd],
 their [acceptance](https://github.com/sgttomas/chirality-library/pull/86),
 the formation and withdrawal decisions and the evidence at their
 original revisions. The [earlier transition obligations][old-transition]
-continue to govern any outstanding work on that basis. Earlier objectives
-O1–O5, requirements R01–R18, criteria A1–A9 and numbered sections cited
+govern outstanding work on that basis except where this decision
+supersedes them. Earlier objectives O1–O5, requirements R01–R18,
+criteria A1–A9 and numbered sections cited
 by existing scopes refer to the
 [earlier predecessor](https://github.com/sgttomas/chirality-library/blob/031716443c329e8a412071674da62bbc48703a5e/docs/PRD.md),
 including its amendments. In older records *Root* can mean today's Library.
@@ -1021,31 +1026,29 @@ including its amendments. In older records *Root* can mean today's Library.
 
 [The earlier decisions](../execution/_Decomposition/PROJECT_DECOMP.md#7-open-issues)
 settled Q1 and Q4 for that division. Keep their identifiers and limits.
-Q2 and Q3 apply again to this transition.
+Q5 settles method selection. Q8 distinguishes release from product acceptance.
 
 | Question | Who decides, on what grounds and when |
 | --- | --- |
 | **Q1 · Mixed undertakings** | The owner chose project decomposition for the whole and the software examinations for executable parts. Preserve both responsibilities in the amendment. |
-| **Q2 · Which uses need a transition path?** | Before each move, the integrating maintainer identifies actual callers, adaptations, references and shared tools. Each consumer decides its route. Hold an incompatible change under LIB-10. |
+| **Q2 · Which uses need a transition path?** | Before each move, the integrating maintainer identifies actual callers, adaptations, references and shared tools. Each consumer decides its route. Apply LIB-10, including the Q5 exception. |
 | **Q3 · Would an additional Library interface help?** | Before investing in an interface beyond the discovery and selection required here, the Library owner and prospective users compare it with ordinary files, direct selection and existing tools. |
 | **Q4 · Preserved lenses** | Keep the three packages in `preserved/workflows/`, linked for inquiry and outside active discovery and setup. The owner decides any change to that standing. |
-| **Q5 · How do the earlier selections reach complete skills?** | Before changing discovery or distribution, Library and affected consumers examine old selections, private variations, names, dependencies and permissions. The Library owner decides the supported forms and compatibility period. Each project decides adoption. |
+| **Q5 · Method selection** | The owner chose one skill per method, without compatibility, aliases or fallback. The LIB-10 exception applies only to v5.0.0. Each project owns adaptation and adoption. |
 | **Q6 · Where can we support executable workflows?** | Before enabling a trial, the host owner decides the permitted server, version, access, retention, triggers and recovery. The Library owner decides which tested configurations to support before offering a definition for use. |
 | **Q7 · Which new skills and further automations earn their place?** | Authors and prospective users examine the LIB-18 cases and compare existing means. The Library owner decides which contributions to publish and whether to extend coordination to setup, application construction, decomposition or reconciliation. |
-| **Q8 · What can the next edition claim?** | Before release, the owner considers V1–V10, actual consumer checks, the limits of comparisons and costs in use. A proposed edition name, integration and publication are separate decisions. |
+| **Q8 · Edition claims** | The owner directed publication of Library v5.0.0. Qualify the candidate and state actual reader results and limits. The owner judges product acceptance separately against V1–V10, benefit and cost in use. |
 | **Q9 · What does the engineering application need to do?** | Before building it, start with the practitioner's description of the vendor case. With the practitioner and those responsible for the work, establish which materials may be used, what to try, what would establish fitness and what can be shared. Leave the field result open. |
 
-[previous-prd]: https://github.com/sgttomas/chirality-library/blob/1e8b95aad5aaf43091f57c929156c3675041289b/docs/PRD.md
+[previous-prd]: https://github.com/sgttomas/chirality-library/blob/ff817c3ef9f36642be61508d3c53e8e0e7974182/docs/PRD.md
+[app-catalog]: https://github.com/sgttomas/chirality-app/blob/f0e2a5cc80d5d4d7e08bc7f322cec9c4f76fb021/methods/catalog.mjs
 [app-reader]: https://github.com/sgttomas/chirality-app/blob/833bc3afa862978c32da48ee058dfb772d55de7f/apps/desktop/scripts/workflow-receipt.mjs#L140-L166
-[previous-edition]: https://github.com/sgttomas/chirality-library/tree/library-v4.1.0
+[previous-edition]: https://github.com/sgttomas/chirality-library/tree/3d7f6794cc0c180bff71706fe55ca86e71c3edaa
 [formation-prd]: https://github.com/sgttomas/chirality-library/blob/2fb826235e1d7c859f2498bc3f6e21c31214a7b0/docs/PRD.md
 [old-transition]: https://github.com/sgttomas/chirality-library/blob/1e8b95aad5aaf43091f57c929156c3675041289b/docs/PRD.md#7-passage-to-the-successor
 [agent-skills]: https://github.com/agentskills/agentskills/blob/217be548739f21d6008915c29aefe320ea1a90af/docs/specification.mdx
-[earlier-roles]: https://github.com/sgttomas/chirality-library/blob/3d7f6794cc0c180bff71706fe55ca86e71c3edaa/workflows/README.md#L63-L70
-[earlier-index]: https://github.com/sgttomas/chirality-library/blob/1e8b95aad5aaf43091f57c929156c3675041289b/execution/PKG-03/DEL-03-03/ScopeOfWork.md#completion-and-reliance-basis--epistemology
-[earlier-validation]: https://github.com/sgttomas/chirality-library/blob/1e8b95aad5aaf43091f57c929156c3675041289b/execution/PKG-08/DEL-08-02/ScopeOfWork.md#completion-and-reliance-basis--epistemology
 [app-environment]: https://github.com/sgttomas/chirality-app/blob/833bc3afa862978c32da48ee058dfb772d55de7f/docs/PRD.md#engineering-the-environment
-[app-transition]: https://github.com/sgttomas/chirality-app/blob/833bc3afa862978c32da48ee058dfb772d55de7f/docs/PRD.md#L348-L425
+[app-transition]: https://github.com/sgttomas/chirality-app/blob/f0e2a5cc80d5d4d7e08bc7f322cec9c4f76fb021/docs/PRD.md#L296-L335
 [t3-workflows]: https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/docs/user/workflows.md
 [t3-policy]: https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/TRADEMARK.md
 [t3-load]: https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/apps/server/src/workflows/WorkflowRuntime.ts#L806-L826

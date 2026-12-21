@@ -16,10 +16,9 @@ needs:
     use condition, finding, changed route or understanding and examined neighbouring uses.
   when: Supplying the reflective side of the earlier PRD A3 case
 - from: DEL-02-01
-  condition: The create-workflow method governs creating or revising a reusable workflow, and a
-    replacement of a role or method is reviewed under the text that preceded it while that
-    text stays recoverable. Keep the draft private, identify related expressions and
-    preserve the earlier instructions for a comparison of conduct.
+  condition: The create-skill method covers creating or revising a reusable skill. Review a replacement
+    role or method under the preceding text at its own revision. Keep the draft private,
+    identify related expressions and compare conduct with the prior case.
   when: Revising reflect-on-work or a reflective passage, or sending a method change that a
     reflection warrants
 - from: DEL-01-01
@@ -81,18 +80,18 @@ needs:
   condition: The public scan identifies the examined changes, credential findings and coverage limits.
   when: Checking public formation material, reflective guidance or a publication change
 - from: DEL-05-01
-  condition: The maintained reader or fixtures for each affected named consumer exercise the exact
-    candidate at an identified revision. Incompatibility holds the change for a supported path or
-    coordinated adapter, even if no release claim is selected.
+  condition: Exercise each affected consumer's maintained reader or fixtures at an identified revision
+    against the exact candidate, even without a release claim. Report failures and unverified
+    coverage. Under DEL-05-01/REQ-002 only the v5.0.0 method change is exempt from the
+    compatibility hold.
   when: Changing a passage, method or other material a named interface consumes
-- from: DEL-05-01
-  condition: The selected Library 4.1.0 source, package contents, supporting files and relevant
-    notices can be identified and recovered independently of any proposed replacement.
+- from: doc:docs/PRD.md#lib-07--support-work-from-intent-through-change
+  condition: The identified Library 4.1.0 case gives the method, its working inputs, required resources
+    and limits for comparison. An unavailable comparison stays unverified.
   when: Establishing the V8 basis for reflection on practice
 - from: DEL-03-03
   condition: The complete package has a verified correspondence to its source, with expected
-    eligibility, resources and effective restrictions observable even without an index. A
-    missing binding leaves verified selection open.
+    eligibility, resources and effective restrictions observable even without an index. Missing required bindings block selection.
   when: Comparing the earlier use of reflection on practice with a converted package
 - from: external:receiving-practitioner
   condition: The recipient can examine the earlier working use alongside the proposed skill,
@@ -105,7 +104,7 @@ code_paths:
 - docs/alignment-manual/Chirality_in_Practice_Edition_3.*
 # Reflective passages in the shared role. DEL-02-01 maintains role meaning and revision.
 - agents/AGENT_HELP_HUMAN.md
-- workflows/reflect-on-work/**
+- skills/reflect-on-work/**
 - execution/_Decomposition/**
 - execution/_ScopeChange/SCA-20261101-UNDERTAKING-EVALUATION.md
 - execution/_ScopeChange/SCA-20261101-UNDERTAKING-EVALUATION/**
@@ -116,6 +115,6 @@ checks:
 - tools/validation/validate_run_record_leaks.py
 - docs/alignment-manual/render_manual.py
 - tools/validation/validate_skill_metadata.py
-- tools/validation/build_workflow_index.py
-- tools/workflow_runtime/resolve_workflow.py
+- tools/validation/build_skill_index.py
+- tools/skill_runtime/resolve_skill.py
 - docs/PRD.md#verification-against-the-requirements

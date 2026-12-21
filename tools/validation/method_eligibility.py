@@ -1,4 +1,4 @@
-"""Execution policy shared by package authors and the single-root resolver."""
+"""Execution policy shared by package authors and the skill resolver."""
 
 import json
 import re
@@ -67,37 +67,26 @@ def parse_command(expression: str) -> tuple[str, str, str]:
     return parts[0], parts[1], scope
 
 
-def read_execution(package: Path, *, legacy_resolution: bool = False) -> dict | None:
-    """Authoring requires compatible_roles. Only resolution accepts an omitted field."""
-    path = package / "execution.json"
-    if not path.exists() and not path.is_symlink():
-        return None
-    value = parse_json(contained(package, "execution.json").read_text(encoding="utf-8"))
+def read_execution(package: Path) -> dict:
+    """Every selectable skill states its limits, even when no role can use it."""
+    path = contained(package, "execution.json")
+    value = parse_json(path.read_text(encoding="utf-8"))
     if (not isinstance(value, dict) or type(value.get("schema_version")) is not int
             or value["schema_version"] != 1 or set(value) - {"schema_version", "compatible_roles", "tools"}):
         raise ValueError(f"malformed execution.json: {package.name}")
-    if "compatible_roles" not in value:
-        if not legacy_resolution:
-            raise ValueError(f"malformed execution.json: missing compatible_roles in {package.name}")
-    else:
-        roles = value["compatible_roles"]
-        if (not isinstance(roles, list) or any(role not in KNOWN_ROLES for role in roles)
-                or len(roles) != len(set(roles))):
-            raise ValueError(f"malformed execution.json for {package.name}: malformed compatible_roles")
+    roles = value.get("compatible_roles")
+    if (not isinstance(roles, list) or any(role not in KNOWN_ROLES for role in roles)
+            or len(roles) != len(set(roles))):
+        raise ValueError(f"malformed execution.json for {package.name}: malformed compatible_roles")
     tools = value.get("tools", {})
     if not isinstance(tools, dict) or set(tools) - {"capabilities", "commands"}:
         raise ValueError(f"malformed execution tools: {package.name}")
-    if any(not isinstance(items, list) or any(not isinstance(item, str) for item in items)
-           for items in tools.values()):
-        raise ValueError(f"malformed execution tool lists: {package.name}")
+    for items in tools.values():
+        if (not isinstance(items, list) or any(not isinstance(x, str) or not x.strip() for x in items)
+                or len(set(items)) != len(items)):
+            raise ValueError(f"malformed execution tool lists: {package.name}")
     return value
 
 
-def eligible_roles(execution: dict | None, registered_roles=KNOWN_ROLES) -> list[str]:
-    """Legacy custom registries also inherit. INTERLOCUTOR always needs an explicit opt-in."""
-    if execution is not None and "compatible_roles" in execution:
-        return execution["compatible_roles"]
-    return [role for role in registered_roles if role != "INTERLOCUTOR"]
-
-
-LEGACY_DEFAULT_ROLES = tuple(eligible_roles(None))
+def eligible_roles(execution: dict, registered_roles=KNOWN_ROLES) -> list[str]:
+    return [role for role in execution["compatible_roles"] if role in registered_roles]

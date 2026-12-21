@@ -108,7 +108,7 @@ This directory is the single maintained thesis manuscript. The website's
 reading editions of the book and courses cite a selected Library revision.
 Their citations continue to identify that revision when this manuscript
 changes. For operating instructions, consult the project's own entry and
-its selected [methods](../../workflows/README.md).
+its selected [methods](../../skills/README.md).
 
 The October 30 revision incorporates the former application manuscripts' lessons
 about workflow trials, interruption, model inputs, operation consistency and

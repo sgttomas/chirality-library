@@ -9,5 +9,6 @@ code_paths:
 # The former evaluator's public recovery passage, shared with the withdrawal of adherence tools.
 - tools/REGISTRY.md
 checks:
+- tools/validation/test_skill_catalog.py
 - tools/scope_of_work/validate_scope_of_work.py
 - tools/validation/validate_run_record_leaks.py

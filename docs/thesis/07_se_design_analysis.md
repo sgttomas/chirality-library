@@ -211,7 +211,7 @@ govern. An
 instruction to remain in a folder is different from a path check, and a path check
 is different from a sandbox restricting the effects of arbitrary commands.
 
-The [workflow resolver](../../tools/workflow_runtime/resolve_workflow.py)
+The [skill resolver](../../tools/skill_runtime/resolve_skill.py)
 constructs policy and rejects invalid declarations; it explicitly is not a
 sandbox. That distinction keeps a narrow test result from being presented as a
 complete argument for containment. Safety analysis must consider unsafe
@@ -254,14 +254,14 @@ them consistent when a rate or scope changes* names work on the means of
 executing projects. Either can expose a mistake in the other. They call
 for different accounts of what will be delivered.
 
-The [project method](../../workflows/project-decomp/WORKFLOW.md) divides
+The [project method](../../skills/project-decomp/SKILL.md) divides
 the authorised project scope into packages and deliverables. The estimate
 may need quantities from a discipline and a calendar from planning. Their
 suitability depends on the use. Quantities adequate for comparing options
 might be inadequate for procurement. The person deciding what to issue
 needs to know which use was examined.
 
-For new software the [requirements method](../../workflows/software-prd/WORKFLOW.md)
+For new software the [requirements method](../../skills/software-prd/SKILL.md)
 first establishes direction with the human. The first decision can be
 present in the original instruction. The second concerns the complete,
 independently examined product requirements document (PRD), the portions
@@ -271,7 +271,7 @@ treatment of revised rates. An author who takes the initial request as
 acceptance of that treatment has decided something the person never saw.
 
 When an existing product supplies the starting point,
-[successor inquiry](../../workflows/reverse-engineer-software/WORKFLOW.md)
+[successor inquiry](../../skills/reverse-engineer-software/SKILL.md)
 also examines actual behaviour, failure and use. Recovering the earlier
 behaviour and agreeing to require it of a successor are different acts.
 The examined text, the person's words, the included paths and the revision
@@ -279,7 +279,7 @@ that carries those texts into use let a later team establish which act
 occurred. A technical contract can specify how a boundary works without
 acquiring the authority to extend the intent.
 
-[Software decomposition](../../workflows/software-decomp/WORKFLOW.md)
+[Software decomposition](../../skills/software-decomp/SKILL.md)
 then asks the human to settle the basis, the proposed division with its
 findings and the audited whole for downstream use. The method permits a
 combined sitting for small reversible work under its stated conditions.
@@ -288,7 +288,7 @@ and find the proposed division unworkable because the first deliverable
 could only be tested after the last one. A trial with an outside tool
 can disprove a premise of the division before any code is written.
 Changes during integration matter if the files that would enter use differ
-from those examined. The [contract](../../workflows/software-decomp/resources/contract.md)
+from those examined. The [contract](../../skills/software-decomp/resources/contract.md)
 requires that comparison and preserves partial acceptance and holds.
 
 The work breakdown assigns contributions. The product structure identifies
@@ -327,7 +327,7 @@ automatically.
 
 ### 7.6.4 What setup has to make possible
 
-[Project setup](../../workflows/project-setup/resources/current-project.md)
+[Project setup](../../skills/project-setup/resources/current-project.md)
 gives the accepted work local commitments, needs and means of examination.
 An informative way to challenge an examination is to describe a wrong
 implementation that it would pass. Consider a fee comparison that silently
@@ -337,7 +337,7 @@ calls for comparison with the amount actually issued. If the proposed
 check examines agreement alone, the team has found a defect in the
 examination before implementing the comparison.
 
-The [development environment](../../workflows/project-setup/resources/software-activation.md)
+The [development environment](../../skills/project-setup/resources/software-activation.md)
 is part of this argument. Suppose a module moves and a check still lists
 the former build units. The old build may remain available in a cache.
 A passing run could concern a product nobody now proposes to deliver.

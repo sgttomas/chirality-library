@@ -27,8 +27,9 @@ needs:
   when: Withdrawing earlier setup and testing that the Q4 exceptions survive
 - from: DEL-03-03
   condition: The regenerated index and direct resolution reject retired identities without redirection,
-    exclude the preserved lenses and still validate earlier skills and select a supplied local skill.
-  when: Testing the proposed selection and the assembled change
+    exclude the preserved lenses and keep the five withdrawn skills out of active use.
+    The earlier selection tests apply only to their original revision.
+  when: Checking the exclusions from the earlier withdrawal
 - from: DEL-03-01
   condition: Fixed older kits exercise identity, malformed inputs and preservation independently of
     legacy creation. Queries, semantic checks, historical readers, snapshots and pointers remain usable.
@@ -55,7 +56,7 @@ needs:
 - from: DEL-05-01
   condition: Each affected named reader or maintained fixture is exercised against the exact change.
     Missing comparisons stay unverified. Hold unresolved or incompatible changes for a supported path or adapter.
-  when: Before changing a consumed package, location, resource or interface, regardless of release claims
+  when: Withdrawing a consumed package, location, resource or interface in the earlier reduction
 - from: DEL-05-01
   condition: Surviving publication uses have verified routes, including manual rendering and metadata.
     The python and all readiness plans and each receiving repository's actual coordination checks are
@@ -74,14 +75,14 @@ code_paths:
 - tools/REGISTRY.md
 - tools/EXTERNAL_TOOLS.md
 - tools/pdf2md/PILOT_ORCHESTRATOR_BRIEF.md
-- workflows/README.md
-- workflows/catalog.yaml
-- workflows/index.json
+- skills/README.md
+- skills/catalog.yaml
+- skills/index.json
 - preserved/workflows/README.md
 checks:
 # Continuing checks, including the manual test in the shared publication directory.
-- tools/validation/test_workflow_catalog.py
-- tools/workflow_runtime/test_resolve_workflow.py
+- tools/validation/test_skill_catalog.py
+- tools/skill_runtime/test_resolve_skill.py
 - tools/software_workflow/test_software_workflow.py
 - tools/software_workflow/test_tools_test_routing.py
 - tools/software_workflow/test_hosted_ci_workflows.py
@@ -90,5 +91,5 @@ checks:
 - tools/validation/test_semantic_artifact_validators.py
 - tools/release/test_check_release_readiness.py
 - tools/publication/test_render_manual_metadata.py
-- workflows/data-app-spec/tools/test_check_design.py
+- skills/data-app-spec/tools/test_check_design.py
 - tools/validation/validate_run_record_leaks.py

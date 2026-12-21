@@ -29,13 +29,15 @@ plans no dependency on Scale. The Library's [earlier proposal](#how-the-architec
 remains available for reconsideration.
 
 The [Engine closeout][engine-closeout] records Chirality's choice of
-[T3 Code][t3] for future agent work. Chirality intends to build on it
-for workflows and a custom front end for App. At `a0a6299`, App's
-[requirements][app-engine-role] still specify Engine and the
-[desktop source][app-pin] selects Engine v0.5.0. The choice of direction
-gives no assurance that T3 Code meets any particular application's
-requirements. Each application owner decides whether to change and how
-to verify the result.
+[T3 Code][t3] for future agent work. [App at `f0e2a5c`][app-current] supplies
+a custom T3 Code frontend and a standalone workspace for trying skills.
+Its [catalog reader][app-catalog] adapts its [pinned Library 4.1.0][app-library]
+inputs. Library v5.0.0 supplies skills directly. Using them in App
+requires a change to App's reader and a separate adoption decision.
+
+In the earlier App at `a0a6299`, the [requirements][app-engine-role]
+specified Engine and the [desktop source][app-pin] selected Engine v0.5.0.
+Each application owner decides what to use and how to verify the result.
 
 [T3 Tools, Inc.][t3-policy] publishes the source code of its independent
 project T3 Code under the [MIT licence][t3-license]. [Chirality App][app-notice]
@@ -119,7 +121,7 @@ can work on there and which distinctions they can rely on it to preserve.
 
 | Component | What people and agents can work on in this design | A question it helps them ask |
 | --- | --- | --- |
-| [App][app-intent] | Instruments, applications and the working environment itself. Workflow is the first instrument. | Can we try a change to how the agent works, keep it locally and use it in a new session? |
+| [App][app-intent] | Instruments, applications and the working environment itself. A person can try a skill and edit a private copy. | Can we try a change to how the agent works, keep it locally and use it in a new session? |
 | [EPC Project][proposal] | A capital project and the means to engineer it, including its scope, estimate, resources and schedule. | Which assumption about engineering work makes this completion date possible? |
 | [SWBPIPE][pipe-scope] | A piping design, its analytical model and the means to evaluate it. | Which support, load case and model state does this force belong to? |
 | [Library](PRD.md) | Roles, methods, checks, examples, teaching materials and the Program's account of itself. | Can another team use the method, recognize a limit and teach us something we missed? |
@@ -181,7 +183,7 @@ Where a project uses the Library's methods, a deliverable's
 queries](../tools/deliverables/README.md) help find other contributions
 that rely on it. Two projects can both have a `DEL-01-01`. Establishing
 a relationship between them takes evidence about their work.
-[A product's structure](../workflows/software-decomp/resources/product-structure.md)
+[A product's structure](../skills/software-decomp/resources/product-structure.md)
 answers a different question from the organization of its development.
 
 ### What crosses a boundary
@@ -312,13 +314,13 @@ history or broker changes between its users.
 ### Changing the working environment in App
 
 The planner might discover that an agent keeps treating a booking as
-evidence that the corridor was clear. They could try a project workflow
+evidence that the corridor was clear. They could try a project skill
 that asks the agent to find the inspection covering the planned move and
 say when it can find none. In a new session, give the agent a booking
 with no inspection. Does the gap reach the planner in time to change
 the job?
 
-App's [workflow requirements][app-workflow] cover trying a revision,
+App's [skill requirements][app-skill] cover trying a revision,
 declining it or keeping it for a fresh thread without altering the
 supplied Library. Its [wider intention][app-author] is to let the
 person develop even the means App supplies for building an instrument.
@@ -327,9 +329,9 @@ method remains available. A change in how the agent checks bookings
 gives it no authority to relax the inspection requirement. The person
 responsible for site access still decides what evidence is adequate.
 
-A workflow can guide an agent. If the agent must be unable to change
+A skill can guide an agent. If the agent must be unable to change
 a booking, the host or service must restrict the actual write routes.
-The Library's [resolver](../tools/workflow_runtime/resolve_workflow.py#L222-L246)
+The Library's [resolver](../tools/skill_runtime/resolve_skill.py)
 computes restrictions and identifies selected instructions. Its output
 alone cannot establish what reached the agent or what the host enforced.
 [How the Library examines changes to its own methods](PRD.md#lib-13--revise-a-holding-and-the-means-of-revising-it)
@@ -753,11 +755,14 @@ existing applications on their chosen versions.
 [engine-closeout]: https://github.com/sgttomas/chirality-engine/blob/c1ec19b7f59ef264c0c97d75c8042aa5941bf7e5/CLOSEOUT.md
 [t3]: https://github.com/pingdotgg/t3code
 [two-cores]: https://github.com/sgttomas/chirality-library/blob/3d7f6794cc0c180bff71706fe55ca86e71c3edaa/docs/SYSTEM_ARCHITECTURE.md#a-possible-design-for-scale
-[app-workflow]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#L269-L283
+[app-skill]: https://github.com/sgttomas/chirality-app/blob/f0e2a5cc80d5d4d7e08bc7f322cec9c4f76fb021/docs/PRD.md#L296-L322
+[app-current]: https://github.com/sgttomas/chirality-app/blob/f0e2a5cc80d5d4d7e08bc7f322cec9c4f76fb021/README.md
+[app-catalog]: https://github.com/sgttomas/chirality-app/blob/f0e2a5cc80d5d4d7e08bc7f322cec9c4f76fb021/methods/catalog.mjs
+[app-library]: https://github.com/sgttomas/chirality-app/blob/f0e2a5cc80d5d4d7e08bc7f322cec9c4f76fb021/methods/library.json
 [app-compose]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#L323-L342
 [layout]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#how-much-space-should-we-leave
 [app-kernel]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#where-a-new-application-begins
-[app-intent]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#5-product-intentions
+[app-intent]: https://github.com/sgttomas/chirality-app/blob/f0e2a5cc80d5d4d7e08bc7f322cec9c4f76fb021/docs/PRD.md#5-product-intentions
 [app-basis]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/AGENTS.md#library-source-for-the-work
 [app-bundle]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/apps/desktop/library.json
 [app-config]: https://github.com/sgttomas/chirality-app/blob/ae0485dc40a234b3c90f1e25e5715d6390a99c54/apps/desktop/src-tauri/src/lib.rs#L13-L51
@@ -806,7 +811,7 @@ existing applications on their chosen versions.
 [app-new-guide]: https://github.com/sgttomas/chirality-app/blob/cfa47e5d7c2bce7be2ee712fed944e1420371d35/apps/desktop/README.md#L23-L29
 [app-new-bundle]: https://github.com/sgttomas/chirality-app/blob/cfa47e5d7c2bce7be2ee712fed944e1420371d35/apps/desktop/library.json
 [app-transfer]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#L404-L416
-[app-author]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#L378-L402
+[app-author]: https://github.com/sgttomas/chirality-app/blob/f0e2a5cc80d5d4d7e08bc7f322cec9c4f76fb021/docs/PRD.md#L455-L494
 [app-roles]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#L441-L455
 [app-corridor]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#L112-L148
 [app-compare]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#L760-L780

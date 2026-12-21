@@ -1,0 +1,106 @@
+# Chirality skills
+
+A skill gives a person or agent a method for doing a piece of work.
+The brief identifies the work at hand. The person and project decide what
+may be done. A T3 Code Workflow is a separately authorized program.
+This edition contains 21 skills and no executable T3 Code definitions.
+
+## Choose a method
+
+| Question | Active methods |
+| --- | --- |
+| What can we undertake with these inputs? | [Define work](define-work/SKILL.md), [prepare a working design basis](prepare-sources-and-dbm/SKILL.md), [state a need](dependency-extract/SKILL.md), [choose what can proceed](construct-local-work-graph/SKILL.md) |
+| What should the software do? | [Form product requirements](software-prd/SKILL.md) or [examine an existing product](reverse-engineer-software/SKILL.md) |
+| How should we divide the work? | [Project decomposition](project-decomp/SKILL.md) and [software decomposition](software-decomp/SKILL.md) |
+| How do we establish or change a project? | [Set up the work](project-setup/SKILL.md), [author a scope](scope-of-work/SKILL.md), [amend it](scope-change/SKILL.md), [independently examine the consequences](audit-scope-closure/SKILL.md) |
+| Can I build an instrument from my data? | [Establish the domain basis](domain-knowledge-intake/SKILL.md), [bind calculations](analysis-binding/SKILL.md), [design and specify](data-app-spec/SKILL.md), [build from the accepted specification](data-app-build/SKILL.md) |
+| Where do the work and its commitments disagree? | [Reconcile a change](bounded-reconciliation/SKILL.md) or [examine an undertaking in both directions](reconciliation/SKILL.md) |
+| What should we keep or change about the practice? | [Reflect on work](reflect-on-work/SKILL.md), [compare local adaptations](compare-library-derivations/SKILL.md), [create a reusable method](create-skill/SKILL.md) |
+
+A situation can also suggest where to look. If the test passes but a
+colleague still gets the old answer, try [bounded reconciliation](bounded-reconciliation/SKILL.md)
+and trace the changed rule to the caller. If a project copy has acquired
+an important local difference, [compare the derivations](compare-library-derivations/SKILL.md)
+before replacing it. If neither method fits, describe the difficulty in
+the brief and decide whether to [develop a skill](create-skill/SKILL.md).
+The categories above are entry points, not a limit on possible work.
+
+## Selection
+
+Read the relevant `SKILL.md` and its linked resources. The complete
+package is the folder. To select a method with the Library resolver,
+use `Skill: dependency-extract` in a structured brief or run this from a
+Library root with Python 3.12 or later and PyYAML.
+
+```sh
+python3 tools/skill_runtime/resolve_skill.py --root . --role TASK \
+  --skill dependency-extract --resource resources/brief.md
+```
+
+Inspect the returned origin, context and limits. A selection alone grants
+no write access, starts no agent and runs no program. A standalone Markdown
+file establishes no package identity. The [resolver guide](../tools/skill_runtime/README.md)
+covers structured assignments, command targets and local roots.
+
+The [catalog](catalog.yaml) specifies navigation. The [index](index.json)
+lists each package once with its source, source root, kind, name, entry,
+restrictions, inventory and package digest. A qualified identity looks like
+`chirality-library:bundled:skill:scope-change`. For a caller combining roots,
+show each qualified match in project, user, bundled precedence. A malformed
+higher entry blocks unqualified selection. Never silently fall through.
+The resolver checks one declared root. Check the actual host before relying
+on discovery order, delivery to an agent or enforcement.
+
+Each package declares eligible roles in `execution.json`. A missing file
+or role list fails selection. An empty list admits none. Any declared
+capabilities and commands further restrict the role, host and brief.
+`allowed-tools` pre-approval is forbidden. A host that ignores these files
+must provide its own enforcement if a restriction matters.
+
+## Use a package
+
+Keep the entry, resources, execution conditions and [licence](../LICENSE.md)
+together. Links leaving the package refer to the same Library revision.
+Preserve the directory layout or supply those prerequisites explicitly.
+For example, [scope-of-work](scope-of-work/SKILL.md) needs the shared Python
+tools under `tools/scope_of_work/`. The [data application checks](data-app-spec/SKILL.md)
+use their package's own formats and tools. Test a copied package away
+from its author's checkout before relying on it.
+
+A Library archive supplies an identified collection, without registering it
+in any host. For a private variation keep the draft outside discovery and
+loaders until the person chooses a destination. Keep the original and the
+variation distinguishable even if their names match. A project can use
+its own methods independently. To supply them through the v5 resolver,
+use a separate project or user root following the resolver guide.
+
+## Change a bundled skill
+
+Use [create-skill](create-skill/SKILL.md) and the [development entry](../AGENTS.md#chirality-library-development-entry).
+Inspect the source, linked resources, declared roles and intended changes
+to commands. Check affected callers before changing the catalog. For an
+authorized edit to the Library's own packages, generate the proposed
+integrity file separately from the index.
+
+```sh
+python3 tools/validation/build_skill_index.py --refresh-integrity
+git diff -- skills/integrity.json
+python3 tools/validation/build_skill_index.py
+python3 tools/validation/validate_skill_metadata.py --json
+python3 -m pytest tools/validation/test_skill_catalog.py
+```
+
+The [integrity file](integrity.json) binds each package's relative paths,
+contents and executable bits to the reviewed Library. Compare the digest
+changes against the intended source edits. Generating new digests cannot
+establish trust in an unknown tree. Use tools and reference data from
+an independently verified edition when checking a copy. An ordinary index
+rebuild never replaces the reference. The resolver checks bundled packages
+even without an index.
+
+## Version 5 boundary
+
+Earlier workflow packages and selectors are unsupported. There is no
+translation, compatibility mode or recovery path in this release. The
+[three research lenses](../preserved/workflows/README.md) remain outside
+the catalog as historical research. No lens or retired name is selectable.

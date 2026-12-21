@@ -1,0 +1,55 @@
+{
+  "schema": "chirality-skill-normalization-cases/v1",
+  "cases": [
+    {
+      "id": "bare-skill",
+      "input": {"Skill": "example"},
+      "methods": [{"kind": "skill", "name": "example"}]
+    },
+    {
+      "id": "qualified-skill",
+      "input": {"Skill": "fixture-project:project:skill:example"},
+      "methods": [{"sourceRootId": "fixture-project", "source": "project", "kind": "skill", "name": "example"}]
+    },
+    {
+      "id": "shorthand-matches-listed-method",
+      "input": {"Skill": "example", "methods": ["fixture-project:project:skill:example"]},
+      "methods": [{"sourceRootId": "fixture-project", "source": "project", "kind": "skill", "name": "example"}]
+    },
+    {
+      "id": "listed-repeats-precede-distinct-shorthand",
+      "input": {
+        "methods": [{"kind": "skill", "name": "another"}, {"kind": "skill", "name": "another"}],
+        "Skill": "example"
+      },
+      "methods": [
+        {"kind": "skill", "name": "another"},
+        {"kind": "skill", "name": "another"},
+        {"kind": "skill", "name": "example"}
+      ]
+    },
+    {
+      "id": "foreign-origin",
+      "input": {"Skill": "foreign:user:skill:example"},
+      "error": "outside the declared catalog"
+    },
+    {
+      "id": "same-name-foreign-method",
+      "input": {
+        "Skill": "example",
+        "methods": [{"sourceRootId": "foreign", "source": "user", "kind": "skill", "name": "example"}]
+      },
+      "error": "outside the declared catalog"
+    },
+    {
+      "id": "partial-origin",
+      "input": {"methods": [{"source": "project", "kind": "skill", "name": "example"}]},
+      "error": "fully source-qualified"
+    },
+    {
+      "id": "retired-kind",
+      "input": {"Skill": "fixture-project:project:workflow:example"},
+      "error": "kind must be skill"
+    }
+  ]
+}

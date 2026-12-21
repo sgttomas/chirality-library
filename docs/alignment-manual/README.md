@@ -10,10 +10,10 @@ metadata:
 These publications develop the reasoning and experience behind Chirality's
 practice. People and agents can read and question them together, or explore them
 independently. The thesis develops the wider argument; the reflective book below
-examines its relationship to actual work. Roles and workflows supply selected
+examines its relationship to actual work. Roles and skills supply selected
 working methods, and each project retains its own commitments and authority.
 
-For practical methods, see the [workflow guide](../../workflows/README.md) and
+For practical methods, see the [skill guide](../../skills/README.md) and
 [roles](../../agents/). The [courses](../human-team-courses/README.md) provide
 learning material for people. A book can inform or challenge a practice without
 silently changing the instructions governing an undertaking.

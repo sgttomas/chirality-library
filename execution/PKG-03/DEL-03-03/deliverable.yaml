@@ -2,37 +2,34 @@ id: DEL-03-03
 name: Selection from identified sources
 needs:
 - from: DEL-01-01
-  condition: workflows/catalog.yaml declares the workflow catalog's schema and the Library's identity in it,
-    a source and a source root id.
-  when: The resolver resolves a workflow or a source-qualified method
+  condition: skills/catalog.yaml identifies the skill catalog schema and the bundled Library origin
+    with sourceRootId chirality-library. A separate root declares its own source and identity.
+  when: Resolving a skill by name or qualified identity
 - from: DEL-01-01
   condition: The proposed navigation distinguishes active, preserved and retired names, with guide
     links for the preserved sources. Use a copy for the representation trial before
     changing production navigation, then check the assembled catalog and packages together.
     The trial copy must be usable without changing production navigation. Include purpose
-    and occasion routes and retain the earlier selection for comparison.
+    and occasion routes and distinguish the 21 skills from the earlier evidence.
   when: Testing a catalog representation or regenerating the index across the transition
 - from: DEL-02-01
   condition: agents/registry.json declares each role with its instruction file, tools, entry and delegation
     limits. Role text and registry values agree on eligibility and authority.
   when: The resolver decides whether a role may select a method
 - from: DEL-02-01
-  condition: Package authoring identifies canonical metadata, the eligible roles and restrictions in
-    execution.json where present, and the resources required for use. The preceding rules
-    remain recoverable and govern their own replacement. For converted sources, authoring
-    provides explicit limits and the trusted source for comparison. A local copy stripped
-    of both origin and policy cannot establish its own earlier standing.
+  condition: Package authoring identifies the single SKILL.md per method, required resources,
+    explicit eligibility and restrictions in execution.json and the independent source
+    for checking each Library skill against skills/integrity.json. A local copy stripped
+    of origin and policy cannot establish its own earlier standing.
   when: Validating packages or changing how the generator and resolver read their metadata
 - from: DEL-02-01
   condition: The maintained document metadata rules and schema identify valid instruction headers
-    and reserved fields, preserving the separate historical formats. Identify the supported
-    representation of provenance for a skill with string metadata under Q5. An incompatible
-    or undecided form holds the affected use.
+    and reserved fields. Skill metadata uses string keys and values for provenance and
+    excludes nested document metadata and tool pre-approval.
   when: Checking changes to role, method and guide headers against their authoring contract
 - from: DEL-03-05
-  condition: The withdrawal identifies the exact departing packages, remaining callers and recovery
-    routes. The assembled sources keep the active steps usable and the three lenses retrievable
-    outside discovery. Retired identities have no redirect.
+  condition: The earlier withdrawal identifies the retired names and remaining callers. The three
+    lenses stay outside discovery. Retired identities have no redirect.
   when: Checking the reduced selection and direct resolution under Q2 and Q4
 - from: unknown
   condition: Identify and exercise a reader combining project, user and bundled roots or an independent
@@ -42,9 +39,11 @@ needs:
 - from: DEL-05-01
   condition: For each affected named consumer, exercise its maintained reader or fixtures at an
     identified revision against the exact Library candidate. Report missing evidence as
-    unverified. Hold unresolved or incompatible changes until a supported path or
-    coordinated adapter exists, regardless of release claims. The comparison includes
-    changed inputs to IF-30 and repeated examination after the assembled index changes.
+    unverified. Distinguish an edition pin refusal from a format rejection and identify
+    the consequences of the v5.0.0 method break under REQ-002. For every other change,
+    including later releases, hold unresolved or broken compatibility until a supported
+    path or coordinated adapter exists. Include changed IF-30 inputs and repeat
+    examination after the assembled index changes, regardless of release claims.
   when: Changing the registry, package inputs, catalog, index, resolver result or other
     consumed material, including trial of a representation before production navigation
     changes
@@ -53,14 +52,14 @@ needs:
     unread material and limits without exposing private data.
   when: Screening guides, regression fixtures and shareable results
 - from: DEL-05-01
-  condition: A permitted adaptation, its earlier source where available, a proposed replacement and
+  condition: A permitted skill adaptation, an identified baseline skill, a proposed skill and
     independently known differences supply a working comparison. Keep a deliberate
     exception and an example with missing provenance distinct.
   when: Exercising IF-30 on local variations before relying on its results for adoption
 - from: DEL-03-06
-  condition: On a permitted host with Workflows enabled, the two bare and two qualified V8
-    selections reach the expected instruction or refusal and start no program. Missing
-    permission or observations leave host behaviour unverified.
+  condition: On a permitted host with Workflows enabled, bare and qualified V8 skill selections
+    reach scope-change or reject project-setup-retained. Obsolete selectors fail. No
+    program starts. Missing permission or observations leave host behaviour unverified.
   when: Assessing actual non-launch separately from direct resolution under Q6
 - from: DEL-03-06
   condition: The permitted host comparison identifies the build, loader roots and package
@@ -68,55 +67,61 @@ needs:
     a trigger or a start. Without observations the live claim remains unverified.
   when: Assessing non-activation on skill save or discovery under Q6
 - from: DEL-03-04
-  condition: The affected-check selection accounts for earlier and populated sources and for missing
-    or moved package resources. A structural check alone does not exercise reader
-    behaviour.
-  when: Before relying on the test route for the first populated selection
+  condition: The affected-check selection covers the skill collection, its resources, shared
+    validators, integrity inputs, resolver and comparison suites. Missing or moved
+    resources remain detectable. A structural check alone cannot exercise readers.
+  when: Before relying on the test route for the new skill packages
 - from: DEL-05-04
   condition: The integration branch identifies the assembled sources of the 21 methods
     at one revision, including their resources and restrictions. This selection is
     available before the combined comparison is complete.
   when: Rebuilding the index for each assembled candidate in the skill transition
 code_paths:
-# The MOD-22 comparison and its IF-30 tests have no implementation path yet.
 # Selection contract and generated output. DEL-01-01 edits navigation and DEL-02-01 sets role values.
 - agents/registry.json
 - agents/AGENT_*.md
 - docs/document-metadata.schema.json
-- workflows/catalog.yaml
-- workflows/catalog.schema.json
-- workflows/index.json
-- workflows/README.md
-- workflows/*/WORKFLOW.md
-- workflows/*/execution.json
+- skills/catalog.yaml
+- skills/catalog.schema.json
+- skills/index.json
+- skills/integrity.json
+- skills/README.md
+- skills/*/SKILL.md
+- skills/*/execution.json
+- skills/*/resources/**
+- skills/*/tools/**
+- skills/*/formats/**
+- skills/*/examples/**
 - tools/validation/method_eligibility.py
-- tools/validation/build_workflow_index.py
+- tools/validation/skill_package.py
+- tools/validation/build_skill_index.py
 - tools/validation/validate_agent_instructions.py
-- tools/validation/validate_workflow_metadata.py
 - tools/validation/validate_skill_metadata.py
 - tools/validation/fixtures/method_discovery_v1.json
 - tools/validation/test_document_metadata.py
 - tools/validation/test_validate_agent_instructions.py
 - tools/validation/test_four_role_contract.py
-- tools/validation/test_workflow_catalog.py
-- tools/workflow_runtime/resolve_workflow.py
-- tools/workflow_runtime/normalize_brief.py
-- tools/workflow_runtime/fixtures/method_normalization_cases.json
-- tools/workflow_runtime/test_resolve_workflow.py
-- tools/workflow_runtime/test_normalize_brief.py
-- tools/workflow_runtime/README.md
+- tools/validation/test_skill_catalog.py
+- tools/skill_runtime/resolve_skill.py
+- tools/skill_runtime/compare_skills.py
+- tools/skill_runtime/normalize_brief.py
+- tools/skill_runtime/fixtures/method_normalization_cases.json
+- tools/skill_runtime/test_resolve_skill.py
+- tools/skill_runtime/test_compare_skills.py
+- tools/skill_runtime/test_normalize_brief.py
+- tools/skill_runtime/README.md
 - tools/validation/README.md
 - tools/REGISTRY.md
 checks:
-- tools/validation/build_workflow_index.py
+- tools/validation/build_skill_index.py
 - tools/validation/validate_agent_instructions.py
-- tools/validation/validate_workflow_metadata.py
 - tools/validation/validate_skill_metadata.py
 - tools/validation/test_document_metadata.py
 - tools/validation/test_validate_agent_instructions.py
 - tools/validation/test_four_role_contract.py
-- tools/validation/test_workflow_catalog.py
-- tools/workflow_runtime/test_resolve_workflow.py
-- tools/workflow_runtime/test_normalize_brief.py
+- tools/validation/test_skill_catalog.py
+- tools/skill_runtime/test_resolve_skill.py
+- tools/skill_runtime/test_compare_skills.py
+- tools/skill_runtime/test_normalize_brief.py
 - tools/validation/validate_run_record_leaks.py
 - docs/PRD.md#verification-against-the-requirements

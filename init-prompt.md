@@ -29,7 +29,7 @@ deliberately older or newer task branch can be right; a silently stale checkout
 is not.
 
 The checked-out revision is the selected Library (`AGENTS.md` — "Roles and
-workflows"). When the fetch succeeds and any startup document differs between
+skills"). When the fetch succeeds and any startup document differs between
 `HEAD` and `origin/main`, inspect `origin/main`'s copy with
 `git -C "{REPO_ROOT}" show origin/main:<path>` and report what differs before
 relying on the local copy. If the fetch fails, report that checkout currency
@@ -38,7 +38,7 @@ against `origin/main` is unverified.
 Read `{REPO_ROOT}/AGENTS.md`, `{REPO_ROOT}/docs/PRD.md`,
 `{REPO_ROOT}/README.md` and `{REPO_ROOT}/agents/AGENT_HELP_HUMAN.md`.
 Act as `HELP_HUMAN` and Agent 0 for `{REPO_ROOT}`.
-Load other role and workflow instructions from `{REPO_ROOT}` when the
+Load other role and skill instructions from `{REPO_ROOT}` when the
 undertaking needs them.
 
 Orient. Briefly report the checked-out revision (and `origin/main` when

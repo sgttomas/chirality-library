@@ -1,0 +1,116 @@
+{
+  "schema": "chirality-skill-catalog/v1",
+  "library": {
+    "source": "bundled",
+    "sourceRootId": "chirality-library"
+  },
+  "centralSkillNames": [
+    "create-skill",
+    "project-setup",
+    "project-decomp",
+    "software-decomp",
+    "scope-change"
+  ],
+  "navigation": {
+    "core": [
+      {
+        "name": "create-skill"
+      },
+      {
+        "name": "project-setup"
+      },
+      {
+        "name": "project-decomp"
+      },
+      {
+        "name": "software-prd"
+      },
+      {
+        "name": "software-decomp"
+      },
+      {
+        "name": "scope-change"
+      },
+      {
+        "name": "reconciliation",
+        "displayName": "Reconcile a whole undertaking"
+      }
+    ],
+    "specialist": [
+      {
+        "key": "plan-organize",
+        "label": "Plan & organize",
+        "skills": [
+          {
+            "name": "prepare-sources-and-dbm"
+          },
+          {
+            "name": "define-work"
+          },
+          {
+            "name": "construct-local-work-graph"
+          },
+          {
+            "name": "scope-of-work"
+          }
+        ]
+      },
+      {
+        "key": "research-understand",
+        "label": "Research & understand",
+        "skills": [
+          {
+            "name": "reverse-engineer-software"
+          }
+        ]
+      },
+      {
+        "key": "extract-documents",
+        "label": "Extract from documents",
+        "skills": [
+          {
+            "name": "dependency-extract"
+          }
+        ]
+      },
+      {
+        "key": "build-maintain-software",
+        "label": "Build & maintain software",
+        "skills": [
+          {
+            "name": "data-app-spec"
+          },
+          {
+            "name": "data-app-build"
+          },
+          {
+            "name": "analysis-binding",
+            "tier": "supporting"
+          },
+          {
+            "name": "domain-knowledge-intake",
+            "tier": "supporting"
+          }
+        ]
+      },
+      {
+        "key": "review-check",
+        "label": "Review & check",
+        "skills": [
+          {
+            "name": "bounded-reconciliation"
+          },
+          {
+            "name": "compare-library-derivations"
+          },
+          {
+            "name": "reflect-on-work"
+          },
+          {
+            "name": "audit-scope-closure"
+          }
+        ]
+      }
+    ]
+  }
+}

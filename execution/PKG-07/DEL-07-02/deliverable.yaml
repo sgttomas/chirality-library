@@ -27,12 +27,14 @@ needs:
       what distinction and remaining limits they can see.
     when: Examining what the revision changed for a recipient
   - from: DEL-05-01
-    condition: The affected reader or maintained fixtures exercise the exact candidate at an identified
-      consumer revision. Hold incompatible changes until a supported path or coordinated adapter exists.
+    condition: Exercise each affected consumer's maintained reader or fixtures at an identified revision
+      against the exact candidate, even without a release claim. Report failures and unverified
+      coverage. Under DEL-05-01/REQ-002 only the v5.0.0 method change is exempt from the
+      compatibility hold.
     when: Changing build guidance or resources a named consumer reads
-  - from: DEL-05-01
-    condition: The selected Library 4.1.0 source, package contents, supporting files and relevant
-      notices can be identified and recovered independently of any proposed replacement.
+  - from: doc:docs/PRD.md#lib-07--support-work-from-intent-through-change
+    condition: The identified Library 4.1.0 case gives the method, its working inputs, required
+      resources and limits for comparison. An unavailable comparison stays unverified.
     when: Establishing the V8 basis for the isolated application build
   - from: DEL-02-01
     condition: The predecessor governs review of the proposed skill. The author can identify
@@ -41,8 +43,7 @@ needs:
       material
   - from: DEL-03-03
     condition: The complete package has a verified correspondence to its source, with expected
-      eligibility, resources and effective restrictions observable even without an index. A
-      missing binding leaves verified selection open.
+      eligibility, resources and effective restrictions observable even without an index. Missing required bindings block selection.
     when: Comparing the earlier use of the isolated application build with a converted package
   - from: external:receiving-practitioner
     condition: The recipient can examine the earlier working use alongside the proposed skill,
@@ -50,15 +51,15 @@ needs:
       limits on disclosing their material.
     when: Interpretation changes while comparing the isolated application build under V8
 code_paths:
-  - workflows/data-app-build/WORKFLOW.md
-  - workflows/data-app-build/execution.json
-  - workflows/data-app-build/resources/**
+  - skills/data-app-build/SKILL.md
+  - skills/data-app-build/execution.json
+  - skills/data-app-build/resources/**
 checks:
-  - workflows/data-app-build/resources/builder-input-contract.md
-  - workflows/data-app-build/resources/checks.md
-  - workflows/data-app-spec/tools/check_spec.py
-  - workflows/analysis-binding/resources/kat.md
+  - skills/data-app-build/resources/builder-input-contract.md
+  - skills/data-app-build/resources/checks.md
+  - skills/data-app-spec/tools/check_spec.py
+  - skills/analysis-binding/resources/kat.md
   - tools/validation/validate_skill_metadata.py
-  - tools/validation/build_workflow_index.py
-  - tools/workflow_runtime/resolve_workflow.py
+  - tools/validation/build_skill_index.py
+  - tools/skill_runtime/resolve_skill.py
   - docs/PRD.md#verification-against-the-requirements

@@ -20,6 +20,8 @@ under [SOW-0083](../../_Decomposition/ScopeLedger.csv). It supports recovery
 (OBJ-002), coordination from current evidence (OBJ-004) and a project's
 choice of whether to run it (OBJ-005). Apply [LIB-16 and LIB-17](../../../docs/PRD.md#lib-16--choose-executable-coordination)
 and the [examination in use](../../_Decomposition/PROJECT_DECOMP.md#first-use-of-a-skill-across-a-change).
+The definition and authorized host trials are separate from the v5.0.0
+skill offering. That edition includes no executable T3 Code workflow.
 
 ## Deliverable Definition — Ontology
 
@@ -35,7 +37,7 @@ A completed run may return unexamined work.
 ## Completion and Reliance Basis — Epistemology
 
 - **REQ-001** — Permit inspection and refusal before any loader can evaluate the definition. Identify the definition, required host and build, loader roots, dependencies, actors, permissions, triggers, data, destinations and possible effects. Respect CLM-001 and Q6.
-- **AC-001** — Receiving or inspecting the material, saving or exposing a skill and making either legacy selection in V8 cause no evaluation, installation, registration, trigger enablement or run. Before evaluation the reader can account for everything in REQ-001 against the actual sources and decline activation. A disconnected server never transfers work to a different server.
+- **AC-001** — Receiving or inspecting the material, saving or exposing a skill, selecting it or attempting an unsupported selection under V8 cause no evaluation, installation, registration, trigger enablement or run. Before evaluation the reader can account for everything in REQ-001 against the actual sources and decline activation. A disconnected server never transfers work to a different server.
 - **REQ-002** — Start from the predecessor and the exact accepted decisions, actions, limits and affected uses. Route only authorized examination requests. Leave the project read-only. Require an examiner independent of authorship and application for closure.
 - **AC-002** — The examiner can challenge the supplied list, follow an unchanged caller and return evidence and gaps per action. Missing or conflicting authority, unavailable access, lack of independence and unverified consequences each prevent a claim of full closure. Neither the definition nor its delegates write to the examined project, approve work or repair it. Even when every requested return is complete, the project alone decides closure.
 - **REQ-003** — Preserve the run's version, input identities, permitted references, outstanding requests and holds. On return, recheck authority and the current source for any decision that depends on it. Account for supersession and unfinished earlier versions.
@@ -49,15 +51,15 @@ A completed run may return unexamined work.
 
 ## Production and Verification Method — Praxeology
 
-Start with a fixed case from [the amendment method](../../../workflows/scope-change/WORKFLOW.md)
-and [its closure inquiry](../../../workflows/audit-scope-closure/WORKFLOW.md).
+Start with a fixed case from [the amendment method](../../../skills/scope-change/SKILL.md)
+and [its closure inquiry](../../../skills/audit-scope-closure/SKILL.md).
 Trace it on paper outside discovery and watched directories. For
 execution use a separately permitted test host with its actual injected
 globals, approved triggers and controlled substitutes for external actions.
 Identify the running build independently of the source tag. Keep the
 definition's distribution location open until the Q6 conditions can be met.
 
-- **VER-001** — Executable check on the authorized host after the separate inspection in VER-006. Identify the running build, loader roots and resolved package layout. With Workflows enabled, observe loader activity, installations, registered definitions, enabled triggers and run starts before and after receipt, inspection, refusal, skill saving and discovery. Try bare and source-qualified `Workflow: scope-change` and `Workflow: project-setup-retained`. Confirm instructions or explicit recovery for the former and unknown for the latter. Use a harmless positive control for detecting starts. Disconnect the selected server with another permitted test server reachable and monitored. Confirm that no work moves to it. An unobservable effect stays unverified.
+- **VER-001** — Executable check on the authorized host after the separate inspection in VER-006. Identify the running build, loader roots and resolved package layout. With Workflows enabled, observe loader activity, installations, registered definitions, enabled triggers and run starts before and after receipt, inspection, refusal, skill saving and discovery. With an eligible role try bare and source-qualified `Skill: scope-change` and `Skill: project-setup-retained`. Confirm the intended skill for the former and unknown for the latter. Require rejection of earlier selection syntax, workflow identities and the former authoring name without substitution or execution. Use a harmless positive control for detecting starts. Disconnect the selected server with another permitted test server reachable and monitored. Confirm that no work moves to it. An unobservable effect stays unverified.
 - **VER-002** — Comparison with a named reference, the actual amendment decisions and source revisions. Omit a required initial decision, supply an unaccepted proposal in its place and try conflicting decisions in separate cases. Verify that the affected action stays unresolved and no unauthorized request is sent. Include a missing use outside the diff, a denied read, the author and an applier as proposed examiners. Inspect grants, attempted operations, returns and the project before and after, including delegated effects. An independent examiner checks that every unresolved action remains visible. Repeat with complete, consistent evidence for every action. Check that the result reports the evidence for a decision and leaves the actual closure decision and project records with the authorized owner.
 - **VER-003** — Executable check on a permitted V9 run. Pause for a contribution, change the content at the same path, supply a later definition and resume. Compare the observed step identities, fresh reads, outstanding holds and receiving result. Repeat with a superseding decision, missing dependency and withdrawn authority.
 - **VER-004** — Executable check using distinguishable harmless markers and an observable substitute receiver. Interrupt after an effect but before confirmation. Exercise guarded and unguarded retries, refusal, silence, failure and cancellation. Count accepted effects and outstanding deliveries at the receiver. Examine actual stored, transmitted and returned data against the permitted boundaries, including failure paths.

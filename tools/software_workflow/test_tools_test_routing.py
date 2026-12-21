@@ -96,9 +96,12 @@ def test_every_non_always_check_is_reachable_by_some_rule():
 def test_rules_reference_only_known_checks():
     profile = load_profile()
     known = set(profile["checks"])
+    repository_commands = load_runner().REPOSITORY_COMMANDS
     for rule in profile["path_rules"]:
         unknown = set(rule["checks"]) - known
         assert not unknown, f"rule {rule['paths']} references {sorted(unknown)}"
+        for check in rule.get("repository_checks", []):
+            assert repository_commands.get(check), f"missing local command for {check}"
 
 
 def _dry_run(*args: str) -> dict:
@@ -199,17 +202,15 @@ def test_every_tracked_path_has_a_deliberate_classification():
     assert not missing, f'Classify tracked inputs in tools/tools-test-routing.json: {missing}'
 
 
-def test_pr15_documentation_replay_keeps_consumers_without_code_suites():
-    # Historical documentation-only change fixture (replays a multi-file doc/workflow
-    # diff whose former loop/LOOP_INIT.md content AGENTS.md now holds).
+def test_mixed_documentation_and_skill_edits_keep_their_consumers_without_code_suites():
     selection = _dry_run('--paths',
         'AGENTS.md', 'README.md', 'agents/AGENT_INTERLOCUTOR.md',
-        'tools/deliverables/README.md', 'tools/evaluation/README.md',
-        'workflows/create-workflow/WORKFLOW.md', 'workflows/evaluation-protocol/WORKFLOW.md',
-        'workflows/integrated-engineering-estimate-schedule/WORKFLOW.md',
-        'workflows/project-setup/resources/current-project.md',
-        'workflows/reflect-on-work/WORKFLOW.md', 'workflows/review/WORKFLOW.md')
-    assert set(selection['checks']) == {'validation', 'workflow_runtime'}
+        'tools/deliverables/README.md', 'tools/skill_runtime/README.md',
+        'skills/create-skill/SKILL.md', 'skills/scope-of-work/SKILL.md',
+        'skills/analysis-binding/SKILL.md',
+        'skills/project-setup/resources/current-project.md',
+        'skills/reflect-on-work/SKILL.md', 'skills/reconciliation/SKILL.md')
+    assert set(selection['checks']) == {'validation', 'skill_runtime'}
     assert selection['repository_checks'] == ['instructions']
     assert not load_runner().workflow_outputs(selection)['needs_zsh']
 
@@ -218,8 +219,10 @@ def test_pr15_documentation_replay_keeps_consumers_without_code_suites():
     ('tools/software_workflow/README.md', {'validation'}, set()),
     ('docs/document-metadata.schema.json', {'validation'}, set()),
     ('init-prompt.md', {'validation'}, set()),
-    ('.agents/skills/researcher/SKILL.md', {'validation', 'workflow_runtime'}, {'instructions'}),
-    ('.agents/skills/researcher/execution.json', {'validation', 'workflow_runtime'}, {'instructions'}),
+    ('tools/skill_runtime/README.md', {'validation'}, set()),
+    ('tools/skill_runtime/test_resolve_skill.py', {'skill_runtime'}, set()),
+    ('tools/validation/test_skill_catalog.py', {'validation'}, {'instructions'}),
+    ('tools/validation/test_freeze_candidate.py', {'validation'}, {'instructions'}),
     ('docs/alignment-manual/render_manual.py', {'publication'}, set()),
     ('docs/alignment-manual/requirements.txt', {'publication'}, set()),
     ('tools/publication/test_render_manual_metadata.py', {'publication'}, set()),
@@ -238,9 +241,26 @@ def test_isolated_consumed_inputs_select_their_checks(path, checks, contracts):
 
 
 @pytest.mark.parametrize('path', [
-    'workflows/README.md',
-    'workflows/project-setup/WORKFLOW.md',
-    'workflows/data-app-spec/tools/test_check_design.py',
+    'agents/registry.json',
+    'skills/README.md',
+    'skills/catalog.schema.json',
+    'skills/catalog.yaml',
+    'skills/index.json',
+    'skills/integrity.json',
+    'skills/project-setup/SKILL.md',
+    'skills/project-setup/execution.json',
+    'skills/project-setup/resources/current-project.md',
+    'skills/data-app-spec/tools/test_check_design.py',
+    'skills/data-app-spec/tools/freeze_candidate.py',
+    'skills/data-app-spec/formats/app_family.linkml.yaml',
+    'skills/data-app-spec/examples/gw-review.design.yaml',
+    'tools/validation/method_eligibility.py',
+    'tools/validation/skill_package.py',
+    'tools/validation/build_skill_index.py',
+    'tools/validation/validate_skill_metadata.py',
+    'tools/skill_runtime/resolve_skill.py',
+    'tools/skill_runtime/normalize_brief.py',
+    'tools/skill_runtime/compare_skills.py',
     'preserved/workflows/README.md',
     'preserved/workflows/lens-register/execution.json',
     'preserved/workflows/semantic-lensing/resources/checks.md',
@@ -248,9 +268,9 @@ def test_isolated_consumed_inputs_select_their_checks(path, checks, contracts):
 ])
 def test_active_and_preserved_inputs_select_discovery_and_resolution(path):
     selection = _dry_run('--paths', path)
-    assert selection['checks'] == ['validation', 'workflow_runtime']
+    assert selection['checks'] == ['skill_runtime', 'validation']
     assert selection['repository_checks'] == ['instructions']
-    assert selection['reasons'] == {'validation': [path], 'workflow_runtime': [path]}
+    assert selection['reasons'] == {'validation': [path], 'skill_runtime': [path]}
 
 
 def test_guide_exception_does_not_swallow_code_in_a_mixed_change():
@@ -296,8 +316,6 @@ def test_emitted_workflow_outputs_include_unknown_path_safeguards(tmp_path, monk
     ('tools/validation/check_min_viable_fileset.sh', {'validation', 'scaffolding'}),
     ('tools/deliverables/cli.py', {'deliverables', 'scaffolding', 'validation'}),
     ('tools/deliverables/graph.py', {'deliverables', 'scaffolding', 'validation'}),
-    ('tools/validation/method_eligibility.py', {'validation', 'workflow_runtime'}),
-    ('tools/workflow_runtime/resolve_workflow.py', {'validation', 'workflow_runtime'}),
 ])
 def test_shared_inputs_include_their_actual_consumer_suites(path, checks):
     assert set(_dry_run('--paths', path)['checks']) == checks
@@ -306,13 +324,17 @@ def test_shared_inputs_include_their_actual_consumer_suites(path, checks):
 @pytest.mark.parametrize('args', [
     ('--all',),
     ('--paths', 'unknown.py'),
-    ('--paths', 'workflows/data-app-spec/tools/check_design.py'),
+    ('--paths', 'skills/data-app-spec/tools/check_design.py'),
+    ('--paths', 'tools/validation/test_freeze_candidate.py'),
 ])
 def test_runner_identifies_the_separate_design_check(args):
     output = subprocess.check_output(
         [sys.executable, str(RUNNER), '--dry-run', *args], cwd=REPO_ROOT, text=True)
-    assert 'separately with python3 -I workflows/data-app-spec/tools/test_check_design.py' in output
+    assert 'separately with python3 -I skills/data-app-spec/tools/test_check_design.py' in output
     assert 'dry run, no suites executed' in output
+    assert 'repository checks are listed only' in output
+    assert '[run-affected] python3 tools/validation/validate_agent_instructions.py --json' in output.splitlines()
+    assert '[run-affected] python3 tools/validation/validate_skill_metadata.py --json' in output.splitlines()
 
 
 def test_specification_cleanup_selects_structure_without_behavior_suites():

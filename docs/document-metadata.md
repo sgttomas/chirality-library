@@ -20,7 +20,7 @@ metadata:
 ```
 
 Use a stable lowercase identifier with hyphen-separated words, at most 64
-characters, and a one-line description of purpose. For workflow and skill
+characters, and a one-line description of purpose. For skill
 entrypoints, retain the package name and existing description. Preserve existing
 package-specific keys, including `metadata.applicability` where used. Validate
 frontmatter against [the schema](document-metadata.schema.json).
@@ -43,7 +43,6 @@ Choose `metadata.surface` for its place in the project:
 | `standing` | `AGENTS.md` |
 | `operating-entry` | A retained `loop/LOOP_INIT.md`; the entry now lives in `AGENTS.md` |
 | `role` | `agents/AGENT_*.md` |
-| `workflow` | `WORKFLOW.md` |
 | `skill` | `SKILL.md` |
 | `tool` | Tool-use README |
 | `reference` | Publications, explanations and supporting references |
@@ -62,9 +61,22 @@ and retained historical edition bytes at their selected source identities.
 
 When adding metadata to a published source, keep its body and anchors stable.
 Exclude the YAML header from rendered prose and regenerate affected derivatives
-with the complete source fingerprint. Regenerate consumed workflow indexes when
-package metadata changes. Consumers select revisions and adopt changes through
+with the complete source fingerprint. Recheck package integrity and rebuild the skill index when
+package inputs change. Consumers select revisions and adopt changes through
 [their own route](../README.md#obtain-and-use-the-library).
+
+## Skill packages
+
+A Library skill uses `metadata.kind: instruction` and `metadata.surface: skill`.
+The [Agent Skills specification](https://github.com/agentskills/agentskills/blob/217be548739f21d6008915c29aefe320ea1a90af/docs/specification.mdx)
+requires string keys and string values in skill metadata. Leave out
+`allowed-tools`. State restrictions in the package's `execution.json`.
+A changed copy can carry string fields such as `chirality-origin`,
+`chirality-path`, `chirality-release` and `chirality-commit` to identify
+its claimed basis. Check the complete package against a separately
+identified source. Record the decision to adopt or reconcile it with
+the receiving project. The document object below cannot be used in
+skill metadata.
 
 ## Library derivation
 
@@ -76,8 +88,8 @@ metadata:
   kind: instruction
   surface: standing
   upstream:
-    source: workflows/project-setup/resources/project-entry.md
-    edition: library-v3.2.1
+    source: skills/project-setup/resources/project-entry.md
+    edition: library-v5.0.0
 ```
 
 The example is illustrative. `source` is the repository-root-relative Library
@@ -87,8 +99,8 @@ the project's overall Library selection, or a claim of identical content.
 Deliberate local adaptations may remain after reconciliation.
 
 Adapted project `AGENTS.md` and `init-prompt.md` use
-`workflows/project-setup/resources/project-entry.md` as their source, with its
-relevant sections. An adapted workflow uses its actual Library source file.
+`skills/project-setup/resources/project-entry.md` as their source, with its
+relevant sections. An adapted document names its actual Library source file.
 A matching filename does not establish derivation.
 
 Both members are required when `upstream` is present. Omit the object where
@@ -101,7 +113,7 @@ source relationship, not a general reference or copy inventory.
 Schema validation checks structure and edition-tag spelling. Inspect the
 published edition to establish source identity and the correct mapping; the
 schema cannot prove that the edition exists or reconciliation occurred.
-Use [Compare Library derivations](../workflows/compare-library-derivations/WORKFLOW.md)
+Use [Compare Library derivations](../skills/compare-library-derivations/SKILL.md)
 when the undertaking selects comparison and discussion. Add or advance the
 field only after the whole adapted document has been reconciled against the
 applicable content of that published source edition under project authority.

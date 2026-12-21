@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "chirality-skill-catalog/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "library"
+  ],
+  "properties": {
+    "schema": {
+      "const": "chirality-skill-catalog/v1"
+    },
+    "library": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "sourceRootId"
+      ],
+      "properties": {
+        "source": {
+          "enum": [
+            "project",
+            "user",
+            "bundled"
+          ]
+        },
+        "sourceRootId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+        }
+      }
+    },
+    "centralSkillNames": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "navigation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "core",
+        "specialist"
+      ],
+      "properties": {
+        "core": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/skillName"
+              },
+              "displayName": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "specialist": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "label",
+              "skills"
+            ],
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/skillName"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "skills": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "name"
+                  ],
+                  "properties": {
+                    "name": {
+                      "$ref": "#/$defs/skillName"
+                    },
+                    "tier": {
+                      "enum": [
+                        "primary",
+                        "supporting"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "skillName": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "minLength": 1,
+      "maxLength": 64
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "library": {
+            "properties": {
+              "source": {
+                "const": "bundled"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "centralSkillNames",
+          "navigation"
+        ],
+        "properties": {
+          "library": {
+            "properties": {
+              "sourceRootId": {
+                "const": "chirality-library"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "maxProperties": 2,
+        "properties": {
+          "library": {
+            "properties": {
+              "sourceRootId": {
+                "not": {
+                  "const": "chirality-library"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

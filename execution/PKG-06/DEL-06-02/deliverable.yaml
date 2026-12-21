@@ -2,9 +2,9 @@ id: DEL-06-02
 name: Division of an undertaking
 needs:
 - from: DEL-02-01
-  condition: The workflow authoring and review instructions preserve the preceding method and
-    specify an uncoached comparison on a contested case and a working one. The author can
-    verify both skill packages from one maintained source for the common method.
+  condition: The skill authoring and review instructions identify the governing predecessor and specify
+    an uncoached comparison on a contested case and a working one. The author can verify both
+    skill packages from one maintained source for the common guidance.
   when: Deriving shared guidance and revising either entry
 - from: DEL-04-02
   condition: The accepted mixed Library allocation, its audit and shared change treatments
@@ -35,13 +35,14 @@ needs:
     required support.
   when: Exercising each revised entry from the selected Library
 - from: DEL-05-01
-  condition: The affected consumer's maintained reader or fixtures exercise the exact
-    candidate at a known consumer revision. Incompatibility holds the change until a
-    supported path or coordinated adapter exists.
+  condition: Exercise each affected consumer's maintained reader or fixtures at an identified revision
+    against the exact candidate, even without a release claim. Report failures and unverified
+    coverage. Under DEL-05-01/REQ-002 only the v5.0.0 method change is exempt from the
+    compatibility hold.
   when: A change to either package affects material a named consumer reads
-- from: DEL-05-01
-  condition: The selected Library 4.1.0 source, package contents, supporting files and relevant
-    notices can be identified and recovered independently of any proposed replacement.
+- from: doc:docs/PRD.md#lib-07--support-work-from-intent-through-change
+  condition: The identified Library 4.1.0 case gives the method, its working inputs, required resources
+    and limits for comparison. An unavailable comparison stays unverified.
   when: Establishing the V8 basis for project and software decomposition
 - from: external:receiving-practitioner
   condition: The recipient can examine the earlier working use alongside the proposed skill,
@@ -49,15 +50,14 @@ needs:
     limits on disclosing their material.
   when: Interpretation changes while comparing project and software decomposition under V8
 code_paths:
-- workflows/project-decomp/**
+- skills/project-decomp/**
 # DEL-03-01 owns the command descriptions in the software contract.
-- workflows/software-decomp/**
+- skills/software-decomp/**
 - tools/validation/test_document_metadata.py
 checks:
 - tools/validation/test_document_metadata.py
-- tools/validation/validate_workflow_metadata.py
-- tools/validation/build_workflow_index.py
-- tools/workflow_runtime/resolve_workflow.py
+- tools/validation/build_skill_index.py
+- tools/skill_runtime/resolve_skill.py
 - tools/validation/validate_decomposition_registers.py
 - tools/validation/validate_id_format.sh
 - tools/validation/validate_setup_crosschecks.py
