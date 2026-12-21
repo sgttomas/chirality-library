@@ -108,6 +108,9 @@
           },
           {
             "name": "audit-scope-closure"
+          },
+          {
+            "name": "engineer-the-environment"
           }
         ]
       }

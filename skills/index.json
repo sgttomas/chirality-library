@@ -521,6 +521,49 @@
       "source": "bundled",
       "sourceRootId": "chirality-library",
       "kind": "skill",
+      "name": "engineer-the-environment",
+      "path": "skills/engineer-the-environment/SKILL.md",
+      "description": "Turn an intervention while directing agents into a change you can try. Use when the same correction recurs, an assignment steers the answer too early, or you want to entrust an agent with a new kind of work.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS",
+        "TASK"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS",
+          "TASK"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json"
+      ],
+      "packageSha256": "69ec4cf20d7f8230c63b42b7913d8865c0ecdeb1a71acec17e62b5f2bb262c65",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 4,
+        "group": {
+          "key": "review-check",
+          "label": "Review & check",
+          "order": 4
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
       "name": "prepare-sources-and-dbm",
       "path": "skills/prepare-sources-and-dbm/SKILL.md",
       "description": "Prepare a first working Design Basis Memorandum from available project sources or reconcile an existing DBM with changed engineering evidence and decisions.",
