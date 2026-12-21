@@ -22,9 +22,10 @@ needs:
     under IF-12 and IF-13.
   when: Checking non-launch with Workflows enabled under V8 and Q6
 - from: DEL-03-04
-  condition: The route for the candidate location reaches the applicable source, disclosure and
-    execution checks and identifies skipped TypeScript coverage. A Python-only result
-    leaves execution unverified.
+  condition: The selection, supported commands and limits for the proposed location let the
+    workflow maintainer compare the actual checks with the required examinations. Identify
+    missing TypeScript coverage explicitly. A Python-only selection leaves execution
+    unverified even when the selector reports no unmatched path.
   when: Before relying on checks at a proposed distribution location
 - from: DEL-03-04
   condition: Disclosure checks cover the intended public files, report what they examined and expose

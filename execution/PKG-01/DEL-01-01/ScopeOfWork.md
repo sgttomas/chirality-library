@@ -31,9 +31,9 @@ the predecessor for R and A references and earlier numbered PRD sections.
 
 ## Deliverable Definition — Ontology
 
-A **bounded brief** identifies the undertaking a maintainer brings.
-A situation encountered during that work can also prompt a search. A
-reader can follow either route without starting another assignment.
+A **bounded brief** is the undertaking a maintainer brings, stated in the
+conversation. The entry starts none. A situation encountered during that
+work can also prompt a search without starting another assignment.
 
 The **selected basis** is the identified source revision or edition that
 actually governs a use. A proposed replacement, or a newer publication that
