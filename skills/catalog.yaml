@@ -61,6 +61,18 @@
         "skills": [
           {
             "name": "reverse-engineer-software"
+          },
+          {
+            "name": "develop-an-instrument-for-thinking"
+          },
+          {
+            "name": "develop-an-instrument-from-a-worked-example"
+          },
+          {
+            "name": "discover-what-you-decided-for-me"
+          },
+          {
+            "name": "engineer-away-the-uncertainty"
           }
         ]
       },
@@ -90,6 +102,9 @@
           {
             "name": "domain-knowledge-intake",
             "tier": "supporting"
+          },
+          {
+            "name": "software-activation"
           }
         ]
       },
@@ -111,6 +126,12 @@
           },
           {
             "name": "engineer-the-environment"
+          },
+          {
+            "name": "question-the-comparison"
+          },
+          {
+            "name": "exercise-the-system"
           }
         ]
       }

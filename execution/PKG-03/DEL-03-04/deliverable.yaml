@@ -80,6 +80,8 @@ code_paths:
 - tools/EXTERNAL_TOOLS.md
 - README.md
 - skills/project-setup/resources/software-activation.md
+- skills/software-activation/SKILL.md
+- skills/software-activation/resources/project-controls.md
 checks:
 - tools/software_workflow/test_tools_test_routing.py
 - tools/software_workflow/test_software_workflow.py

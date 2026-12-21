@@ -45,7 +45,7 @@ needs:
 - from: DEL-03-04
   condition: Check selection and registered commands remain usable without standalone
     repository discovery and distinguish a plan, a skip and actual execution.
-  when: Testing software activation with the optional orientation method absent
+  when: Testing independent software activation or its use during setup
 - from: DEL-04-02
   condition: The Library's formation decisions, predecessor, accepted amendment and propagation
     boundaries are recoverable with the exact reviewed sources. The distinction between
@@ -102,11 +102,13 @@ code_paths:
 # the locality commands and their usage in setup and scope authoring.
 # DEL-03-04 supplies the verification commands and limits in software activation.
 - skills/project-setup/**
+- skills/software-activation/**
 - skills/scope-of-work/**
 - skills/scope-change/**
 - skills/audit-scope-closure/**
 checks:
 - tools/validation/build_skill_index.py
+- tools/validation/test_skill_catalog.py
 - tools/skill_runtime/resolve_skill.py
 - tools/validation/check_min_viable_fileset.sh
 - tools/scaffolding/test_current_locality.py

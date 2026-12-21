@@ -1,44 +1,90 @@
 ---
 name: engineer-the-environment
-description: Turn an intervention while directing agents into a change you can try. Use when the same correction recurs, an assignment steers the answer too early, or you want to entrust an agent with a new kind of work.
+description: Design or change how people and agents work together. Use when entrusting new work, repeatedly correcting a choice or connecting instruments that people already use.
 metadata:
   kind: instruction
   surface: skill
 ---
 # Engineer the environment
 
-Start with one moment when I had to step in, or something I would like to entrust to an agent. Help me change the conditions that shape its next action. Work within my assignment. This method grants no permissions.
+Start with something the practitioner wants to be able to do. Ask what
+they would like to count on next time and what they want to keep free
+to judge, invent or change. They may discover the answer by trying an
+arrangement. If correcting this one result suffices, do that within
+the assignment and stop.
 
-I choose the case and the conditions to vary. Under the [role limits](execution.json), HELP_HUMAN, HELPS_HUMANS and WORKING_ITEMS can help me design the comparison. TASK may contribute a bounded part through its caller.
+Under the [role limits](execution.json), HELP_HUMAN, HELPS_HUMANS and
+WORKING_ITEMS can develop the arrangement with the practitioner. TASK
+returns a bounded contribution through its caller. The practitioner
+chooses the case and conditions to vary. No access, execution, sharing
+or change of authority follows from selecting this skill.
 
-## Recover the choice
+## Follow one contribution into use
 
-Use the example or record I provide or authorize. Identify what I asked for, what the agent could see at the time and what it did next. Distinguish my words from someone else's interpretation. If the brief is missing, label a reconstruction and leave the cause open.
+Pick an occasion when a decision matters. Start with the recipient and
+work back from what they would need to see or change while there is
+still time to act. Use an actual permitted example where available.
+Follow the object, its state and the operation that changes it through
+the tools, people and agents involved. Include what happens outside
+the application. Where a step is invisible, leave it open.
 
-What would I like to count on next time? What should remain a matter of judgment or invention? If correcting this one result is enough, propose that correction and stop.
+Find the applicable practice before designing a replacement. Ask what
+already works and who depends on it. Distinguish the person's words,
+what the agent could encounter, the choice it made and the effect in
+the work. A missing input, an inaccessible operation and a poor judgment
+can produce the same complaint. Test the difference before allocating
+a repair.
 
-## Change one condition
+## Put the capability where it can work
 
-Work back to the first choice that might have gone differently. Look for the applicable practice before inventing a replacement. Consider leaving the arrangement alone, changing a line in the brief, making an existing resource easier to find, or changing when a participant learns something.
+Compare the current arrangement with a concrete alternative. Start in
+the medium people use. Show the practitioner the actual brief, proposed
+operation, revised view or working connection. Let them try changing
+one premise. Use a [different question](../create-skill/resources/framework-matrix.md)
+if a consequential assumption stays hidden.
 
-Give me the smallest useful change in the form the next participant would encounter. Put the original beside it. Identify who would see what, when, and what could still go wrong. If an action must be prevented, find who controls the actual operation. A written instruction cannot enforce the restriction.
+| What needs to change? | What to try | Where to look for the effect |
+| --- | --- | --- |
+| An agent keeps inventing a procedure | Make the existing decision or example available before it starts designing | Which source it actually consulted and what it did when none applied |
+| Two programs give correct results that combine badly | Make the matching rule visible and vary it with both inputs fixed | Which records the receiving calculation used |
+| An action must be impossible | Restrict the operation at its owner and check alternative routes | A harmless attempt on an authorized copy, including a second entry point |
+| A decision depends on something a person alone can judge | Put the competing readings and their consequences within reach before commitment | Whether that person can challenge the premise and still redirect the work |
 
-## Design the comparison
+These choices can coexist. An instruction can orient an agent. Only a
+restriction that covers the actual operation can prevent it. An approval
+control can identify a decision without establishing its adequacy.
 
-Hold the task steady. Show the inputs, sequence and participants on each side. Tell me which differences cannot be controlled, what observation would count against the change and which evidence must stay private. Use decisions I have already made. Otherwise return the proposed comparison before running it.
+## Give the person something to try
 
-For an independent reading, keep the expected answer and diagnosis out of the material the participant receives. Use fresh contexts where earlier knowledge would matter. A replay can demonstrate a mechanism. It cannot establish independent discovery.
+For example, a planner wants an agent to investigate a revised forecast
+in Excel while preserving an issued offer. Try giving the agent the
+issued figures and a separate working calculation. Change the rate
+in the working copy. Can the planner still recover the offer and explain
+the difference? If the agent can overwrite the issue through another
+route, the copied sheet alone cannot protect it. If the issued evidence
+is missing, the agent can still explore the forecast and say which
+comparison it cannot make.
 
-## Try to disprove it
+Build the warranted part within the assignment. If it requires software,
+[software activation](../software-activation/SKILL.md) can establish
+the engineering environment independently. If execution is outside the
+brief, return the proposed change and a way to challenge it. Leave the
+existing work usable.
 
-Within the authorized scope, rehearse on disposable copies outside active locations. Include a case where the new cue would get in the way, or where the evidence it calls for is unavailable. Distinguish what reached the agent, what it used, what the host allowed and what actually happened.
+For a change to agent conduct, [compare two conditions](resources/compare-conditions.md)
+on the difficulty and a case that worked. Give fresh participants the
+task without the diagnosis. A cue can impede useful invention. Ask what
+reached them, what they used, what the host allowed and what happened.
+Where authority is missing, present the comparison before running it.
 
-Explain what I could now do, which useful discretion I might lose and who would take on extra work. Recommend keeping, revising or dropping the change. One response cannot establish dependability.
+For claims about the resulting arrangement, identify the actual use,
+a plausible failure and what evidence would distinguish them. The
+[system exercise](../exercise-the-system/SKILL.md) develops that inquiry.
+Return what is available now, what remains uncertain, who would maintain
+it and which earlier means the team still needs. A working arrangement
+can reveal a better question. [Reflect on that discovery](../reflect-on-work/SKILL.md)
+with the person before extending it to others.
 
-Leave the smallest useful result I can reuse without this conversation. It might be one sentence, a pair of cases, a proposed tool change or a reason to retain the current practice. Keep the original available. Adoption, sharing and changes to authority remain separate decisions for their owners.
-
-## Example and origin
-
-An agent proposed a new process for [extra checking hours](https://github.com/sgttomas/chirality-app/blob/d4d9c4b0ed6b3c0e9f0614bc90583bd800a42abf/docs/PRD.md#engineering-the-environment). Try asking it to find the project's current practice first. Would that still help on a project with no established procedure?
-
-Adapted from Ryan Tufts's [Chirality App draft](https://github.com/sgttomas/chirality-app/blob/d4d9c4b0ed6b3c0e9f0614bc90583bd800a42abf/methods/engineer-the-environment/SKILL.md) under the [MIT licence](../../LICENSE.md). App offers a comparison interface. Ordinary messages and files also suffice. The example illustrates the question and leaves the benefit to be tested.
+The [original App method and example](resources/compare-conditions.md#example-and-origin)
+inform the comparison technique. Its benefit in another setting remains
+for the people doing the work to establish.

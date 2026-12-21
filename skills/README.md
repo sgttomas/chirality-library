@@ -3,9 +3,27 @@
 A skill gives a person or agent a method for doing a piece of work.
 The brief identifies the work at hand. The person and project decide what
 may be done. A T3 Code Workflow is a separately authorized program.
-This collection contains 22 skills and no executable T3 Code definitions.
+This collection contains 29 skills and no executable T3 Code definitions.
+
+## Three ways to begin
+
+| I want to… | Start with | What I could have in hand |
+| --- | --- | --- |
+| Think through a question | [Develop an instrument for thinking](develop-an-instrument-for-thinking/SKILL.md) | A sketch or calculation I can vary, even if I discard it afterwards |
+| Make something I can use again | [Develop an instrument from a worked example](develop-an-instrument-from-a-worked-example/SKILL.md) | A working instrument someone else can try on a different case |
+| Develop the means by which we work | [Engineer the environment](engineer-the-environment/SKILL.md) | A change to what people and agents can see, do, examine or correct |
+
+Start anywhere, including with an existing instrument. You can change
+the question while making the tool, or decide the current means suffice.
 
 ## Choose a method
+
+If you are unsure which question to ask, try the [Framework matrix](create-skill/resources/framework-matrix.md).
+Bring one decision or work product. A single question can be enough.
+The matrix travels with `create-skill` and can be read independently.
+To include it with that skill in a resolved brief, request
+`--resource resources/framework-matrix.md`. A link in another entry
+does not load its contents.
 
 | Question | Active methods |
 | --- | --- |
@@ -17,6 +35,11 @@ This collection contains 22 skills and no executable T3 Code definitions.
 | Where do the work and its commitments disagree? | [Reconcile a change](bounded-reconciliation/SKILL.md) or [examine an undertaking in both directions](reconciliation/SKILL.md) |
 | What should we keep or change about the practice? | [Reflect on work](reflect-on-work/SKILL.md), [compare local adaptations](compare-library-derivations/SKILL.md), [create a reusable method](create-skill/SKILL.md) |
 | I keep correcting the same decision. What could the next agent encounter differently? | [Engineer the environment](engineer-the-environment/SKILL.md) |
+| What did the proposed solution silently decide? | [Discover what you decided for me](discover-what-you-decided-for-me/SKILL.md) |
+| Can we proceed without settling this unknown? | [Engineer away the uncertainty](engineer-away-the-uncertainty/SKILL.md) |
+| Are the figures comparable for this use? | [Question the comparison](question-the-comparison/SKILL.md) |
+| What will the system actually do under changed conditions? | [Exercise the system](exercise-the-system/SKILL.md) |
+| Can contributors safely develop and check this software? | [Software activation](software-activation/SKILL.md) |
 
 A situation can also suggest where to look. If the test passes but a
 colleague still gets the old answer, try [bounded reconciliation](bounded-reconciliation/SKILL.md)
@@ -25,10 +48,10 @@ an important local difference, [compare the derivations](compare-library-derivat
 before replacing it. If neither method fits, describe the difficulty in
 the brief and decide whether to [develop a skill](create-skill/SKILL.md).
 
-Use **Engineer the environment** to examine a change to what a participant
-encounters. For software, [software activation](project-setup/resources/software-activation.md)
-within project setup covers building and testing controls that enforce
-a requirement. The categories above are starting points.
+**Software activation** works independently or [during setup](project-setup/resources/software-activation.md).
+It prepares the development environment. **Exercise the system** can
+challenge a claim about any working arrangement. **Reflect on work**
+asks what that experience should change, including the purpose itself.
 
 ## Selection
 

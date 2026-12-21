@@ -65,6 +65,8 @@ prompt by itself.
 
 Use [incremental setup](resources/current-project.md#accepted-scope-amendments)
 for an accepted amendment and [package activation and production](resources/package-activation.md)
-to plan work. For software, use [software activation](resources/software-activation.md)
-to orient within the read boundary and establish the environment before
-dependent work begins.
+to plan work. For software, follow the [setup route](resources/software-activation.md)
+to [software activation](../software-activation/SKILL.md). Obtain that
+package from the same Library revision. Orient within the read boundary
+and establish the environment before dependent work begins. Activation
+can also be selected on its own in an existing repository.

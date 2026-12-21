@@ -105,6 +105,12 @@ code_paths:
 - agents/AGENT_HELP_HUMAN.md
 - skills/reflect-on-work/**
 - skills/engineer-the-environment/**
+- skills/develop-an-instrument-for-thinking/**
+- skills/develop-an-instrument-from-a-worked-example/**
+- skills/discover-what-you-decided-for-me/**
+- skills/engineer-away-the-uncertainty/**
+- skills/question-the-comparison/**
+- skills/exercise-the-system/**
 - execution/_Decomposition/**
 - execution/_ScopeChange/SCA-20261101-UNDERTAKING-EVALUATION.md
 - execution/_ScopeChange/SCA-20261101-UNDERTAKING-EVALUATION/**

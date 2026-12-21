@@ -51,10 +51,15 @@ needs:
     revision or maintained fixtures. A missing or incompatible result holds the affected
     change for a supported route or coordinated adapter, independent of release claims.
   when: Offering a change to material used by a named consumer
-# LIB-18 defines the six inquiries. DEL-04-02 maintains the shared method.
+# LIB-18 defines the six inquiries. DEL-04-02 maintains the shared methods.
 code_paths:
 - docs/PRD.md
 - skills/engineer-the-environment/**
+- skills/develop-an-instrument-for-thinking/**
+- skills/develop-an-instrument-from-a-worked-example/**
+- skills/discover-what-you-decided-for-me/**
+- skills/engineer-away-the-uncertainty/**
+- skills/question-the-comparison/**
 checks:
 - docs/PRD.md#lib-18--develop-skills-from-practice
 - docs/PRD.md#verification-against-the-requirements

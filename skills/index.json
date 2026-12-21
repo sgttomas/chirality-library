@@ -244,7 +244,7 @@
       "kind": "skill",
       "name": "create-skill",
       "path": "skills/create-skill/SKILL.md",
-      "description": "Develop or revise a reusable skill from a conversation or a working example. Use when someone wants to keep a method, try a private variation or decide where to register a package.",
+      "description": "Develop a method another person or agent can use and question. Start from an example or a capability someone wants, decide what generalizes, then try, revise or register a skill.",
       "metadata": {
         "kind": "instruction",
         "surface": "skill"
@@ -267,9 +267,10 @@
       },
       "resources": [
         "SKILL.md",
-        "execution.json"
+        "execution.json",
+        "resources/framework-matrix.md"
       ],
-      "packageSha256": "573ad0773dfdbb0680d8d7d09f45967db80e9f9a0fca72fcdada26f089fa1e30",
+      "packageSha256": "a2eedd5f491ac1904a6aab343d07b0468e3b74872e0fc81099deba8b706b4839",
       "navigation": {
         "category": "core",
         "tier": "primary",
@@ -476,6 +477,135 @@
       "source": "bundled",
       "sourceRootId": "chirality-library",
       "kind": "skill",
+      "name": "develop-an-instrument-for-thinking",
+      "path": "skills/develop-an-instrument-for-thinking/SKILL.md",
+      "description": "Build a small, changeable way to explore a question while the practitioner is still finding out what matters. Use when another explanation would leave the person unable to try an alternative.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS",
+        "TASK"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS",
+          "TASK"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json"
+      ],
+      "packageSha256": "16554b9d4c4633b95b355044c87beefd361a1c011519e9627abb37343ad946bc",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 1,
+        "group": {
+          "key": "research-understand",
+          "label": "Research & understand",
+          "order": 1
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "develop-an-instrument-from-a-worked-example",
+      "path": "skills/develop-an-instrument-from-a-worked-example/SKILL.md",
+      "description": "Turn an existing calculation, interaction or successful piece of work into an instrument another person can run, examine and change without the original conversation.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS",
+        "TASK"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS",
+          "TASK"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json"
+      ],
+      "packageSha256": "6cdf046352a87c82cb39f3395cd0979b795f73ad7dbe2d1639c2ae53c6c6b550",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 2,
+        "group": {
+          "key": "research-understand",
+          "label": "Research & understand",
+          "order": 1
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "discover-what-you-decided-for-me",
+      "path": "skills/discover-what-you-decided-for-me/SKILL.md",
+      "description": "Recover a consequential choice an implementation, answer, default or representation settled silently. Show another plausible reading of the same request and where it changes the result.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS",
+        "TASK"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS",
+          "TASK"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json"
+      ],
+      "packageSha256": "7aa457f945a1f28808b5061a8791d5860ed0fea85f0cd902030daba97209db27",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 3,
+        "group": {
+          "key": "research-understand",
+          "label": "Research & understand",
+          "order": 1
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
       "name": "domain-knowledge-intake",
       "path": "skills/domain-knowledge-intake/SKILL.md",
       "description": "Turn domain sources and expert input into an identified, warranted domain knowledge pack (criteria, methods and their applicability, parameter tables, assumptions, definitions and caveats), reconciled, examined by a competent domain reviewer and accepted for a stated scope of use by data-application specifications.",
@@ -521,9 +651,9 @@
       "source": "bundled",
       "sourceRootId": "chirality-library",
       "kind": "skill",
-      "name": "engineer-the-environment",
-      "path": "skills/engineer-the-environment/SKILL.md",
-      "description": "Turn an intervention while directing agents into a change you can try. Use when the same correction recurs, an assignment steers the answer too early, or you want to entrust an agent with a new kind of work.",
+      "name": "engineer-away-the-uncertainty",
+      "path": "skills/engineer-away-the-uncertainty/SKILL.md",
+      "description": "Redesign a proposed arrangement so a particular decision depends less on an uncertain fact. Try this when getting better information is slow, costly or impossible.",
       "metadata": {
         "kind": "instruction",
         "surface": "skill"
@@ -548,11 +678,98 @@
         "SKILL.md",
         "execution.json"
       ],
-      "packageSha256": "69ec4cf20d7f8230c63b42b7913d8865c0ecdeb1a71acec17e62b5f2bb262c65",
+      "packageSha256": "4aed7aa5572f36630220980556ccf790ca0c5525ca232f8e033ba2ddc9114270",
       "navigation": {
         "category": "specialist",
         "tier": "primary",
         "order": 4,
+        "group": {
+          "key": "research-understand",
+          "label": "Research & understand",
+          "order": 1
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "engineer-the-environment",
+      "path": "skills/engineer-the-environment/SKILL.md",
+      "description": "Design or change how people and agents work together. Use when entrusting new work, repeatedly correcting a choice or connecting instruments that people already use.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS",
+        "TASK"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS",
+          "TASK"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json",
+        "resources/compare-conditions.md"
+      ],
+      "packageSha256": "e74d5e764beb50b5f16d3a8fc9f508a8c8c7ac7e99c2fd34ae31b1e0147e404c",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 4,
+        "group": {
+          "key": "review-check",
+          "label": "Review & check",
+          "order": 4
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "exercise-the-system",
+      "path": "skills/exercise-the-system/SKILL.md",
+      "description": "Try an arrangement through its actual users and connections. Find what succeeds, what fails and what remains uncertain when a check passes or a result looks plausible.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS",
+        "TASK"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS",
+          "TASK"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json"
+      ],
+      "packageSha256": "bed782e78a01f08093e5a72bcd5c6ec6528d45d4753b8ac56fd452a274eb1a3c",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 6,
         "group": {
           "key": "review-check",
           "label": "Review & check",
@@ -679,11 +896,54 @@
         "resources/project-entry.md",
         "resources/software-activation.md"
       ],
-      "packageSha256": "38e3dfabad58953c689620ab662662d4bb50431e400ab9793b21d961e1387af9",
+      "packageSha256": "cb3d86b651a539a21f9a1bf78f7c2dff2437f42501ab670277b08ec7212a004c",
       "navigation": {
         "category": "core",
         "tier": "primary",
         "order": 1
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "question-the-comparison",
+      "path": "skills/question-the-comparison/SKILL.md",
+      "description": "Examine whether two figures, alternatives or findings answer the same question. Use when identical totals could hide different work or an apparent improvement could have another explanation.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS",
+        "TASK"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS",
+          "TASK"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json"
+      ],
+      "packageSha256": "1e77f186c9b6446dc2389ba274e3619532629477bff7fdbebb3f54026a7ceb8f",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 5,
+        "group": {
+          "key": "review-check",
+          "label": "Review & check",
+          "order": 4
+        }
       }
     },
     {
@@ -742,7 +1002,7 @@
       "kind": "skill",
       "name": "reflect-on-work",
       "path": "skills/reflect-on-work/SKILL.md",
-      "description": "Examine with the human whether a concrete finding calls purpose, commitments, explanatory framing or chosen practice into question, and carry a warranted retain or change decision into the owning work.",
+      "description": "Reconsider a purpose, commitment, explanation or practice with the human when work exposes a problem or an unexpected possibility. Decide what to keep, revise, explore or leave open.",
       "metadata": {
         "kind": "instruction",
         "surface": "skill"
@@ -765,7 +1025,7 @@
         "SKILL.md",
         "execution.json"
       ],
-      "packageSha256": "28725a3a584f4c6cf9879fe08c51652605380ffb359e908ba249300295351ec1",
+      "packageSha256": "c50caf368c2f3f2e6011027cec2c7c10a8056e37ea9196c6b02be9176d712097",
       "navigation": {
         "category": "specialist",
         "tier": "primary",
@@ -921,6 +1181,55 @@
           "key": "plan-organize",
           "label": "Plan & organize",
           "order": 0
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "software-activation",
+      "path": "skills/software-activation/SKILL.md",
+      "description": "Establish, inspect or repair a software development environment. Trace what a change reaches and challenge the protections before people or agents depend on them.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "WORKING_ITEMS"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "WORKING_ITEMS"
+        ],
+        "tools": {
+          "capabilities": [
+            "read",
+            "write",
+            "bash",
+            "delegate_agent",
+            "report_coordination_notice",
+            "send_agent_update",
+            "ack_agent_update"
+          ]
+        }
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json",
+        "resources/project-controls.md"
+      ],
+      "packageSha256": "c90a097af71fb75ca129e9a2d4fe56deaeab734192505d56252efd53642858ff",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 4,
+        "group": {
+          "key": "build-maintain-software",
+          "label": "Build & maintain software",
+          "order": 3
         }
       }
     },
