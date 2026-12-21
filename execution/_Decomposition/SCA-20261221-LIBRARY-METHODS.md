@@ -44,11 +44,11 @@ exception or inseparable group of deliverables is proposed.
 
 ## Exact files and decision sequence
 
-The [patch][patch] is the proposed text against the Library at
+The [proposed edits][patch] give the complete diff against the Library at
 `e1383cab8a19a9ee3c243aa925ac6d2a80a4f410`. Its four preimages also match
 the accepted [Group 1 head][impact]. Full Git blob IDs on each file bind
 the exact before and after contents. Relative links in the patch are
-for their eventual file locations. The patch and this plan are review
+for their eventual file locations. The edits and this plan are review
 material. The existing division remains in force.
 
 | When | Only permitted changes |
@@ -69,7 +69,8 @@ All four paths are under `execution/`.
 
 Check the four predecessor blobs before relying on this zero-context
 patch. From the repository root, `git apply --check --unidiff-zero`
-with the patch path checks applicability. Verify the resulting blobs
+with the path to the Markdown companion checks applicability. Git reads
+its four diff blocks directly. Verify the resulting blobs
 against **all four** target IDs in the patch. A changed preimage needs
 reconciliation before application. The published decision must identify
 the exact reviewed head. A patch that applies to a different input
@@ -78,7 +79,12 @@ carries no authority.
 ## Software, order and cost
 
 - **Selection.** Keep IF-09 through IF-13 with DEL-03-03. MOD-06
-  validates the package against the expected source. MOD-07 resolves
+  validates each converted package against its identified source or a
+  trusted binding, even when selecting without an index. Each conversion
+  states eligibility and expected restrictions explicitly. An absent
+  binding can leave a package readable but ineligible for verified use.
+  Preserve the documented defaults on genuine earlier forms and keep
+  independent local contributions distinct. MOD-07 resolves
   the selected origin, bindings and effective limits. Preserve earlier
   readers and distinguish a deliberately absent companion from one lost
   in conversion. Selection, delivery, enforcement and conduct require
@@ -90,7 +96,9 @@ carries no authority.
   inquiry from the instructions alone and the right to decline adoption.
 - **Execution.** ADD MOD-23 and IF-31 under PKG-03. DEL-03-06 defines
   and builds the Library side. MOD-24 and IF-32 identify the external
-  [T3 Code 0.1.17 host contract][host] that the definition relies on.
+  [T3 Code host contract][host] at `7d83e0c`. The upstream tag is
+  `v0.1.17` but the server and desktop manifests say 0.1.16. Identify
+  the actual host build in a trial.
   PKG-03 answers for checking that reference. The host owner controls
   execution and storage. An external reference adds no Library runtime
   or work for the upstream project. Support remains subject to Q6.
@@ -101,9 +109,24 @@ carries no authority.
   from the assembled sources and repeat the comparison. Keep the MOD-09
   order confined to the earlier withdrawal. DEL-03-04 integrates shared
   routing changes. None of these steps changes a required check.
+- **One assembled transition.** Prepare individual conversions on
+  isolated inputs. Agent 0 integrates the set on one branch for
+  DEL-05-04. Before or with the first populated selection, DEL-03-03
+  must change the generator and catalog tests together, retaining the
+  earlier zero-skill case on its own basis. Rebuild the index once per
+  assembled revision. Apply the named-reader rule at every affected
+  change, including the combined result. Recheck after any overlap
+  with a high-consequence change on main.
+- **Data applications.** Keep the existing MOD-10 and MOD-11 tool and
+  format locations through this conversion. Exercise package discovery,
+  schemas, tool routing, freeze and relocation from those roots. A move
+  would require a separate Q5 decision on affected callers and checks.
 - **Costs and exceptions.** Repeatable checks cover fixtures, missing
   inputs, resource containment, resolver restrictions and recovery
-  decisions. Separate work is needed for actual consumer runs, the full
+  decisions on paper. DEL-03-04 must establish the check route before
+  relying on execution evidence. A walkthrough does not exercise the
+  injected globals of a T3 Code server. Separate work is needed for
+  actual consumer runs, the full
   21-method comparison, permitted host interruptions and later independent
   use. Missing access holds the dependent claim. It cannot be inferred
   from success on a substitute.
@@ -122,7 +145,7 @@ before writing.
 
 | New locality and parent | Contract to establish | Needed inputs and decisive examination |
 | --- | --- | --- |
-| PKG-03 · `DEL-03-06_amendment-workflow` | SOW-0083. One definition, its source and dependency identity, authority, inspection, disclosure, effects, failure, refusal, cancellation, interruption and recovery. No authority to edit a project, declare closure or operate a server. | Use DEL-06-03's accepted inquiry, DEL-03-03's selection and policy evidence, DEL-03-04's checks and the permitted host contract. Test an interrupted request, a changed input, an unavailable server and uncertain prior effects. V9 requires the actual authorized host. |
+| PKG-03 · `DEL-03-06_amendment-workflow` | SOW-0083. One definition, its source and dependency identity, authority, inspection, disclosure, effects, failure, refusal, cancellation, interruption and recovery. No authority to edit a project, declare closure or operate a server. | Use DEL-06-03's accepted inquiry, DEL-03-03's selection and policy evidence, DEL-03-04's checks and the permitted host contract. Trace a fixed example without loading code. V9 requires the actual authorized host for an interrupted request, a changed input, an unavailable server and uncertain prior effects. |
 | PKG-05 · `DEL-05-04_skill-transition` | SOW-0086. One combined comparison of the 21 skills. Trace sources, earlier uses, local choices and every loss, including who can decide it. No release or standing service. | Require the ten owners' V8 comparisons, selection evidence, actual affected-reader results and the extracted candidate from DEL-05-01. Check inactivity, use without the runtime, refusal, recovery and unchanged callers. Recheck after any relevant content, default or packaging change. |
 | PKG-06 · `DEL-06-04_practice-trials` | SOW-0085. One bounded inquiry per [LIB-18 candidate][six]. Compare existing methods and a private variation before proposing a destination. Keep App's work with App unless offered. | Require a practitioner-selected case and permission, the existing guidance and an independent comparison where conduct would change. Test unfamiliar use and record the grounds in the relevant decision. Pass only permitted evidence to DEL-08-02. A missing case remains open. |
 
@@ -191,7 +214,7 @@ rule change.
 | MODIFY | Parts and limit |
 | --- | --- |
 | DEL-01-01 | OUT-001 to OUT-003, REQ-001 to REQ-003 and REQ-009, AC/VER-001 to AC/VER-003 and AC/VER-008 to AC/VER-009. Extend discovery to the practitioner's question and an unexpected situation, including a method outside the categories. Keep commands, historical retrieval, qualified origins and missing resources visible. |
-| DEL-03-03 | OUT-001 to OUT-004, REQ-001 to REQ-005 and AC/VER-001 to AC/VER-005. Distinguish the earlier legitimate default from a lost restriction. Preserve the zero-bundled test and add populated selection, collision, historical identity and non-execution cases. Add OUT-005 with REQ-008, AC-008 and VER-008 for SOW-0082. Exercise IF-30 on two and three sources, missing mappings, resource and effective policy changes, no comparisons and no change. Include the new operation under the existing command and consumer protections. |
+| DEL-03-03 | OUT-001 to OUT-004, REQ-001 to REQ-005 and AC/VER-001 to AC/VER-005. Require explicit limits and trusted source correspondence on conversions even without an index. Preserve legitimate earlier defaults. Preserve the zero-bundled test and add populated selection, collision, historical identity and non-execution cases. Add OUT-005 with REQ-008, AC-008 and VER-008 for SOW-0082. Exercise IF-30 on two and three sources, missing mappings, resource and effective policy changes, no comparisons and no change. Include the new operation under the existing command and consumer protections. |
 | DEL-08-02 | OUT-001 and OUT-002, REQ-002 and REQ-003, AC/VER-003 to AC/VER-005. Extend the seven-case synthesis to V1–V10 without reinterpreting earlier results. Examine actual transfer and cost of eligible trials, later use, limits and missing observations separately from author judgments. |
 
 Keep DEL-02-02, DEL-02-03, DEL-03-01, DEL-03-02, DEL-03-04,
@@ -220,7 +243,7 @@ register.
 | All ten method owners | At conversion, bind the accepted source and the conditions for selection, authoring and use. Identify every required file and tool. Draw on DEL-02-01 and DEL-03-03 where external to the receiving contribution. Before relying on a consumed change, obtain DEL-05-01's comparison. Use the assigned package roots and their checks, including the shared setup and data-application paths. |
 | DEL-01-01, DEL-02-01, DEL-03-03 | Distinguish the proposed catalog and role meanings used for the trial from the tested representation needed for production navigation. Keep the direct need of DEL-01-01 for DEL-03-03. DEL-03-03 also needs an adaptation from DEL-05-01 for comparison and a combining reader or independent fixture for I5. |
 | DEL-03-06 and DEL-06-03 | Record the fixed inquiry and allowed authorities needed for a controlled test separately from the accepted case, actual host and independent return needed for V9. DEL-03-06 needs the method first. DEL-06-03 can test unaided closure first and needs the executable result only for the comparison. |
-| DEL-05-01 and DEL-05-04 | Separate the earlier example supplied to the comparator from DEL-05-01's later need for its actual result. At packaging, check the approved definition and inert distribution with DEL-03-06. At integration, DEL-05-04 needs each owner's selected package and comparison, the assembled selection, and release, disclosure and consumer results for the same bytes. |
+| DEL-05-01 and DEL-05-04 | Separate the earlier example supplied to the comparison tool from DEL-05-01's later need for its actual result. At packaging, check the approved definition and inert distribution with DEL-03-06. At integration, DEL-05-04 needs each owner's selected package and comparison, the assembled selection, and release, disclosure and consumer results for the same bytes. |
 | DEL-06-04 and DEL-08-02 | Name the participant and permission conditions for each trial and for using its observations. Distinguish the later, independently chosen work. Extend the latter's section 6 input from seven to ten examinations and bind V8 to the conversion and assembled results, V9 to the independent comparison and V10 to method and practice trials. |
 | DEL-04-01, DEL-04-02 and DEL-04-03 | Add an individual need for each new locality to DEL-04-01 at the population check. Use the actual accepted basis and limits from DEL-04-02. For the selected whole, distinguish the new transition evidence from the reduced offering. Preserve both direct order comparisons. |
 
@@ -239,6 +262,8 @@ the index under DEL-03-03. Retest altered defaults through all affected
 uses. DEL-07-01 regenerates schemas only from changed ontologies.
 DEL-05-01 checks affected reading editions against their sources and
 checks archive contents and recovery. No hand edits to generated data.
+Keep host histories free of raw resolver outputs, paths and source
+contents unless the particular disclosure is authorized.
 Shared guidance, the registry, tools and tests stay with the owners
 in Allocation. Direct changes to roles, permissions, release mechanisms
 and required checks retain their existing authority and verification.
@@ -298,13 +323,13 @@ product acceptance, release or adoption.
 ```
 
 In that same conditional change remove only this temporary proposal and
-its `.patch` companion from the working tree. The reviewed versions
+its [edits companion][patch] from the working tree. The reviewed versions
 remain at the Group 2 decision commit on [PR #98][pr]. Keep the four
 examined files byte-identical. Verify the pointer, retained history,
 links and installed content before relying on the new basis. Any
 substantive departure returns to the affected decision.
 
-[patch]: SCA-20261221-LIBRARY-METHODS.patch
+[patch]: SCA-20261221-LIBRARY-METHODS-EDITS.md
 [pr]: https://github.com/sgttomas/chirality-library/pull/98
 [impact]: https://github.com/sgttomas/chirality-library/blob/6c74662da4c545243c4e06fc89ca45edfc62fa1e/execution/_Decomposition/SCA-20261221-LIBRARY-METHODS.md
 [prd]: https://github.com/sgttomas/chirality-library/blob/e1383cab8a19a9ee3c243aa925ac6d2a80a4f410/docs/PRD.md
