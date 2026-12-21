@@ -23,34 +23,44 @@ for planning outages.
 In [App's design][app-author], practitioners can work on the comparison
 and on how their agents build it. Each application controls its own
 operations. The team assembling the system designs the connection and
-decides who will look after it. The Program owner has ended independent
-development of **Chirality at Scale**. The Program plans no dependency
-on Scale. The [earlier proposal](#how-the-architecture-changed) remains
-available for reconsideration.
+decides who will look after it. The [Program owner's decision][scale-decision]
+ends independent development of **Chirality at Scale**. The Program
+plans no dependency on Scale. The Library's [earlier proposal](#how-the-architecture-changed)
+remains available for reconsideration.
 
-Chirality has chosen [T3 Code][t3] as the upstream environment for agent
-work, including workflows and a custom front end for App. The
-[Engine closeout][engine-closeout] records that direction. For example,
-the [App source at `a0a6299`][app-pin] still selects Engine v0.5.0.
-Each application owner decides when and how to make and verify a
-transition.
+The [Engine closeout][engine-closeout] records Chirality's choice of
+[T3 Code][t3] for future agent work. Chirality intends to build on it
+for workflows and a custom front end for App. At `a0a6299`, App's
+[requirements][app-engine-role] still specify Engine and the
+[desktop source][app-pin] selects Engine v0.5.0. The choice of direction
+gives no assurance that T3 Code meets any particular application's
+requirements. Each application owner decides whether to change and how
+to verify the result.
+
+[T3 Tools, Inc.][t3-policy] publishes the source code of its independent
+project T3 Code under the [MIT licence][t3-license]. [Chirality App][app-notice]
+is an independent, unofficial project. T3 Tools, Inc. is not affiliated
+with Chirality App and does not endorse or maintain it. Chirality's
+choice creates no obligation for T3 Tools, Inc.
 
 ## How the components connect
 
 The diagram follows **one possible collaboration**. Solid arrows carry
-the team's data and results. Dotted arrows show the direction for App,
-how someone could develop the comparison and how the team could learn
-from it. None of the arrows requires a live connection between programs.
+the team's data and results. Dotted arrows show how people could build
+and improve the instruments, including the direction for App. The
+[version table](#which-version-does-a-host-use) identifies actual
+dependencies. None of these exchanges requires a live connection.
 
 ```mermaid
 flowchart TB
-    T3["T3 Code"] -.->|Chosen direction| App["Chirality App"]
+    T3(["T3 Code<br/>External project"]) -.->|Chosen direction| App["Chirality App"]
+    Root["Root<br/>Internal Program work only"] -.->|Finding for App team| App
     Library["Library"] -.->|Selected methods| App
     Pipe["SWBPIPE"] -->|Piping studies| Compare["Outage comparison"]
     App -.->|Develop and revise| Compare
     EPC["EPC Project"] -->|Schedule extract| Compare
     Compare -->|Possible overlap| Team["Engineer and planner"]
-    Team -.->|Authorized inquiry| Root["Root"]
+    Team -.->|Cleared example| Library
 ```
 
 The engineer can revise a study and the planner can move a job. A
@@ -60,10 +70,11 @@ and [revise the match][app-compose]. The comparison could run in a
 workbook after App closes.
 
 The example assumes the teams choose to exchange extracts. It establishes
-neither a deployed integration nor access to anyone's data. Root can
-examine an authorized case from the Program's own work and return a
-finding to the project that can act on it. The team can offer a method
-or a counterexample to the Library without sharing the project files.
+neither a deployed integration nor access to anyone's data. The team can
+offer a cleared method or counterexample to the Library without sharing
+the project files. Separately, [Root][practice] can examine authorized
+work on Chirality's own projects and return a finding to the App team.
+Root has no access to client repositories through this arrangement.
 
 The [Library maintains this account](PRD.md#lib-06--keep-the-contributions-distinct-and-usable-together).
 Each project decides what it undertakes, permits and releases. The
@@ -244,6 +255,9 @@ edits. An export alone still describes the state at export.
 <a id="app-and-scale-as-complementary-scratchpads"></a>
 
 ### What can someone build in App?
+
+For the earlier comparison of App and Scale, see
+[how the architecture changed](#how-the-architecture-changed).
 
 A [**scratchpad**](thesis/glossary.md#current-conceptual-and-operational-terms)
 gives someone room to develop a tool while trying it on the question
@@ -548,19 +562,22 @@ discover where the method breaks down and change it without its author?
 The Library's [4.0.2 account][scale-earlier] described Scale as a place
 to develop working arrangements. Its [4.1.0 account][two-cores] proposed
 independent Engine and Scale cores for agent interaction and systems
-integration. The [public guide][practice] describes the earlier exploration
-of Scale. The participant table in
-[LIB-06](PRD.md#lib-06--keep-the-contributions-distinct-and-usable-together)
-also names both projects. The Library still supplies methods for
-examining exchanges and distinguishing needs from commitments. Those
-entries establish no continuing development obligation for either project.
+integration.
 
-The [Engine handover][engine-closeout] suggested Scale as a possible
-home for composition. The Program owner's subsequent decision ends
-Scale as an independent project and supersedes that suggestion. The
-Library withdraws its two-core proposal. The earlier work remains
-available for reconsideration. No project takes on another's software
-maintenance by default.
+At the time of the [closeout decision][scale-decision], the
+[public guide][practice] still listed Scale in early development with
+draft requirements under review. The [Engine handover][engine-closeout]
+suggested Scale as a home for composition. The Program owner's decision
+supersedes both that status and that suggestion. The Library withdraws
+its two-core proposal. Its published accounts above remain available.
+
+The participant table in
+[LIB-06](PRD.md#lib-06--keep-the-contributions-distinct-and-usable-together)
+retains the earlier roles of Engine and Scale. The Library can revise
+this account. Its owner decides any change to its commitments. The
+Library still supplies methods for examining exchanges and distinguishing
+needs from commitments. The earlier entries commit neither project to
+further development. No project takes on another's maintenance by default.
 
 **Why keep composition with the work?** In the corridor case a team can
 change who warns the planner without changing any software. A developer
@@ -575,7 +592,7 @@ proposed solution misses. A useful shared example may be enough.
 identifies v0.5.0 as the last published milestone and `efd6394` as the
 final development implementation. The latter includes unreleased changes
 and did not receive full release qualification. There is no continuing
-Engine maintenance commitment. The design paper [*Chirality at scale*][scale]
+Engine maintenance commitment. Engine's design paper [*Chirality at scale*][scale]
 remains a source for the question of how an observation can reach a
 decision in time. Its [proposed inquiry][inquiry] precedes the choice of
 [what to share][allocation].
@@ -720,10 +737,17 @@ evidence from the turn itself.
 
 The [4.0.0 edition of this account][earlier] followed an App revision
 that selected Library 3.8.0 for the desktop. The later
-[development build at `cfa47e5`][app-new-bundle] selects Library 4.0.1.
+[development build at `cfa47e5`][app-new-bundle] selects Library 4.0.1
+and [`a0a6299`][app-later-bundle] selects Library 4.1.0.
 App chooses when to update. Publishing a Library edition alone leaves
 existing applications on their chosen versions.
 
+[scale-decision]: https://github.com/sgttomas/chirality-library/pull/95
+[app-engine-role]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/docs/PRD.md#L176-L200
+[app-later-bundle]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/apps/desktop/library.json
+[app-notice]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/THIRD_PARTY_NOTICES.md#t3-code
+[t3-policy]: https://github.com/pingdotgg/t3code/blob/e951d0e8a5d864082c8deca6ad2bce1c3992a860/TRADEMARK.md
+[t3-license]: https://github.com/pingdotgg/t3code/blob/e951d0e8a5d864082c8deca6ad2bce1c3992a860/LICENSE
 [app-pin]: https://github.com/sgttomas/chirality-app/blob/a0a629961df4088d02b5f87a8e1a7132bdc9e2c5/apps/desktop/src-tauri/Cargo.toml#L19
 [engine-closeout]: https://github.com/sgttomas/chirality-engine/blob/c1ec19b7f59ef264c0c97d75c8042aa5941bf7e5/CLOSEOUT.md
 [t3]: https://github.com/pingdotgg/t3code
