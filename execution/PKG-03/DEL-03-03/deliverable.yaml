@@ -72,6 +72,11 @@ needs:
     or moved package resources. A structural check alone does not exercise reader
     behaviour.
   when: Before relying on the test route for the first populated selection
+- from: DEL-05-04
+  condition: The integration branch identifies the assembled sources of the 21 methods
+    at one revision, including their resources and restrictions. This selection is
+    available before the combined comparison is complete.
+  when: Rebuilding the index for each assembled candidate in the skill transition
 code_paths:
 # The MOD-22 comparison and its IF-30 tests have no implementation path yet.
 # Selection contract and generated output. DEL-01-01 edits navigation and DEL-02-01 sets role values.
