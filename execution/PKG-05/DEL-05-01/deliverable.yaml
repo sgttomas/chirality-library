@@ -14,8 +14,14 @@ needs:
     historical standing and a recoverable source.
   when: Documenting the recovery route of a removed holding or an earlier edition
 - from: doc:docs/document-metadata.md
-  condition: "`docs/document-metadata.md` defines the optional `metadata.upstream` object, with `source` and `edition` both required when it is present, and the document-metadata schema accepts it. Check the selected form separately for skill metadata under Q5 and withhold recording where source or format cannot be established."
+  condition: '`docs/document-metadata.md` defines the optional `metadata.upstream` object, with `source` and
+    `edition` both required when it is present, and the document-metadata schema accepts it.'
   when: The comparison method records the published edition a derivation was reconciled against
+- from: DEL-02-01
+  condition: The maintained metadata rules distinguish the document object from string
+    metadata in an Agent Skill. The supported form for skill provenance is identified
+    under Q5 or the affected recording stays pending.
+  when: Comparing a skill variation or deciding whether to record its reconciliation
 - from: DEL-02-02
   condition: For the shared-reference case it repairs, each affected reference row and publication passage
     says what is reusable Library meaning, what is the Library's own practice and what a consumer adopted

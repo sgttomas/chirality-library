@@ -13,11 +13,13 @@ needs:
     before or with withdrawal, independently of the later trial on the reduced Library.
   when: Coordinating removal of the live review references from the entry and its resources
 - from: DEL-03-03
-  condition: The index and resolver expose the identified reconciliation package, applicable role
-    and resources, with a missing or withdrawn selection distinguishable from a usable one.
-    Verify the conversion against its source and expected limits, including direct
-    resolution without an index.
+  condition: The index and resolver expose the identified reconciliation package, applicable
+    role and resources, with a missing or withdrawn selection distinguishable from a usable one.
   when: Exercising the current route with the former review workflow absent
+- from: DEL-03-03
+  condition: Selection checks verify the conversion against its source and expected limits,
+    including direct resolution without an index.
+  when: Comparing the reconciliation skill with its earlier working case under V8
 - from: DEL-04-02
   condition: The accepted decomposition, registers, decisions and software structure give the
     obligations, exclusions and accountable boundaries for the selected Library revision.

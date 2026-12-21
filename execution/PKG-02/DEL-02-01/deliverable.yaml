@@ -87,6 +87,15 @@ needs:
   condition: A proposed contribution identifies its permitted case, the alternatives tried, the
     disposition and any willing maintainer. No transfer is inferred from a trial.
   when: Receiving a practice candidate for Library consideration
+- from: DEL-03-06
+  condition: The permitted Q6 observations on the actual build and layout show whether
+    saving or discovering the skill installed, enabled or started a workflow.
+  when: Checking actual host effects of skill registration separately from author intent
+- from: external:decision-owner
+  condition: The Library owner identifies the supported representation of skill provenance
+    under Q5. Until then keep the source distinguishable and leave the affected recording
+    pending.
+  when: Specifying or relying on a supported form for recording skill derivation
 code_paths:
 # Standing rules, role meanings, verification, integration and custody. DEL-04-02 maintains
 # the reflective passages in HELP_HUMAN. DEL-03-03 maintains the metadata readers.

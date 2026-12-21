@@ -73,17 +73,23 @@ needs:
   when: Trying the assembled guidance in a new session after regeneration
 - from: DEL-03-03
   condition: The catalog, index, selection and comparison results account for all selected methods
-    and restrictions, including cross-origin conflicts and incomplete comparisons.
-    Distinguish unavailable coverage from agreement.
+    and effective role, tool and command restrictions, including cross-origin conflicts
+    and incomplete comparisons. Distinguish unavailable coverage from agreement.
   when: Checking assembled identities, variations and direct use, including defaults changed
     outside the packages
+- from: DEL-03-03
+  condition: An identified combining reader or independent fixture exercises precedence,
+    qualified collisions and blocked fallback under I5. A single root cannot establish
+    this result or stand in for the observations of delivery and enforcement.
+  when: Assessing combined discovery of the assembled skills in a fresh session
 - from: DEL-03-06
   condition: The identified definition and its resources can be examined without loading code. The
     proposed placement, inspection limits and permitted recovery are clear.
   when: Checking inactive distribution of the optional definition
 - from: DEL-03-06
-  condition: Host observations for the actual definition and configuration show what was registered,
-    enabled or started. Missing permission or observations leave the host claim unverified.
+  condition: Host observations on the actual configuration distinguish evaluation, registration,
+    triggers and starts at receipt, inspection, skill saving and discovery. Missing permission
+    or observations leave the host claim unverified.
   when: Relying on live non-activation or trigger behaviour under Q6
 - from: DEL-03-04
   condition: Public-input checks identify files examined, disclosure findings and gaps for the
@@ -109,6 +115,7 @@ needs:
 - from: external:recipient
   condition: A recipient independent of assembly can try the extracted selection, retain or decline
     a variation, and show what survives in a fresh session with permitted materials.
+    Distinguish selected sources, actual delivery and enforced limits where observable.
   when: Assessing independent use, refusal and recovery
 - from: external:decision-owner
   condition: An accountable owner identifies the authorized disposition, affected use and any

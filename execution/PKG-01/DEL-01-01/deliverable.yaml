@@ -96,6 +96,10 @@ needs:
     condition: A cleared practice trial identifies a purpose and a situation encountered during
       other work, including a use outside the original categories.
     when: Examining V10 discovery on a practitioner case when the trial is available
+  - from: DEL-03-06
+    condition: The permitted host observations distinguish skill discovery and earlier
+      method selection from workflow activation. Without them leave host effects unknown.
+    when: Relying on actual non-activation in the identified host under Q6
 code_paths:
   - init-prompt.md
   # Shared with DEL-02-01 and DEL-04-01. Here: the opening identity, the table of where work happens,

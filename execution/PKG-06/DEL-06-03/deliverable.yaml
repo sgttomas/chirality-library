@@ -53,11 +53,13 @@ needs:
     original chat or a run history.
   when: Using the Library amendment as the case for independent closure
 - from: DEL-03-03
-  condition: Package checks and resolution identify current instructions, eligible roles, command
-    restrictions and required resources, exposing missing or retired selections. Converted
-    packages retain their individual origins and resource conditions without relying on
-    permissive defaults for missing restrictions.
+  condition: Package checks and resolution identify current instructions, eligible roles,
+    command restrictions and required resources, exposing missing or retired selections.
   when: Trying the retained callers without the retiring workflows and skill
+- from: DEL-03-03
+  condition: The selection checks show each converted package’s origin, resource requirements
+    and effective limits. A lost restriction cannot introduce a permissive default.
+  when: Comparing each setup and change method with its earlier working case under V8
 - from: DEL-02-02
   condition: The compatibility reference case distinguishes reusable scope definitions
     from historical or separately adopted lifecycle duties. An unavailable original

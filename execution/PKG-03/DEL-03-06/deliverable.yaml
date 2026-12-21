@@ -32,9 +32,10 @@ needs:
     gaps without reproducing sensitive inputs.
   when: Preparing permitted examples and return material
 - from: external:host-owner
-  condition: The owner identifies the allowed server and running build, evaluation boundary,
-    credentials and grants, recipients, trigger policy and storage limits. No permission
-    transfers to another server.
+  condition: The owner identifies the allowed server and running build, loader roots, evaluation
+    boundary, credentials and grants, recipients, trigger policy and storage limits. A
+    disconnection trial needs a separately permitted, observable alternative server.
+    No permission transfers to another server.
   when: Before loading a definition or exercising V8 or V9 on the selected host under Q6
 - from: external:t3-code
   condition: The permitted build exposes the host globals, version, recovery behaviour and
@@ -62,7 +63,7 @@ needs:
     revision or maintained fixtures. A missing or incompatible result holds the affected
     change for a supported route or coordinated adapter, independent of release claims.
   when: Changing the definition or material a named consumer relies on
-# Changes to either inquiry affect the definition. DEL-06-03 owns these sources. Q6 leaves the executable root open.
+# DEL-06-03 owns the inquiry sources. The proposed MOD-23 definition and IF-31 tests await a location under Q6.
 code_paths:
 - workflows/scope-change/resources/current-project.md
 - workflows/audit-scope-closure/resources/current-project.md

@@ -62,12 +62,18 @@ needs:
     selections reach the expected instruction or refusal and start no program. Missing
     permission or observations leave host behaviour unverified.
   when: Assessing actual non-launch separately from direct resolution under Q6
+- from: DEL-03-06
+  condition: The permitted host comparison identifies the build, loader roots and package
+    layout and shows whether saving or discovering the skill caused evaluation, registration,
+    a trigger or a start. Without observations the live claim remains unverified.
+  when: Assessing non-activation on skill save or discovery under Q6
 - from: DEL-03-04
   condition: The affected-check selection accounts for earlier and populated sources and for missing
     or moved package resources. A structural check alone does not exercise reader
     behaviour.
   when: Before relying on the test route for the first populated selection
 code_paths:
+# The MOD-22 comparison and its IF-30 tests have no implementation path yet.
 # Selection contract and generated output. DEL-01-01 edits navigation and DEL-02-01 sets role values.
 - agents/registry.json
 - agents/AGENT_*.md

@@ -26,7 +26,7 @@ their [predecessor meanings](../../../docs/PRD.md#7-passage-to-the-successor).
 | Scope item | What this deliverable contributes | Objectives | PRD |
 |---|---|---|---|
 | SOW-0006 | Diagnose the disagreement and establish the grounds and extent of repair | OBJ-002, OBJ-003 | LIB-05, LIB-07, LIB-13, V4 |
-| SOW-0007 | Follow meaning and use into guidance, tools, publications and derivatives | OBJ-003, OBJ-009 | LIB-05, LIB-13, V4, V7 |
+| SOW-0007 | Trace a practice to its expressions and uses in both directions | OBJ-003, OBJ-009 | LIB-05, LIB-13, LIB-14, V4, V7, V10 |
 | SOW-0012 | Examine the actual Library localities against accepted work | OBJ-002, OBJ-004 | LIB-12, V4, V5 |
 | SOW-0013 | Check consumer declarations and the evidence for reliance | OBJ-004, OBJ-007 | LIB-12, V4 |
 | SOW-0014 | Revise the route from real conditions and integrate related contributions | OBJ-004 | LIB-12, V4 |
@@ -67,7 +67,7 @@ The **implementation owner** carries reconciliation into its assignments and
 through repairs. The **integration owner** checks the combined result before
 merge.
 
-- **OUT-001** — The method at `workflows/bounded-reconciliation/WORKFLOW.md`, the working cycle and pointer in `AGENTS.md`, and the invocation passages in project-setup and its current-project, package-activation and project-entry resources. One route from each starting point. Include the bounded reconciliation skill and the sources needed at its points of use. Serves SOW-0006, SOW-0007 and SOW-0063.
+- **OUT-001** — The method at `workflows/bounded-reconciliation/WORKFLOW.md`, the working cycle and pointer in `AGENTS.md`, and the invocation passages in project-setup and its current-project, package-activation and project-entry resources. One route from each starting point. Include the bounded reconciliation skill and the sources needed at its points of use. Serves SOW-0006, SOW-0007, SOW-0063 and SOW-0081.
 - **OUT-002** — In the same pull request, the implementation owner's warranted corrections to the affected holdings, scopes, needs and code and check pointers, including the consequences of a returned challenge. Bring any unresolved condition to its decision owner. A comparison warranting no edit needs only a reason in the return or pull request. Include the consequence for another expression of the same practice even where it is left unchanged. Serves SOW-0006, SOW-0007, SOW-0045, SOW-0063 and SOW-0078.
 - **OUT-003** — The seven historical founding localities `execution/PKG-01/DEL-01-01/`, `execution/PKG-02/DEL-02-01/`, `execution/PKG-02/DEL-02-02/`, `execution/PKG-03/DEL-03-01/`, `execution/PKG-04/DEL-04-01/`, `execution/PKG-04/DEL-04-02/` and `execution/PKG-05/DEL-05-01/`, formed through the Library's own setup route. Each `ScopeOfWork.md` states the local goal, accepted scope and objective references, outputs, boundaries, acceptance criteria and verification; each `deliverable.yaml` carries the id, name, needs and code and check pointers. Serves SOW-0012.
 - **OUT-004** — The consumer needs authored after the scopes of those seven localities at formation. Serves SOW-0013.

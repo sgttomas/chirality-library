@@ -40,7 +40,7 @@ separate skill or a reason to make no addition.
 - **REQ-003** — Where the variation is intended to change agent conduct, compare it against the earlier means with a fresh agent and no disclosure of the author's conclusions. Distinguish an intervention's availability, delivery and observed effects.
 - **AC-003** — The comparison includes the difficulty and a case the earlier practice handled well. The examiner can identify the conditions actually changed, any lost option, a counterexample, effort and alternative explanations. An unobserved difference, a tie or one familiar response cannot support a claim of improved conduct.
 - **REQ-004** — Establish a reasoned disposition for each candidate. Identify the receiving owner and the conditions of any proposed reuse. Share only cleared material under CLM-001.
-- **AC-004** — Each disposition accounts for the evidence and limits, duplication with existing guidance, cost and the participant's judgment. A retained contribution has an agreed destination and willing maintainer or stays pending. A local result may stay local. Submission, publication, adoption and subsequent benefit remain separate.
+- **AC-004** — Each disposition accounts for the evidence and limits, duplication with existing guidance, cost and the participant's judgment. A retained contribution has an agreed destination and willing maintainer or stays pending. A local result may stay local. Submission, publication, adoption and subsequent benefit remain separate. Public material stays within the participant’s clearance and has been checked for disclosure.
 
 ## Production and Verification Method — Praxeology
 
@@ -59,7 +59,7 @@ cases while leaving their design to the practitioners.
 - **VER-001** — Comparison with a named reference, the six LIB-18 inquiries, applicable prior guidance and the practitioner's permitted case for each. Look for a duplicated or missing inquiry, a substituted invented case and a condition varied without permission.
 - **VER-002** — Judgment by a participant outside the original conversation using V10. Try discovery from a question and in the middle of another task, exercise an unfamiliar use, challenge the result and decline the draft. Check that discovery, the prior version and private materials remain under the participant's control.
 - **VER-003** — Judgment by an independent examiner under V4 comparing the earlier means with the proposed intervention on both cases, with comparable authority, resources and opportunity to make tools. Inspect actual conduct and costs, including an outcome where the intervention makes things worse. State which conclusions the evidence cannot support.
-- **VER-004** — Comparison with a named reference, the practitioner's permitted experience and disposition for each LIB-18 case. Follow retained work to the responsible recipient, check a decision to decline and verify what the independent examiner may receive. Keep claims of wider benefit open pending subsequent use.
+- **VER-004** — Comparison with a named reference, the practitioner's permitted experience and disposition for each LIB-18 case. Follow retained work to the responsible recipient, check a decision to decline and verify what the independent examiner may receive. Keep claims of wider benefit open pending subsequent use. For any proposed public material compare `validate_run_record_leaks.py` coverage with the actual selection. Check clearance with the participant beyond the scan patterns and withhold anything uncleared.
 
 ## Governing Values and Decisions — Axiology
 
