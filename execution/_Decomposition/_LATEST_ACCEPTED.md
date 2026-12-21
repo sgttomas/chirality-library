@@ -1,14 +1,26 @@
 # Accepted Library decomposition
 
-The owner accepted SCA-20261214-LIBRARY-SUCCESSOR for setup at
-`6c0c90f472644437d15e3336ebedb6ae036c440e`. The [decision, audit and recovery instructions](successor/_LATEST_ACCEPTED.md)
-identify the exact basis. Use the [working decomposition](PROJECT_DECOMP.md),
-[scope ledger](ScopeLedger.csv) and [deliverables](Deliverables.csv) together.
+The [owner's decisions and independent examination](https://github.com/sgttomas/chirality-library/pull/98)
+identify the reviewed revision of SCA-20261221-LIBRARY-METHODS, its
+accepted changes and outstanding work. Use the [working division](PROJECT_DECOMP.md),
+[scope ledger](ScopeLedger.csv), [deliverables](Deliverables.csv) and
+[maintained software structure](../PRODUCT_STRUCTURE.md) together.
+The amendment governs the named changes. Earlier contracts and checks
+remain in force until their authorized revisions take effect.
 
-The [previous allocation](https://github.com/sgttomas/chirality-library/blob/2fb826235e1d7c859f2498bc3f6e21c31214a7b0/execution/_Decomposition/PROJECT_DECOMP.md)
-and [previous acceptance](https://github.com/sgttomas/chirality-library/blob/2fb826235e1d7c859f2498bc3f6e21c31214a7b0/execution/_Decomposition/_LATEST_ACCEPTED.md)
-govern unrevised scope references to the old cards and numbered sections.
-The Group 1 and Group 2 pointers and Group 3 audit next to this file
-describe the 2026-11-01 formation only. The successor series is under
-`successor/`. A new allocation is not evidence of an authored locality,
-an implemented change, product acceptance or release.
+The accepted Group 1 commit is
+`6c74662da4c545243c4e06fc89ca45edfc62fa1e`.
+Recover the Group 2 plan and exact deferred revision boundaries with
+`git show a8c77ace9d58fd699bd375ce91f69f5147710f74:execution/_Decomposition/SCA-20261221-LIBRARY-METHODS.md`.
+The four files above were independently examined at
+`3804ef1ef9ff331ec0ff1f66be3d45832d3124ff`. Compare those files with that commit before use.
+A missing commit leaves the affected basis unverified.
+
+The [preceding allocation](https://github.com/sgttomas/chirality-library/blob/e1383cab8a19a9ee3c243aa925ac6d2a80a4f410/execution/_Decomposition/PROJECT_DECOMP.md)
+and [earlier acceptance chain](https://github.com/sgttomas/chirality-library/blob/e1383cab8a19a9ee3c243aa925ac6d2a80a4f410/execution/_Decomposition/_LATEST_ACCEPTED.md)
+preserve the earlier references, including the original formation,
+the corrected successor allocation and the reservations. Keep the
+[successor decision and audit](successor/_LATEST_ACCEPTED.md) at their
+own basis. The other earlier pointers and snapshots retain their
+historical subjects. This decision does not establish setup, closure,
+product acceptance, release or adoption.
