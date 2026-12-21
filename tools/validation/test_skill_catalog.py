@@ -520,15 +520,25 @@ def test_combining_reader_exposes_qualified_collisions_and_blocks_malformed_winn
     assert chosen["execution"]["compatible_roles"] == ["WORKING_ITEMS"]
 
 
-def test_discovery_ignores_compiler_cache_but_checks_extra_payloads(tmp_path):
+def test_local_package_inventory_accounts_for_generated_files(tmp_path):
     root = local_root(tmp_path)
     expected = validate_and_build(root)
     cache = root / "skills/example/__pycache__"
     cache.mkdir()
     (cache / "example.cpython-313.pyc").write_bytes(b"disposable")
-    assert validate_and_build(root) == expected
+    assert validate_and_build(root) != expected
+    (cache / "example.cpython-313.pyc").unlink()
     (cache / "unexpected.txt").write_text("A real file")
     assert validate_and_build(root) != expected
+
+
+def test_bundled_bytecode_is_refused_without_refreshing_trust(tmp_path):
+    """DEL-03-03 AC-001. Even genuine cache files are outside the checked source set."""
+    root = bundle(tmp_path)
+    folder = root / "skills/data-app-spec/tools"
+    subprocess.run([sys.executable, "-I", "-m", "py_compile", folder / "check_spec.py"], check=True)
+    assert list((folder / "__pycache__").glob("check_spec.*.pyc"))
+    verify_refusal(root, "data-app-spec")
 
 
 def test_known_workflow_roots_refuse_overlap_before_writing(tmp_path):
@@ -537,12 +547,13 @@ def test_known_workflow_roots_refuse_overlap_before_writing(tmp_path):
     index = root / "skills/index.json"
     watched = tmp_path / "watched"
     watched.mkdir()
-    alias = tmp_path / "link"
+    alias = watched / "link"
     alias.symlink_to(root / "skills/example", target_is_directory=True)
     for path in (root, root / "skills", root / "skills/example", alias):
         result = cli("build_skill_index.py", "--loader-root", watched, "--loader-root", path, root=root)
         assert result.returncode == 1 and "overlap" in result.stderr
         assert not index.exists()
+    alias.unlink()
     index.symlink_to(watched / "generated.json")
     result = cli("build_skill_index.py", "--loader-root", watched, root=root)
     assert result.returncode == 1 and not list(watched.iterdir())

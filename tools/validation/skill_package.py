@@ -127,8 +127,8 @@ def inspect_skill(root: Path, name: str, *, bundled: bool) -> dict:
         info = path.stat()
         if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
             raise ValueError(f"{name}: expected ordinary unlinked file {rel}")
-        if "__pycache__" in rel.parts and path.suffix == ".pyc":
-            continue
+        if bundled and path.suffix.lower() == ".pyc":
+            raise ValueError(f"{name}: Python bytecode is outside the bundled source set: {rel}")
         if rel.as_posix() == "WORKFLOW.md":
             raise ValueError(f"{name}: unexpected WORKFLOW.md in skill")
         hashes[rel.as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()

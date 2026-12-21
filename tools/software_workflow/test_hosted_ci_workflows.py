@@ -127,6 +127,7 @@ def test_governance_harness_is_narrow_and_excludes_product_tests():
 
     compile_step = step_by_name(steps, "Python syntax compile check")
     assert compile_step["if"] == "steps.route.outputs.has_code == 'true'"
+    assert compile_step["env"]["PYTHONPYCACHEPREFIX"] == "${{ runner.temp }}/library-compile"
     assert "python3 -m compileall -q tools skills docs/alignment-manual/render_manual.py" in compile_step["run"]
 
 
@@ -181,6 +182,8 @@ def test_nightly_full_suite_jobs_and_contracts():
     ):
         assert expected in full_runs, f"missing {expected!r} in nightly-full-suite.yml full-suite job"
 
+    compile_step = step_by_name(full_suite["steps"], "Python syntax compile check")
+    assert compile_step["env"]["PYTHONPYCACHEPREFIX"] == "${{ runner.temp }}/library-compile"
     suite_step = step_by_name(full_suite["steps"], "Full tool test suite")
     assert suite_step["env"]["CHIRALITY_REQUIRE_LIVE_TESTS"] == "1"
 

@@ -30,14 +30,15 @@ import argparse
 import csv
 import datetime
 import hashlib
-import importlib.util
 import io
 import json
 import re
+import runpy
 import shutil
 import sys
 import unicodedata
 from pathlib import Path
+from types import SimpleNamespace
 
 import yaml
 
@@ -45,10 +46,8 @@ HERE = Path(__file__).resolve().parent
 
 
 def load_check_spec():
-    spec = importlib.util.spec_from_file_location("check_spec", HERE / "check_spec.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    # Use the same checked source as the design checker, independent of bytecode.
+    return SimpleNamespace(**runpy.run_path(str(HERE / "check_spec.py")))
 
 
 def sha256(data):

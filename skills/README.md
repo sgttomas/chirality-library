@@ -86,8 +86,9 @@ integrity file separately from the index.
 Identify any directories where the host watches for executable workflows.
 Keep the skill collection outside them. For each known location add
 `--loader-root PATH` to the builder commands below. This checks resolved
-path overlap before writing. The builder cannot discover a host's loaders
-or establish what a running host did.
+path overlap before writing. Supply any watched links into the collection
+as separate paths. The builder does not walk a watched directory, discover
+a host's loaders or establish what a running host did.
 
 ```sh
 python3 tools/validation/build_skill_index.py --refresh-integrity
@@ -103,7 +104,10 @@ changes against the intended source edits. Generating new digests cannot
 establish trust in an unknown tree. Use tools and reference data from
 an independently verified edition when checking a copy. An ordinary index
 rebuild never replaces the reference. The resolver checks bundled packages
-even without an index.
+even without an index. Keep Python bytecode outside bundled packages.
+For local compilation set `PYTHONPYCACHEPREFIX` to a scratch directory
+outside the Library. If a received package contains bytecode, check a
+clean source copy before using it.
 
 ## Version 5 boundary
 

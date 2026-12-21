@@ -10,10 +10,11 @@ misses a defect fails this test. Run from the data-app-spec package folder:
 Exit status 0 when every case behaves as expected; 1 otherwise.
 """
 import copy
-import importlib.util
+import runpy
 import sys
 import tempfile
 from pathlib import Path
+from types import SimpleNamespace
 
 import yaml
 
@@ -21,14 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 EXAMPLE = ROOT / "examples"
 
 
-def load_module(name):
-    module_spec = importlib.util.spec_from_file_location(name, ROOT / "tools" / f"{name}.py")
-    module = importlib.util.module_from_spec(module_spec)
-    module_spec.loader.exec_module(module)
-    return module
-
-
-check_design = load_module("check_design")
+check_design = SimpleNamespace(**runpy.run_path(str(ROOT / "tools/check_design.py")))
 Loader = check_design.check_spec.Yaml12Loader
 
 

@@ -143,6 +143,8 @@ jobs:
         run: ruff check .
       # Warrant: AGENTS.md Verification and authority — verify Python syntax compilation across maintained tools, skills and renderer.
       - name: Python syntax compile check
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/library-compile
         run: python3 -m compileall -q tools skills docs/alignment-manual/render_manual.py
       # Warrant: AGENTS.md Verification and authority & IF-22 — run the complete tool test suite on main.
       - name: Full tool test suite

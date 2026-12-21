@@ -22,11 +22,12 @@ The rules are listed in formats/DESIGN_ONTOLOGY.md §6. From the package folder,
 `formats` and CATALOGUE is `formats/patterns.yaml`.
 """
 import hashlib
-import importlib.util
 import json
 import re
+import runpy
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import jsonschema
 import yaml
@@ -34,10 +35,8 @@ import yaml
 
 def _load_check_spec():
     path = Path(__file__).with_name("check_spec.py")
-    module_spec = importlib.util.spec_from_file_location("check_spec", path)
-    module = importlib.util.module_from_spec(module_spec)
-    module_spec.loader.exec_module(module)
-    return module
+    # Run the checked source file directly, without consulting an import cache.
+    return SimpleNamespace(**runpy.run_path(str(path)))
 
 
 check_spec = _load_check_spec()
