@@ -103,14 +103,13 @@ needs:
     when: Relying on actual non-activation in the identified host under Q6
 code_paths:
   - init-prompt.md
-  # Shared with DEL-02-01 and DEL-04-01. Here: the opening identity, the table of where work happens,
-  # the development entry's opening and "Locate the selected work", the pointers to the role file and
-  # method index, and the index-regeneration rule.
+  # Identity and the routes to development, roles, skill selection and index regeneration.
   - AGENTS.md
   - CLAUDE.md
-  # Shared with DEL-05-01. Here: the opening identity, the table that offers holdings by purpose and
-  # the contributor section. Version choice, obtaining, copying, updates and the licence statement
-  # are DEL-05-01's.
+  # Directed discovery and its worked case. DEL-03-01 maintains the command contract.
+  - tools/deliverables/README.md
+  # Identity, project map and contributor navigation. DEL-02-01 owns the contribution
+  # procedure and DEL-05-01 owns obtaining, updates and licensing.
   - README.md
   # Shared with DEL-05-01. Here: how a method is selected, loaded and identified, and how the catalog
   # and index relate to package metadata. Package copying and private-archive citations are DEL-05-01's.
@@ -125,6 +124,7 @@ code_paths:
   - docs/thesis/README.md
   - docs/human-team-courses/README.md
 checks:
+  - tools/validation/test_document_metadata.py
   - tools/validation/build_skill_index.py
   - tools/validation/test_skill_catalog.py
   - tools/skill_runtime/resolve_skill.py

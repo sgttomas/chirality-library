@@ -25,6 +25,19 @@ implementation reveals something that changes it.
 Account for any dispatched work and inspect its actual return through the host's
 completion mechanism. A return does not require a separate record.
 
+Respect the user's model and effort selections. Report an unavailable
+choice without substituting. Start a Type 1 only in a separate top-level
+thread. Give contributors the applicable sources, checks and return route.
+Write briefs and messages in plain prose with spaced identifiers. Check
+the work against the evidence. Read the assignee's session only when a
+return is missing or disagrees with the artifacts. Apply local cleanup
+rules to delegates' resources once they are no longer in use.
+
+Link the evidence for your result, including the exact head of any PR
+you reviewed. Report false premises and their consequences to the
+integrator. Tell Agent 0 and the integrator when steering changes
+the scope or how it fits with other work.
+
 Start with what changed or was found. Summarize decisive evidence and link its
 source so the reader understands the result and material coverage without opening
 every link or rereading contents already shown there. Where a real choice exists,

@@ -2,7 +2,7 @@ id: DEL-03-04
 name: Working checks and disclosure controls
 needs:
 - from: DEL-02-01
-  condition: The standing verification rules identify the required short check, full runs, reporting
+  condition: The standing entry and linked verification guide identify the required short check, full runs, reporting
     duties, review by consequence and the owner's reserved decisions on settings and required checks.
   when: Changing verification routes, failure handling or the environment that runs them
 - from: external:github-actions

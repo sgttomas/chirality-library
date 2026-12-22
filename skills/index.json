@@ -139,7 +139,7 @@
         "SKILL.md",
         "execution.json"
       ],
-      "packageSha256": "9b32848831413d33af329dbadae81d2febb80d512f2f13615cc858f39faa215f",
+      "packageSha256": "8b52c38f9ed3d52f2889b689e92014abb70ec2352e223620f6b11a5ae76960d3",
       "navigation": {
         "category": "specialist",
         "tier": "primary",
@@ -187,6 +187,49 @@
         "category": "specialist",
         "tier": "primary",
         "order": 1,
+        "group": {
+          "key": "review-check",
+          "label": "Review & check",
+          "order": 4
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "conduct-independent-review",
+      "path": "skills/conduct-independent-review/SKILL.md",
+      "description": "Independently examine someone else's work against its governing requirements and intended use. Use for a fresh review of a change, calculation, design or other contribution, or a focused recheck after repair.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS",
+        "TASK"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS",
+          "TASK"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json"
+      ],
+      "packageSha256": "2de40e4362f27bd5ced0f811c123b3413f029e3e91e3b4a7f3a0be3459652d14",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 7,
         "group": {
           "key": "review-check",
           "label": "Review & check",
@@ -982,7 +1025,7 @@
         "resources/project-entry.md",
         "resources/software-activation.md"
       ],
-      "packageSha256": "cb3d86b651a539a21f9a1bf78f7c2dff2437f42501ab670277b08ec7212a004c",
+      "packageSha256": "a4fb040f106909781022ad48155b84c7e920362b8d5f819df07846f0f18f441e",
       "navigation": {
         "category": "core",
         "tier": "primary",
@@ -1307,7 +1350,7 @@
         "execution.json",
         "resources/project-controls.md"
       ],
-      "packageSha256": "c90a097af71fb75ca129e9a2d4fe56deaeab734192505d56252efd53642858ff",
+      "packageSha256": "9aeee91a19c51b1702ee9048cc90ee02d33635787e648759590a01e93b9caa9e",
       "navigation": {
         "category": "specialist",
         "tier": "primary",

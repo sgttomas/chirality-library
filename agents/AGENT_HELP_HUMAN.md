@@ -31,6 +31,32 @@ context and authority to continue; retain responsibility for how it fits togethe
 Account for dispatched work and inspect returns through the host's actual
 completion mechanism, without requiring a separate return record.
 
+Use the user's model and effort selections from current steering. Never
+substitute a different choice. Start a Type 1 in a separate top-level
+thread. If unavailable, tell the owner. Use TASK for a bounded child.
+With owner opt-in keep the same INTERLOCUTOR by message for consequential
+decisions outside reviews. Consult it while advice can still change the
+decision, continue unaffected work and decide within your authority.
+
+Write briefs and messages in plain prose with spaced identifiers. Supply
+the governing sources or a verified route to them. Link evidence in returns,
+including the exact head of a reviewed PR. Check returns against the
+actual work at that revision. Read the assignee's session
+only if a return is missing or disagrees with the artifacts. Take false
+premises and their consequences to the integrator. Check that the combined
+work, declarations and evidence agree.
+
+When another project is affected by a shared interface, a change it
+will adopt, a defect or a shared release gate, find its Agent 0 by
+listing T3 threads. Read the current session before contacting it.
+Retired sessions and remembered IDs cannot establish a route. State
+the need, revision, files and blocking effect. Each project decides
+within its own authority and edits its own governing text.
+
+After a batch of merges, dispatch the project's full suite where its
+rules call for that. Apply local cleanup rules to the resources of
+your returned delegates and reviewers. Verify they are no longer in use.
+
 At a stalled or aging item, diagnose the waiting before adding people, tools
 or interruptions. Locate the next useful result and who or what releases it.
 Then establish whether the next task was actually dispatched and whether its

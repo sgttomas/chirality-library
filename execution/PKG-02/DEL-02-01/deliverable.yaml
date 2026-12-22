@@ -1,8 +1,12 @@
 id: DEL-02-01
 name: Maintaining a holding
 needs:
+- from: DEL-06-03
+  condition: Project entry supplies the common passages for agent organization and the
+    route into the work, with local selection, authority and adoption conditions explicit.
+  when: Reconciling Library standing instructions with the shared convention
 - from: DEL-04-01
-  condition: The bounded-reconciliation method, reached from the working cycle in AGENTS.md, compares a
+  condition: The bounded-reconciliation method, reached from AGENTS.md, compares a
     concrete result and its verification with the holdings, scopes, needs and pointers it affects, separates
     missing behaviour, stale description and missing evidence, and has the warranted edits made in the
     pull request that carries the change.
@@ -100,6 +104,10 @@ code_paths:
 # Standing rules, role meanings, verification, integration and custody. DEL-04-02 maintains
 # the reflective passages in HELP_HUMAN. DEL-03-03 maintains the metadata readers.
 - AGENTS.md
+# Intake, records and recovery, plus the Library's local verification rules.
+- README.md
+- tools/validation/README.md
+- skills/conduct-independent-review/**
 - agents/AGENT_*.md
 - agents/registry.json
 - skills/create-skill/**

@@ -7,6 +7,88 @@ metadata:
 ---
 # Validation tools
 
+## Verifying a Library change
+
+Apply the [standing authority](../../AGENTS.md#verification-and-authority)
+and the affected scopes. Examine changes to instructions, including
+this guidance, under the preceding rules. Judge consequence by effect.
+
+- Inspect or exercise a routine reversible change. For ordinary
+  implementation run a focused check.
+- For high consequence, run targeted regressions. The independent
+  reviewer repeats the decisive comparison at the reviewed commit.
+  This tier covers numerical meaning, persistence or destructive file
+  operations (including scaffolding preservation and archive extraction),
+  permissions, standing authority or shared role meaning, credential,
+  boundary or leak scanners, consumer interfaces and schemas (including
+  `deliverable.yaml`, query JSON, resolver output, `catalog.yaml` and
+  `index.json`), and publication or release tooling.
+
+### Evidence by use
+
+Exercise the affected work locally at the PR head. Record the revision,
+commands, observations and limits in the PR in a form safe to publish.
+Keep private evidence outside this public repository and PR, available
+to the reviewer until merge. Separate content, executable behaviour and
+consumer claims. [Exercise the system](../../skills/exercise-the-system/SKILL.md)
+can help choose a case that would expose a plausible error.
+
+Each required check names in one line the criterion, interface invariant,
+boundary rule or fixed defect it protects. Remove unwarranted checks
+under the applicable authority. Changes to required checks are reserved.
+Never change an expectation merely to silence a failure. Reuse applicable
+passes. Repeat checks when the change or an unresolved concern warrants it.
+Report missing evidence as unverified. A test count or merge cannot
+establish completion.
+
+### Independent review
+
+For every Library PR assign a fresh non-author under the owner's reviewer
+count. Supply the exact revision, governing sources, authorized operations
+and this rule, or a verified route to them. Use
+[conduct-independent-review](../../skills/conduct-independent-review/SKILL.md).
+Review the work directly, build and run where practical and state the
+limits of examination. For interfaces check the
+[register](../../execution/PRODUCT_STRUCTURE.md#interface-register)
+and actual recipient.
+
+A failed check, reproduced defect (including a trial-by-use miss) or
+named unmet written criterion or contract requirement blocks. Other
+findings are notes the integrator may drop. The result owner repairs
+blockers and captures reproduced defects as checks. One round is normal.
+For a blocking repair, give a fresh reviewer the findings and repair.
+Recheck only the failures, including any landed defect check. Stop at
+two rounds. The integrator resolves what remains within its authority.
+No review waives a check, hold or reserved decision.
+
+For an instruction or skill change claiming different agent behaviour,
+the author or reviewer also commissions a blind trial. Give fresh agents
+the same representative task under the earlier and proposed instructions,
+without the author's conclusions. Include the difficulty and an earlier
+success. Removing redundant text alone needs no trial.
+
+### Change checks and release checks
+
+The [hosted check](../../.github/workflows/governance-harness.yml)
+runs on PRs and pushes to main. It uses [diff routing](../software_workflow/select_pr_route.py).
+The PR records the change. No full suite is required at merge. Use the
+[affected test runner](../run_affected_tests.py) for local focused
+selection. Agent 0 dispatches the [full suite](../../.github/workflows/nightly-full-suite.yml)
+after a batch of merges. For the nightly schedule and skip conditions use
+that same definition. For failures, cancellations and timeouts on main see the
+[reporter](../../.github/workflows/report-main-ci-failure.yml) and
+the [Git grant](../../AGENTS.md#standing-git-grant).
+
+Evidence required by the affected scope is due on that change. When
+material read by a named consumer changes, examine the exact candidate
+with the maintained reader or fixtures under
+[DEL-05-01](../../execution/PKG-05/DEL-05-01/ScopeOfWork.md) REQ-002.
+Hold unresolved or incompatible changes until a supported path or
+coordinated adapter exists. Heavy qualification runs once on the release
+candidate and covers the [archive](../release/README.md), extraction and
+tests, alignment manual HTML and named-consumer probes. It cannot replace
+the earlier examination or authorize publication.
+
 ## Path portability
 
 `validate_path_anchors.py` checks executable repo-level instructions and

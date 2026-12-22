@@ -45,8 +45,10 @@ owner as a concrete choice and consequence. Do not turn incidental
 implementation detail into another continuing documentation obligation.
 
 Reconcile a scope only if the thing being made materially changed, or its
-description within the six parts is materially wrong. Keep `code_paths` and check pointers accurate
-when their bindings change, even when the need conditions remain unchanged.
+description within the six parts is materially wrong. Compare each declared
+check with what it actually examines. A valid path alone cannot establish
+coverage. Correct stale `checks` and `code_paths` even when the need
+conditions remain unchanged.
 
 When later work with authority to change that commitment intentionally
 supersedes behaviour stated by an earlier deliverable's acceptance criterion,

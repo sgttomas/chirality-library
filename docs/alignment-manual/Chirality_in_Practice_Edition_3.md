@@ -267,7 +267,7 @@ The boundary of the assignment matters. A contributor that was asked only for a 
 
 Independence remains necessary where the claim needs it. A review adds little when another agent only confirms the author's summary. Its value depends on access to the actual candidate and the relevant sources. It also depends on the possibility of finding a premise that the author did not test.
 
-The Library's [review rule](../../AGENTS.md#how-agents-are-organised) gives a disagreement a practical test. A reviewer can point to a failing check, reproduce the problem, or identify a written criterion or contract that the result misses. A suggestion about a clearer presentation may be worth taking even when it gives no reason to stop the work. A reproduced defect earns a check that would have caught it.
+The Library's [review rule](../../tools/validation/README.md#independent-review) gives a disagreement a practical test. A reviewer can point to a failing check, reproduce the problem, or identify a written criterion or contract that the result misses. A suggestion about a clearer presentation may be worth taking even when it gives no reason to stop the work. A reproduced defect earns a check that would have caught it.
 
 Ordinarily there is one round. When a blocking finding calls for repair, a fresh reviewer can make one further examination of what failed, including the new check. The limit brings remaining questions to the integrator. It cannot make an unmet condition disappear or transfer a decision the owner kept. In the Library itself, every pull request receives independent review. For a consequential change the reviewer performs the decisive comparison at the revision in question.
 

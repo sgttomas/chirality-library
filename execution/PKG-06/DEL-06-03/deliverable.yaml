@@ -2,6 +2,11 @@ id: DEL-06-03
 name: Establishing and changing a locality
 needs:
 - from: DEL-02-01
+  condition: The selected roles and conduct-independent-review identify who can undertake
+    an independent examination, what must be inspected and what remains subject to
+    local rules and authority.
+  when: Applying the shared entry's review instructions to a project
+- from: DEL-02-01
   condition: The skill authoring instructions identify the governing predecessor, require scrutiny
     proportionate to consequence and describe the blind comparison for a change in behaviour.
     The skills retain the decision and examination routes without requiring the workflow
@@ -107,6 +112,7 @@ code_paths:
 - skills/scope-change/**
 - skills/audit-scope-closure/**
 checks:
+- tools/validation/test_document_metadata.py
 - tools/validation/build_skill_index.py
 - tools/validation/test_skill_catalog.py
 - tools/skill_runtime/resolve_skill.py
