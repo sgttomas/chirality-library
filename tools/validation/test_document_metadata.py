@@ -39,6 +39,55 @@ def test_decomposition_packages_ship_the_same_method():
     assert source.read_bytes() == copy.read_bytes()
 
 
+def check_local_link(document, reference):
+    path, _, fragment = reference.partition('#')
+    target = (document.parent / path).resolve() if path else document
+    assert target.is_relative_to(ROOT), (document, reference)
+    if path.endswith('/') and not fragment:
+        assert target.is_dir(), (document, reference)
+        return
+    assert target.is_file(), (document, reference)
+    if fragment:
+        text = target.read_text()
+        headings = re.findall(r"^#{1,6} (.+)$", text, re.MULTILINE)
+        ids = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
+        assert fragment in ids or f'id="{fragment}"' in text, (document, reference)
+
+
+def test_standing_entry_reaches_role_and_method_sources():
+    """DEL-01-01 AC-003 and DEL-02-01 AC-008. Named roles and required methods resolve."""
+    entry = (ROOT / 'AGENTS.md').read_text()
+    roles = json.loads((ROOT / 'agents/registry.json').read_text())['roles']
+    assert set(re.findall(r'`([A-Z][A-Z_]+)`', entry)) == set(roles)
+    for role, spec in roles.items():
+        assert spec['instruction'] == f'agents/AGENT_{role}.md'
+        assert (ROOT / spec['instruction']).is_file()
+
+    skills = {m['name']: m for m in json.loads((ROOT / 'skills/index.json').read_text())['methods']}
+    required = {'bounded-reconciliation', 'create-skill', 'reflect-on-work', 'conduct-independent-review'}
+    assert required <= set(re.findall(r'`([a-z]+(?:-[a-z]+)+)`', entry))
+    for name in required:
+        assert skills[name]['path'] == f'skills/{name}/SKILL.md'
+        assert (ROOT / skills[name]['path']).is_file()
+
+
+def test_standing_routes_and_maintained_citations():
+    """DEL-01-01 AC-003. Follow entry links and citations of the sections that moved."""
+    entry = (ROOT / 'AGENTS.md').read_text()
+    assert '## Working cycle' in entry.splitlines(), 'DEL-01-01 REQ-003 preserves this named heading'
+    for rel in (
+        'AGENTS.md', 'README.md', 'tools/deliverables/README.md', 'tools/validation/README.md',
+        'skills/README.md', 'skills/project-setup/resources/project-entry.md',
+        'skills/software-activation/resources/project-controls.md', 'skills/bounded-reconciliation/SKILL.md',
+    ):
+        doc = ROOT / rel
+        for ref in re.findall(r'\]\((?![a-z]+:)([^)\s]+)\)', doc.read_text()):
+            check_local_link(doc, ref)
+    for doc in [*documents(), *ROOT.glob('execution/PKG-*/DEL-*/ScopeOfWork.md')]:
+        for ref in re.findall(r'\]\(((?:\.\./)*AGENTS\.md#[\w-]+)\)', doc.read_text()):
+            check_local_link(doc, ref)
+
+
 def test_maintained_book_reaches_the_same_method_sources_in_both_editions():
     """DEL-04-02 VER-007. A correct rendering can still point to a removed method."""
     book = ROOT / "docs/alignment-manual/Chirality_in_Practice_Edition_3.md"
@@ -47,14 +96,7 @@ def test_maintained_book_reaches_the_same_method_sources_in_both_editions():
     assert rendered == links
     assert any(link.startswith("../../skills/") for link in links)
     for link in links:
-        path, _, fragment = link.partition("#")
-        target = (book.parent / path).resolve()
-        assert target.is_relative_to(ROOT) and target.is_file(), link
-        if fragment:
-            text = target.read_text()
-            headings = re.findall(r"^#{1,6} (.+)$", text, re.MULTILINE)
-            ids = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
-            assert fragment in ids or f'id="{fragment}"' in text, link
+        check_local_link(book, link)
 
 
 def test_metadata_schema_is_valid_and_extensions_survive():

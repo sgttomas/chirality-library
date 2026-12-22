@@ -3,7 +3,7 @@
 A skill gives a person or agent a method for doing a piece of work.
 The brief identifies the work at hand. The person and project decide what
 may be done. A T3 Code Workflow is a separately authorized program.
-This collection contains 31 skills and no executable T3 Code definitions.
+This collection contains 32 skills and no executable T3 Code definitions.
 
 ## Three ways to begin
 
@@ -44,6 +44,7 @@ does not load its contents.
 | What did the proposed solution silently decide? | [Discover what you decided for me](discover-what-you-decided-for-me/SKILL.md) |
 | Can we proceed without settling this unknown? | [Engineer away the uncertainty](engineer-away-the-uncertainty/SKILL.md) |
 | Are the figures comparable for this use? | [Question the comparison](question-the-comparison/SKILL.md) |
+| How can I independently examine someone else's work? | [Conduct an independent review](conduct-independent-review/SKILL.md) |
 | What will the system actually do under changed conditions? | [Exercise the system](exercise-the-system/SKILL.md) |
 | Can contributors safely develop and check this software? | [Software activation](software-activation/SKILL.md) |
 
@@ -56,7 +57,9 @@ the brief and decide whether to [develop a skill](create-skill/SKILL.md).
 
 **Software activation** works independently or [during setup](project-setup/resources/software-activation.md).
 It prepares the development environment. **Exercise the system** can
-challenge a claim about any working arrangement. **Reflect on work**
+challenge a claim about any working arrangement. **Conduct an independent
+review** starts with a non-author, an identified result and the governing
+basis. The project sets the review rule. **Reflect on work**
 asks what that experience should change, including the purpose itself.
 **Question the comparison** examines whether the figures support the
 inference. For example, a report can correctly compute a lower average

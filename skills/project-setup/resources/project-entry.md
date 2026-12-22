@@ -64,7 +64,9 @@ A short, reusable prompt the owner sends to start an Agent 0 session. It:
    compare it with `git -C "{REPO_ROOT}" rev-list --left-right --count main...origin/main`.
    Report any difference or failed check before relying on local instructions.
    A deliberately older task branch can be right; a silently stale checkout is
-   not;
+   not. Include the controlling sources reached from the entry, such as
+   verification and contribution rules, in the comparison. Inspect changed
+   material before its first use.
 3. reads the project's startup documents at its accepted project revision —
    for a consumer project, typically the fetched `origin/<default>` via
    `git -C "{REPO_ROOT}" show <revision>:<path>` (including `init-prompt.md`
@@ -105,151 +107,74 @@ steering separately.
 
 ## `AGENTS.md`: standing authority and boundaries
 
-`AGENTS.md` holds standing authority and the route into the work. The way these
-projects organise work and agents is the same in every project, and an agent
-does not find it unaided, so every project's file carries the same two
-[common passages](#the-common-passages) near the top. Use this order of
-sections, adapting the other headings to the project's accepted instructions
-and existing links:
+Give a new agent what it needs **before choosing a method or acting**.
+Keep identity, relationships, authority, boundaries and the occasions
+that require particular instructions visible in the entry. Put the
+detailed directions where the participant needs them. A required step
+must be reachable from the entry even if the host suggests no skills.
 
-1. **Identity and course.** "This repository owns *X*", the accepted PRD and
-   decomposition, and the current standing in a sentence, such as a release
-   target linked to where it is defined. Where a product has a forward-looking
-   PRD, distinguish shipped behaviour from proposed direction, check the
-   decomposition's PRD revision before planning new work, and never infer
-   delivery or authorisation from intentions or experiments. *(Local.)*
-2. **Where things are.** A short map of local surfaces when the layout is not
-   self-evident. *(Local, optional.)*
-3. **Posture for this phase.** *(A selected [posture](#posture-for-the-phase),
-   or none; local slots.)*
-4. **How the work is organised.** *(Common passage; local slots.)*
-5. **How agents are organised.** *(Common passage.)*
-6. **The selected Library and methods.** *(Shared text, local selection.)*
-7. **Coordination between projects.** One Agent 0 per project, messaging in
-   T3 Code, and what a message does and does not carry. *(Shared text.)*
-8. **Root relationship.** What Root may and may not do in this repository.
-   *(Shared text; Root states the reverse side in its own file.)*
-9. **Verification and authority.** *(Shared rules and tiers; local checks,
-   decisions they protect, time budget, review window, high-consequence
-   list, grants, delegations and reservations.)*
-10. **Standing Git grant and Git conventions.** *(Scoped to this repository.)*
-11. **What the repository keeps.** *(Shared text.)*
-12. **Local boundaries.** Holds, private data, IP, hardware, release
-    reservations and other limits that apply only here. *(Local.)*
-
-A local rule stays beside the action it governs; it is not moved under one
-"local" heading. Anything distinctive in how work is carried in a project, such
-as platform lanes or a publication route, stays with the section it bears on.
+1. Identify the project, its current course, local boundaries and frozen
+   work. Link to the [selected posture](#posture-for-the-phase) if applicable.
+2. Give the [agent relationships](#the-common-passages), selected Library
+   and limits of cross-project authority. Identify the roles the agent
+   should read before delegation or representation.
+3. Link the development entry to the accepted basis, work register and
+   any product structure. Distinguish proposals from adopted work.
+   Include the [work passage](#the-common-passages) below.
+4. State who can change a commitment, grant or hold. Keep the local
+   duties for contributions, custody, records, verification, review and
+   integration alongside the links to their [procedures](#shared-text).
+5. Preserve the project's own [grants and their conditions](#rules-and-grants).
 
 ### The common passages
 
-Projects adopting the same edition use the same words. The passages are short on
-purpose: each sentence is a judgment an agent acts on that no role text,
-method or check already carries. A project fills the named local slots, adds
-the opening sentence described below where it applies, and changes nothing
-else. A change to the wording is made here first and adopted
-by each project deliberately; no check enforces byte-equality.
+Use this edition's wording for the two sections below when adopting the
+convention. They can be separated by the local entry and selection rules.
+Replace the query slot with a link to the applicable guide. It must give
+the exact project invocation, working directory, dependencies, failure
+route and limits. A project with no current accepted decomposition says
+when the work passage will apply. Where a local rule or unavailable
+capability prevents adoption, identify the difference and preserve the
+existing basis pending a decision.
 
-Copy everything inside the fence below. The slots are the two bracketed
-`[LOCAL: ...]` entries, both in the first passage:
-
-- **The list of deliverables**, in the first sentence: where this project
-  lists its deliverables, such as a deliverable register, or its decomposition
-  where it keeps no register. "That list" in the second paragraph refers to it.
-- **The query**, in the second paragraph: what `<query>` is in this project
-  and what it needs to run, ending with a full stop.
-
-A project with no accepted decomposition, or between two, opens the first
-passage with one sentence saying when the section begins to apply, so that no
-agent reconciles against a decomposition that is not current.
-
-The second passage has no slot. The Library is its own source and selects no
-edition. Revising this template changes no standing instructions, including
-the Library's own. Check each project's adopted wording and actual review
-rules under [adoption](#adopting-revised-verification-rules).
-
-````markdown
-## How the work is organised
-
-The decomposition names the packages and deliverables, listed in
-[LOCAL: where this project lists its deliverables]. Each deliverable has a
-locality, `execution/PKG-nn/DEL-nn-nn/`, holding only its
-scope of work (`ScopeOfWork.md`: what the part must achieve, under what
-conditions, and what would show it adequate) and its needs and code paths
-(`deliverable.yaml`); code, tests, schemas, fixtures and validation references
-live in the project's code locations, outside `execution/`. The scope leads: where code and scope disagree, the
-difference is work to do or a finding to report.
-
-From a purpose, find the part in that list, open its scope, then check its
-declared inputs and consumers with `<query> neighborhood DEL-nn-nn`. From a
-change, ask which deliverables it bears on: `<query> touches main...HEAD`.
-`<query>` is [LOCAL: the query and what it needs] Read the scope and its needs, then the code. A query that
-fails is not an empty answer: read the files and say the check was
-unavailable.
-
-Before a pull request merges, whoever did the work reconciles it with each
-scope, need and code path that `<query> touches main...HEAD` shows it bears on
-(method: `bounded-reconciliation`), making the warranted edits within their
-authority in the same pull request; whoever integrates checks that they agree.
-
-A changed commitment or criterion is the owner's unless an explicit delegation
-covers it. If a criterion looks wrong, cannot be met or no longer serves its
-purpose, say what you found and what you would change; without such a
-delegation the correction goes to the owner. Never weaken its check, build
-around it or present an unmet criterion as passed. Carry on with what it does
-not affect; the other criteria stay in force. Take an assumption you were given that proves false, and its
-consequence, to whoever integrates your work.
-
+```markdown
 ## How agents are organised
 
-Agent 0 (role `HELP_HUMAN`) holds the whole project with the owner; where the
-owner works with one agent and no other holds that perspective, that agent
-does, whatever role it entered through. A Type 1 (`WORKING_ITEMS` or
-`HELPS_HUMANS`) holds one undertaking in a thread of its own, at Agent 0's
-level. A Type 2 (`TASK` or `INTERLOCUTOR`) has one bounded assignment as a
-child of the agent that delegated it, reports back to it and starts no agent. Agent 0 and a
-Type 1 may start a Type 1 in a new thread or delegate to Type 2 agents. If the
-host cannot start a thread, Agent 0 tells the owner and does not run a Type 1
-as a child. Models and effort come from the owner's steering for the session,
-never from a file.
+The user selects models and reasoning effort for this session and its
+delegates. If a selection is unavailable, report it and leave the choice
+with the user. Files, skills and workflows cannot choose substitutes.
 
-Read your role text once, before you start, in the selected Library:
-`agents/AGENT_<ROLE>.md`. An assignment gives the role to load, what is wanted
-and why, what it rests on, what may be read and written, who integrates the
-result, how it will be reviewed, which choices are not the assignee's, and how
-to reach the assigner. A return links its evidence, including the reviewed
-head for a pull request; the assigner checks it against the artifacts and
-reads the assignee's session only when a return is missing or disagrees with
-them. Whoever owns a result owns its repair. When the owner's steering changes
-an undertaking's scope or how it fits with other work, a Type 1 tells Agent 0
-and whoever integrates the affected work.
+- Agent 0 (`HELP_HUMAN`) holds the whole project with the owner. If no other agent
+  holds that responsibility, a sole agent working with the owner takes it and reads that role.
+- A Type 1 (`HELPS_HUMANS` for design or `WORKING_ITEMS` for implementation)
+  owns an undertaking in its own top-level thread. Agent 0 or a Type 1 can
+  start one. If the host cannot, Agent 0 tells the owner. Never substitute a child.
+- A Type 2 is a child with one bounded assignment. It returns to the caller
+  and starts no agents. Agent 0 and Type 1 may delegate to `TASK`.
+- When the owner opts in, Agent 0 keeps one continuing child, the `INTERLOCUTOR`,
+  for consequential advice outside PRs and review. Agent 0 decides.
 
-No agent approves its own work. Every pull request is reviewed before it
-merges. The owner's steering says how many reviewers. Each review uses a
-fresh agent that did not write the work, examines the artifacts and what governs them
-directly and not the author's account, builds and runs the code where
-practical, and says what it read and what it did not. A blocking finding is a
-failing check, a reproduction (or trial-by-use miss), or a named written
-acceptance criterion or contract requirement that is unmet; anything else is a
-note the integrator may drop, and a reproduced defect lands as a check. One
-round is normal. When blocking findings require repair, at most one second
-check runs, by a fresh agent given the findings and the repair, and re-runs
-only what failed, including any landed defect check. Stop at two rounds: the integrator then
-decides what is unresolved within its authority, and that waives no required
-check or reserved choice. For an instruction or skill change that claims
-agents will act differently, normal evidence by use is a blind trial alongside
-review, commissioned by the author or reviewer: a fresh agent tries it on a
-representative case without the author's conclusions. Removing redundant text
-needs no trial.
+Use one coordinator per result and disjoint concurrent writes. Give the role,
+purpose, basis, read and write limits, reserved choices, review, integrator
+and return route. The result owner repairs it. The caller checks the return
+against the work and owns cleanup for its delegates. Type 1 alerts
+Agent 0 and the integrator when steering changes scope or fit.
 
-The INTERLOCUTOR is a second opinion for Agent 0 on a consequential decision,
-in a session the owner opts in. Agent 0 keeps the same one as its child
-through the session, continued by message, brings it a proposal while its
-advice can still change it, and carries on with unaffected work while it
-answers. It is not consulted on pull requests or in review rounds. Agent 0
-keeps the decision: the advice needs no sign-off, changes no reserved choice,
-hold or required check, and does not replace independent review.
-````
+## How the work is organised
+
+The scope governs. Read it and the declared needs before the code. See the
+[LOCAL: link to the project query guide] for `neighborhood` by purpose or
+`touches main...HEAD` by change. If a query fails, report it and read the sources.
+Before merge the author applies `bounded-reconciliation` in the same PR
+and the integrator checks agreement. Use `create-skill` before writing
+or revising skills. Regenerate affected indexes from source. Refer questions of
+purpose or practice to Agent 0 and the human for `reflect-on-work`.
+```
+
+A Type 1 starts in a separate top-level thread. The role registry
+describes child eligibility. Only an agent holding Agent 0's
+responsibility uses the Interlocutor, after the owner opts in. Check
+the actual host operations before relying on either route.
 
 ### Posture for the phase
 
@@ -347,34 +272,30 @@ review and coordinate adoption with each affected project's Agent 0. Follow the
 [Discovery and reliance](../../../docs/alignment-manual/README.md#discovery-and-reliance)
 for adoption and source distinctions.
 
-The common passages say how work and agents are organised, what an assignment
-names, how review runs, which role text each relationship loads, when a result
-is reconciled with its scope and needs, and when a criterion is taken to the
-owner. The text below covers the rest and repeats none of it.
+#### Which material belongs where?
 
-- **The selected Library and methods.** The Library location on this workspace and,
-  elsewhere, an owner-selected checkout or release archive of
-  `sgttomas/chirality-library`. Identify the Library edition or tracked line the
-  project relies on and record the resolved revision with dependent results.
-  Choose pinning or tracking under the project's authority; a checkout path alone
-  identifies neither. Resolve shared `agents/` and `skills/` paths against
-  the selected source. Use `skills/index.json` for discovery and select
-  with `Skill: <name>` or the source-qualified identity. Read that
-  `skills/<name>/SKILL.md`, its `execution.json` limits and the resources
-  needed for this step. Retain source identity and expose collisions.
-  Use `Skill: create-skill` before authoring or revising a reusable skill.
-  Keep private drafts outside discovery and program loaders. Roles grant no
-  host permissions. An assignment refers only to repository files and host
-  facts. Use plain prose with spaced identifiers in assignments and messages
-  to other agents. Lead owner updates with the result or decision needed.
-- **Coordination between projects.** Each project has one top-level Agent 0 in
-  its own T3 Code session. When work needs another project, this Agent 0
-  messages that one directly, after reading its session to confirm it is
-  current. A message states the need, the revision and files, and whether it
-  blocks. The recipient decides within its own authority; a message carries no
-  owner authority and changes nothing elsewhere. Agreed decisions are recorded
-  by editing the governing text where it lives; reserved choices go to the
-  owner. Do not message a project the work does not affect.
+- **Selection.** Name the project’s Library location and agreed edition,
+  revision or tracked line, and how to verify it. A path alone is insufficient.
+  Load the role from `agents/AGENT_<ROLE>.md` and consult `skills/index.json`
+  at that source. Select by `Skill: <name>` or qualified identity. Check
+  the origin, role and `execution.json` restrictions. Expose conflicts
+  with installed copies and missing prerequisites. Pause only dependent
+  work. A listing or a role grants no host permissions. Supply the source
+  and revision with dependent results. Keep private drafts outside
+  discovery and loaders. Use repository sources and host facts in briefs.
+  Keep instructions out of scratch. Agents save no memories.
+- **Agent 0.** Give each project one top-level Agent 0. When work needs
+  another project, verify the current recipient in T3 Code and communicate
+  only with affected projects. A message carries no authority. Keep the
+  session IDs out of the instructions. The caller's role covers
+  assignments, evidence, returns and cleanup.
+- **Local procedures.** Give each rule one home. Link from the occasion
+  that needs it. Put the contribution and recovery route with contributor
+  guidance, the search example with the query instructions and verification
+  details with local checks. Keep repository grants and decision boundaries
+  in `AGENTS.md`. Use the selected Library’s skills for reusable methods.
+  A host may deliver only the chosen entry. Give the recipient the applicable
+  local rules or a verified way to read them. Leave missing evidence open.
 - **Root relationship.** Root reads session telemetry read-only, segregated by
   repository: session metadata in any repository, to attribute sessions, and
   message and tool content only for the repositories a query selects, leaving
@@ -386,19 +307,39 @@ owner. The text below covers the rest and repeats none of it.
   for publication first. Root may also open an issue for an owner-approved
   finding cleared for publication. This project's Agent 0 runs its routine
   deliverable checks under the project's own verification rules.
-- **Verification and authority.** Verification is proportionate: routine
-  reversible changes are inspected or exercised; ordinary implementation gets a
-  focused check; high-consequence changes (judged by effect, not file location)
-  get targeted regression checks and an independent reviewer who runs the
-  decisive comparison itself at the reviewed commit rather than relying on the
-  author's record.
+
+#### Local verification and review
+
+Keep the obligations and authority in the entry. Give the following
+details in the project's verification guidance. Apply the [adoption
+rules](#adopting-revised-verification-rules) before changing local controls.
+
+- **Review.** No agent approves its own work. The owner determines reviewer
+  count. Every PR receives independent review except where local verification
+  rules expressly allow ordinary within-boundary code changes under an
+  owner-accepted gate. Assign a fresh non-author to use
+  [conduct-independent-review](../../conduct-independent-review/SKILL.md)
+  at the reviewed revision. The reviewer examines primary sources and
+  exercises the work where practical. Require a failed check, reproduced
+  failure (including a trial miss) or named unmet written obligation to
+  block. Treat other suggestions as notes. Capture reproduced defects as
+  checks. After repairs allow one fresh recheck of the failures and their
+  checks. The integrator then resolves what remains within its authority.
+  No round waives a check or a reserved decision.
+- **Changed agent conduct.** For a claim that instructions change behaviour,
+  the author or reviewer also arranges a blind trial. A fresh agent tries
+  representative work without the author’s conclusions. Removing redundant
+  text alone requires no trial.
+- **Verification and authority.** Inspect or exercise routine reversible
+  changes. Give ordinary implementation a focused check. Judge consequence
+  by effect. For high-consequence changes run targeted regressions and have
+  an independent reviewer run the decisive comparison at the reviewed commit.
   Never change an expected result merely to silence a failure. Every required
   check names in one line what it holds (a criterion, an Interface invariant, a
   boundary rule, or a fixed defect), so a failure identifies the broken rule; a
   check that can name none is removed (under the owner's authority where it
   changes required checks).
-  Before merge require independent review under the common passage and both
-  of the following.
+  Before merge require the applicable review above and both of the following.
 
   - One short hosted check on the exact head. Scan every change for credentials,
     escaping links, conflict markers and execution boundary violations and run
@@ -424,48 +365,50 @@ owner. The text below covers the rest and repeats none of it.
   any change to repository settings, branch protections or required checks to
   the owner first. When an owner instruction overrides a standing rule, note
   the exception in the PR and ask once whether the standing rule should change.
-- **What the repository keeps.** Produce the work and the minimum information
-  needed to review, use or recover it. Describe the change at a high level in
-  the PR; the session ends there and discovery starts anew next session. A
-  record needs a concrete consumer,
-  acceptance requirement or recovery need. Sort prose claims three ways: delete
-  what merely repeats the code, move what can be enforced into types, linters or
-  checks and delete the prose, and keep only real judgment or meaning (intent,
-  scopes, product structure) short. Apply the same rule to source comments:
-  enforce bans on workaround/deprecation markers, bare lint suppressions,
-  commented-out code and workflow narration in linters and checks; default to
-  no inline comments beyond compiler- or tool-required annotations (such as
-  `// SAFETY:` or extracted public API docs) and brief one-line local *why*
-  invariants where a non-obvious OS, concurrency or protocol constraint cannot
-  be expressed in types or names and removing it would reintroduce a subtle
-  defect (backed by a regression test where practical), recording durable
-  meaning via `bounded-reconciliation` before closeout and leaving
-  change-specific commentary in the pull request. Decisions edit
-  the text they govern,
-  not append registers. No receipts, notices, run records, accounts of the
-  work, recovery notes or handoff chains; never hand-maintain derived progress
-  or lifecycle state. Roles and methods
-  come from repository files, never host-side agent definitions or harness
-  configuration. Session routes are ephemeral: find current sessions by listing
-  T3 threads. Agents save no memories; durable knowledge lives in Chirality.
-  Scratch holds evidence, outputs and logs, never instructions. Once work is
-  integrated, delete its scratch, worktrees, branches and build output unless an
-  open review, named consumer or recovery need still uses them. The agent that
-  delegated a child or reviewer is responsible for removing that agent's
-  worktree and scratch under this rule, once it has confirmed they are no
-  longer in use: a returned agent has no one else to do it.
-- **Standing Git grant.** Record the owner's actual repository-scoped grant with
-  their words; never write one by copying. Include the standing merge
-  discipline under it: Agent 0 merges, arms auto-merge, decides landing order
-  and assigns conflict repair. Apply the main protection below
-  and **conflicts and overlap** (a pull request that Git merges cleanly
-  is not updated and re-run merely because another pull request touched the same
-  file, except that where a merge to `main` since the pull request's base
-  touched the same high-consequence area, the pull request takes `main` and its
-  independent reviewer repeats the decisive comparison before Agent 0 merges it
-  or arms auto-merge, and the later of two such pull requests stays unarmed
-  until the earlier has landed and that update and repeated comparison are
-  complete).
+
+#### Contribution and custody
+
+Keep the prohibition on disclosing private material and on changing
+accepted evidence visible at entry. Link intake to the project’s own
+content decision. Before moving or retiring a holding, inspect affected
+uses and establish the replacement or historical standing, recovery
+and authority to remove it. After interruption establish actual effects,
+the usable result, open conditions, holder and authority to resume or
+release. Distinguish coordination from enforced exclusion. Silence
+and elapsed time grant no right to discard work.
+
+- **Records.** Keep what a consumer, acceptance or recovery requires.
+  Describe the change briefly in the PR. A new session establishes the
+  situation afresh. Edit decisions at their source. No parallel registers,
+  receipts, notices, run accounts, recovery notes, handoff chains or
+  hand-maintained progress or lifecycle state.
+- **Prose and comments.** Remove duplication of code. Use types and checks
+  for enforceable constraints. Keep a brief explanation of consequential
+  intent. Enforce bans on workaround and deprecation markers, bare lint
+  suppressions, commented-out code and workflow narration in linters and
+  checks. Reserve inline comments for required annotations (such as
+  `// SAFETY:` or extracted public API docs) and a one-line explanation of
+  a subtle OS, concurrency or protocol invariant that types and names cannot
+  express. Back it with a regression check where practical. Use
+  `bounded-reconciliation` for durable meaning and the PR for change-specific
+  discussion.
+- **Cleanup.** After integration remove the work's scratch, worktrees,
+  branches and build output once unused. Retain what an open review,
+  named consumer or recovery needs. The delegating agent handles cleanup
+  for children and reviewers.
+
+#### Integration
+
+Keep the actual repository-scoped Git grant in the entry in the owner's
+words. Never copy one from another project. Preserve the local terms of
+merge authority and the [main protection](#protecting-main) that applies.
+Agent 0 merges, arms auto-merge, decides order and assigns conflict repair.
+
+A clean merge touching the same file alone needs no update. When changes
+on main since the PR base reached the same high-consequence area, keep
+the later PR unarmed until the earlier one lands, take main into the
+later PR and have its independent reviewer repeat the decisive comparison
+before merge or arming.
 
 ### Protecting main
 
@@ -504,7 +447,8 @@ costs, alternatives and gaps in evidence. A proposed review exception needs
 its own owner-approved case for how missed routing and inadequate tests
 would be detected. Keep existing rules and grants until changed under project
 authority. Apply decisions already made. Resolve differences before copying
-the common passages or claiming adoption. If the owner retains a conflicting
+the common passages or claiming adoption. No standing file or edition
+changes by updating this template. If the owner retains a conflicting
 rule, identify that passage as unadopted. Retain the basis needed to apply
 it, such as the [4.0.2 review conditions](https://github.com/sgttomas/chirality-library/blob/library-v4.0.2/workflows/project-setup/resources/software-activation.md#the-pull-request-gate-and-diff-routing)
 for a project that selected them.
@@ -529,13 +473,12 @@ homes.
 
 ### Local content
 
-Each project fills these in for itself: the product identity; the two slots of
-the common passages and, where it has no current decomposition, their opening
-sentence; its required short check, full suite and heavy
-qualification checks; its high-consequence list for verification and overlap
-(judged by effect, not file location — for example numerical meaning, measure
-definitions, persistence, permissions, destructive operations); and its local
-boundaries. Owner delegations that extend authority (for example a standing
+Each project supplies its identity, local authority, query guide and
+applicability of the work passage. Name its required short check, full
+suite and heavy qualification checks. Identify high-consequence effects for
+verification and overlap (numerical meaning, measure definitions,
+persistence, permissions or destructive operations, for example).
+State local boundaries. Owner delegations that extend authority (for example a standing
 delegation to decide wording or scope within limits) are standing authority and
 belong in `AGENTS.md`, stated as [Rules and grants](#rules-and-grants) says.
 When relocating an existing delegation, preserve its scope, conditions and
@@ -554,8 +497,11 @@ accepted basis. Preserve that basis until the project authorizes a change:
   folder or `loop/LOOP_INIT.md`;
 - `CLAUDE.md` contains only `@AGENTS.md`;
 - `AGENTS.md` carries the two common passages in the words given here, with
-  only the named slots filled and the permitted opening sentence where it
-  applies, and says nothing elsewhere that repeats or contradicts them;
+  the local guide linked and any condition on when they apply. Check that
+  the user retains model and effort choices and that the host can supply
+  each required role, method, local instruction and resource. Test an
+  unavailable selection and a same-name personal copy before relying on
+  discovery. No authority comes from either copy alone.
 - `AGENTS.md` covers the other standing subjects above under the project's
   authority, retaining the selected shared meaning and identifying local
   adaptations;
@@ -564,8 +510,13 @@ accepted basis. Preserve that basis until the project authorizes a change:
   conditions and reservations, with the owner's words only where they are the
   grant itself; relocated delegations retain their scope, conditions and
   reservations;
-- `AGENTS.md` narrates no session or gate history and carries no status, and
-  names no model;
+- `AGENTS.md` carries no session history or status and selects no model.
+  Exercise the route as an assignee and as an independent reviewer. Check
+  what happens if the requested model is unavailable or an action would
+  exceed the assignment. Leave the choice with the user.
+- When adopting revised passages, examine the project's references and any
+  readers that rely on the previous headings or wording. Preserve existing
+  grants and required checks until their owner changes them.
 - its commands work from the stated working directory with their stated
   prerequisites, and links resolve from the containing document. Distinguish
   inspection or a constructed walkthrough from an observed execution result.

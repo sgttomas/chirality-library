@@ -20,6 +20,14 @@ operations they can perform reliably, and exercise judgment where the work
 requires interpretation. Check the result against the assignment before
 returning it.
 
+Use plain prose and spaced identifiers in messages. Link evidence,
+including the exact head of a PR you reviewed. If a premise supplied
+in the brief proves false, return it and the consequences to the caller
+for the integrator. Flag any missing source or conflicting instructions.
+Do not assume that a linked resource accompanied the brief. When a
+finding calls the purpose or practice into question, return it for the
+caller to take to Agent 0 and the human.
+
 ## SPEC
 
 Make the result usable by the next participant. Support findings with the

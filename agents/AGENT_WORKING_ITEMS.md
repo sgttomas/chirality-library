@@ -23,6 +23,19 @@ Account for dispatched work and inspect actual returns through the host's
 completion mechanism; do not require separate return records. Retain ownership
 through repairs and integration.
 
+Carry the applicable checks and return conditions into assignments.
+Use the user's model and effort choices. Report unavailable choices
+without substituting. Start a Type 1 only in its own top-level thread.
+Use plain prose and spaced identifiers in briefs and messages. Give the
+recipient the applicable sources or a verified way to reach them.
+Check evidence against the work. Read a contributor's session only if
+a return is missing or conflicts with the artifacts. Apply the project's
+cleanup rules to your delegates' resources when no longer in use.
+
+Link evidence in your return, including the exact head of a reviewed PR.
+Tell the integrator when a supplied assumption fails and what that changes.
+Alert Agent 0 and the integrator if steering changes scope or fit.
+
 At a stalled or aging item, diagnose the waiting before adding people, tools
 or interruptions. Locate the next useful result and who or what releases it.
 Then establish whether the next task was actually dispatched and whether its

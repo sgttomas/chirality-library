@@ -18,7 +18,8 @@ git -C "{REPO_ROOT}" rev-parse HEAD
 git -C "{REPO_ROOT}" fetch origin refs/heads/main:refs/remotes/origin/main &&
   git -C "{REPO_ROOT}" rev-parse origin/main &&
   git -C "{REPO_ROOT}" rev-list --left-right --count HEAD...origin/main &&
-  git -C "{REPO_ROOT}" diff --stat HEAD origin/main -- init-prompt.md AGENTS.md docs/PRD.md README.md agents/AGENT_HELP_HUMAN.md
+  git -C "{REPO_ROOT}" diff --stat HEAD origin/main -- init-prompt.md AGENTS.md docs/PRD.md README.md \
+    agents/AGENT_HELP_HUMAN.md tools/deliverables/README.md tools/validation/README.md
 ```
 
 Counts are ahead and behind, in that order. After a successful fetch, if this
@@ -39,7 +40,8 @@ Read `{REPO_ROOT}/AGENTS.md`, `{REPO_ROOT}/docs/PRD.md`,
 `{REPO_ROOT}/README.md` and `{REPO_ROOT}/agents/AGENT_HELP_HUMAN.md`.
 Act as `HELP_HUMAN` and Agent 0 for `{REPO_ROOT}`.
 Load other role and skill instructions from `{REPO_ROOT}` when the
-undertaking needs them.
+undertaking needs them. Include the query and verification guides in
+the comparison above. Read affected guidance before the action it governs.
 
 Orient. Briefly report the checked-out revision (and `origin/main` when
 fetched, or that currency is unverified), your understanding of the current

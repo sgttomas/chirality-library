@@ -85,7 +85,7 @@ PRACTICE_SKILLS = {
     "develop-an-instrument", "discover-what-you-decided-for-me",
     "engineer-away-the-uncertainty", "question-the-comparison", "exercise-the-system",
 }
-ACTIVE = V5_0_SKILLS | PRACTICE_SKILLS | {"software-activation", "create-workflow"}
+ACTIVE = V5_0_SKILLS | PRACTICE_SKILLS | {"software-activation", "create-workflow", "conduct-independent-review"}
 SUPERSEDED = {"develop-an-instrument-for-thinking", "develop-an-instrument-from-a-worked-example"}
 PRESERVED = {"semantic-matrix-build", "lens-register", "semantic-lensing"}
 RETIRED = set("""
@@ -123,7 +123,7 @@ def test_library_index_is_the_complete_skill_selection():
     assert index["library"] == LIBRARY
     assert index["centralSkillNames"] == list(CENTRAL)
     assert [e["name"] for e in index["methods"]] == sorted(ACTIVE)
-    assert len(V5_0_SKILLS) == 21 and len(ACTIVE) == 31 and len(RETIRED) == 46
+    assert len(V5_0_SKILLS) == 21 and len(ACTIVE) == 32 and len(RETIRED) == 46
     assert not (ACTIVE & (PRESERVED | RETIRED | RETIRED_SKILLS | SUPERSEDED))
     assert {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")} == ACTIVE
     assert {m["name"] for m in index["methods"] if m["central"]} == set(CENTRAL)
@@ -183,6 +183,24 @@ def test_skill_guide_reaches_every_bundled_method():
     guide = (ROOT / "skills/README.md").read_text()
     linked = set(re.findall(r"\]\(([a-z0-9-]+)/SKILL\.md\)", guide))
     assert linked == ACTIVE
+
+
+def test_independent_review_can_be_supplied_alone_and_missing_method_is_refused(tmp_path):
+    """LIB-15. Only the selected reviewer entry travels. A missing entry cannot be substituted."""
+    name = "conduct-independent-review"
+    root = bundle(tmp_path)
+    entry = root / "skills" / name / "SKILL.md"
+    for role in ("HELP_HUMAN", "HELPS_HUMANS", "WORKING_ITEMS", "TASK"):
+        result = resolve(root, role, name)
+        assert [c["path"] for c in result["context"]] == [
+            f"agents/AGENT_{role}.md", f"skills/{name}/SKILL.md",
+        ]
+        assert result["context"][1]["content"] == entry.read_text()
+        assert not result["resolved_commands"]
+    with pytest.raises(ValueError, match="incompatible"):
+        resolve(root, "INTERLOCUTOR", name)
+    entry.unlink()
+    verify_refusal(root, name)
 
 
 def test_activation_works_directly_and_keeps_the_setup_route():
@@ -520,7 +538,7 @@ def test_current_and_excluded_skills_with_and_without_an_index(tmp_path):
                     resolve(root, "WORKING_ITEMS", choice)
         for name in (
             "create-skill", "create-workflow", "develop-my-thinking",
-            "develop-a-method", "develop-an-instrument",
+            "develop-a-method", "develop-an-instrument", "conduct-independent-review",
         ):
             for choice in (name, "chirality-library:bundled:skill:" + name):
                 result = resolve(root, "WORKING_ITEMS", choice)
@@ -538,9 +556,9 @@ def test_current_and_excluded_skills_with_and_without_an_index(tmp_path):
                 assert observed[p.as_posix()] == hashlib.sha256((root / p).read_bytes()).hexdigest()
 
 
-def test_combining_reader_exposes_qualified_collisions_and_blocks_malformed_winner(tmp_path):
+@pytest.mark.parametrize("name", ["project-setup", "conduct-independent-review"])
+def test_combining_reader_exposes_qualified_collisions_and_blocks_malformed_winner(tmp_path, name):
     """IF-13. This fixture combines three catalogs. The actual resolver reads one root."""
-    name = "project-setup"
     project = local_root(tmp_path / "project", "project", name)
     user = local_root(tmp_path / "user", "user", name)
     roots = [ROOT, user, project]
@@ -578,7 +596,10 @@ def test_combining_reader_exposes_qualified_collisions_and_blocks_malformed_winn
         combine(roots)
     shown, chosen = combine(roots, expected[-1])
     assert shown == expected and chosen["methods"] == [expected[-1]]
-    assert chosen["execution"]["compatible_roles"] == ["WORKING_ITEMS"]
+    assert chosen["execution"]["compatible_roles"] == (
+        ["WORKING_ITEMS"] if name == "project-setup"
+        else ["HELP_HUMAN", "HELPS_HUMANS", "WORKING_ITEMS", "TASK"]
+    )
 
 
 def test_local_package_inventory_accounts_for_generated_files(tmp_path):

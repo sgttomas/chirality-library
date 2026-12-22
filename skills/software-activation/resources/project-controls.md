@@ -150,9 +150,10 @@ graph. Include safety scans, boundary and warrant checks and report the route
 on every change. Map shared inputs explicitly, including documentation,
 manifests and generated bindings read outside a package. Select conservatively
 when uncertain. Use the relevant tests and caller paths for affected code.
-Follow [project entry](../../project-setup/resources/project-entry.md) for review, evidence,
+Follow [project entry](../../project-setup/resources/project-entry.md#local-verification-and-review) for review, evidence,
 [main protection](../../project-setup/resources/project-entry.md#protecting-main) and [adoption](../../project-setup/resources/project-entry.md#adopting-revised-verification-rules).
-Every pull request receives independent review. Routing selects checks only.
+Apply the project's adopted independent review rule. Routing selects checks
+only. It cannot introduce an exception.
 
 Set a project time budget for the required path on pull requests and main.
 Measure elapsed time along the critical path excluding queue time. Track

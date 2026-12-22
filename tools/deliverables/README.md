@@ -25,6 +25,34 @@ Metadata can live in flat deliverable folders or package phase folders; no move
 or migration is performed. Without the CLI, PyYAML, Git or HEAD, inspect the
 relevant declarations and source evidence directly and state the query limit.
 
+## Locate work in the Library
+
+State the question, source revision and search bounds. From a purpose,
+find the responsible contribution in the [division of work](../../execution/_Decomposition/PROJECT_DECOMP.md#8-deliverables-and-formation-obligations)
+and its numeric identity, scope items, objectives and expected outputs
+in the [register](../../execution/_Decomposition/Deliverables.csv).
+Read its scope, inputs and consumers before examining the code.
+Each `execution/PKG-nn/DEL-nn-nn/` holds only `ScopeOfWork.md` and
+`deliverable.yaml`. Code, tests, schemas, fixtures and validation
+references stay in the project's code locations outside `execution/`.
+
+For instance, a search of the scopes for the Library entry leads to
+[DEL-01-01](../../execution/PKG-01/DEL-01-01/ScopeOfWork.md). From
+this checkout's root with the prerequisites above, the following query
+shows declared inputs and the deliverables that consume it.
+
+```sh
+python3 -m tools.deliverables --project . neighborhood DEL-01-01
+```
+
+From an implementation change, use
+`python3 -m tools.deliverables --project . touches main...HEAD` with
+both revisions available. Follow references to what governs each
+affected use. Compare declarations with actual callers. Distinguish
+stated needs, inferred relationships and unresolved sources. Report
+unexamined areas and failed queries, inspect the files directly and
+continue unaffected work. An unavailable query establishes no empty set.
+
 ## Consumer-local declarations
 
 `deliverable.yaml` requires `id` and a `needs` list. The `id` uses the numeric
