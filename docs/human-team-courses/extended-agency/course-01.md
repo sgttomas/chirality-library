@@ -1,227 +1,176 @@
 ---
 name: extended-agency-beginning-before-you-can-specify
-description: Direct an agent from a distinction you can make in your own work to an inquiry you can try and change.
+description: Direct an agent to develop and test a formulation of an engineering problem before specifying a solution.
 metadata:
-  kind: explanation
+  kind: instruction
   surface: reference
 ---
 # Beginning before you can specify
 
 *Professional Engineering through Extended Agency · Course I*
 
-**An agent-led course for practising engineers · First working version**
+**Direct an agent in formulating an engineering problem before you can
+specify a solution.**
 
-There are things you can point to long before you can tell someone how
-to find them. A familiar machine sounds different. A drawing looks
-crowded although everything fits. Two estimates agree a little too well.
+A specification is often an outcome of engineering. Requiring one before
+you entrust work to an agent excludes it from the inquiry that produces
+it. Here you will use the agent's capacity to construct alternatives to
+discover what you need to specify and what you can leave open.
 
-You could spend the next hour trying to give an agent a precise account
-of the problem. Or you could put it to work on something that will help
-you find out what the problem is.
+## Begin work
 
-In this course you will direct that first contribution, try it, change
-your mind about something if the work gives you reason to, and begin
-again on unfamiliar ground. You can start with a sentence. You might
-finish with a question worth taking to a colleague.
+Give an agent the [course source](course-01.md) and [teaching guide](instructor-guide.md).
+Use your own unresolved question or the [practice inputs](#practice-inputs).
+Send the part of this request you can already formulate.
 
-## Start here with an agent
+> Lead Course I. I want to be able to [intended use]. I can recognise
+> [distinction] but cannot yet specify [open question]. Keep [commitment]
+> fixed. Within [authority], make something I can examine or change
+> now. Leave the next decision to me.
 
-Use a conversation and a means of working you already have. Paper
-will do. You need no particular application, code or prior course.
-Allow about half an hour for a first encounter. Return when you have
-something new to bring to it. A shorter session can end after one
-useful attempt.
+A single observation is enough to begin. You can delegate the choice of
+a first approach. Use only material and operations permitted for the
+exercise. You can retain the source locally and work from a sketch or
+invented substitute.
 
-Give your instructor this course and the
-[common teaching guide](instructor-guide.html). With file access, the
-two sources are [course-01.md](course-01.md) and
-[instructor-guide.md](instructor-guide.md). If you have only this page,
-the invitation below and the exercise are enough to begin.
+**Your first decision** is whether to keep the agent's formulation,
+alter it or pursue a different question. Identify one consequence that
+makes your choice matter. Direct the agent to act on it.
 
-> Lead me through Course I, one exchange at a time. Start with something
-> I can recognise in my own work, or offer me the carriage exercise.
-> Help me make a first attempt and give me room to direct what happens
-> next. Tell me when you are demonstrating. Let me try an unfamiliar
-> variation before you explain it. Begin now and wait for my reply.
+## What you are learning to direct
 
-Work within your permissions. Use an invented substitute when an
-observation, drawing or recording must stay private. You can keep the
-original in front of you and describe only the difference you see.
-The exercises make no changes to operating equipment or issued work.
+**Extended agency** includes the capacity to direct work through agents
+and to revise that direction in response to what they discover. The same
+agent can propose alternatives, choose a criterion and evaluate the
+result. One assumption can govern all three. You can direct what the
+agent varies and what it preserves to test the assumption itself.
 
-## Bring something you recognise
+The four courses address different conditions of professional practice.
+Each has its own point of entry. This first reading develops Course I.
 
-Pick a moment you would have liked a colleague to see. How would you
-point it out if they were standing beside you? Tell the agent that
-much. Where it is safe to do so, let it see what you see.
+| Course | Condition | Capability |
+| --- | --- | --- |
+| **I · Beginning before you can specify** | You can recognise a consequential difference before you can define it. | Direct the formation of the inquiry. |
+| II · Reaching beyond what you know | Your own expertise cannot settle the result. | Establish the grounds and limits of reliance on contributions from elsewhere. |
+| III · Changing the means of working | The instrument or working arrangement limits what you can investigate. | Redesign it and examine the consequences in use. |
+| IV · Extending the agency of others | Other participants have purposes and expertise of their own. | Enable them to question, redirect and continue the work. |
 
-If you have a working agent already, give it your usual request first.
-Keep its first contribution available. Come back to it at the end.
-If you already know what you want to try, the instructor can start
-there.
+## Conduct the inquiry
 
-What part of this do you want to keep doing yourself? A sound you
-enjoy tracking down, or a line you want to draw by hand, is a perfectly
-good reason to leave that part with you. So is a responsibility you
-carry. You can ask the agent to take the first turn if seeing an
-attempt would help you begin.
+Use the work you began above. Your instructor leads the exercise.
+You direct the engineering contribution. One agent can perform both
+functions if you can distinguish what it supplied from what you decided.
 
-### If you need an example
+### 1. Recover the formulation
 
-A colleague says, “I can read this drawing. I can't follow it.”
+Identify one choice in the agent's first contribution that you left
+open. What did it treat as equivalent, hold constant, optimise or
+exclude? Establish whether that choice follows from a commitment,
+from evidence or from a convention the agent introduced.
 
-An agent offers to make the text larger. The colleague asks instead
-for two copies. On one the agent traces the route of a signal. On the
-other it traces the order in which a technician would have to visit
-the cabinets. Halfway through, the colleague stops the agent.
+If the choice is sound, keep it. Say which consequence you would inspect
+if its basis changed. If the agent found a possibility you had missed,
+decide whether to pursue it and give your reason.
 
-> I thought we needed a better diagram. I want to find the first
-> measurement that could save the technician a trip.
+### 2. Make the difference examinable
 
-The engineer could now ask for a different drawing, or take the
-question to a technician and discover that the trip serves another
-purpose. The useful contribution in this invented exchange was cheap
-enough to abandon.
+Choose one operation that could change your decision.
 
-## The last part of the travel
+- **Discriminate between rival accounts.** Give the agent the competing
+  interpretations. Have it find a condition under which they lead to
+  different actions. Establish what observation could distinguish them.
+- **Develop a new account.** If the available terms exclude what you
+  recognise, have the agent change the representation. Try sorting,
+  aligning, combining or separating the material on a basis you can
+  vary. Identify a distinction you can now investigate.
 
-Use this invented exercise if you would like a shared starting point.
-You can also follow the same course with your own material.
+Keep a common input or commitment available for comparison. Make the
+agent perform the operation. Inspect the result together. If a proposed
+distinction makes no difference to the intended use, say why and stop
+pursuing it.
 
-A test engineer watching a small carriage says, “It gets there in the
-same time. Sometimes I want to give it a little push at the end.”
-The observation is a way of describing the motion. Nobody touches
-the equipment.
+### 3. Redirect the work
 
-Here are two records from a teaching model. Each number is an indicated
-position in millimetres at the time shown. The display reports whole
-millimetres. The engineer hasn't told you which run prompted the remark.
+Have the instructor vary one material premise. Decide what survives,
+what you withdraw and where the revision must take effect. Give the
+agent that direction and inspect what a recipient would now receive.
+A changed explanation can leave the original assumption active in a
+calculation, instruction or default.
 
-| Time in seconds | 0 | 1 | 2 | 3 | 4 | 5 |
-| --- | --- | --- | --- | --- | --- | --- |
-| Run A | 0 | 2 | 4 | 6 | 8 | 10 |
-| Run B | 0 | 4 | 7 | 9 | 9 | 10 |
+If an external observation is necessary, specify what to obtain,
+who could establish it and how its possible outcomes would affect
+the next decision. An unresolved engineering result can be the
+correct conclusion of this exercise.
 
-**Give the agent a first piece of work.** What would you like the
-engineer to be able to try with these readings? You can give the
-agent a purpose and let it invent the means. If you have no idea
-what to ask for, say so. Have it make two small, different things
-you can react to.
+## Explain the reason
 
-Ask it to make the attempt here, in the conversation. You should
-have something you can point to or vary. Keep the original rows.
-Pause here until you have tried the result.
+Select the choice that most affected your inquiry. Examine it on
+three planes.
 
-### Take the next turn
-
-Show the agent where its first attempt gets closest to what interests
-you. Say what it makes hard to see. You can also tell it that it has
-taken the inquiry somewhere you want to leave.
-
-Change one thing. The agent can make the revision, propose another
-reading of your words or try to defeat a distinction you have made.
-Choose which would help. If you ask for a new example, make sure you
-can tell the invention from the two records above.
-
-Can you now put a question to the test engineer that you couldn't
-have put quite as precisely at the start? If the same question still
-serves, show what you can now do to answer it.
-
-### A change in the work
-
-The test engineer comes back.
-
-> I watched the return stroke today. That's when I wanted to give it a
-> push. The logger only gave you the outward strokes.
-
-What do you keep? What, if anything, do you withdraw? Direct the agent
-to carry your answer through to what the next person will see. It may
-be able to prepare a useful way to compare the return strokes before
-you receive one. Decide what would be premature.
-
-If you brought your own problem, let the instructor vary a circumstance
-on which your interpretation depends. Keep that variation hypothetical.
-A new observation from your work is better still.
-
-## Why the way you worked matters
-
-Suppose the agent worked out the changes in indicated position between
-successive readings. For B the differences are 4, 3, 2, 0 and 1
-millimetres. A zero in that list is arresting. What stood still?
-
-Two displayed positions agree. Continuous motion within the resolution
-of the display is possible. So is a stop. And neither account of that
-interval answers the question about the return stroke. If you stopped
-the agent when it began to call the zero a fault, you were already
-directing an inquiry. If the agent pointed out the ambiguity and you
-changed what to observe next, you were directing it then too.
-
-The [Chirality Framework](../../thesis/CHIRALITY_FRAMEWORK.md#whose-capability-is-extended)
-asks whose capability has been extended. Try answering from the moment
-when you took the next turn.
-
-- **Information and knowing.** The agent could reproduce every entry
-  in the table. What did you bring to the encounter that those entries
-  could not supply? What did the agent bring that you had missed?
-- **Reckoning and judgment.** The agent can originate an explanation,
-  develop it and criticise it. Which consequence mattered enough to
-  change what you were prepared to do? Could you stand behind that
-  choice, and on what grounds?
-- **Extended agency.** Perhaps you can now try out a new interpretation
-  as fast as you can describe it. Perhaps it would have been easier
-  to move a pencil along the row. Which part would you entrust next
-  time, and why?
-
-Take one answer back to the work. For instance, if you say keeping
-the readings matters, ask the agent to make two rows with the same
-five differences and different starting positions. Try a second
-comparison with the starting position fixed. What did the
-transformation cost you? In which use would that cost be immaterial?
-
-You may have good reason to dispute the instructor's account. Show
-where a different account changes the next move. If nothing further
-can be learned here without a new observation, this is a good place
-to go and look.
-
-## Come back with something different
-
-On a later occasion, choose a question the instructor didn't set.
-Work with an agent again. Begin without the instructor suggesting
-a first move. Another session or a different agent can help you find
-out what you can initiate when nobody remembers the lesson.
-
-If work offers no suitable occasion, try this separate invention.
-A designer can usually tell from a repair sketch which part a colleague
-will ask about first. They would like to investigate how they can tell.
-There are no sketches to share. What useful work could you entrust now?
-Which part would have to come from somebody else? Try your approach
-with a working agent. A claim about an actual colleague's response
-would require that colleague.
-
-Bring back the part that changed your thinking, even if you discarded
-everything the agent made. A colleague can challenge it. An instructor
-returning to the work should be able to see what you tried and why.
-
-## A demonstration you can defend
-
-If you would like an assessment, choose a fresh example with your
-instructor. Have an agent contribute. Ask the instructor to change a
-premise after your first attempt. You can use an annotated sketch, a
-comparison, a conversation or a live demonstration. No separate report
-is needed.
-
-| What to demonstrate | What a listener should be able to follow |
+| Plane | Question |
 | --- | --- |
-| Begin an inquiry before you can specify a solution. | What you recognised, what you entrusted and what you left open for the agent to originate. |
-| Direct the work as it develops. | One choice you made and its consequence in the work. Keeping the first approach can be a choice you can defend. |
-| Account for the result when the circumstances change. | What remains useful, what you can no longer conclude, and how your decision reaches the person who will use it. |
-| Explain why you worked this way. | What you could try or understand with the agent, what you needed from elsewhere and where a simpler arrangement might serve. |
+| Normative | What should the work enable or preserve, and for whom? |
+| Operative | How did your direction and the agent's contribution actually affect it? |
+| Evaluative | What evidence would justify keeping or changing that arrangement? |
 
-A sound decision to stop can meet these aims. Let the instructor know
-what help you used. If it supplied a decisive reason, try another case
-in which you have to judge whether that reason applies. A demonstration
-in this session and a later undertaking you began yourself tell you
-different things.
+Each plane admits the Framework's four perspectives. Pursue the one
+most likely to change your decision. **Ontology** concerns
+the objects and relationships distinguished. **Epistemology** concerns
+the grounds and limits of claims. **Praxeology** concerns how participants
+act and correct the work. **Axiology** concerns purposes, obligations
+and consequences.
 
-One last question belongs to you. **Which part of this experience
-would you like more of in your engineering work?**
+Hold that perspective fixed as you change planes. For instance, a
+distinction required for a decision can disappear in the agent's
+representation. Can the recipient still make it? Explain the consequence
+in the terms of your discipline. Challenge the instructor's account if
+it does not survive that examination.
+
+The [architecture](../../SYSTEM_ARCHITECTURE.md#what-can-someone-build-in-app)
+describes how a practitioner could change an instrument during use.
+The [Framework](../../thesis/CHIRALITY_FRAMEWORK.md#whose-capability-is-extended)
+asks whose capability the change extends. The [Thesis](../../thesis/03_philosophical_framework.md#369-discovering-a-requirement-in-use)
+examines how the experience can disclose a requirement. Your work supplies
+the grounds for deciding whether the change was worth making here.
+
+## Practice inputs
+
+Use these invented records if you have no suitable material. No equipment
+or domain software is required.
+
+| Equally spaced sample | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| A | 2 | 8 | 8 | 2 | 2 | 2 |
+| B | 2 | 8 | 2 | 8 | 2 | 2 |
+
+**Purpose.** Decide whether to distinguish A and B when selecting
+records for closer examination. The existing view reports the mean
+and maximum. The selection criterion remains open.
+
+**First operation.** Direct the agent to construct a comparison you
+can vary. Choose a reason for treating the records alike or differently.
+Ask the agent to produce another record that tests the adequacy of
+your choice. Preserve the six original values for each record.
+
+**Variation.** Change the intended use while retaining the observations.
+Inspect the effect on the comparison and on the explanation a recipient
+would see. The records supply no physical explanation of the differences.
+
+## Demonstrate the capability again
+
+Bring a different question to a working agent, with the assistance you
+would ordinarily use. Begin without the instructor choosing your first
+move. Return with the work itself or a permitted account of the critical
+choice. A separate report is unnecessary.
+
+Be prepared to demonstrate how you initiated the inquiry, what you
+entrusted, how your judgment altered or confirmed its direction and
+what the result warrants after a premise changes. Explain one thing
+you could now investigate or accomplish, what it cost and which part
+you would choose to exercise yourself next time.
+
+An exercise can demonstrate what you direct with the assistance used
+here. Test the reach of that capability on subsequent work that the
+instructor did not frame for you.
+
+[Teaching guide · reading edition](instructor-guide.html)
