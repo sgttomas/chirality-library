@@ -262,7 +262,7 @@ A count of comparisons would distinguish two from zero. Now take a
 different example with two separate orders of work. Each run examines
 **one** of the two pairs. In one run the first pair escapes examination.
 In the other the second does. The count stays the same. The Library's
-[regression case](https://github.com/sgttomas/chirality-library/blob/fc683dce2c55a99fb90a042a4bb845a6f0152818/tools/validation/test_validate_setup_crosschecks.py#L728-L760)
+[regression case](https://github.com/sgttomas/chirality-library/blob/fc683dce2c55a99fb90a042a4bb845a6f0152818/tools/validation/test_validate_setup_crosschecks.py#L724-L762)
 makes that exchange visible. A maintainer can ask *which link?* and
 check the answer against the intended order.
 

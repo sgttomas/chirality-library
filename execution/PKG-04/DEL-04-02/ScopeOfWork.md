@@ -84,9 +84,24 @@ acceptance.
 - **OUT-003** — A real application: a bounded question examined with the human and Agent 0, the judgment reached with its reason, and its consequence carried into the governing text or an explicit reason for retention. It needs no transcript and no reflection report. Serves SOW-0014, SOW-0016 and the reflective side of the earlier A3.
 - **OUT-004** — The book *Chirality in Practice: Extending Human Capability with Agents*, third edition, at `docs/alignment-manual/Chirality_in_Practice_Edition_3.md` with its generated HTML, and one optional link to it from reflect-on-work. It develops the thesis's relation to practice across the Chirality projects and what experience can warrant keeping or changing in the shared Library. It stands on its own account, with no lineage to an earlier manual, and adds no instructions, required reading or reports.
 
-  The separate [fourth-edition excerpt](../../../docs/alignment-manual/Chirality_in_Practice_Edition_4_Excerpt.md) offers an opening and one chapter for examination alongside the third edition. Agents address other agents under the owner's editorial judgment. The excerpt leaves the maintained edition, its citations and publication decisions intact.
-
 Definitions and boundary:
+
+In OUT-004 and its evaluation, “the book” is the third edition. Its
+impersonal voice (REQ-009), exact link from reflect-on-work (AC-007)
+and third-edition rendering command (VER-007) remain in force.
+
+The [fourth-edition excerpt](../../../docs/alignment-manual/Chirality_in_Practice_Edition_4_Excerpt.md)
+is a separate opening and chapter for the owner to examine. Agents
+address another agent as “you”. The owner judges the interpretation
+and decides whether to publish. Apply REQ-009's distinction between
+documented work, interpretation, invention and proposal throughout the
+excerpt, including its limits on generalisation and first-person claims.
+Use AC-007's tests of reflective standing, source traceability and
+rendering. Under VER-007 an independent reader follows the excerpt's
+[own entry](../../../docs/alignment-manual/README.md#first-readings-on-extended-agency),
+examines the cases and checks the committed source against the HTML
+with the [excerpt label](../../../docs/alignment-manual/README.md#read-and-render).
+Neither the excerpt nor that examination selects a successor edition.
 
 - **CLM-001** — Each decision establishes what the owner accepted. Follow the [acceptance pointer](../../_Decomposition/_LATEST_ACCEPTED.md) to the amended allocation, the successor and earlier allocations. Preserve the distinction between the seven founding localities and the eight of the amended predecessor. In the [founding series](../../_Decomposition/checkpoint_snapshots/), the Group 2 decision binds Agent 0's rendering without claiming the owner inspected those bytes. In the [successor series](../../_Decomposition/successor/_LATEST_ACCEPTED.md), the corrected Group 2 decision assigns `DEL-05-03` and preserves the reservation of `DEL-05-02`. The original successor Group 2 decision governs the remaining allocations at that earlier basis. Retain both series, the earlier amendment, each independent audit and each snapshot's payload, decision and manifest intact. Proposal wording in a payload cannot settle acceptance. For the amendment the owner decisions in the pull request bind the three Git revisions. Recover the propagation plan from the accepted second revision and the reviewed allocation from the third.
 - **CLM-002** — Reflection is a method of its own. HELP_HUMAN supplies the posture; it does not substitute for reflect-on-work. HELP_HUMAN, HELPS_HUMANS and WORKING_ITEMS may own the method. TASK contributes bounded evidence through its caller.

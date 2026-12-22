@@ -48,4 +48,7 @@ Each source fingerprint identifies the rendered Markdown bytes. Check all mainta
 
 After a source change, regenerate the affected HTML. Check navigation and content at desktop and narrow widths. Check print layout before distributing a printed copy.
 
-The Library readings stand on their own. Website publication is a separate decision.
+Earlier website copies used a pinned selection of the Project Practice
+sources. A future selection needs its own publication decision. Keep
+this maintainer guide out of learner material and select the separate
+`extended-agency/` readings only if included in that decision.
