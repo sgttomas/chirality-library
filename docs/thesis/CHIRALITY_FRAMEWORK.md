@@ -133,6 +133,42 @@ This gap differs from the operational `Gap`: a missing warrant or unresolved
 input that further inquiry can address. The accountability gap is not a missing
 field to be completed.
 
+### Professional Systems Engineering
+
+Engineers can divide the work of designing a system by discipline. The
+consequences of their decisions need follow no such division.
+
+**How can people exercise professional judgment about a system that no one
+of them knows in every respect?**
+
+A person can come to know something through the work of another while each
+understands the undertaking differently. The difference is often the very
+reason for seeking the other's contribution.
+
+A profession carries much of what it has learned in its standards, methods
+and instruments. Through them, practitioners can draw upon the experience
+of people they will never meet. Two practitioners working from the same
+drawing, model or calculation can [discover that they understand it
+differently](03_philosophical_framework.md#369-discovering-a-requirement-in-use).
+Revising it together for a new use may reveal a possibility or a limitation
+neither had considered.
+
+One concern of professional systems engineering is to discover and shape
+what the parts of a system can accomplish together. Even when every part
+satisfies its specification, the whole can fail its purpose or expose people
+who had no part in its design to harm. The team must establish who will
+take responsibility for examining the integrated result. Those responsible
+draw on the judgments of the contributing disciplines and on evidence from
+analysis, testing or observation in use to determine whether the system
+works as intended under the conditions it will encounter.
+
+**How the engineering work is divided and brought together is therefore
+itself an engineering decision.** It shapes what each participant is in a
+position to recognise and whether what they discover can still change the
+design. A finding within one discipline can change what the participants
+understand to be possible or worth undertaking. That changed understanding
+can, in turn, alter what each discipline is called upon to accomplish.
+
 ### 2.5 Agency, Delegation, and Accountability
 
 An artificial agent combines a model, instructions, context and tools through a
@@ -157,6 +193,14 @@ Greater capability can change what delegation, supervision and verification are
 appropriate, but it does not itself transfer accountable judgment. Conversely,
 reserving judgment does not require Agent 0 to be read-only or every ordinary
 design refinement to receive a new approval.
+
+An agent can extend the reach of professional judgment by following the
+consequences of a decision across the work of several disciplines. What
+it finds may give the professional reason to reconsider that decision.
+Can the professional's revised judgment still guide the work already
+entrusted to the agent? The team needs to be able to find where the earlier
+decision still shapes the work, decide what needs to change and carry the
+revision through to the methods and instruments affected.
 
 ### 2.6 Teams, Project Management, and Governance
 
@@ -325,10 +369,24 @@ same forms throughout a repository.
 
 ### 3.5 The Generative Relationship to Systems Engineering
 
-Systems engineering supplies candidate methods for preserving these distinctions:
-configuration management can identify a subject; verification and validation
-can test specified claims; interface design can constrain operations; human
-factors can assess how a person interprets and controls the work.
+The four perspectives apply both to individual contributions and to the
+undertaking as a whole. What one participant understands a contribution to
+represent, the grounds on which another relies on it, the action that follows
+and the purposes and obligations that action serves must cohere across their
+relationship.
+
+Each contribution may be internally consistent while the undertaking remains
+incoherent. Examining how one person uses another's work can disclose a
+question neither had occasion to ask within the bounds of their own work.
+
+Systems engineering offers ways to pursue such questions. Configuration
+management can identify which design the team examined. Interface design
+can make explicit what each part needs from the others. Human factors
+engineering can reveal how people interpret and control the system.
+[Verification](07_se_design_analysis.md#74-verification-and-validation)
+asks whether the system meets its specified requirements. Validation in
+use asks whether it serves the intended purpose under the conditions in
+which people will use it.
 
 The perspectives guide how these methods are selected and evaluated, but they do
 not uniquely derive them. Each mechanism requires a reason tied to the work,
