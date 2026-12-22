@@ -73,6 +73,8 @@ def test_standing_entry_reaches_role_and_method_sources():
 
 def test_standing_routes_and_maintained_citations():
     """DEL-01-01 AC-003. Follow entry links and citations of the sections that moved."""
+    entry = (ROOT / 'AGENTS.md').read_text()
+    assert '## Working cycle' in entry.splitlines(), 'DEL-01-01 REQ-003 preserves this named heading'
     for rel in (
         'AGENTS.md', 'README.md', 'tools/deliverables/README.md', 'tools/validation/README.md',
         'skills/README.md', 'skills/project-setup/resources/project-entry.md',

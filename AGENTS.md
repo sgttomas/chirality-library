@@ -8,9 +8,9 @@ metadata:
 # Chirality Library repository instructions
 
 <a id="library-and-root"></a>
-This repository is the shared Library, `sgttomas/chirality-library`. Root is
-the separate private project `sgttomas/chirality`. App v3 and Runtime are frozen.
-Development or verification of either requires explicit reactivation.
+This is `sgttomas/chirality-library`. Records before 2026-11-05 call this Library “Root”.
+Root now means the separate private project `sgttomas/chirality`. App v3 and Runtime
+are frozen. Development or verification of either requires explicit reactivation.
 
 ## How agents are organised
 
@@ -77,15 +77,15 @@ Before editing, check affected uses and resources. Before a move or retirement
 establish replacement or historical standing, recoverability and removal rights.
 Resume from actual state and current authority. Check uncertain effects before retrying.
 Respect unresolved custody. Silence and elapsed time confer no disposal rights.
-Route contributions through Library Agent 0. Obtain content approval before integration.
+Route contributions through Library Agent 0 for required content approval before integration.
 
-## Deliverables and records
+## Working cycle
 
-Preserve frozen snapshots and accepted evidence. Keep secrets and private data out of public work.
-Edit decisions where they govern. Retain only what a consumer, acceptance or
-recovery requires. No parallel records, handoff logs or manual progress state.
-Read [Develop and contribute](README.md#develop-and-contribute) for local rules
-on records, contributions, exceptional custody and cleanup when they apply.
+Follow [the work entry](#how-the-work-is-organised) from scope through reconciliation.
+Protect frozen snapshots and accepted evidence. Keep credentials and private data out of public work.
+Edit decisions where they govern. Keep only what a consumer, acceptance or recovery needs.
+No parallel records, handoff logs or manual progress state. Follow [Develop and contribute](README.md#develop-and-contribute)
+for local rules on records, contributions, exceptional custody and cleanup when they apply.
 
 ## Verification and authority
 

@@ -10,8 +10,13 @@ metadata:
 ## Verifying a Library change
 
 Apply the [standing authority](../../AGENTS.md#verification-and-authority)
-and the affected scopes. Examine changes to instructions, including
-this guidance, under the preceding rules. Judge consequence by effect.
+and the affected scopes. Review changes to the entry, roles, methods,
+tools and instructions under the preceding rules. Keep that basis usable
+and recoverable through verification and authorized adoption. Verify
+both the result and the means used to change it. A proposed revision
+cannot authorize itself or set its own review criteria.
+
+Judge consequence by effect.
 
 - Inspect or exercise a routine reversible change. For ordinary
   implementation run a focused check.
