@@ -102,6 +102,10 @@ needs:
     and limits. Closure additionally requires independence from amendment authorship and
     application.
   when: Assessing the V9 comparison or relying on an independent closure finding
+- from: DEL-02-03
+  condition: The common passage can direct agents to the Chirality Framework at
+    docs/thesis/CHIRALITY_FRAMEWORK.md in the project's selected Library.
+  when: Preparing or revising a project's standing entry
 code_paths:
 # DEL-04-01 owns reconciliation and its invocation in setup. DEL-03-01 owns
 # the locality commands and their usage in setup and scope authoring.

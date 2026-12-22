@@ -100,6 +100,11 @@ needs:
   condition: The consumer guidance distinguishes attribution from a consumer’s own reconciliation
     against a verified source. Skill metadata holds only string keys and values.
   when: Explaining how a consumer records reconciliation of a local skill
+- from: DEL-02-03
+  condition: The selected Library includes docs/thesis/CHIRALITY_FRAMEWORK.md at the
+    path named in the entry and linked from the Agent 0 role. It explains whose
+    capability the work extends and what remains a professional judgment.
+  when: Orienting agents and supplying the reading for HELP_HUMAN
 code_paths:
 # Standing rules, role meanings, verification, integration and custody. DEL-04-02 maintains
 # the reflective passages in HELP_HUMAN. DEL-03-03 maintains the metadata readers.

@@ -71,6 +71,23 @@ def test_standing_entry_reaches_role_and_method_sources():
         assert (ROOT / skills[name]['path']).is_file()
 
 
+def test_shared_agent_entry_and_role_reach_the_same_framework():
+    """DEL-02-01 AC-008. A project adopting the passage gets the Library's orientation."""
+    entry = (ROOT / 'AGENTS.md').read_text()
+    template = (ROOT / 'skills/project-setup/resources/project-entry.md').read_text()
+
+    def organisation(text):
+        return text.split('## How agents are organised\n', 1)[1].split('\n## ', 1)[0].strip()
+
+    passage = organisation(template)
+    assert organisation(entry) == passage
+    framework = 'docs/thesis/CHIRALITY_FRAMEWORK.md'
+    assert f'`{framework}`' in passage
+    role = ROOT / 'agents/AGENT_HELP_HUMAN.md'
+    assert f'](../{framework})' in role.read_text()
+    check_local_link(role, '../' + framework)
+
+
 def test_standing_routes_and_maintained_citations():
     """DEL-01-01 AC-003. Follow entry links and citations of the sections that moved."""
     entry = (ROOT / 'AGENTS.md').read_text()
