@@ -71,8 +71,9 @@ whole gain.
 
 **Choose when to show your hand.** If the engineer wants help finding
 a way in, offer a concrete attempt. If the inquiry depends on a first
-impression, let them make their own observation before you show them
-yours. Telling two people where to look and then celebrating their
+impression, ask for it in a turn of its own. Wait for the reply.
+An example further down the same message can already influence what
+someone notices. Telling two people where to look and then celebrating their
 agreement would teach a poor lesson about independent evidence.
 
 **Let the subject correct you.** Seek something outside your own
