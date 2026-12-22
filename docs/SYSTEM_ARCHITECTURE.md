@@ -211,6 +211,54 @@ belong in the application, its connection to the harness or the harness
 itself. Compare that work and its continuing cost with keeping the
 application's existing agent environment.
 
+### Where should an agent work?
+
+The Program owner favours giving agents room to try different approaches.
+Design the environment to limit the consequences of mistakes and make
+recovery practical. Count the useful work a restriction would prevent
+among its costs.
+
+The practitioner should be able to choose where work runs separately
+from the choice of model and reasoning effort. Three arrangements can
+serve the same project.
+
+| Arrangement | What the agent can do | What to consider |
+| --- | --- | --- |
+| Local environment | Work directly with the practitioner's tools and materials. | Which changes can the team recover from a backup or version history? |
+| Isolated workspace | Develop an alternative in a separate copy or Git worktree. | The files can diverge while both copies still use the same accounts, services and machine. |
+| Isolated machine | Install tools and change the operating environment on a separate computer or virtual machine (VM). | Shared folders, credentials and network connections determine what the work can still affect elsewhere. |
+
+**Recoverability** concerns what can be restored. **Isolation** concerns
+what an action can reach. **Disposability** concerns what can be discarded
+and recreated once the useful results are safe elsewhere. Each can vary
+independently. A team can keep an isolated machine for years. A temporary
+worktree can still update a shared database. Restoring the worktree leaves
+that update in place.
+
+When [engineering the environment](../skills/engineer-the-environment/SKILL.md),
+consider whether a backup or versioned copy suffices. For work that could affect
+other projects on the same machine, consider a sandbox or container
+and check which processes and resources it covers. Use a VM when the
+work warrants a separate operating system. Reconsider the choice if a
+useful operation is blocked, a change reaches further than intended or
+the team cannot recover what matters.
+
+In [T3 Code 0.1.17][app-upstream], the [server][t3-architecture]
+owns the workspace, provider processes and terminals. [Worktrees][t3-worktrees]
+separate checkouts. [Permission modes][t3-permissions] vary by provider.
+A sandbox for agent commands may leave [terminal actions][t3-terminal]
+and [workflow code][t3-workbooks] outside it. A [file rewind][t3-rewind] cannot undo
+external actions.
+
+[App's requirements][app-workflow-host] call for showing which server
+would run a workflow. App could also let a practitioner request a
+temporary environment. T3 Code documents [linked machines][t3-machines]
+and a [Workflow with a machine per run][t3-worker]. The run stays on
+the originating server. The agent thread runs on the linked machine.
+In that example an [external helper][t3-worker-cleanup] supplies and
+removes the machine. The Library has not verified provisioning or
+recovery with a VM provider.
+
 ### Who acts and who answers for the result?
 
 Each application owns the meaning of its objects and the effects it will
@@ -896,6 +944,14 @@ existing applications on their chosen versions.
 [pipe-assistant]: https://github.com/sgttomas/SWBPIPE/blob/1e5ed7ad0c98e1f7d5abdb47188ec8bb58234e83/docs/PRD.md#L659-L699
 [pipe-stop]: https://github.com/sgttomas/SWBPIPE/blob/1e5ed7ad0c98e1f7d5abdb47188ec8bb58234e83/docs/PRD.md#L1112-L1129
 [t3-architecture]: https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/docs/internals/01_architecture.md
+[t3-worktrees]: https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/docs/user/thread-sidebar.md#working-with-threads
+[t3-permissions]: https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/docs/user/permission-modes.md#provider-differences
+[t3-terminal]: https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/docs/user/terminal.md#terminal
+[t3-rewind]: https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/docs/user/composer.md#edit-an-earlier-prompt
+[t3-machines]: https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/docs/user/remote-access.md#link-another-environment
+[t3-worker]: https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/skills/t3-workflows/SKILL.md#L188
+[t3-worker-cleanup]: https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/skills/t3-workflows/SKILL.md#L101-L128
+[app-workflow-host]: https://github.com/sgttomas/chirality-app/blob/3895d08d41338cb7272e8799438de95f0bcb6559/docs/PRD.md#L321-L335
 [t3-frontend]: https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/docs/user/custom-frontends.md
 [app-relationships]: https://github.com/sgttomas/chirality-app/blob/d4d9c4b0ed6b3c0e9f0614bc90583bd800a42abf/docs/PRD.md#int-02--compose-at-different-scales
 [app-restart]: https://github.com/sgttomas/chirality-app/blob/d4d9c4b0ed6b3c0e9f0614bc90583bd800a42abf/tests/workflow-restart.ts

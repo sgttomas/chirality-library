@@ -8,7 +8,7 @@
     "conduct-independent-review": "2de40e4362f27bd5ced0f811c123b3413f029e3e91e3b4a7f3a0be3459652d14",
     "construct-local-work-graph": "d56622c36aac519be5022007fafb27d2f36cbc7fb03eb1a1f7cc26a741b6f1e8",
     "create-skill": "8ee1faf429529ab36c7bbb53b97193eca8a63cbae443bcb07f71ab68477b7593",
-    "create-workflow": "ae205542386c4d728c14614226a1bab661831b9256ed3376d75956e31af3c4ff",
+    "create-workflow": "ffbce2aac66abb18ce3d34357f16b9e06b94b9194da59f18fb4b5e72eb7b611d",
     "data-app-build": "3bf486f524767d3ce7190879bb14181684036562deae673ea3e591986374f49a",
     "data-app-spec": "fe28ec03d62a823767c5208b5eed33de128913046188d1c6939ea59a6f42e112",
     "define-work": "325678a6a83458fdbf7149928964948aaed353f18ee436d4bd358fcd47670902",
@@ -19,7 +19,7 @@
     "discover-what-you-decided-for-me": "7aa457f945a1f28808b5061a8791d5860ed0fea85f0cd902030daba97209db27",
     "domain-knowledge-intake": "f8771ffc2f6c83cb7001c4e085738ae5d74e3792a831173ce28c3cfcef00c459",
     "engineer-away-the-uncertainty": "4aed7aa5572f36630220980556ccf790ca0c5525ca232f8e033ba2ddc9114270",
-    "engineer-the-environment": "e74d5e764beb50b5f16d3a8fc9f508a8c8c7ac7e99c2fd34ae31b1e0147e404c",
+    "engineer-the-environment": "5fe4788e3883aa726eb0565408a5829fa6d169c9cfb976752d700a6bb15dce11",
     "exercise-the-system": "bed782e78a01f08093e5a72bcd5c6ec6528d45d4753b8ac56fd452a274eb1a3c",
     "prepare-sources-and-dbm": "f3ced52acc3c04b5f0aa44fbf68f20b01bbb5808f01b8a087f018277f2f554b0",
     "project-decomp": "66bcd3f0c7e1cca5b727e4f39f88f9756d912e1b2a7ce1311a41f4ad0cd95e73",
@@ -30,7 +30,7 @@
     "reverse-engineer-software": "74555b8dc4092a0280abe86ccca0c62275ae4e655d92e026a7eb442937ce6110",
     "scope-change": "e648ae73c5a64e74aeaeaa12ad75795f5ffd6ff70eaa466fa5f2be43bd3e049a",
     "scope-of-work": "8fc65ef1f3cd199f3134f13e754e7e8d16f83c788ba56067d4b67331d37caacd",
-    "software-activation": "9aeee91a19c51b1702ee9048cc90ee02d33635787e648759590a01e93b9caa9e",
+    "software-activation": "477b4dbde7fc30453d9da0d4a9a0f98471a3337cded24ca81a5baf834ff4ee4b",
     "software-decomp": "488a5afb1d0ea51ec249cfced20fa59091269ad07432806945c180cb3aa95eb5",
     "software-prd": "adabb86bfc282a79dbd7bb2814f8d8fcad8637a3615f8f8a12c87b8480c4cd5b"
   }

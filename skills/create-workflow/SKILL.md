@@ -77,6 +77,28 @@ checked. Pass only what the next participant needs. Check what the
 server retains before putting private material in inputs, prompts,
 answers or results.
 
+### When work runs on another machine
+
+Identify where each operation takes effect. In the 0.1.17
+[linked environment example](https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/skills/t3-workflows/SKILL.md#L188),
+the workflow stays on its server and the agent thread runs on the
+selected machine. If it disconnects, preserve the intended destination.
+Do not silently reroute the work to another host.
+
+Use an existing environment when it serves. If a run needs a temporary
+machine, identify the external means to provision, link and remove it.
+Use the run's identity to find the same machine after an interrupted request.
+Before disposal, verify the results the recipient needs are usable
+elsewhere and account for work still using the machine. Preserve the
+only copy if transfer is uncertain.
+
+In this version [`onEnd`](https://github.com/pingdotgg/t3code/blob/7d83e0cad934e53da313b1e4e410695d9706669d/skills/t3-workflows/SKILL.md#L101-L128)
+runs on completion, stop, skip or cancellation. A pause leaves the run
+open. Design cleanup to handle a missing or partly created resource,
+repeat safely and leave the operator a way to recover if cleanup fails.
+
+### Before host evaluation
+
 For an authorized implementation, produce an inspectable definition
 and its necessary dependencies. Keep drafts **outside watched folders
 and loaders**. Even saving for validation can run code. Before any host
