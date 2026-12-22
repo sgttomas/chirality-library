@@ -100,27 +100,24 @@ correct conclusion of this exercise.
 
 ## Explain the reason
 
-Select the choice that most affected your inquiry. Examine it on
-three planes.
+Select the choice that most affected your inquiry. Choose one
+**perspective** from which to examine it. Ontology concerns the objects
+and relationships distinguished. Epistemology concerns the grounds and
+limits of claims. Praxeology concerns how participants act and correct
+the work. Axiology concerns purposes, obligations and consequences.
 
-| Plane | Question |
-| --- | --- |
-| Normative | What should the work enable or preserve, and for whom? |
-| Operative | How did your direction and the agent's contribution actually affect it? |
-| Evaluative | What evidence would justify keeping or changing that arrangement? |
+Hold that perspective fixed across the three **planes**. The last
+column follows epistemology through the [Framework matrix](../../../skills/create-skill/resources/framework-matrix.md).
 
-Each plane admits the Framework's four perspectives. Pursue the one
-most likely to change your decision. **Ontology** concerns
-the objects and relationships distinguished. **Epistemology** concerns
-the grounds and limits of claims. **Praxeology** concerns how participants
-act and correct the work. **Axiology** concerns purposes, obligations
-and consequences.
+| Plane | Concern | Epistemology |
+| --- | --- | --- |
+| Normative | What ought to hold | What grounds would justify reliance? |
+| Operative | How participants put it into effect | How are those grounds obtained, examined and made available? |
+| Evaluative | Adequacy in use | What has actually been established, and what remains uncertain? |
 
-Hold that perspective fixed as you change planes. For instance, a
-distinction required for a decision can disappear in the agent's
-representation. Can the recipient still make it? Explain the consequence
-in the terms of your discipline. Challenge the instructor's account if
-it does not survive that examination.
+Use the answers to defend or revise your direction to the agent.
+Identify the consequence for someone who depends on the result.
+Challenge the instructor's account if it fails that examination.
 
 The [architecture](../../SYSTEM_ARCHITECTURE.md#what-can-someone-build-in-app)
 describes how a practitioner could change an instrument during use.

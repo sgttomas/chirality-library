@@ -115,8 +115,8 @@ state obtains.
 
 A single such pair establishes the loss of a distinction required
 for that use. The same representation may be adequate for a different
-decision. Conversely, a visible difference may have no bearing on either
-decision.
+decision. Conversely, a visible difference may have no bearing on
+the intended use.
 
 There are at least three engineering responses to the same loss.
 
@@ -151,11 +151,10 @@ rearrange a design before they can state a rule for generating it.
 Preserving the relation to the source lets a second participant develop
 a different interpretation of the same material.
 
-The same operation can serve both functions. Its effect is generative
-when it changes the set of possibilities or terms of evaluation. Its
-effect is discriminating when it separates alternatives under stated
-terms. Evidence for the second depends on knowing which terms were
-held fixed.
+The same operation can serve both functions. **Formation** changes
+the set of possibilities or the terms of evaluation. **Discrimination**
+separates alternatives under stated terms. When an operation does both,
+identify which conclusions depend on the new terms.
 
 ### Control over formulation
 
