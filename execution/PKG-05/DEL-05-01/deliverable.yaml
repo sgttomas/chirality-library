@@ -150,6 +150,8 @@ code_paths:
 # Rendering inputs and outputs. Content and standing remain with their maintainers.
 - docs/alignment-manual/Chirality_in_Practice_Edition_3.md
 - docs/alignment-manual/Chirality_in_Practice_Edition_3.html
+- docs/alignment-manual/Chirality_in_Practice_Edition_4_Excerpt.*
+- docs/human-team-courses/extended-agency/**
 - docs/alignment-manual/Project_Management_for_Human_Agent_Teams_Consolidated_v9.md
 - docs/alignment-manual/Project_Management_for_Human_Agent_Teams_Consolidated_v9.html
 - docs/alignment-manual/assets/**

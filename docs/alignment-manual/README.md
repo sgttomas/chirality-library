@@ -41,6 +41,22 @@ and change account.
 
 Stable discovery link: `docs/alignment-manual/README.md#chirality-in-practice`.
 
+## First readings on extended agency
+
+These working texts can be tried separately or together. The third
+edition and the twelve [Project Practice courses](../human-team-courses/README.md)
+remain available on their existing terms.
+
+| For | Reading | Source for an agent |
+| --- | --- | --- |
+| An agent considering what to contribute | [*Chirality in Practice*, fourth edition in development](Chirality_in_Practice_Edition_4_Excerpt.html) · Opening and *What you can bring into existence* | [Book excerpt](Chirality_in_Practice_Edition_4_Excerpt.md) |
+| A professional engineer in any discipline | [*Professional Engineering through Extended Agency*, Course I](../human-team-courses/extended-agency/course-01.html) · Beginning before you can specify | [Course I](../human-team-courses/extended-agency/course-01.md) |
+| An agent leading the course | [Common teaching guide](../human-team-courses/extended-agency/instructor-guide.html) · Start with the engineer's own work or an invented example | [Teaching guide](../human-team-courses/extended-agency/instructor-guide.md) |
+
+For a lesson, give the agent the course and guide together. The Book
+is optional reading. The excerpt carries no change to project
+instructions and leaves publication of a fourth edition open.
+
 ## Reading and use
 
 The [thesis](../thesis/README.md) develops the argument, and the book examines
@@ -95,6 +111,10 @@ Add `--check` to verify without writing. The displayed revision identifies the
 source used for rendering, not human acceptance. Check links and inspect the
 result at desktop and narrow widths. Review content before preparing revised
 Word/PDF publication layouts.
+
+For the fourth-edition excerpt use `--edition-label 'Chirality in Practice · Fourth edition excerpt' --metadata-at-end`.
+For [Course I and the teaching guide](../human-team-courses/MAINTAINING.md),
+use `--edition-label 'Professional Engineering through Extended Agency · First readings' --metadata-at-end`.
 
 ## Historical manuals
 

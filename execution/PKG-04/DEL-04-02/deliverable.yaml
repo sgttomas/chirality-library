@@ -101,6 +101,7 @@ code_paths:
 # Reconcile changes to the accepted requirements with their allocation. The owner decides them.
 - docs/PRD.md
 - docs/alignment-manual/Chirality_in_Practice_Edition_3.*
+- docs/alignment-manual/Chirality_in_Practice_Edition_4_Excerpt.*
 # Reflective passages in the shared role. DEL-02-01 maintains role meaning and revision.
 - agents/AGENT_HELP_HUMAN.md
 - skills/reflect-on-work/**
