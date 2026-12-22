@@ -1,6 +1,6 @@
 ---
 name: engineer-the-environment
-description: Design or change how people and agents work together. Use when entrusting new work, repeatedly correcting a choice or connecting instruments that people already use.
+description: Design or change how people and agents work together. Use when entrusting new work, choosing where an agent can experiment, repeatedly correcting a choice or connecting existing instruments.
 metadata:
   kind: instruction
   surface: skill
@@ -34,6 +34,25 @@ what the agent could encounter, the choice it made and the effect in
 the work. A missing input, an inaccessible operation and a poor judgment
 can produce the same complaint. Test the difference before allocating
 a repair.
+
+## Give the agent room to work
+
+What would the practitioner like the agent to be free to attempt?
+Start with the tools already in use. If a mistake is easy to put right
+and its effects are acceptable, working there may suffice. Weigh the
+useful approaches a constraint would rule out against the consequences
+it would prevent.
+
+Where the choice matters, distinguish what must survive, what the work
+can affect and what is cheaper to recreate. A backup or version history
+can restore earlier work. A separate copy or worktree lets alternatives
+diverge. Follow any connection back to shared data or services. Discarding
+the copy cannot undo a change there.
+
+If more separation would help, consider a sandbox, container or separate
+machine. Check what it actually shares. The person can keep an isolated
+environment or discard it. Before discarding it, check that the results
+they want to keep are usable elsewhere.
 
 ## Put the capability where it can work
 

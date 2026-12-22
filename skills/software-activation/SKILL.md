@@ -69,6 +69,19 @@ shared tool is required, obtain it from the selected Library at the paths
 above with Python 3 and its [documented prerequisites](../../tools/REGISTRY.md#software-workflow).
 A missing dependency holds the affected operation only.
 
+Choose a working environment that lets the contributor try the changes
+they need. A separate checkout can keep edits apart while sharing a
+database or build cache. If that matters, isolate the affected resource
+or run the work in a sandbox, container or virtual machine. Check where
+the build, tests and setup scripts actually run and which resources
+they still reach.
+
+Where the team expects to recreate the environment, try a clean start
+from the declared inputs within the assignment. Check that the caller
+still gets the expected result. Keep irreplaceable inputs and useful
+outputs recoverable outside any disposable environment. If a rebuild
+or restore was not exercised, say what remains unverified.
+
 For a project using Chirality setup or its verification rules, apply the
 [project controls](resources/project-controls.md) before dependent work.
 They cover work order, changes to build units, verification across

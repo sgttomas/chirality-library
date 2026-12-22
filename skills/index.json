@@ -351,7 +351,7 @@
         "SKILL.md",
         "execution.json"
       ],
-      "packageSha256": "ae205542386c4d728c14614226a1bab661831b9256ed3376d75956e31af3c4ff",
+      "packageSha256": "ffbce2aac66abb18ce3d34357f16b9e06b94b9194da59f18fb4b5e72eb7b611d",
       "navigation": {
         "category": "specialist",
         "tier": "primary",
@@ -825,7 +825,7 @@
       "kind": "skill",
       "name": "engineer-the-environment",
       "path": "skills/engineer-the-environment/SKILL.md",
-      "description": "Design or change how people and agents work together. Use when entrusting new work, repeatedly correcting a choice or connecting instruments that people already use.",
+      "description": "Design or change how people and agents work together. Use when entrusting new work, choosing where an agent can experiment, repeatedly correcting a choice or connecting existing instruments.",
       "metadata": {
         "kind": "instruction",
         "surface": "skill"
@@ -851,7 +851,7 @@
         "execution.json",
         "resources/compare-conditions.md"
       ],
-      "packageSha256": "e74d5e764beb50b5f16d3a8fc9f508a8c8c7ac7e99c2fd34ae31b1e0147e404c",
+      "packageSha256": "5fe4788e3883aa726eb0565408a5829fa6d169c9cfb976752d700a6bb15dce11",
       "navigation": {
         "category": "specialist",
         "tier": "primary",
@@ -1350,7 +1350,7 @@
         "execution.json",
         "resources/project-controls.md"
       ],
-      "packageSha256": "9aeee91a19c51b1702ee9048cc90ee02d33635787e648759590a01e93b9caa9e",
+      "packageSha256": "477b4dbde7fc30453d9da0d4a9a0f98471a3337cded24ca81a5baf834ff4ee4b",
       "navigation": {
         "category": "specialist",
         "tier": "primary",
