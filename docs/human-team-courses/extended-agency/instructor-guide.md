@@ -102,14 +102,17 @@ specification could settle silently.
 Start from their unresolved question. Where they have given you the
 purpose and asked for a first attempt, do the work immediately. If their
 purpose is to practise initiating an inquiry, let them assign the work.
-In either case, have them choose whether to discriminate between existing
-accounts or to develop a new one. Let their choice change what you do.
+Have them choose what the next operation should accomplish.
+**Discrimination** separates rival accounts under stated terms.
+**Formation** develops a new possibility or changes the terms themselves.
+Let their choice change what you do.
 When the next informative action requires a measurement, a specialist
 or a decision outside the session, help them specify it.
 
 ### Using the practice inputs
 
-Reveal the [two records](course-01.html#practice-inputs) and purpose.
+Give the learner the two records and their purpose
+([course source](course-01.md#practice-inputs) · [reading edition](course-01.html#practice-inputs)).
 Let the learner direct an operation before providing the reasoning
 below, unless they ask you to demonstrate. The material is public.
 Use an unfamiliar variation if they have seen it.

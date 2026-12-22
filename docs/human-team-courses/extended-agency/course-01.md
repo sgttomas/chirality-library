@@ -22,7 +22,8 @@ discover what you need to specify and what you can leave open.
 Give an agent the [course source](course-01.md) and [teaching guide](instructor-guide.md).
 State the capability you want or the distinction you can already make.
 Use your own question or the [practice inputs](#practice-inputs).
-Identify any fixed commitments and limits on what the agent may do.
+Identify fixed commitments and the limits of the agent's authority.
+The course grants no access, operating permission or professional authority.
 You can work from an invented substitute to keep your material private.
 
 > Lead Course I. Make a first attempt I can examine or change here.
@@ -72,10 +73,10 @@ decide whether to pursue it and give your reason.
 
 Choose one operation that could change your decision.
 
-- **Discriminate between rival accounts.** Give the agent the competing
-  interpretations. Have it find a condition under which they lead to
-  different actions. Establish what observation could distinguish them.
-- **Develop a new account.** If the available terms exclude what you
+- **Discrimination.** Give the agent two competing interpretations.
+  Have it find a condition under which they lead to different actions.
+  Establish what observation could distinguish them.
+- **Formation.** If the available terms exclude what you
   recognise, have the agent change the representation. Try sorting,
   aligning, combining or separating the material on a basis you can
   vary. Identify a distinction you can now investigate.
