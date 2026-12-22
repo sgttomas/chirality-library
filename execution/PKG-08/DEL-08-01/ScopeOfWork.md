@@ -20,6 +20,7 @@ examines what happens on later work elsewhere.
 ## Deliverable Definition — Ontology
 
 - **OUT-001** — [Course units](../../../docs/human-team-courses/README.md), cases, instructor guidance and lessons drawn from identified [books and manuals](../../../docs/alignment-manual/README.md) (SOW-0039, SOW-0043).
+  [Beginning before you can specify](../../../docs/human-team-courses/extended-agency/course-01.md) and the [common teaching guide](../../../docs/human-team-courses/extended-agency/instructor-guide.md) let an engineer practise directing an agent in their own discipline or on a supplied case. These first readings have their own entry and leave the Project Practice assessments unchanged.
 - **OUT-002** — Worked examples and counterexamples that carry a judgment from one form or field into another (SOW-0040, SOW-0043).
 - **CLM-001** — Authors and custodians retain their works and editions. DEL-05-01 handles rendering and publication preparation. The lesson confers no professional authority.
 

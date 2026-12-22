@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="render_manual.py; markdown-it-py 4.2.0">
+<meta name="source-sha256" content="a05712cf902c7efa84759ea5af66015f0396c95ac54b1a5dbb498dcefd914bd4">
+<meta name="source-basis-date" content="2026-12-22">
+<meta name="source-basis-revision" content="aa6780d781840c040c7a92611c95d4ce0533d8ff">
+<title>Beginning before you can specify · Chirality</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --canvas: #eeeeee;
+  --ink: #111111;
+  --muted: #505050;
+  --line: #cccccc;
+  --accent: #111111;
+  --tint: #eeeeee;
+  font-family: "Liberation Serif", "Times New Roman", Georgia, serif;
+  font-size: 18px;
+  line-height: 1.55;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 2rem; }
+body { margin: 0; color: var(--ink); background: var(--canvas); }
+a { color: var(--accent); text-underline-offset: .17em; }
+a:hover { text-decoration-thickness: .14em; }
+a:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #111111;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+.skip-link {
+  position: fixed; top: .6rem; left: .6rem; z-index: 100;
+  padding: .6rem 1rem; background: var(--paper); border: 2px solid var(--accent);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: translateY(0); }
+.masthead { border-bottom: 1px solid var(--ink); background: var(--paper); }
+.masthead-inner {
+  max-width: 70rem; margin: auto; padding: 1.05rem 2.5rem;
+  display: flex; flex-wrap: wrap; gap: .35rem 1.2rem;
+  align-items: baseline; justify-content: center; text-align: center;
+}
+.brand { font-size: .92rem; font-weight: 700; letter-spacing: .12em; }
+.masthead-label { color: var(--ink); font-size: .77rem; text-transform: uppercase; letter-spacing: .025em; }
+.layout {
+  max-width: 70rem; margin: auto; padding: 0 2.5rem;
+  display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2.5rem;
+}
+.sidebar {
+  position: sticky; top: 0; align-self: start; max-height: 100vh;
+  overflow-y: auto; padding: 2rem .8rem 2rem 0;
+  scrollbar-width: thin;
+}
+.nav-label, .eyebrow {
+  margin: 0 0 .85rem; color: var(--muted); font-size: .73rem;
+  font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+}
+.contents { list-style: none; padding: 0; margin: 0; }
+.contents li { margin: .15rem 0; }
+.contents a {
+  display: block; padding: .34rem .65rem; border-left: 2px solid transparent;
+  color: var(--muted); text-decoration: none; font-size: .86rem; line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.contents a:hover, .contents a:focus-visible {
+  color: var(--accent); background: var(--tint); border-left-color: var(--accent);
+}
+.nav-help { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1.3rem; }
+.nav-help p, .nav-help a { font-size: .75rem; color: var(--muted); }
+.nav-help p { margin: .5rem 0; }
+kbd { font: inherit; padding: .05rem .25rem; border: 1px solid var(--line); border-radius: .2rem; }
+main { min-width: 0; max-width: 48.5rem; padding: 2rem 0 3rem; }
+.document-meta {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .9rem 1.5rem; margin: 0 0 1.5rem;
+  font-size: .73rem; color: var(--muted);
+}
+.document-meta div { min-width: 0; }
+.document-meta dt { font-weight: 700; letter-spacing: .025em; }
+.document-meta dd { margin: .15rem 0 0; overflow-wrap: anywhere; }
+.document-meta code { font-size: .9em; background: none; padding: 0; }
+.fingerprint { grid-column: 1 / -1; }
+.paper {
+  min-width: 0; padding: 3.4rem 3rem 3rem;
+  background: var(--paper); border: 1px solid var(--line);
+  box-shadow: 0 2px 10px rgb(0 0 0 / .04);
+}
+article { max-width: 68ch; margin: auto; overflow-wrap: anywhere; }
+article > :first-child { margin-top: 0; }
+h1, h2, h3, h4, h5, h6 { color: #000000; line-height: 1.22; text-wrap: balance; scroll-margin-top: 2rem; }
+h1 {
+  max-width: 19ch; margin: 0 auto 1.65rem; font-size: clamp(2.05rem, 3.8vw, 2.8rem);
+  text-align: center; text-transform: uppercase; letter-spacing: .015em;
+}
+article > h1 + p { margin-bottom: 2.4rem; text-align: center; font-size: .82rem; line-height: 1.45; }
+h2 { font-size: 1.5rem; margin: 3.4rem 0 1.1rem; }
+h3 { font-size: 1.13rem; margin: 2rem 0 .7rem; }
+h4, h5, h6 { font-size: 1.02rem; margin: 1.65rem 0 .6rem; }
+p { margin: 0 0 .78rem; }
+article p { text-align: justify; text-justify: inter-word; hyphens: auto; }
+ul, ol { padding-left: 1.5rem; }
+li { padding-left: .2rem; margin: .35rem 0; }
+li > p { margin: .6rem 0; }
+hr { max-width: 75%; border: 0; border-top: 1px solid var(--ink); margin: 2.5rem auto; }
+blockquote {
+  margin: 1.4rem 1.25rem; padding: 0; background: none; border: 0;
+}
+blockquote > :last-child { margin-bottom: 0; }
+code, pre { font-family: "Liberation Mono", "SFMono-Regular", Consolas, monospace; font-size: .83em; hyphens: none; }
+code { background: #f1f1f1; padding: .08em .2em; overflow-wrap: anywhere; }
+pre {
+  max-width: 100%; overflow-x: auto; padding: 1rem 1.15rem; margin: 1.4rem 0;
+  color: #111111; background: #f6f6f6; border: 1px solid var(--line);
+  line-height: 1.5; tab-size: 4;
+}
+pre code { background: none; padding: 0; border-radius: 0; font-size: 1em; overflow-wrap: normal; }
+.table-scroll { max-width: 100%; overflow-x: auto; margin: 1.5rem 0; }
+table { width: 100%; min-width: 30rem; border-collapse: collapse; font-size: .87rem; line-height: 1.4; }
+th, td { padding: .65rem .75rem; text-align: left; vertical-align: top; border: 1px solid #b8b8b8; }
+th { color: #000000; background: #eeeeee; font-weight: 700; }
+tbody tr { background: #ffffff; }
+img, svg { max-width: 100%; height: auto; }
+a[id], a[name] { scroll-margin-top: 2rem; }
+p:has(> a[id]:only-child):empty { margin: 0; }
+p:has(> a[id]:only-child) { margin: 0; }
+h2:target, h3:target, h4:target { text-decoration: underline; text-decoration-color: #777777; text-decoration-thickness: .08em; text-underline-offset: .2em; }
+.mobile-toc { display: none; }
+.document-footer { margin-top: 1.5rem; color: var(--muted); font-size: .73rem; }
+.document-footer p { margin: .4rem 0; }
+@media (max-width: 65rem) {
+  .layout { padding: 0 1.5rem; grid-template-columns: 12.5rem minmax(0, 1fr); gap: 1.5rem; }
+  .masthead-inner { padding: 1rem 1.5rem; }
+  .paper { padding: 2.6rem 2rem; }
+}
+@media (max-width: 54rem) {
+  html { scroll-padding-top: 4.5rem; }
+  .layout { display: block; padding: 0 1rem; }
+  .sidebar { display: none; }
+  .masthead-inner { padding: .85rem 1rem; gap: .2rem 1rem; }
+  .mobile-toc {
+    display: block; position: sticky; top: 0; z-index: 10;
+    background: var(--paper); border-bottom: 1px solid var(--line);
+  }
+  .mobile-toc summary { padding: .75rem 1rem; cursor: pointer; color: var(--accent); font-weight: 700; font-size: .85rem; }
+  .mobile-toc nav { max-height: 65vh; overflow-y: auto; padding: 0 .5rem 1rem; }
+  .mobile-toc .contents a { padding: .55rem; }
+  main { padding-top: 1.25rem; }
+  .paper { padding: 2.2rem 1.4rem; }
+  article p { text-align: left; }
+  article > h1 + p { text-align: center; }
+  h2, h3, h4, h5, h6, a[id], a[name] { scroll-margin-top: 4.5rem; }
+  h2 { margin-top: 2.7rem; font-size: 1.4rem; }
+  .document-meta { gap: .75rem 1rem; }
+}
+@media (max-width: 25rem) {
+  :root { font-size: 17px; }
+  .layout { padding: 0 .5rem; }
+  .paper { padding: 1.4rem 1rem; }
+  .document-meta { padding: 0 .5rem; }
+}
+@media print {
+  @page { size: 6.75in 9.25in; margin: .68in .65in .67in .72in; }
+  :root { font-size: 10.5pt; line-height: 1.2; color-scheme: light; }
+  body, .paper { color: #111; background: white; }
+  .masthead, .sidebar, .mobile-toc, .skip-link, .back-top { display: none; }
+  .layout { display: block; max-width: none; padding: 0; }
+  main { max-width: none; padding: 0; }
+  .paper { padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+  article { max-width: none; }
+  article p { margin-bottom: 4.6pt; text-align: justify; }
+  .document-meta { padding: 0 0 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid #bbb; }
+  h1 { font-size: 26pt; }
+  h2 { font-size: 18pt; margin-top: 1.8rem; }
+  h3 { font-size: 12pt; }
+  h4, h5, h6 { font-size: 11pt; }
+  h1, h2, h3, h4, h5, h6 { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  a { color: inherit; text-decoration: underline; }
+  .table-scroll { overflow: visible; border: 0; }
+  table { min-width: 0; table-layout: auto; font-size: 9pt; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th, td { padding: .45rem; }
+  pre { overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere; border-color: #bbb; font-size: 8pt; line-height: 1.3; }
+  pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  blockquote { break-inside: avoid; background: white; }
+  .document-footer { border-top: 1px solid #bbb; padding-top: .75rem; }
+}
+</style>
+</head>
+<body id="manual-top">
+<a class="skip-link" href="#manual-content">Skip to manual</a>
+<header class="masthead">
+  <div class="masthead-inner"><span class="brand">CHIRALITY</span><span class="masthead-label">Professional Engineering through Extended Agency · First readings · offline reading edition</span></div>
+</header>
+<details class="mobile-toc">
+  <summary>Contents · 6 sections</summary>
+  <nav aria-label="Sections on small screens"><ol class="contents"><li><a href="#start-here-with-an-agent">Start here with an agent</a></li>
+<li><a href="#bring-something-you-recognise">Bring something you recognise</a></li>
+<li><a href="#the-last-part-of-the-travel">The last part of the travel</a></li>
+<li><a href="#why-the-way-you-worked-matters">Why the way you worked matters</a></li>
+<li><a href="#come-back-with-something-different">Come back with something different</a></li>
+<li><a href="#a-demonstration-you-can-defend">A demonstration you can defend</a></li></ol></nav>
+</details>
+<div class="layout">
+<aside class="sidebar">
+  <nav aria-label="Sections">
+    <p class="nav-label">In this manual</p>
+    <ol class="contents"><li><a href="#start-here-with-an-agent">Start here with an agent</a></li>
+<li><a href="#bring-something-you-recognise">Bring something you recognise</a></li>
+<li><a href="#the-last-part-of-the-travel">The last part of the travel</a></li>
+<li><a href="#why-the-way-you-worked-matters">Why the way you worked matters</a></li>
+<li><a href="#come-back-with-something-different">Come back with something different</a></li>
+<li><a href="#a-demonstration-you-can-defend">A demonstration you can defend</a></li></ol>
+  </nav>
+  <div class="nav-help">
+    <p>Find a term with <kbd>⌘ F</kbd> or <kbd>Ctrl F</kbd>. Use your browser’s print command for a paper copy.</p>
+    <p><a href="course-01.md">Markdown source</a> · <a href="#manual-top">Back to start ↑</a></p>
+  </div>
+</aside>
+<main id="manual-content" tabindex="-1">
+  <div class="paper">
+    <article aria-labelledby="beginning-before-you-can-specify">
+<!-- BEGIN MARKDOWN CONTENT -->
+<h1 id="beginning-before-you-can-specify">Beginning before you can specify</h1>
+<p><em>Professional Engineering through Extended Agency · Course I</em></p>
+<p><strong>An agent-led course for practising engineers · First working version</strong></p>
+<p>There are things you can point to long before you can tell someone how
+to find them. A familiar machine sounds different. A drawing looks
+crowded although everything fits. Two estimates agree a little too well.</p>
+<p>You could spend the next hour trying to give an agent a precise account
+of the problem. Or you could put it to work on something that will help
+you find out what the problem is.</p>
+<p>In this course you will direct that first contribution, try it, change
+your mind about something if the work gives you reason to, and begin
+again on unfamiliar ground. You can start with a sentence. You might
+finish with a question worth taking to a colleague.</p>
+<h2 id="start-here-with-an-agent">Start here with an agent</h2>
+<p>Use a conversation and a means of working you already have. Paper
+will do. You need no particular application, code or prior course.
+Allow about half an hour for a first encounter. Return when you have
+something new to bring to it. A shorter session can end after one
+useful attempt.</p>
+<p>Give your instructor this course and the
+<a href="instructor-guide.html">common teaching guide</a>. With file access, the
+two sources are <a href="course-01.md">course-01.md</a> and
+<a href="instructor-guide.md">instructor-guide.md</a>. If you have only this page,
+the invitation below and the exercise are enough to begin.</p>
+<blockquote>
+<p>Lead me through Course I, one exchange at a time. Start with something
+I can recognise in my own work, or offer me the carriage exercise.
+Help me make a first attempt and give me room to direct what happens
+next. Tell me when you are demonstrating. Let me try an unfamiliar
+variation before you explain it. Begin now and wait for my reply.</p>
+</blockquote>
+<p>Work within your permissions. Use an invented substitute when an
+observation, drawing or recording must stay private. You can keep the
+original in front of you and describe only the difference you see.
+The exercises make no changes to operating equipment or issued work.</p>
+<h2 id="bring-something-you-recognise">Bring something you recognise</h2>
+<p>Pick a moment you would have liked a colleague to see. How would you
+point it out if they were standing beside you? Tell the agent that
+much. Where it is safe to do so, let it see what you see.</p>
+<p>If you have a working agent already, give it your usual request first.
+Keep its first contribution available. Come back to it at the end.
+If you already know what you want to try, the instructor can start
+there.</p>
+<p>What part of this do you want to keep doing yourself? A sound you
+enjoy tracking down, or a line you want to draw by hand, is a perfectly
+good reason to leave that part with you. So is a responsibility you
+carry. You can ask the agent to take the first turn if seeing an
+attempt would help you begin.</p>
+<h3 id="if-you-need-an-example">If you need an example</h3>
+<p>A colleague says, “I can read this drawing. I can't follow it.”</p>
+<p>An agent offers to make the text larger. The colleague asks instead
+for two copies. On one the agent traces the route of a signal. On the
+other it traces the order in which a technician would have to visit
+the cabinets. Halfway through, the colleague stops the agent.</p>
+<blockquote>
+<p>I thought we needed a better diagram. I want to find the first
+measurement that could save the technician a trip.</p>
+</blockquote>
+<p>The engineer could now ask for a different drawing, or take the
+question to a technician and discover that the trip serves another
+purpose. The useful contribution in this invented exchange was cheap
+enough to abandon.</p>
+<h2 id="the-last-part-of-the-travel">The last part of the travel</h2>
+<p>Use this invented exercise if you would like a shared starting point.
+You can also follow the same course with your own material.</p>
+<p>A test engineer watching a small carriage says, “It gets there in the
+same time. Sometimes I want to give it a little push at the end.”
+The observation is a way of describing the motion. Nobody touches
+the equipment.</p>
+<p>Here are two records from a teaching model. Each number is an indicated
+position in millimetres at the time shown. The display reports whole
+millimetres. The engineer hasn't told you which run prompted the remark.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Table 1; scroll horizontally if needed">
+<table>
+<thead>
+<tr>
+<th>Time in seconds</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run A</td>
+<td>0</td>
+<td>2</td>
+<td>4</td>
+<td>6</td>
+<td>8</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Run B</td>
+<td>0</td>
+<td>4</td>
+<td>7</td>
+<td>9</td>
+<td>9</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Give the agent a first piece of work.</strong> What would you like the
+engineer to be able to try with these readings? You can give the
+agent a purpose and let it invent the means. If you have no idea
+what to ask for, say so. Have it make two small, different things
+you can react to.</p>
+<p>Ask it to make the attempt here, in the conversation. You should
+have something you can point to or vary. Keep the original rows.
+Pause here until you have tried the result.</p>
+<h3 id="take-the-next-turn">Take the next turn</h3>
+<p>Show the agent where its first attempt gets closest to what interests
+you. Say what it makes hard to see. You can also tell it that it has
+taken the inquiry somewhere you want to leave.</p>
+<p>Change one thing. The agent can make the revision, propose another
+reading of your words or try to defeat a distinction you have made.
+Choose which would help. If you ask for a new example, make sure you
+can tell the invention from the two records above.</p>
+<p>Can you now put a question to the test engineer that you couldn't
+have put quite as precisely at the start? If the same question still
+serves, show what you can now do to answer it.</p>
+<h3 id="a-change-in-the-work">A change in the work</h3>
+<p>The test engineer comes back.</p>
+<blockquote>
+<p>I watched the return stroke today. That's when I wanted to give it a
+push. The logger only gave you the outward strokes.</p>
+</blockquote>
+<p>What do you keep? What, if anything, do you withdraw? Direct the agent
+to carry your answer through to what the next person will see. It may
+be able to prepare a useful way to compare the return strokes before
+you receive one. Decide what would be premature.</p>
+<p>If you brought your own problem, let the instructor vary a circumstance
+on which your interpretation depends. Keep that variation hypothetical.
+A new observation from your work is better still.</p>
+<h2 id="why-the-way-you-worked-matters">Why the way you worked matters</h2>
+<p>Suppose the agent worked out the changes in indicated position between
+successive readings. For B the differences are 4, 3, 2, 0 and 1
+millimetres. A zero in that list is arresting. What stood still?</p>
+<p>Two displayed positions agree. Continuous motion within the resolution
+of the display is possible. So is a stop. And neither account of that
+interval answers the question about the return stroke. If you stopped
+the agent when it began to call the zero a fault, you were already
+directing an inquiry. If the agent pointed out the ambiguity and you
+changed what to observe next, you were directing it then too.</p>
+<p>The <a href="../../thesis/CHIRALITY_FRAMEWORK.md#whose-capability-is-extended">Chirality Framework</a>
+asks whose capability has been extended. Try answering from the moment
+when you took the next turn.</p>
+<ul>
+<li><strong>Information and knowing.</strong> The agent could reproduce every entry
+in the table. What did you bring to the encounter that those entries
+could not supply? What did the agent bring that you had missed?</li>
+<li><strong>Reckoning and judgment.</strong> The agent can originate an explanation,
+develop it and criticise it. Which consequence mattered enough to
+change what you were prepared to do? Could you stand behind that
+choice, and on what grounds?</li>
+<li><strong>Extended agency.</strong> Perhaps you can now try out a new interpretation
+as fast as you can describe it. Perhaps it would have been easier
+to move a pencil along the row. Which part would you entrust next
+time, and why?</li>
+</ul>
+<p>Take one answer back to the work. For instance, if you say keeping
+the readings matters, ask the agent to make two rows with the same
+five differences and different starting positions. Try a second
+comparison with the starting position fixed. What did the
+transformation cost you? In which use would that cost be immaterial?</p>
+<p>You may have good reason to dispute the instructor's account. Show
+where a different account changes the next move. If nothing further
+can be learned here without a new observation, this is a good place
+to go and look.</p>
+<h2 id="come-back-with-something-different">Come back with something different</h2>
+<p>On a later occasion, choose a question the instructor didn't set.
+Work with an agent again. Begin without the instructor suggesting
+a first move. Another session or a different agent can help you find
+out what you can initiate when nobody remembers the lesson.</p>
+<p>If work offers no suitable occasion, try this separate invention.
+A designer can usually tell from a repair sketch which part a colleague
+will ask about first. They would like to investigate how they can tell.
+There are no sketches to share. What useful work could you entrust now?
+Which part would have to come from somebody else? Try your approach
+with a working agent. A claim about an actual colleague's response
+would require that colleague.</p>
+<p>Bring back the part that changed your thinking, even if you discarded
+everything the agent made. A colleague can challenge it. An instructor
+returning to the work should be able to see what you tried and why.</p>
+<h2 id="a-demonstration-you-can-defend">A demonstration you can defend</h2>
+<p>If you would like an assessment, choose a fresh example with your
+instructor. Have an agent contribute. Ask the instructor to change a
+premise after your first attempt. You can use an annotated sketch, a
+comparison, a conversation or a live demonstration. No separate report
+is needed.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Table 2; scroll horizontally if needed">
+<table>
+<thead>
+<tr>
+<th>What to demonstrate</th>
+<th>What a listener should be able to follow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Begin an inquiry before you can specify a solution.</td>
+<td>What you recognised, what you entrusted and what you left open for the agent to originate.</td>
+</tr>
+<tr>
+<td>Direct the work as it develops.</td>
+<td>One choice you made and its consequence in the work. Keeping the first approach can be a choice you can defend.</td>
+</tr>
+<tr>
+<td>Account for the result when the circumstances change.</td>
+<td>What remains useful, what you can no longer conclude, and how your decision reaches the person who will use it.</td>
+</tr>
+<tr>
+<td>Explain why you worked this way.</td>
+<td>What you could try or understand with the agent, what you needed from elsewhere and where a simpler arrangement might serve.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A sound decision to stop can meet these aims. Let the instructor know
+what help you used. If it supplied a decisive reason, try another case
+in which you have to judge whether that reason applies. A demonstration
+in this session and a later undertaking you began yourself tell you
+different things.</p>
+<p>One last question belongs to you. <strong>Which part of this experience
+would you like more of in your engineering work?</strong></p>
+<!-- END MARKDOWN CONTENT -->
+    </article>
+  </div>
+  <footer class="document-footer">
+  <dl class="document-meta">
+    <div><dt>Source basis dated</dt><dd>22 December 2026</dd></div>
+    <div><dt>Repository basis</dt><dd><code>aa6780d781840c040c7a92611c95d4ce0533d8ff</code></dd></div>
+    <div class="fingerprint"><dt>Markdown source · SHA-256</dt><dd><a href="course-01.md">course-01.md</a><br><code>a05712cf902c7efa84759ea5af66015f0396c95ac54b1a5dbb498dcefd914bd4</code></dd></div>
+  </dl>
+    <p>Complete rendering of the linked Markdown source. Document content and source links are preserved. This file needs no network connection to read.</p>
+    <p>Generated with markdown-it-py 4.2.0. The source basis above identifies this edition; consult current project records before acting.</p>
+    <p class="back-top"><a href="#manual-top">Back to start ↑</a></p>
+  </footer>
+</main>
+</div>
+<script>
+const mobileContents = document.querySelector('.mobile-toc');
+mobileContents.addEventListener('click', (event) => {
+  if (event.target.closest('a[href^="#"]')) mobileContents.open = false;
+});
+</script>
+</body>
+</html>

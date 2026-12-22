@@ -9,7 +9,7 @@ metadata:
 
 This file is for maintainers. It is not part of the learner series; do not render or publish it as a course page.
 
-The Markdown files in this directory, `courses/` and `instructors/` are the maintained source. Each HTML file renders its matching source as a self-contained reading edition. External references need a network connection.
+The Markdown files here and in `courses/` and `instructors/` supply *Project Practice for Human-Agent Teams*. The separate [Course I](extended-agency/course-01.md) and [common guide](extended-agency/instructor-guide.md) in `extended-agency/` begin *Professional Engineering through Extended Agency*. Each HTML file renders its matching source as a self-contained reading edition. External references need a network connection.
 
 ## Render the reading editions
 
@@ -28,7 +28,7 @@ from pathlib import Path
 import subprocess
 root = Path('docs/human-team-courses')
 for source in sorted(root.rglob('*.md')):
-    if source.name == 'MAINTAINING.md':
+    if source.name == 'MAINTAINING.md' or 'extended-agency' in source.parts:
         continue
     output = source.with_name('index.html') if source.name == 'README.md' else source.with_suffix('.html')
     subprocess.run([
@@ -42,8 +42,13 @@ for source in sorted(root.rglob('*.md')):
 PY
 ```
 
-Each source fingerprint identifies the rendered Markdown bytes. Check all maintained source/HTML pairs after an edit, including README.md → index.html. For unchanged pages, use the date and revision recorded in their HTML metadata with `--check`; do not replace them merely to refresh a date. Add `--check` to the renderer arguments to verify correspondence without writing.
+For a changed source in `extended-agency/`, give the same renderer the committed source path, date and revision. Use the [first readings label](../alignment-manual/README.md#read-and-render) and keep the HTML beside the source with the same stem.
+
+Each source fingerprint identifies the rendered Markdown bytes. Check all maintained source/HTML pairs after an edit, including README.md → index.html. For unchanged pages use the date, revision and label recorded in their HTML with `--check`. Preserve the existing source identity.
 
 After a source change, regenerate the affected HTML. Check navigation and content at desktop and narrow widths. Check print layout before distributing a printed copy.
 
-The public website imports a pinned snapshot of the learner and instructor sources. Exclude this file from that snapshot.
+Earlier website copies used a pinned selection of the Project Practice
+sources. A future selection needs its own publication decision. Keep
+this maintainer guide out of learner material and select the separate
+`extended-agency/` readings only if included in that decision.

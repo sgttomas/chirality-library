@@ -1,4 +1,5 @@
 """Shared header compatibility, schema rejection, and live rollout coverage."""
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -114,6 +115,27 @@ def test_maintained_book_reaches_the_same_method_sources_in_both_editions():
     assert any(link.startswith("../../skills/") for link in links)
     for link in links:
         check_local_link(book, link)
+
+
+@pytest.mark.parametrize('stem', [
+    'docs/alignment-manual/Chirality_in_Practice_Edition_4_Excerpt',
+    'docs/human-team-courses/extended-agency/course-01',
+    'docs/human-team-courses/extended-agency/instructor-guide',
+])
+def test_extended_agency_reading_matches_source_and_reaches_its_companions(stem):
+    """IF-20. A reader can follow the same cases and teaching links from either format."""
+    source = ROOT / (stem + '.md')
+    page = source.with_suffix('.html')
+    html = page.read_text()
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    assert f'<meta name="source-sha256" content="{digest}">' in html
+    body = html.split('<!-- BEGIN MARKDOWN CONTENT -->')[1].split('<!-- END MARKDOWN CONTENT -->')[0]
+    links = re.findall(r'\]\(([^)]+)\)', source.read_text())
+    assert links and re.findall(r'href="([^"]+)"', body) == links
+    for link in links:
+        if not link.startswith(('https://', 'http://')):
+            check_local_link(source, link)
+            check_local_link(page, link)
 
 
 def test_metadata_schema_is_valid_and_extensions_survive():

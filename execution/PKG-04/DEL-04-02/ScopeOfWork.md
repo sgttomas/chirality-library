@@ -86,6 +86,23 @@ acceptance.
 
 Definitions and boundary:
 
+In OUT-004 and its evaluation, “the book” is the third edition. Its
+impersonal voice (REQ-009), exact link from reflect-on-work (AC-007)
+and third-edition rendering command (VER-007) remain in force.
+
+The [fourth-edition excerpt](../../../docs/alignment-manual/Chirality_in_Practice_Edition_4_Excerpt.md)
+is a separate opening and chapter for the owner to examine. Agents
+address another agent as “you”. The owner judges the interpretation
+and decides whether to publish. Apply REQ-009's distinction between
+documented work, interpretation, invention and proposal throughout the
+excerpt, including its limits on generalisation and first-person claims.
+Use AC-007's tests of reflective standing, source traceability and
+rendering. Under VER-007 an independent reader follows the excerpt's
+[own entry](../../../docs/alignment-manual/README.md#first-readings-on-extended-agency),
+examines the cases and checks the committed source against the HTML
+with the [excerpt label](../../../docs/alignment-manual/README.md#read-and-render).
+Neither the excerpt nor that examination selects a successor edition.
+
 - **CLM-001** — Each decision establishes what the owner accepted. Follow the [acceptance pointer](../../_Decomposition/_LATEST_ACCEPTED.md) to the amended allocation, the successor and earlier allocations. Preserve the distinction between the seven founding localities and the eight of the amended predecessor. In the [founding series](../../_Decomposition/checkpoint_snapshots/), the Group 2 decision binds Agent 0's rendering without claiming the owner inspected those bytes. In the [successor series](../../_Decomposition/successor/_LATEST_ACCEPTED.md), the corrected Group 2 decision assigns `DEL-05-03` and preserves the reservation of `DEL-05-02`. The original successor Group 2 decision governs the remaining allocations at that earlier basis. Retain both series, the earlier amendment, each independent audit and each snapshot's payload, decision and manifest intact. Proposal wording in a payload cannot settle acceptance. For the amendment the owner decisions in the pull request bind the three Git revisions. Recover the propagation plan from the accepted second revision and the reviewed allocation from the third.
 - **CLM-002** — Reflection is a method of its own. HELP_HUMAN supplies the posture; it does not substitute for reflect-on-work. HELP_HUMAN, HELPS_HUMANS and WORKING_ITEMS may own the method. TASK contributes bounded evidence through its caller.
 - **CLM-003** — Each contributor owns its locality. `DEL-04-01` checks Library setup and bounded reconciliation. `DEL-04-03` owns whole-undertaking reconciliation. `DEL-02-01` owns shared roles and their maintenance, including how a method is changed. Only the reflective passages in OUT-002 are shared here. `DEL-02-02` owns the earlier reference case and `DEL-02-03` the Program account. `DEL-03-01` owns locality and structural comparison tools, `DEL-03-03` method comparison, `DEL-03-06` the executable definition, `DEL-05-04` integration of the skill transition, `DEL-06-04` the practice trials, `DEL-03-04` the disclosure checks. `DEL-01-01` owns entry and book navigation. `DEL-05-01` owns obtaining, compatibility, publication, edition recovery and rendering. `DEL-06-02` and `DEL-06-03` own the reusable decomposition and setup or amendment methods respectively. `DEL-08-01` owns teaching uses and `DEL-08-02` examines transfer to another undertaking.

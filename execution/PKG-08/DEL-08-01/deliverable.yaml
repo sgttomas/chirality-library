@@ -34,11 +34,14 @@ code_paths:
   - docs/human-team-courses/**
   # Teaching uses of these passages. The source works retain their own custodians.
   - docs/alignment-manual/Chirality_in_Practice_Edition_3.*
+  - docs/alignment-manual/Chirality_in_Practice_Edition_4_Excerpt.*
   - docs/alignment-manual/Project_Management_for_Human_Agent_Teams_Consolidated_v9.*
   - docs/thesis/WORKED_EXAMPLE.md
   - docs/thesis/08_implementation.md
 checks:
   - docs/human-team-courses/instructor-guide.md
+  - docs/human-team-courses/extended-agency/instructor-guide.md
+  - tools/validation/test_document_metadata.py
   - docs/human-team-courses/references.md
   - tools/validation/test_validate_setup_crosschecks.py
   - docs/human-team-courses/MAINTAINING.md
