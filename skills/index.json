@@ -520,9 +520,9 @@
       "source": "bundled",
       "sourceRootId": "chirality-library",
       "kind": "skill",
-      "name": "develop-an-instrument",
-      "path": "skills/develop-an-instrument/SKILL.md",
-      "description": "Turn a worked example into a reusable calculation, tool or view. Enable another person to run it on a new case, examine the result and change it without the original conversation.",
+      "name": "develop-a-method",
+      "path": "skills/develop-a-method/SKILL.md",
+      "description": "Invent or improve a way to accomplish something. Try it with the practitioner, find where it breaks down and change what they can do next. Start from a first attempt, a difficulty or an existing practice.",
       "metadata": {
         "kind": "instruction",
         "surface": "skill"
@@ -547,11 +547,54 @@
         "SKILL.md",
         "execution.json"
       ],
-      "packageSha256": "92d9264d92503e3f6c68cc5bc88378975ab2c97b76db25486d71b8c02b1b3a32",
+      "packageSha256": "bf8dabd3dd2fd1a3ef9929a355e3f2eea15c6c6b0a55f8c67a05c80a14acbef6",
       "navigation": {
         "category": "specialist",
         "tier": "primary",
         "order": 2,
+        "group": {
+          "key": "research-understand",
+          "label": "Research & understand",
+          "order": 1
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "develop-an-instrument",
+      "path": "skills/develop-an-instrument/SKILL.md",
+      "description": "Build or change a working tool, calculation or view, including an Excel workbook or other spreadsheet. Start from scratch, discover the method while building, implement a known method for personal use or help someone else take over.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS",
+        "TASK"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS",
+          "TASK"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json"
+      ],
+      "packageSha256": "b85a2bc63f11fc44db3638fdd3e53312e373800217805a94167cb7a55d6a26cd",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 3,
         "group": {
           "key": "research-understand",
           "label": "Research & understand",
@@ -637,7 +680,7 @@
       "navigation": {
         "category": "specialist",
         "tier": "primary",
-        "order": 3,
+        "order": 4,
         "group": {
           "key": "research-understand",
           "label": "Research & understand",
@@ -725,7 +768,7 @@
       "navigation": {
         "category": "specialist",
         "tier": "primary",
-        "order": 4,
+        "order": 5,
         "group": {
           "key": "research-understand",
           "label": "Research & understand",
