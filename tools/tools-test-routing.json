@@ -186,11 +186,14 @@
       ]
     },
     {
-      "description": "Validate maintained headers, the bootstrap wrapper and method links in both forms of the maintained book.",
+      "description": "Validate maintained headers, the bootstrap wrapper, book links and the sources and links of the first extended agency readings.",
       "paths": [
         "tools/*/README.md",
         "docs/*.md",
         "docs/alignment-manual/Chirality_in_Practice_Edition_3.html",
+        "docs/alignment-manual/Chirality_in_Practice_Edition_4_Excerpt.html",
+        "docs/human-team-courses/extended-agency/course-01.html",
+        "docs/human-team-courses/extended-agency/instructor-guide.html",
         "docs/document-metadata.schema.json",
         "init-prompt.md",
         "CLAUDE.md"
@@ -240,7 +243,7 @@
       ]
     },
     {
-      "description": "Published prose, the frozen campaign brief, historical manual, course pages and illustration have no tool tests.",
+      "description": "Published prose, the frozen campaign brief, historical manual, original course pages and illustration have no tool tests.",
       "paths": [
         "README.md",
         "LICENSE.md",
@@ -250,6 +253,9 @@
         "docs/alignment-manual/Project_Management_for_Human_Agent_Teams_Consolidated_v9.html",
         "docs/human-team-courses/*.html",
         "docs/alignment-manual/assets/Figure_1_1.png"
+      ],
+      "exclude_paths": [
+        "docs/human-team-courses/extended-agency/*.html"
       ],
       "checks": []
     },

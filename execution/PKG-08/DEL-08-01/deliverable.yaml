@@ -41,6 +41,7 @@ code_paths:
 checks:
   - docs/human-team-courses/instructor-guide.md
   - docs/human-team-courses/extended-agency/instructor-guide.md
+  - tools/validation/test_document_metadata.py
   - docs/human-team-courses/references.md
   - tools/validation/test_validate_setup_crosschecks.py
   - docs/human-team-courses/MAINTAINING.md
