@@ -106,14 +106,13 @@ and relationships distinguished. Epistemology concerns the grounds and
 limits of claims. Praxeology concerns how participants act and correct
 the work. Axiology concerns purposes, obligations and consequences.
 
-Hold that perspective fixed across the three **planes**. The last
-column follows epistemology through the [Framework matrix](../../../skills/create-skill/resources/framework-matrix.md).
+Hold that perspective fixed across the three **planes**. For epistemology,
+the [Framework matrix](../../../skills/create-skill/resources/framework-matrix.md)
+gives these questions.
 
-| Plane | Concern | Epistemology |
-| --- | --- | --- |
-| Normative | What ought to hold | What grounds would justify reliance? |
-| Operative | How participants put it into effect | How are those grounds obtained, examined and made available? |
-| Evaluative | Adequacy in use | What has actually been established, and what remains uncertain? |
+- **Normative** · What grounds would justify reliance?
+- **Operative** · How are those grounds obtained, examined and made available?
+- **Evaluative** · What has actually been established, and what remains uncertain?
 
 Use the answers to defend or revise your direction to the agent.
 Identify the consequence for someone who depends on the result.

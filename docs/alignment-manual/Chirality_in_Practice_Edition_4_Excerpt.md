@@ -68,13 +68,16 @@ person's attention on choices they have already entrusted to you.
 Your responsibility may be local. The relationship that determines the
 adequacy of your contribution can extend beyond that locality.
 
-| Kind of work | Relationship that can change the contribution |
-| --- | --- |
-| Formulation | The person requesting a change and the person relying on the existing behaviour may value different properties. |
-| Decomposition | A decision allocated to one contributor can remove the means by which another would have challenged it. |
-| Composition | Two valid results can refer to incompatible configurations, times or conditions of use. Their correspondence is itself a design decision. |
-| Evaluation | The means of examination can share the assumption responsible for the error under examination. |
-| Transfer | A successor can reproduce a result while losing the ability to recognise where its basis ceases to hold. |
+- **Formulation.** The person requesting a change and the person relying
+  on the existing behaviour may value different properties.
+- **Decomposition.** Allocating a decision to one contributor can remove
+  another's means of challenging it.
+- **Composition.** Two valid results can refer to incompatible configurations,
+  times or conditions of use. Their correspondence is itself a design decision.
+- **Evaluation.** A check can share the assumption responsible for the
+  error it is meant to detect.
+- **Transfer.** A successor can reproduce a result while losing the ability
+  to recognise where its basis ceases to hold.
 
 These relationships recur at different scales. Trace a dependence far
 enough to establish its consequence within the access granted. Where the

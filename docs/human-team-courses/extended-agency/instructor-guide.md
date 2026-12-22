@@ -71,12 +71,10 @@ The [Framework matrix](../../../skills/create-skill/resources/framework-matrix.m
 distinguishes four perspectives available on every plane. Select one
 that changes the inquiry.
 
-| Perspective | What to examine in the work |
-| --- | --- |
-| Ontology | An identity, boundary or relationship on which the decision depends. |
-| Epistemology | Which evidence supports the claim and which rival interpretation survives. |
-| Praxeology | Who can act on a discovery and whether a correction reaches the affected work. |
-| Axiology | Whose purposes, obligations and opportunities change under the alternatives. |
+- **Ontology** · Which identity, boundary or relationship matters to the decision?
+- **Epistemology** · What supports the claim? Which rival interpretation survives?
+- **Praxeology** · Who can act on a discovery? Where must a correction take effect?
+- **Axiology** · Whose purposes, obligations and opportunities change under the alternatives?
 
 Make the reason contestable. Ask what would change if a particular
 distinction were lost or a restriction removed. A learner who can show
