@@ -3,14 +3,14 @@
 A skill gives a person or agent a method for doing a piece of work.
 The brief identifies the work at hand. The person and project decide what
 may be done. A T3 Code Workflow is a separately authorized program.
-This collection contains 29 skills and no executable T3 Code definitions.
+This collection contains 30 skills and no executable T3 Code definitions.
 
 ## Three ways to begin
 
 | I want to… | Start with | What I could have in hand |
 | --- | --- | --- |
-| Think through a question | [Develop an instrument for thinking](develop-an-instrument-for-thinking/SKILL.md) | A sketch or calculation I can vary, even if I discard it afterwards |
-| Make something I can use again | [Develop an instrument from a worked example](develop-an-instrument-from-a-worked-example/SKILL.md) | A working instrument someone else can try on a different case |
+| Think through a question | [Develop my thinking](develop-my-thinking/SKILL.md) | A sketch or calculation I can vary, even if I discard it afterwards |
+| Make something I can use again | [Develop an instrument](develop-an-instrument/SKILL.md) | A working instrument someone else can try on a different case |
 | Develop the means by which we work | [Engineer the environment](engineer-the-environment/SKILL.md) | A change to what people and agents can see, do, examine or correct |
 
 Start anywhere, including with an existing instrument. You can change
@@ -34,6 +34,7 @@ does not load its contents.
 | Can I build an instrument from my data? | [Establish the domain basis](domain-knowledge-intake/SKILL.md), [bind calculations](analysis-binding/SKILL.md), [design and specify](data-app-spec/SKILL.md), [build from the accepted specification](data-app-build/SKILL.md) |
 | Where do the work and its commitments disagree? | [Reconcile a change](bounded-reconciliation/SKILL.md) or [examine an undertaking in both directions](reconciliation/SKILL.md) |
 | What should we keep or change about the practice? | [Reflect on work](reflect-on-work/SKILL.md), [compare local adaptations](compare-library-derivations/SKILL.md), [create a reusable method](create-skill/SKILL.md) |
+| How can people follow a sequence, revisit a step and resume after a wait? | [Create a workflow](create-workflow/SKILL.md) |
 | I keep correcting the same decision. What could the next agent encounter differently? | [Engineer the environment](engineer-the-environment/SKILL.md) |
 | What did the proposed solution silently decide? | [Discover what you decided for me](discover-what-you-decided-for-me/SKILL.md) |
 | Can we proceed without settling this unknown? | [Engineer away the uncertainty](engineer-away-the-uncertainty/SKILL.md) |
@@ -52,6 +53,11 @@ the brief and decide whether to [develop a skill](create-skill/SKILL.md).
 It prepares the development environment. **Exercise the system** can
 challenge a claim about any working arrangement. **Reflect on work**
 asks what that experience should change, including the purpose itself.
+**Question the comparison** examines whether the figures support the
+inference. For example, a report can correctly compute a lower average
+while omitting work still in progress. Exercise the reporting system
+to see which records reach the reader. Question the comparison before
+concluding that the work got faster.
 
 ## Selection
 
@@ -79,6 +85,11 @@ show each qualified match in project, user, bundled precedence. A malformed
 higher entry blocks unqualified selection. Never silently fall through.
 The resolver checks one declared root. Check the actual host before relying
 on discovery order, delivery to an agent or enforcement.
+
+`Skill: create-skill` selects the method for writing agent instructions.
+`Skill: create-workflow` selects instructions for designing and writing
+a T3 Code Workflow. Consult the upstream `t3-workflows` skill for the
+target server's programming interface. It is a separate source.
 
 Each package declares eligible roles in `execution.json`. A missing file
 or role list fails selection. An empty list admits none. Any declared
@@ -141,7 +152,10 @@ clean source copy before using it.
 
 ## Version 5 boundary
 
-Earlier workflow packages and selectors are unsupported. There is no
-translation, compatibility mode or recovery path in this release. The
+In 4.1.0, `create-workflow` described writing reusable instructions.
+That practice became `create-skill` in 5.0.0. Identify the edition when
+reading an earlier reference. `Workflow: create-workflow`, `--workflow`
+and identities of kind `workflow` remain invalid, even in a brief that
+also selects a valid skill. There is no translation or fallback. The
 [three research lenses](../preserved/workflows/README.md) remain outside
 the catalog as historical research. No lens or retired name is selectable.

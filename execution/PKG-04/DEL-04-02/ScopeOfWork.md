@@ -68,8 +68,8 @@ acceptance.
 - **OUT-002** — Reflective guidance includes [Reflect on work](../../../skills/reflect-on-work/SKILL.md), [Engineer the environment](../../../skills/engineer-the-environment/SKILL.md) and the passages of `agents/AGENT_HELP_HUMAN.md` on intended outcome, changed questions, commitments and continuity, testing a premise, diagnosing waiting and when to finish. Together they let a reader notice a changed question, compare local completion with intended use, weigh the cost and warrant of monitoring, and decide to retain a route, revise a method or return a reserved choice. Include the reflection skill, its linked cases and the route to question the practice itself. Use Engineer the environment to compare how changing one condition affects a participant’s choices. The [practice trials](../../PKG-06/DEL-06-04/ScopeOfWork.md) examine its value in use. Serves SOW-0014, SOW-0016, SOW-0046 and SOW-0081.
 
   Other methods in OUT-002 help a participant pursue the question that
-  prompted reflection. [Explore a premise](../../../skills/develop-an-instrument-for-thinking/SKILL.md)
-  or [carry a worked example into a new use](../../../skills/develop-an-instrument-from-a-worked-example/SKILL.md).
+  prompted reflection. [Explore a premise](../../../skills/develop-my-thinking/SKILL.md)
+  or [carry a worked example into a new use](../../../skills/develop-an-instrument/SKILL.md).
   [Recover an implicit decision](../../../skills/discover-what-you-decided-for-me/SKILL.md),
   [question a comparison](../../../skills/question-the-comparison/SKILL.md)
   or [reconsider a dependence on uncertain information](../../../skills/engineer-away-the-uncertainty/SKILL.md).

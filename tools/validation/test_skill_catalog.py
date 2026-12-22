@@ -81,11 +81,12 @@ V5_0_SKILLS = set("""
     reconciliation reflect-on-work compare-library-derivations
 """.split())
 PRACTICE_SKILLS = {
-    "engineer-the-environment", "develop-an-instrument-for-thinking",
-    "develop-an-instrument-from-a-worked-example", "discover-what-you-decided-for-me",
+    "engineer-the-environment", "develop-my-thinking",
+    "develop-an-instrument", "discover-what-you-decided-for-me",
     "engineer-away-the-uncertainty", "question-the-comparison", "exercise-the-system",
 }
-ACTIVE = V5_0_SKILLS | PRACTICE_SKILLS | {"software-activation"}
+ACTIVE = V5_0_SKILLS | PRACTICE_SKILLS | {"software-activation", "create-workflow"}
+SUPERSEDED = {"develop-an-instrument-for-thinking", "develop-an-instrument-from-a-worked-example"}
 PRESERVED = {"semantic-matrix-build", "lens-register", "semantic-lensing"}
 RETIRED = set("""
     audit-decomp audit-dep-closure audit-epistemic audit-governance audit-hypergraph-closure
@@ -122,8 +123,8 @@ def test_library_index_is_the_complete_skill_selection():
     assert index["library"] == LIBRARY
     assert index["centralSkillNames"] == list(CENTRAL)
     assert [e["name"] for e in index["methods"]] == sorted(ACTIVE)
-    assert len(V5_0_SKILLS) == 21 and len(ACTIVE) == 29 and len(RETIRED) == 46
-    assert not (ACTIVE & (PRESERVED | RETIRED | RETIRED_SKILLS | {"create-workflow"}))
+    assert len(V5_0_SKILLS) == 21 and len(ACTIVE) == 30 and len(RETIRED) == 46
+    assert not (ACTIVE & (PRESERVED | RETIRED | RETIRED_SKILLS | SUPERSEDED))
     assert {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")} == ACTIVE
     assert {m["name"] for m in index["methods"] if m["central"]} == set(CENTRAL)
     assert not list((ROOT / "skills").rglob("WORKFLOW.md"))
@@ -507,15 +508,23 @@ def test_bundled_selection_requires_independent_package_integrity(tmp_path, dama
     verify_refusal(root, name)
 
 
-def test_all_earlier_and_preserved_names_fail_without_an_index(tmp_path):
+def test_current_and_excluded_skills_with_and_without_an_index(tmp_path):
+    """IF-12. Both forms select the current instruction package without aliases or fallback."""
     root = bundle(tmp_path)
     for present in (True, False):
         if not present:
             (root / "skills/index.json").unlink()
-        for name in sorted(RETIRED | PRESERVED | RETIRED_SKILLS | {"create-workflow", "change"}):
+        for name in sorted(RETIRED | PRESERVED | RETIRED_SKILLS | SUPERSEDED | {"t3-workflows", "change"}):
             for choice in (name, "chirality-library:bundled:skill:" + name):
                 with pytest.raises(ValueError, match="unknown skill"):
                     resolve(root, "WORKING_ITEMS", choice)
+        for name in ("create-skill", "create-workflow", "develop-my-thinking", "develop-an-instrument"):
+            for choice in (name, "chirality-library:bundled:skill:" + name):
+                result = resolve(root, "WORKING_ITEMS", choice)
+                assert [entry["path"] for entry in result["context"]] == [
+                    "agents/AGENT_WORKING_ITEMS.md", f"skills/{name}/SKILL.md",
+                ]
+                assert result["resolved_commands"] == []
         for m in validate_and_build(root)["methods"]:
             role = m["executionRoleIds"][0]
             chosen = resolve(root, role, m["name"], m["resources"], POLICY)

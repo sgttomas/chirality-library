@@ -244,7 +244,7 @@
       "kind": "skill",
       "name": "create-skill",
       "path": "skills/create-skill/SKILL.md",
-      "description": "Develop a method another person or agent can use and question. Start from an example or a capability someone wants, decide what generalizes, then try, revise or register a skill.",
+      "description": "Create or revise reusable instructions for an agent. Decide what generalizes, try the method on unfamiliar work and choose whether to register a skill.",
       "metadata": {
         "kind": "instruction",
         "surface": "skill"
@@ -270,11 +270,54 @@
         "execution.json",
         "resources/framework-matrix.md"
       ],
-      "packageSha256": "1b76a0d47707540353e324e04c5ba8fcb5f2bd38e93f451163f937d283949a0c",
+      "packageSha256": "8ee1faf429529ab36c7bbb53b97193eca8a63cbae443bcb07f71ab68477b7593",
       "navigation": {
         "category": "core",
         "tier": "primary",
         "order": 0
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "create-workflow",
+      "path": "skills/create-workflow/SKILL.md",
+      "description": "Design, write or revise a T3 Code Workflow. Use when someone wants guided steps, handoffs, waits or a way to revisit work across sessions. Selecting this skill starts no run.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS",
+        "TASK"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS",
+          "TASK"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json"
+      ],
+      "packageSha256": "ae205542386c4d728c14614226a1bab661831b9256ed3376d75956e31af3c4ff",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 4,
+        "group": {
+          "key": "plan-organize",
+          "label": "Plan & organize",
+          "order": 0
+        }
       }
     },
     {
@@ -477,9 +520,9 @@
       "source": "bundled",
       "sourceRootId": "chirality-library",
       "kind": "skill",
-      "name": "develop-an-instrument-for-thinking",
-      "path": "skills/develop-an-instrument-for-thinking/SKILL.md",
-      "description": "Build a small, changeable way to explore a question while the practitioner is still finding out what matters. Use when another explanation would leave the person unable to try an alternative.",
+      "name": "develop-an-instrument",
+      "path": "skills/develop-an-instrument/SKILL.md",
+      "description": "Turn a worked example into a reusable calculation, tool or view. Enable another person to run it on a new case, examine the result and change it without the original conversation.",
       "metadata": {
         "kind": "instruction",
         "surface": "skill"
@@ -504,11 +547,11 @@
         "SKILL.md",
         "execution.json"
       ],
-      "packageSha256": "16554b9d4c4633b95b355044c87beefd361a1c011519e9627abb37343ad946bc",
+      "packageSha256": "92d9264d92503e3f6c68cc5bc88378975ab2c97b76db25486d71b8c02b1b3a32",
       "navigation": {
         "category": "specialist",
         "tier": "primary",
-        "order": 1,
+        "order": 2,
         "group": {
           "key": "research-understand",
           "label": "Research & understand",
@@ -520,9 +563,9 @@
       "source": "bundled",
       "sourceRootId": "chirality-library",
       "kind": "skill",
-      "name": "develop-an-instrument-from-a-worked-example",
-      "path": "skills/develop-an-instrument-from-a-worked-example/SKILL.md",
-      "description": "Turn an existing calculation, interaction or successful piece of work into an instrument another person can run, examine and change without the original conversation.",
+      "name": "develop-my-thinking",
+      "path": "skills/develop-my-thinking/SKILL.md",
+      "description": "Help a person explore an unsettled question by varying a premise in a sketch, comparison or model. Use when they need to try alternatives to discover what matters.",
       "metadata": {
         "kind": "instruction",
         "surface": "skill"
@@ -547,11 +590,11 @@
         "SKILL.md",
         "execution.json"
       ],
-      "packageSha256": "6cdf046352a87c82cb39f3395cd0979b795f73ad7dbe2d1639c2ae53c6c6b550",
+      "packageSha256": "377dcece7315319547552af484be124e604e6628311aab269899d2ae4f92a8f6",
       "navigation": {
         "category": "specialist",
         "tier": "primary",
-        "order": 2,
+        "order": 1,
         "group": {
           "key": "research-understand",
           "label": "Research & understand",
@@ -1025,7 +1068,7 @@
         "SKILL.md",
         "execution.json"
       ],
-      "packageSha256": "c50caf368c2f3f2e6011027cec2c7c10a8056e37ea9196c6b02be9176d712097",
+      "packageSha256": "87fcae72e8ed2c6035686a2be1781f003a3817c08b9afea2047983ccf3ff280e",
       "navigation": {
         "category": "specialist",
         "tier": "primary",

@@ -52,8 +52,8 @@ cases while leaving their design to the practitioners.
 | Engineer the environment | Which change in what a new agent encounters affects its conduct, and when does that intervention get in the way? Start with the example cited in LIB-18. |
 | Discover what you decided for me | Can a user see where two interpretations consistent with the brief give different outcomes? |
 | Engineer away the uncertainty | When does the disputed input cease to affect this use, and what new obligation or failure could make it matter again? |
-| Develop an instrument for thinking | Can varying a premise change the question itself, even when the instrument is discarded? |
-| Develop an instrument from a worked example | Can a second person vary a meaningful input and exercise the operation without its original author? |
+| Develop my thinking | Can varying a premise change the question itself, even when the instrument is discarded? |
+| Develop an instrument | Can a second person take a worked example, vary a meaningful input and exercise the operation without its original author? |
 | Question the comparison | Can identical figures hide a difference that changes the decision? |
 
 - **VER-001** — Comparison with a named reference, the six LIB-18 inquiries, applicable prior guidance and the practitioner's permitted case for each. Look for a duplicated or missing inquiry, a substituted invented case and a condition varied without permission.

@@ -289,8 +289,11 @@ quota for later additions.
 Use [create-skill](../skills/create-skill/SKILL.md) to develop a reusable
 method from a conversation. Teach the author how to prepare and
 examine a skill and how to decide whether any coordination deserves
-its own program. Make the intended form explicit before saving or
-offering either. A request to retain a method authorizes no deployment.
+its own program. Use [create-workflow](../skills/create-workflow/SKILL.md)
+to design or write a T3 Code Workflow. This distinct skill shares a
+name with the earlier authoring method in 4.1.0. Make the intended form
+explicit before saving or offering either. A request to retain a method
+authorizes no deployment.
 
 **Data applications.** Make this family available as a standard offering
 for App and for independent use. A person should be able to turn a question
@@ -696,8 +699,8 @@ resource for an existing method, a revision or no addition.
 | Engineer the environment | Start with a correction someone had to make. Vary what the next agent encounters and see where the intervention helps or gets in the way. |
 | Discover what you decided for me | Find a consequential choice that an implementation settled silently. Try another reading consistent with the request and expose where the results diverge. |
 | Engineer away the uncertainty | Vary the arrangement so a disputed fact ceases to matter for this use. Identify the new obligations and when the uncertainty would matter again. |
-| Develop an instrument for thinking | Give someone a way to vary a premise while they are still discovering what to ask. The inquiry may end with the instrument discarded. |
-| Develop an instrument from a worked example | Leave a usable calculation, view or operation that another person can vary without the original conversation. |
+| Develop my thinking | Give someone a way to vary a premise while they are still discovering what to ask. The inquiry may end with the instrument discarded. |
+| Develop an instrument | Turn a worked example into a usable calculation, view or operation that another person can vary without the original conversation. |
 | Question the comparison | Trace the subjects, dates, populations and units behind two figures. Try a case in which the same figures would justify different decisions. |
 
 Begin by examining the applicable practice and what the Library already
@@ -844,8 +847,10 @@ An omitted safeguard or missing required resource fails the affected use.
 In a clean extraction, try `Skill: scope-change` and the retired
 `Skill: project-setup-retained`, both bare and source-qualified. The
 first selects the intended instructions for an eligible role. The second
-fails as unknown. Reject the earlier selection syntax and the former
-authoring name. None of these requests may start a program. Repeat the
+fails as unknown. Select `create-skill` and `create-workflow` by both
+forms and verify the distinct authoring instructions. Reject the earlier
+`Workflow` fields, `--workflow` and identities of kind `workflow`, even
+alongside a valid skill. No selection may start a program. Repeat the
 inactivity check with Workflows enabled only on a separately authorized
 T3 Code test host under Q6. Report host effects as unverified without
 that trial.

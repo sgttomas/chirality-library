@@ -103,6 +103,7 @@ code_paths:
 - agents/AGENT_*.md
 - agents/registry.json
 - skills/create-skill/**
+- skills/create-workflow/**
 - skills/SKILL_TEMPLATE.md
 - docs/document-metadata.md
 - docs/document-metadata.schema.json

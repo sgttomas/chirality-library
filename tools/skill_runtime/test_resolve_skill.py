@@ -492,9 +492,32 @@ def test_bundled_index_matches_direct_execution_and_eligibility():
                     resolve(REPO, role, **args)
 
 
+def test_workflow_authoring_skill_does_not_restore_workflow_selectors(tmp_path):
+    """V8. Only a skill request selects the new instructions, even in mixed briefs."""
+    brief = tmp_path / "brief.json"
+    args = ["--repo-root", tmp_path, "--brief", brief]
+    valid = {"ScopePath": ".", "Skill": "create-workflow"}
+    brief.write_text(json.dumps(valid))
+    result = result_of(cli(REPO, *args))
+    assert result["context"][1]["path"] == "skills/create-workflow/SKILL.md"
+    assert result["allowed_write_targets"] == result["resolved_commands"] == []
+    for invalid in (
+        {"Workflow": "create-workflow"},
+        {"workflow": "create-workflow"},
+        {"methods": ["chirality-library:bundled:workflow:create-workflow"]},
+        {"methods": [{"kind": "workflow", "name": "create-workflow"}]},
+    ):
+        for base in ({"ScopePath": "."}, valid):
+            brief.write_text(json.dumps(base | invalid))
+            proc = cli(REPO, *args)
+            assert proc.returncode == 2 and not proc.stdout and "Traceback" not in proc.stderr
+    assert cli(REPO, "--workflow", "create-workflow").returncode == 2
+
+
 def test_bundled_selection_and_removed_names_are_unambiguous():
     """Only current names and the actual catalog identity select the requested package."""
-    for name in ("change", "chirality-change", "create-workflow", "project-setup-retained"):
+    for name in ("change", "chirality-change", "develop-an-instrument-for-thinking",
+                 "develop-an-instrument-from-a-worked-example", "project-setup-retained"):
         for selection in (name, f"chirality-library:bundled:skill:{name}"):
             with pytest.raises(ValueError, match="unknown skill"):
                 resolve(REPO, "WORKING_ITEMS", selection)

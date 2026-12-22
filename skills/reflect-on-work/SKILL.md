@@ -45,8 +45,8 @@ that they know what to ask. Try a case where frequency is fixed by an
 agreement. The discovery may be useful even if the chart never travels.
 
 Where the outcome is a new question, offer a small reversible inquiry.
-An [instrument for thinking](../develop-an-instrument-for-thinking/SKILL.md)
-can help the person try it. Keep the original objective and commitments
+[Develop my thinking](../develop-my-thinking/SKILL.md) can help the
+person try it. Keep the original objective and commitments
 in force until their owner changes them. A demonstration on one project
 leaves the value to a second team open.
 

@@ -1,6 +1,6 @@
 ---
 name: create-skill
-description: Develop a method another person or agent can use and question. Start from an example or a capability someone wants, decide what generalizes, then try, revise or register a skill.
+description: Create or revise reusable instructions for an agent. Decide what generalizes, try the method on unfamiliar work and choose whether to register a skill.
 metadata:
   kind: instruction
   surface: skill
@@ -12,6 +12,12 @@ someone else be able to notice, decide or do without the original
 conversation? A practitioner may have a working example, a difficulty
 or an idea they have yet to try. Keep that distinction clear.
 
+While the purpose is still open, the [Framework matrix](resources/framework-matrix.md)
+may suggest an alternative worth trying. Use the original questions
+when available and distinguish your interpretation from their wording.
+Follow the idea into the work. A change in what the practitioner wants
+to accomplish can change the method itself. No matrix exercise is required.
+
 ## Find the practice
 
 Look for the same work by purpose and by the situation that prompted the
@@ -20,11 +26,13 @@ the relevant packages. Keep the source, root, name and revision distinct
 when two methods share a name. Check which clients can see each location
 before claiming a new name will win a search.
 
-Trace one consequential choice with the practitioner. Use permitted
-material to recover what prompted it, the alternatives available then,
-the grounds for choosing and what happened afterwards. Mark inferred
-intent. Where experience is missing, work through a clearly labelled
-illustration and leave the claim of benefit open.
+Where there is an example, trace one consequential choice with the
+practitioner. Use permitted material to recover what prompted it, the
+alternatives available then, the grounds for choosing and what happened
+afterwards. Mark inferred intent. Where experience is missing, work
+through a labelled illustration or try a small private variation. Leave
+the claim of benefit open. Keep private facts, credentials, assignments
+and grants out of the reusable method.
 
 ## Design the method
 
@@ -42,10 +50,12 @@ technique of reconciling the populations before comparing totals. A
 particular matching key may belong only to the first job.
 
 **Try the strongest alternative.** A question may belong in an existing
-method. A calculation may be easier to keep as a formula. Waiting for
-confirmation between steps may warrant a workflow. Commissioning executable
-coordination is a separate choice. A host may evaluate code on save.
-Stop if the current means or a one-off correction suffice.
+method. Keep a calculation as a formula if that serves its users. A plan
+can carry a short sequence. If people need a guided route that survives
+handoffs, waits or changes of session, use [create-workflow](../create-workflow/SKILL.md)
+to design the coordination. Keep each method reusable outside the run.
+Commissioning executable coordination is a separate choice. A host may
+evaluate code on save. Stop if the current means or a one-off correction suffice.
 
 **Give the agent a way to do the work.** Show how to recognize the
 occasion, find the relevant inputs, perform an operation and interpret
@@ -56,12 +66,11 @@ method depends on another skill, say what it contributes, how to find it
 and what remains possible without it. Trace other expressions, such as
 a checklist, interface or program, that might still apply a different rule.
 
-If the design feels obvious, try one question from the optional
-[Framework matrix](resources/framework-matrix.md). For instance, which
-choice does the proposed default make hard to see? Follow a consequential
-answer into the example, instructions or design. No cell inventory or
-extra document is required. Keep private facts, credentials, assignments
-and grants out of the reusable method.
+**Match the detail to the consequence.** Give a capable agent the
+outcome and the grounds for choosing among sound approaches. Specify an
+exact sequence where reversing two actions would cause a concrete error.
+For an operation with side effects, say when to stop and how to check
+what took effect before retrying. Trim advice that changes no decision.
 
 ## Prepare a private package
 
@@ -74,13 +83,16 @@ unchanged while the person considers the draft.
 1. Choose a name of 1–64 lowercase letters, digits or single internal
    hyphens. Match the directory name. Write one `SKILL.md` using the
    [template](../SKILL_TEMPLATE.md) if helpful. Use a short description
-   that distinguishes occasions for use from similar tasks. A plain
+   that distinguishes occasions for use from similar tasks. Try the
+   name and description alone on a likely request and a near miss.
+   Keep tool inventories and occasional procedures out of discovery. A plain
    document outside the package does not register a skill.
 2. Give the reader enough to begin, follow the consequential choices,
    examine the outcome and return a partial result honestly. Say when
    to stop, what can continue independently and who decides. Put
-   detailed instructions or examples in linked resources. Link them at
-   the step that needs them. Keep the reusable method in one source.
+   occasional details in resources linked from the step that needs them.
+   Keep essential limits in the entry, which may be all the agent receives.
+   Keep the reusable method in one source.
 3. Add `execution.json` with the intended roles and any narrower tool
    or command limits. Read the [selection contract](../README.md#selection).
    No missing file implies permission. Do not translate any limit into
@@ -100,14 +112,17 @@ Exercise the working case and vary one condition that should change the
 result. Include missing support and a refusal. Try the method where its
 author's example gives away no answer. Can the recipient recognize when
 to adapt or decline it? What could still go wrong if someone followed it
-exactly? Compare what the person
-needed to decide, what reached the agent where observable, what the host
-could enforce and what actually happened. A valid header establishes
-none of these. For a claim about agent conduct, have a fresh agent use
-the earlier and proposed means on the same cases without the author's
-conclusions. Include the difficulty and an earlier success. Keep the
-original test available if the revision also changes how success is
-judged. Check for lost choices and extra work. Distinguish a usable
+exactly? Check the effect in the recipient's work, including what they
+could do without the author. Compare what the person needed to decide,
+what reached the agent where observable, what the host could enforce
+and what actually happened. A valid header establishes none of these.
+
+For a claim about agent conduct, have fresh agents try the earlier and
+proposed means separately on the same cases without the author's
+conclusions. Supply only the task, permitted inputs and tools they
+would ordinarily have. Include the difficulty and an earlier success.
+Keep the original test available if the revision also changes how success
+is judged. Check for lost choices and extra work. Distinguish a usable
 package, observed conduct and benefit in subsequent practice.
 
 Present the exact instructions, resources, permissions, differences and

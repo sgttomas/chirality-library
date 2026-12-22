@@ -52,6 +52,9 @@
           },
           {
             "name": "scope-of-work"
+          },
+          {
+            "name": "create-workflow"
           }
         ]
       },
@@ -63,10 +66,10 @@
             "name": "reverse-engineer-software"
           },
           {
-            "name": "develop-an-instrument-for-thinking"
+            "name": "develop-my-thinking"
           },
           {
-            "name": "develop-an-instrument-from-a-worked-example"
+            "name": "develop-an-instrument"
           },
           {
             "name": "discover-what-you-decided-for-me"
