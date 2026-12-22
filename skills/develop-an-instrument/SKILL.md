@@ -1,15 +1,18 @@
 ---
-name: develop-an-instrument-from-a-worked-example
-description: Turn an existing calculation, interaction or successful piece of work into an instrument another person can run, examine and change without the original conversation.
+name: develop-an-instrument
+description: Turn a worked example into a reusable calculation, tool or view. Enable another person to run it on a new case, examine the result and change it without the original conversation.
 metadata:
   kind: instruction
   surface: skill
 ---
-# Develop an instrument from a worked example
+# Develop an instrument
 
 Ask the practitioner to show one accomplishment and the next occasion
 on which someone would want to repeat it. What should survive when
 the example, the agent and the person who built it are gone?
+If the practitioner is still exploring what to ask, try
+[Develop my thinking](../develop-my-thinking/SKILL.md).
+Return here when they want to make a working use repeatable.
 
 [Eligible roles](execution.json) are HELP_HUMAN, HELPS_HUMANS,
 WORKING_ITEMS and TASK. TASK returns its assigned part. Respect the
@@ -38,8 +41,9 @@ the usable portion and what the recipient would need to supply.
 Keep the simplest medium the recipient can operate and edit. Give them
 the inputs, the operation, a recognizable result and a way to detect
 an unsupported case. Put instructions where the choice occurs. Surface
-the effects of changing a premise. A workflow may be useful for a wait
-or a handoff. Starting it or registering a trigger is a separate act.
+the effects of changing a premise. [Create a workflow](../create-workflow/SKILL.md)
+when a recurring handoff or wait needs executable coordination.
+Starting it or registering a trigger is a separate act.
 If the useful contribution is a technique for making a judgment, consider
 [creating a skill](../create-skill/SKILL.md).
 

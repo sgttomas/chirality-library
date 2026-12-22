@@ -55,8 +55,8 @@ needs:
 code_paths:
 - docs/PRD.md
 - skills/engineer-the-environment/**
-- skills/develop-an-instrument-for-thinking/**
-- skills/develop-an-instrument-from-a-worked-example/**
+- skills/develop-my-thinking/**
+- skills/develop-an-instrument/**
 - skills/discover-what-you-decided-for-me/**
 - skills/engineer-away-the-uncertainty/**
 - skills/question-the-comparison/**

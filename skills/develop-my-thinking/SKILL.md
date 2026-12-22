@@ -1,11 +1,11 @@
 ---
-name: develop-an-instrument-for-thinking
-description: Build a small, changeable way to explore a question while the practitioner is still finding out what matters. Use when another explanation would leave the person unable to try an alternative.
+name: develop-my-thinking
+description: Help a person explore an unsettled question by varying a premise in a sketch, comparison or model. Use when they need to try alternatives to discover what matters.
 metadata:
   kind: instruction
   surface: skill
 ---
-# Develop an instrument for thinking
+# Develop my thinking
 
 Give the person something they can manipulate. A sketch, a pair of
 examples, a table with one editable formula or an existing model with
@@ -62,5 +62,5 @@ be defended, show how much depends on it and leave the conclusion open.
 Stop when the person can pursue the next question or the device has
 ceased to help. Offer to discard the experiment or keep the part they
 found useful within their instructions. If someone else needs to run it,
-[develop an instrument from the example](../develop-an-instrument-from-a-worked-example/SKILL.md).
+[develop an instrument for reuse](../develop-an-instrument/SKILL.md).
 For a different comparison try the [Thesis pricing case](../../docs/thesis/WORKED_EXAMPLE.md#developing-the-comparison-while-using-it).

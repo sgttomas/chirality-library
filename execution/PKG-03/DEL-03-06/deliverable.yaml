@@ -18,8 +18,9 @@ needs:
   when: Selecting material for an examination, including after an interruption
 - from: DEL-03-03
   condition: Bare and qualified skill selections under IF-12 and IF-13 identify scope-change
-    for an eligible role and reject project-setup-retained as unknown. Earlier selectors
-    and the former authoring name fail without substitution or execution.
+    for an eligible role, distinguish create-skill from create-workflow and reject
+    project-setup-retained as unknown. Earlier selectors and identities of kind workflow
+    fail without substitution or execution.
   when: Checking non-launch with Workflows enabled under V8 and Q6
 - from: DEL-03-04
   condition: The selection, supported commands and limits for the proposed location let the
