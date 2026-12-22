@@ -9,8 +9,8 @@ metadata:
 
 *Professional Engineering through Extended Agency · Course I*
 
-**Direct an agent in formulating an engineering problem before you can
-specify a solution.**
+**[Direct an agent](#begin-work) in formulating an engineering problem
+before you can specify a solution.**
 
 A specification is often an outcome of engineering. Requiring one before
 you entrust work to an agent excludes it from the inquiry that produces
@@ -20,18 +20,14 @@ discover what you need to specify and what you can leave open.
 ## Begin work
 
 Give an agent the [course source](course-01.md) and [teaching guide](instructor-guide.md).
-Use your own unresolved question or the [practice inputs](#practice-inputs).
-Send the part of this request you can already formulate.
+State the capability you want or the distinction you can already make.
+Use your own question or the [practice inputs](#practice-inputs).
+Identify any fixed commitments and limits on what the agent may do.
+You can work from an invented substitute to keep your material private.
 
-> Lead Course I. I want to be able to [intended use]. I can recognise
-> [distinction] but cannot yet specify [open question]. Keep [commitment]
-> fixed. Within [authority], make something I can examine or change
-> now. Leave the next decision to me.
-
-A single observation is enough to begin. You can delegate the choice of
-a first approach. Use only material and operations permitted for the
-exercise. You can retain the source locally and work from a sketch or
-invented substitute.
+> Lead Course I. Make a first attempt I can examine or change here.
+> Identify a choice you made in interpreting my request. Show me what
+> depends on that choice, then wait for my direction.
 
 **Your first decision** is whether to keep the agent's formulation,
 alter it or pursue a different question. Identify one consequence that
