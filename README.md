@@ -8,7 +8,7 @@ asks what should guide work shared between people and agents, and it supplies th
 means to carry that work out: roles, methods, tools and artifacts, kept open to
 revision as experience shows what serves the work and what does not.
 
-[Website](https://chirality.ai) · [Program architecture](docs/SYSTEM_ARCHITECTURE.md) · [Thesis](docs/thesis/README.md) · [Books and reflection](docs/alignment-manual/README.md)
+[Website](https://chirality.ai) · [Program architecture](docs/SYSTEM_ARCHITECTURE.md) · [Thesis](docs/thesis/README.md) · [Research](docs/research/README.md) · [Books and reflection](docs/alignment-manual/README.md)
 
 This repository is the Chirality **Library**: the shared roles, skills, tools
 and publications the Chirality projects draw on. Chirality **Root**, a separate
@@ -55,7 +55,8 @@ is not a new library edition.
 | Choose an agent's contribution | [Roles](agents/) | Read the relevant role: HELP_HUMAN, HELPS_HUMANS, WORKING_ITEMS or TASK. A session may also opt in to [INTERLOCUTOR](agents/AGENT_INTERLOCUTOR.md), a second opinion for the agent working with you. |
 | Use a repeatable method | [Skill guide](skills/README.md) | Select a skill and retain its complete package and required resources. |
 | Build a data application | [Design and specification](skills/data-app-spec/SKILL.md) and [build](skills/data-app-build/SKILL.md) | Start with a question about your data. Check what a result means and where its coverage ends before relying on it. |
-| Study the semantic lenses | [Preserved sources](preserved/workflows/README.md) | Examine the matrices, questions and examples. The historical sequence needs inputs current setup does not create. |
+| Investigate how an agent might notice a missing distinction | [Research](docs/research/README.md) · [Semantic matrices](docs/research/semantic-matrices/README.md) | Compare the expressions agents generated and examine what was lost in simplifying them. |
+| Study the semantic lenses | [Preserved sources](preserved/workflows/README.md) | Examine the historical algebra, questions and examples. The earlier sequence needs inputs current setup does not create. |
 | Run a library tool | [Skill resolver](tools/skill_runtime/README.md), [deliverable queries](tools/deliverables/README.md), or [tool registry](tools/REGISTRY.md) | Follow the selected tool's guide for commands, dependencies, outputs and limits. |
 
 Read on GitHub, download the source archive from the release, or clone the

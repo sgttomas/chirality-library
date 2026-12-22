@@ -65,12 +65,14 @@ code_paths:
 # Includes the Framework, chapter 4, the glossary and source qualifications.
 # DEL-02-02 protects the original applicability case. DEL-01-01 owns index navigation.
 - docs/thesis/*.md
+- docs/research/semantic-matrices/*.md
 # Preserved for inquiry. DEL-03-01 maintains the checks.
 - preserved/workflows/semantic-matrix-build/**
 - preserved/workflows/lens-register/**
 - preserved/workflows/semantic-lensing/**
 - preserved/workflows/README.md
 checks:
+- tools/validation/test_document_metadata.py
 - tools/validation/validate_run_record_leaks.py
 - tools/validation/build_skill_index.py
 - tools/validation/test_skill_catalog.py
