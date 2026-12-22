@@ -122,6 +122,7 @@ code_paths:
   # relied-on edition. "Read and render" and edition recovery are DEL-05-01's.
   - docs/alignment-manual/README.md
   - docs/thesis/README.md
+  - docs/research/README.md
   - docs/human-team-courses/README.md
 checks:
   - tools/validation/test_document_metadata.py

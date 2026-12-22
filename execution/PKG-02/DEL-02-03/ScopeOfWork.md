@@ -39,7 +39,7 @@ An example can suggest an exchange while leaving both parties free to
 decline it.
 
 - **OUT-001** — [System architecture](../../../docs/SYSTEM_ARCHITECTURE.md), [the Framework](../../../docs/thesis/CHIRALITY_FRAMEWORK.md) and [the thesis](../../../docs/thesis/README.md), including the chapters, glossary, examples and source qualifications that connect claims to their grounds. Serves SOW-0016 and SOW-0036 through SOW-0039.
-- **OUT-002** — The attributed `semantic-matrix-build`, `lens-register` and `semantic-lensing` packages with their resources, semantic algebra, examples, prerequisites and questions for inquiry. Serves SOW-0075.
+- **OUT-002** — The attributed `semantic-matrix-build`, `lens-register` and `semantic-lensing` packages with their resources, semantic algebra, examples, prerequisites and questions for inquiry. The [semantic matrices study](../../../docs/research/semantic-matrices/README.md) examines those questions separately from the preserved packages. Serves SOW-0075.
 
 - **CLM-001** — Authors and authorised custodians control their maintained works. Each project decides its own commitments, data access, operations, implementation, acceptance, release and adoption. People answer for their own commitments and professional judgments. The Library can revise its account without speaking for them.
 - **CLM-002** — `DEL-02-02` protects the three-reference applicability case, including its particular thesis readings. `DEL-04-01` supplies bounded reconciliation, `DEL-04-02` the formation basis, reflective book and practice, and `DEL-08-01` the teaching uses. This deliverable owns new Program and architecture claims, including those in a shared chapter.

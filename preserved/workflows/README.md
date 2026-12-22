@@ -6,6 +6,10 @@ aspect of their work. Start with the [semantic algebra](semantic-matrix-build/WO
 to see how each cell acquires its address. How to construct the matrices
 and what they contribute in use remain open questions.
 
+The [semantic matrices study](../../docs/research/semantic-matrices/README.md)
+compares the earlier algebra with direct construction and examines what
+survives when several expressions become one.
+
 | Earlier method | What to inspect |
 | --- | --- |
 | [Build the matrices](semantic-matrix-build/WORKFLOW.md) | The starting values, operations, derivations and examples |
