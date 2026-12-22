@@ -81,7 +81,7 @@ V5_0_SKILLS = set("""
     reconciliation reflect-on-work compare-library-derivations
 """.split())
 PRACTICE_SKILLS = {
-    "engineer-the-environment", "develop-my-thinking",
+    "engineer-the-environment", "develop-my-thinking", "develop-a-method",
     "develop-an-instrument", "discover-what-you-decided-for-me",
     "engineer-away-the-uncertainty", "question-the-comparison", "exercise-the-system",
 }
@@ -123,7 +123,7 @@ def test_library_index_is_the_complete_skill_selection():
     assert index["library"] == LIBRARY
     assert index["centralSkillNames"] == list(CENTRAL)
     assert [e["name"] for e in index["methods"]] == sorted(ACTIVE)
-    assert len(V5_0_SKILLS) == 21 and len(ACTIVE) == 30 and len(RETIRED) == 46
+    assert len(V5_0_SKILLS) == 21 and len(ACTIVE) == 31 and len(RETIRED) == 46
     assert not (ACTIVE & (PRESERVED | RETIRED | RETIRED_SKILLS | SUPERSEDED))
     assert {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")} == ACTIVE
     assert {m["name"] for m in index["methods"] if m["central"]} == set(CENTRAL)
@@ -518,7 +518,10 @@ def test_current_and_excluded_skills_with_and_without_an_index(tmp_path):
             for choice in (name, "chirality-library:bundled:skill:" + name):
                 with pytest.raises(ValueError, match="unknown skill"):
                     resolve(root, "WORKING_ITEMS", choice)
-        for name in ("create-skill", "create-workflow", "develop-my-thinking", "develop-an-instrument"):
+        for name in (
+            "create-skill", "create-workflow", "develop-my-thinking",
+            "develop-a-method", "develop-an-instrument",
+        ):
             for choice in (name, "chirality-library:bundled:skill:" + name):
                 result = resolve(root, "WORKING_ITEMS", choice)
                 assert [entry["path"] for entry in result["context"]] == [

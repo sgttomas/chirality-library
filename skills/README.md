@@ -3,18 +3,21 @@
 A skill gives a person or agent a method for doing a piece of work.
 The brief identifies the work at hand. The person and project decide what
 may be done. A T3 Code Workflow is a separately authorized program.
-This collection contains 30 skills and no executable T3 Code definitions.
+This collection contains 31 skills and no executable T3 Code definitions.
 
 ## Three ways to begin
 
 | I want to… | Start with | What I could have in hand |
 | --- | --- | --- |
 | Think through a question | [Develop my thinking](develop-my-thinking/SKILL.md) | A sketch or calculation I can vary, even if I discard it afterwards |
-| Make something I can use again | [Develop an instrument](develop-an-instrument/SKILL.md) | A working instrument someone else can try on a different case |
+| Find a way to accomplish something | [Develop a method](develop-a-method/SKILL.md) | A way to proceed that I can try, revise or put into a tool |
 | Develop the means by which we work | [Engineer the environment](engineer-the-environment/SKILL.md) | A change to what people and agents can see, do, examine or correct |
 
-Start anywhere, including with an existing instrument. You can change
-the question while making the tool, or decide the current means suffice.
+Start anywhere. If you want to make a spreadsheet, go straight to
+[Develop an instrument](develop-an-instrument/SKILL.md). Building the
+sheet may reveal a choice about how to do the work. You can develop
+the method right there. A change in how you work can also be useful
+without a tool.
 
 ## Choose a method
 
@@ -31,9 +34,11 @@ does not load its contents.
 | What should the software do? | [Form product requirements](software-prd/SKILL.md) or [examine an existing product](reverse-engineer-software/SKILL.md) |
 | How should we divide the work? | [Project decomposition](project-decomp/SKILL.md) and [software decomposition](software-decomp/SKILL.md) |
 | How do we establish or change a project? | [Set up the work](project-setup/SKILL.md), [author a scope](scope-of-work/SKILL.md), [amend it](scope-change/SKILL.md), [independently examine the consequences](audit-scope-closure/SKILL.md) |
-| Can I build an instrument from my data? | [Establish the domain basis](domain-knowledge-intake/SKILL.md), [bind calculations](analysis-binding/SKILL.md), [design and specify](data-app-spec/SKILL.md), [build from the accepted specification](data-app-build/SKILL.md) |
+| How can I try a different way of doing this? | [Develop a method](develop-a-method/SKILL.md) |
+| Can we make this work in Excel, improve an existing tool or let someone else use it? | [Develop an instrument](develop-an-instrument/SKILL.md) |
+| Can I build a data application? | [Establish the domain basis](domain-knowledge-intake/SKILL.md), [bind calculations](analysis-binding/SKILL.md), [design and specify](data-app-spec/SKILL.md), [build from the accepted specification](data-app-build/SKILL.md) |
 | Where do the work and its commitments disagree? | [Reconcile a change](bounded-reconciliation/SKILL.md) or [examine an undertaking in both directions](reconciliation/SKILL.md) |
-| What should we keep or change about the practice? | [Reflect on work](reflect-on-work/SKILL.md), [compare local adaptations](compare-library-derivations/SKILL.md), [create a reusable method](create-skill/SKILL.md) |
+| What should we keep or change about the practice? | [Reflect on work](reflect-on-work/SKILL.md), [compare local adaptations](compare-library-derivations/SKILL.md), [write reusable agent instructions](create-skill/SKILL.md) |
 | How can people follow a sequence, revisit a step and resume after a wait? | [Create a workflow](create-workflow/SKILL.md) |
 | I keep correcting the same decision. What could the next agent encounter differently? | [Engineer the environment](engineer-the-environment/SKILL.md) |
 | What did the proposed solution silently decide? | [Discover what you decided for me](discover-what-you-decided-for-me/SKILL.md) |

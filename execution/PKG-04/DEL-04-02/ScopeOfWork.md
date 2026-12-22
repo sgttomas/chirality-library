@@ -69,7 +69,10 @@ acceptance.
 
   Other methods in OUT-002 help a participant pursue the question that
   prompted reflection. [Explore a premise](../../../skills/develop-my-thinking/SKILL.md)
-  or [carry a worked example into a new use](../../../skills/develop-an-instrument/SKILL.md).
+  or [develop a way to accomplish something](../../../skills/develop-a-method/SKILL.md).
+  [Build or change an instrument](../../../skills/develop-an-instrument/SKILL.md)
+  for personal use or to carry a worked example into a new use. A person
+  can discover the method while building the instrument.
   [Recover an implicit decision](../../../skills/discover-what-you-decided-for-me/SKILL.md),
   [question a comparison](../../../skills/question-the-comparison/SKILL.md)
   or [reconsider a dependence on uncertain information](../../../skills/engineer-away-the-uncertainty/SKILL.md).
