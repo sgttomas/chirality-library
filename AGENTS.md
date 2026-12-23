@@ -102,9 +102,9 @@ for local rules on records, contributions, exceptional custody and cleanup when 
 Whoever does the work closes it, before reporting it done and before its
 thread is settled.
 
-1. **Reconcile.** Apply `bounded-reconciliation` before merge. State in the PR
-   what you compared and corrected, or that nothing needed correcting. The
-   integrator does not merge without this.
+1. **Reconcile.** Apply `bounded-reconciliation` before merge, and again if the
+   work has changed since. State in the PR what you compared and corrected, or
+   that nothing needed correcting. The integrator does not merge without this.
 2. **Clean up.** Remove what you created or downloaded: scratch, clones,
    downloads, build output, worktrees and branches. This includes reviews and
    abandoned work. First check for uncommitted or unpushed work and anything
