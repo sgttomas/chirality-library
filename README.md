@@ -277,6 +277,12 @@ what a review that is open or due, a named consumer or a recovery need still
 uses, and report it. The delegating agent checks this for its children and
 reviewers and removes what they could not.
 
+Delete by full path, in a command of its own. If the path must use a shell
+variable, write `"${VAR:?}/folder"`, which stops when the variable is empty.
+If the host refuses a deletion, use the safe form it offers or leave the
+item and report it. Do not split the command or move it into a script or
+another tool to get past the check.
+
 [Discuss changes](https://github.com/sgttomas/chirality-library/issues) · [Work with us](https://chirality.ai/contact)
 
 ## License

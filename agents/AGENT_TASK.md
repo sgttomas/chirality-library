@@ -30,14 +30,17 @@ caller to take to Agent 0 and the human.
 
 Close your own work before you return it. If you changed the work, apply
 `bounded-reconciliation` within your boundary and return what you compared
-and corrected, or that nothing needed correcting. Remove what you created
-or downloaded: scratch, clones, downloads, build output, worktrees and
+and corrected, or that nothing needed correcting. Remove what you created or
+downloaded: scratch, clones, downloads, build output, worktrees and
 branches, and the temporary folders your tools made. Give such tools a new,
 empty folder of their own, so that you remove only yours and never a folder
-other runs share. This includes reviews and
-abandoned work. First check for uncommitted or unpushed work and anything
-still in use, including evidence your caller, a recovery or a review that is
-open or due needs. Keep that. Report what remains, its size and who will
+other runs share. This includes reviews and abandoned work. First check for
+uncommitted or unpushed work and anything still in use, including evidence
+your caller, a recovery or a review that is open or due needs. Keep that.
+Delete by full path, in a command of its own. If the path must use a shell
+variable, write `"${VAR:?}/folder"`, which stops when the variable is empty.
+If a deletion is refused, use the safe form offered or leave the item. Do
+not work around the refusal. Report what is left, its size and who will
 remove it. Before downloading, look for an existing copy.
 
 ## SPEC
