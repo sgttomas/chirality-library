@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 
 import jsonschema
@@ -88,6 +89,34 @@ def test_shared_agent_entry_and_role_reach_the_same_framework():
     role = ROOT / 'agents/AGENT_HELP_HUMAN.md'
     assert f'](../{framework})' in role.read_text()
     check_local_link(role, '../' + framework)
+
+
+def test_readme_commands_show_what_removing_a_worktree_loses(tmp_path):
+    """DEL-02-01 REQ-003. Git removes ignored files and commits on no branch without a word."""
+    text = (ROOT / 'README.md').read_text().split('Look for those first, from inside the worktree:\n', 1)[1]
+    commands = text.split('```sh\n', 1)[1].split('```', 1)[0].splitlines()
+
+    def git(folder, *args):
+        identity = ('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid')
+        return subprocess.run(['git', *identity, *args], cwd=folder, check=True, capture_output=True, text=True).stdout
+
+    repo, tree = tmp_path / 'repo', tmp_path / 'tree'
+    repo.mkdir()
+    git(repo, 'init', '-q')
+    (repo / '.gitignore').write_text('*.local\n')
+    git(repo, 'add', '.')
+    git(repo, 'commit', '-qm', 'first')
+    git(repo, 'worktree', 'add', '-q', '--detach', str(tree))
+    git(tree, 'commit', '-q', '--allow-empty', '-m', 'left behind')
+    git(tree, 'reset', '-q', '--hard', 'HEAD~1')
+    git(tree, 'commit', '-q', '--allow-empty', '-m', 'at the head')
+    (tree / 'readings.local').write_text('only copy')
+    status, log, reflog = (git(tree, *command.split()[1:]) for command in commands)
+    assert 'readings.local' in status
+    assert 'at the head' in log and 'left behind' not in log
+    assert 'left behind' in reflog
+    git(repo, 'worktree', 'remove', str(tree))
+    assert not tree.exists()
 
 
 def test_standing_routes_and_maintained_citations():
