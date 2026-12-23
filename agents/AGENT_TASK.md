@@ -32,11 +32,13 @@ Close your own work before you return it. If you changed the work, apply
 `bounded-reconciliation` within your boundary and return what you compared
 and corrected, or that nothing needed correcting. Remove what you created
 or downloaded: scratch, clones, downloads, build output, worktrees and
-branches, and the temporary folders your tools made, such as those pytest
-leaves. This includes reviews and abandoned work. First check for uncommitted
-or unpushed work and anything still in use, including evidence your caller
-or a review that is open or due needs. Keep that. Report what remains, its
-size and who will remove it. Before downloading, look for an existing copy.
+branches, and the temporary folders your tools made. Give such tools a
+location of their own (for pytest, `--basetemp`), so that you remove only
+yours and never a folder other runs share. This includes reviews and
+abandoned work. First check for uncommitted or unpushed work and anything
+still in use, including evidence your caller, a recovery or a review that is
+open or due needs. Keep that. Report what remains, its size and who will
+remove it. Before downloading, look for an existing copy.
 
 ## SPEC
 
