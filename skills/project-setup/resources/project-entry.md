@@ -188,11 +188,13 @@ thread is settled.
    work has changed since. State in the PR what you compared and corrected, or
    that nothing needed correcting. The integrator does not merge without this.
 2. **Clean up.** Remove what you created or downloaded: scratch, clones,
-   downloads, build output, worktrees and branches. This includes reviews and
-   abandoned work. First check for uncommitted or unpushed work and anything
-   still in use. Delete by full path, in a command of its own. If a deletion
-   is refused, do not work around it. Report what is left, its size and who
-   will remove it.
+   downloads, build output, worktrees and branches. This includes reviews
+   and abandoned work. First check for uncommitted or unpushed work and
+   anything still in use. Delete by full path, in a command of its own.
+   Remove worktrees and branches with Git, without forcing. Git does not
+   warn about ignored files or commits on no branch, so look for those
+   first. If a deletion is refused, do not work around it. Report what is
+   left, its size and who will remove it.
 
 Before downloading, look for an existing copy.
 ```
@@ -422,10 +424,8 @@ and elapsed time grant no right to discard work.
   whether it was integrated, reviewed or abandoned. Remove only what was
   created or downloaded for that work, with the temporary folders its tools
   made. Keep uncommitted and unpushed work and what a review that is open or
-  due, a named consumer or recovery needs, and report it. Remove worktrees
-  and branches with Git and without forcing, so that Git can refuse over
-  unsaved work. The delegating agent checks this for children and reviewers
-  and removes what they could not.
+  due, a named consumer or recovery needs, and report it. The delegating
+  agent checks this for children and reviewers and removes what they could not.
 
 #### Integration
 

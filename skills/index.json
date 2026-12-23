@@ -1025,7 +1025,7 @@
         "resources/project-entry.md",
         "resources/software-activation.md"
       ],
-      "packageSha256": "7b5131a43dff0b84a99897c2ca87a2788b33403f3d0a463c851b1878a9e39380",
+      "packageSha256": "b61757b1d2e1bdbbd8dfaa0cad64c8b9a4875fe77d6a7d87ac1d706cd01a5a07",
       "navigation": {
         "category": "core",
         "tier": "primary",
