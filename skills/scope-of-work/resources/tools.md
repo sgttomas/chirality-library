@@ -9,7 +9,8 @@ metadata:
 
 ## Inspect the format
 
-Use Python 3 from the selected Library root, substituting actual paths.
+Use `python3 -B` for every tool here, from the selected Library root,
+substituting actual paths.
 Inspect the deliverable directory before editing or deriving anything.
 Bind `ScopePath` to that directory. The [command limits](../execution.json)
 cover targets under it, so pass the full scope file path. The validator

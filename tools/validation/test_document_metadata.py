@@ -125,7 +125,8 @@ def test_documented_library_commands_leave_no_cache_files():
 
     def library_tool(target):
         if target.startswith('-m'):
-            return (ROOT / target.split()[1].replace('.', '/')).exists()
+            module = ROOT / target.split()[1].replace('.', '/')
+            return module.is_dir() or module.with_suffix('.py').is_file()
         if '/' not in target:
             return any(ROOT.glob(f'tools/*/{target}'))
         return 'tools/' in target and (ROOT / 'tools' / target.split('tools/', 1)[1]).is_file()
@@ -134,7 +135,7 @@ def test_documented_library_commands_leave_no_cache_files():
     found = [(str(doc.relative_to(ROOT)), options, target) for doc in docs
              for options, target in command.findall(doc.read_text()) if library_tool(target)]
     assert {'tools/deliverables/README.md', 'skills/project-setup/resources/current-project.md',
-            'tools/REGISTRY.md'} <= {doc for doc, _, _ in found}
+            'skills/compare-library-derivations/SKILL.md', 'tools/REGISTRY.md'} <= {doc for doc, _, _ in found}
     assert not [entry for entry in found if 'B' not in entry[1]]
 
 

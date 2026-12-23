@@ -8,8 +8,9 @@ metadata:
 # Tool registry
 
 Run tools from the Library root unless the linked guide specifies another
-directory. Commands operate on the paths supplied to them. Check the
-[dependencies](EXTERNAL_TOOLS.md) and the authority to use each operation.
+directory. Start the Python tools with `python3 -B`, so that they leave
+no cache files beside them. Commands operate on the paths supplied to them.
+Check the [dependencies](EXTERNAL_TOOLS.md) and the authority to use each operation.
 For an earlier project, identify its source edition before applying a tool.
 A check that skipped an input cannot establish its adequacy.
 
