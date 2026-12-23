@@ -75,7 +75,7 @@ use `Skill: dependency-extract` in a structured brief or run this from a
 Library root with Python 3.12 or later and PyYAML.
 
 ```sh
-python3 tools/skill_runtime/resolve_skill.py --root . --role TASK \
+python3 -B tools/skill_runtime/resolve_skill.py --root . --role TASK \
   --skill dependency-extract --resource resources/brief.md
 ```
 
@@ -140,10 +140,10 @@ as separate paths. The builder does not walk a watched directory, discover
 a host's loaders or establish what a running host did.
 
 ```sh
-python3 tools/validation/build_skill_index.py --refresh-integrity
+python3 -B tools/validation/build_skill_index.py --refresh-integrity
 git diff -- skills/integrity.json
-python3 tools/validation/build_skill_index.py
-python3 tools/validation/validate_skill_metadata.py --json
+python3 -B tools/validation/build_skill_index.py
+python3 -B tools/validation/validate_skill_metadata.py --json
 python3 -m pytest tools/validation/test_skill_catalog.py
 ```
 

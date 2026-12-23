@@ -24,7 +24,7 @@ top-level root so the archive always covers the complete tracked tree.
 Build and verify an archive (writing an optional SHA-256 checksum file):
 
 ```sh
-python3 tools/release/build_release_archive.py \
+python3 -B tools/release/build_release_archive.py \
   --rev <commit-or-tag> \
   --version <version> \
   --output /path/to/chirality-library-<version>.tar.gz \
@@ -34,7 +34,7 @@ python3 tools/release/build_release_archive.py \
 Verify an existing `.tar.gz` or `.tar` archive without modifying it:
 
 ```sh
-python3 tools/release/build_release_archive.py \
+python3 -B tools/release/build_release_archive.py \
   --check /path/to/chirality-library-<version>.tar.gz \
   --rev <commit-or-tag> \
   --checksum-file /path/to/chirality-library-<version>.tar.gz.sha256

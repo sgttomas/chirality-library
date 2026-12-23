@@ -102,7 +102,7 @@ it opens with a number (`2 - after the coupled core`).
 
 Before checkpoint groups 2 and 3, check the registers from the declared
 Library root with Python 3. Supply the project's execution root to
-`python3 tools/validation/validate_decomposition_registers.py <EXECUTION_ROOT> --families XRG`
+`python3 -B tools/validation/validate_decomposition_registers.py <EXECUTION_ROOT> --families XRG`
 to compare `Deliverables.csv`, `ScopeLedger.csv` and, when present,
 `ContextBudgetQA.csv` under `_Decomposition/`. Use `--list-checks` to
 list the checks. Where the main document holds the structure sections, select

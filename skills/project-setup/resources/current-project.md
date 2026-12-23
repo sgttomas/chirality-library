@@ -160,7 +160,7 @@ with matching schema, package and deliverable. Validate the contract separately.
 
 ```sh
 zsh tools/validation/check_min_viable_fileset.sh --current <DEL-path> <accepted-DEL-ID>
-python3 tools/scope_of_work/validate_scope_of_work.py <DEL-path>/ScopeOfWork.md --json --require-verification-kind
+python3 -B tools/scope_of_work/validate_scope_of_work.py <DEL-path>/ScopeOfWork.md --json --require-verification-kind
 ```
 
 `--require-verification-kind` is for a contract setup authored; leave it off
@@ -184,7 +184,7 @@ single Module's Product Structure. Once scopes and needs are in place, run
 the setup comparison with Python 3 and PyYAML within the allowed read scope.
 
 ```sh
-python3 tools/validation/validate_setup_crosschecks.py <execution-root> --main-document <main decomposition document>
+python3 -B tools/validation/validate_setup_crosschecks.py <execution-root> --main-document <main decomposition document>
 ```
 
 Use the [setup check's coverage and limits](../../../tools/validation/README.md#setup-cross-checks-xsu).
@@ -197,7 +197,7 @@ order. The checker reads `>` and `->` in Allocation orders. An order using
 zero findings nor a count alone establishes coverage. Inspect gaps directly
 where authorized and report skipped or unavailable comparisons separately.
 
-Use `python3 -m tools.deliverables --project <project> check`. Replace
+Use `python3 -B -m tools.deliverables --project <project> check`. Replace
 `check` with `neighborhood <DEL-ID>` or `impact <DEL-ID>` for the affected
 work. Follow the [query prerequisites and read boundary](../../dependency-extract/resources/tools.md)
 and [observation limits](../../../tools/deliverables/README.md#observation-limits).

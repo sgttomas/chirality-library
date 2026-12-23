@@ -119,6 +119,26 @@ def test_readme_commands_show_what_removing_a_worktree_loses(tmp_path):
     assert not tree.exists()
 
 
+def test_documented_library_commands_leave_no_cache_files():
+    """DEL-03-01 AC-004. Without -B Python writes __pycache__ into the Library a project runs from."""
+    command = re.compile(r'\bpython3?[\d.]*((?:\s+-[A-Za-z]+)*?)\s+(-m\s+tools\.[\w.]+|[^\s`"]*\.py\b)')
+
+    def library_tool(target):
+        if target.startswith('-m'):
+            module = ROOT / target.split()[1].replace('.', '/')
+            return module.is_dir() or module.with_suffix('.py').is_file()
+        if '/' not in target:
+            return any(ROOT.glob(f'tools/*/{target}'))
+        return 'tools/' in target and (ROOT / 'tools' / target.split('tools/', 1)[1]).is_file()
+
+    docs = [*ROOT.glob('*.md'), *(p for d in ('agents', 'docs', 'skills', 'tools') for p in (ROOT / d).rglob('*.md'))]
+    found = [(str(doc.relative_to(ROOT)), options, target) for doc in docs
+             for options, target in command.findall(doc.read_text()) if library_tool(target)]
+    assert {'tools/deliverables/README.md', 'skills/project-setup/resources/current-project.md',
+            'skills/compare-library-derivations/SKILL.md', 'tools/REGISTRY.md'} <= {doc for doc, _, _ in found}
+    assert not [entry for entry in found if 'B' not in entry[1]]
+
+
 def test_standing_routes_and_maintained_citations():
     """DEL-01-01 AC-003. Follow entry links and citations of the sections that moved."""
     entry = (ROOT / 'AGENTS.md').read_text()

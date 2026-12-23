@@ -8,8 +8,9 @@ metadata:
 # Tool registry
 
 Run tools from the Library root unless the linked guide specifies another
-directory. Commands operate on the paths supplied to them. Check the
-[dependencies](EXTERNAL_TOOLS.md) and the authority to use each operation.
+directory. Start the Python tools with `python3 -B`, so that they leave
+no cache files beside them. Commands operate on the paths supplied to them.
+Check the [dependencies](EXTERNAL_TOOLS.md) and the authority to use each operation.
 For an earlier project, identify its source edition before applying a tool.
 A check that skipped an input cannot establish its adequacy.
 
@@ -40,7 +41,7 @@ first. After interruption, inspect the folder and pointer before retrying.
 
 ## Query
 
-Deliverable dependency views: `python3 -m tools.deliverables --project <project>
+Deliverable dependency views: `python3 -B -m tools.deliverables --project <project>
 {neighborhood ID|impact ID|touches DIFF|dag-diff TAG|check}`. Reads current
 `deliverable.yaml` sources and returns revision-bound JSON facts and unknowns;
 no generated register or completion state is written. See
@@ -61,11 +62,11 @@ Profile-driven deterministic support for WORKING_ITEMS software activations. `to
 Run these commands from `tools/software_workflow/` with UTF-8 JSON inputs.
 Both reject duplicate keys and exit 2 for invalid input.
 
-- `python3 compare_structured.py BEFORE AFTER` exits 0 when the comparison
+- `python3 -B compare_structured.py BEFORE AFTER` exits 0 when the comparison
   completes, even with differences. Inspect all three lists. Empty containers
   count, booleans differ from numbers and quoted keys distinguish a literal
   dot from nesting. Fractional numbers use Python float precision.
-- `python3 verify_generated_manifest.py ROOT MANIFEST` requires a nonempty
+- `python3 -B verify_generated_manifest.py ROOT MANIFEST` requires a nonempty
   `files` object mapping relative paths under ROOT to SHA-256 hex digests.
   Exit 1 means a listed file is missing or differs. Exit 0 covers only
   listed files. Compare the inventory separately to detect omissions.

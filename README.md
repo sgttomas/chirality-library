@@ -82,7 +82,7 @@ Each method has one source under
 From the Library root with Python 3.12+ and PyYAML, try
 
 ```sh
-python3 tools/skill_runtime/resolve_skill.py --root . --role WORKING_ITEMS \
+python3 -B tools/skill_runtime/resolve_skill.py --root . --role WORKING_ITEMS \
   --skill project-setup --resource resources/current-project.md
 ```
 

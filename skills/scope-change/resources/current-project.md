@@ -112,7 +112,7 @@ Use actual current capabilities for the claims they support:
   and identify any parts they did not examine.
 - For existing authored localities, run
   `zsh tools/validation/check_min_viable_fileset.sh --current <DEL-path> <DEL-ID>`
-  and `python3 tools/scope_of_work/validate_scope_of_work.py <ScopeOfWork-path> --json`
+  and `python3 -B tools/scope_of_work/validate_scope_of_work.py <ScopeOfWork-path> --json`
   where relevant. The first needs zsh/Python/PyYAML; the second checks contract
   format, not substantive adequacy.
 - Use the [declaration checks and bounded queries](../../dependency-extract/resources/tools.md)

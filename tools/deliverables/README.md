@@ -12,14 +12,16 @@ must have a resolvable `HEAD`; `--project` names an existing directory within it
 and requires an explicit `--project` path:
 
 ```sh
-python3 -m tools.deliverables --project projects/example check
-python3 -m tools.deliverables --project projects/example neighborhood DEL-01-01
-python3 -m tools.deliverables --project projects/example impact DEL-01-01
-python3 -m tools.deliverables --project projects/example touches HEAD
-python3 -m tools.deliverables --project projects/example dag-diff baseline-tag
+python3 -B -m tools.deliverables --project projects/example check
+python3 -B -m tools.deliverables --project projects/example neighborhood DEL-01-01
+python3 -B -m tools.deliverables --project projects/example impact DEL-01-01
+python3 -B -m tools.deliverables --project projects/example touches HEAD
+python3 -B -m tools.deliverables --project projects/example dag-diff baseline-tag
 ```
 
-Output is JSON; queries write nothing. The basis names HEAD and observed
+Output is JSON; queries write nothing. `-B` keeps Python from leaving cache
+files beside the tools, where they would make a release folder differ from
+its archive. The basis names HEAD and observed
 working-tree changes. Every relationship cites its source file and need index.
 Metadata can live in flat deliverable folders or package phase folders; no move
 or migration is performed. Without the CLI, PyYAML, Git or HEAD, inspect the
@@ -42,11 +44,11 @@ this checkout's root with the prerequisites above, the following query
 shows declared inputs and the deliverables that consume it.
 
 ```sh
-python3 -m tools.deliverables --project . neighborhood DEL-01-01
+python3 -B -m tools.deliverables --project . neighborhood DEL-01-01
 ```
 
 From an implementation change, use
-`python3 -m tools.deliverables --project . touches main...HEAD` with
+`python3 -B -m tools.deliverables --project . touches main...HEAD` with
 both revisions available. Follow references to what governs each
 affected use. Compare declarations with actual callers. Distinguish
 stated needs, inferred relationships and unresolved sources. Report

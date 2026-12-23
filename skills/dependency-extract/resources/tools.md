@@ -4,9 +4,9 @@ Use the current `tools.deliverables` library when available. From its repository
 root, with Python 3 and PyYAML, the relevant commands are:
 
 ```sh
-python3 -m tools.deliverables --project <project> check
-python3 -m tools.deliverables --project <project> neighborhood DEL-01-02
-python3 -m tools.deliverables --project <project> impact DEL-01-02
+python3 -B -m tools.deliverables --project <project> check
+python3 -B -m tools.deliverables --project <project> neighborhood DEL-01-02
+python3 -B -m tools.deliverables --project <project> impact DEL-01-02
 ```
 
 Pass `<project>` explicitly; the shared-library CLI requires `--project`.

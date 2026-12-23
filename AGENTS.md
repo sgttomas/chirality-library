@@ -108,11 +108,11 @@ thread is settled.
 2. **Clean up.** Remove what you created or downloaded: scratch, clones,
    downloads, build output, worktrees and branches. This includes reviews
    and abandoned work. First check for uncommitted or unpushed work and
-   anything still in use. Delete by full path, in a command of its own.
-   Remove worktrees and branches with Git, without forcing. Git does not
-   warn about ignored files or commits on no branch, so look for those
-   first. If a deletion is refused, do not work around it. Report what is
-   left, its size and who will remove it.
+   anything still in use, and keep what you find. Delete by full path, in
+   a command of its own. Remove worktrees and branches with Git, without
+   forcing. Git does not warn about ignored files or commits on no branch,
+   so look for those first. If a deletion is refused, do not work around
+   it. Report what is left, its size and who will remove it.
 
 Before downloading, look for an existing copy.
 

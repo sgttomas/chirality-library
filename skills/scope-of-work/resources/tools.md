@@ -9,14 +9,15 @@ metadata:
 
 ## Inspect the format
 
-Use Python 3 from the selected Library root, substituting actual paths.
+Use `python3 -B` for every tool here, from the selected Library root,
+substituting actual paths.
 Inspect the deliverable directory before editing or deriving anything.
 Bind `ScopePath` to that directory. The [command limits](../execution.json)
 cover targets under it, so pass the full scope file path. The validator
 inspects the containing directory even when the file is absent.
 
 ```sh
-python3 tools/scope_of_work/validate_scope_of_work.py <DEL-path>/ScopeOfWork.md --json
+python3 -B tools/scope_of_work/validate_scope_of_work.py <DEL-path>/ScopeOfWork.md --json
 ```
 
 Read `format`, `valid` and `issues`. The command writes nothing. Exit 0
@@ -71,7 +72,7 @@ report the unavailable check and withhold work that relies on validation.
 7. [Derive the checklist](#derive-the-checklist) from that production contract.
 8. Run `render_scope_of_work.py` only from that production contract and only
    when a derivative was requested.
-9. Run `python3 tools/scope_of_work/check_boundary_owner_resolution.py <ScopeOfWork.md> --show-not-checkable`
+9. Run `python3 -B tools/scope_of_work/check_boundary_owner_resolution.py <ScopeOfWork.md> --show-not-checkable`
    for QA item 21. Use `--json <path>` only for an authorized report. The
    check is read-only on the contract and
    mode-agnostic. `UNRESOLVED_OWNER` and `UNDEFINED_CLAIM` are failures.
@@ -83,7 +84,7 @@ report the unavailable check and withhold work that relies on validation.
 ## Derive the checklist
 
 ```sh
-python3 tools/scope_of_work/derive_review_checklist.py <ScopeOfWork.md>
+python3 -B tools/scope_of_work/derive_review_checklist.py <ScopeOfWork.md>
 ```
 
 The command reads the validated production contract and prints JSON on
@@ -98,7 +99,7 @@ links. Never use an old output as the result of a failed invocation.
 
 ## Stated-kind check
 
-- **Invocation.** Run `python3 tools/scope_of_work/validate_scope_of_work.py <DEL-path>/ScopeOfWork.md --require-verification-kind [--json]` from the selected Library root. Use an absolute target path for a project elsewhere.
+- **Invocation.** Run `python3 -B tools/scope_of_work/validate_scope_of_work.py <DEL-path>/ScopeOfWork.md --require-verification-kind [--json]` from the selected Library root. Use an absolute target path for a project elsewhere.
 - **Inputs.** The production `ScopeOfWork.md`: its `VER-*` one-line definitions and its Output and Evaluation Matrix.
 - **Dependencies.** Python 3 only.
 - **Outputs.** The validator's usual `PASS` or `FAIL` line and issues, with one further issue for each failing entry. With `--json`, the report also holds `verification_kind`: the number of entries, the number stating a kind, and the identifiers that fail.
