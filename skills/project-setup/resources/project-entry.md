@@ -189,8 +189,8 @@ thread is settled.
    integrator does not merge without this.
 2. **Clean up.** Remove what you created or downloaded: scratch, clones,
    downloads, build output, worktrees and branches. This includes reviews and
-   abandoned work. First check for unpushed work and anything still in use.
-   Report what remains, its size and who will remove it.
+   abandoned work. First check for uncommitted or unpushed work and anything
+   still in use. Report what remains, its size and who will remove it.
 
 Before downloading, look for an existing copy.
 ```
