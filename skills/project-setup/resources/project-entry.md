@@ -418,9 +418,10 @@ and elapsed time grant no right to discard work.
   discussion.
 - **Cleanup.** Whoever did the work cleans up [before finishing](#the-common-passages),
   whether it was integrated, reviewed or abandoned. Remove only what was
-  created or downloaded for that work. Retain what an open review, named
-  consumer or recovery needs and report it. The delegating agent checks this
-  for children and reviewers and removes what they could not.
+  created or downloaded for that work, with the temporary folders its tools
+  made. Keep uncommitted and unpushed work and what a review that is open or
+  due, a named consumer or recovery needs, and report it. The delegating
+  agent checks this for children and reviewers and removes what they could not.
 
 #### Integration
 

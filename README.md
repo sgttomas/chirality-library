@@ -271,10 +271,11 @@ operation requiring exclusion until that protection is demonstrated.
 Whoever did the work cleans up [before finishing](AGENTS.md#before-you-finish),
 whether it was integrated, reviewed or abandoned. Confirm which resources
 are unused. Remove only the scratch, clones, downloads, build output,
-worktrees and branches created or downloaded for that work. Retain what an
-open review, named consumer or recovery need still uses and report it. The
-delegating agent checks this for its children and reviewers and removes
-what they could not.
+worktrees and branches created or downloaded for that work, with the
+temporary folders its tools made. Keep uncommitted and unpushed work and
+what a review that is open or due, a named consumer or a recovery need still
+uses, and report it. The delegating agent checks this for its children and
+reviewers and removes what they could not.
 
 [Discuss changes](https://github.com/sgttomas/chirality-library/issues) · [Work with us](https://chirality.ai/contact)
 
