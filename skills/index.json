@@ -547,7 +547,7 @@
         "resources/checks.md",
         "resources/tools.md"
       ],
-      "packageSha256": "e78c9f8325e8dbb38321e60fcfc791d8c543846a74c1cd0a72a048947e1d7fc9",
+      "packageSha256": "325b21b878cfcbe1fc545f5465503f24f2974ac5c3bfcce742b8f6ee36848e73",
       "navigation": {
         "category": "specialist",
         "tier": "primary",
@@ -1025,7 +1025,7 @@
         "resources/project-entry.md",
         "resources/software-activation.md"
       ],
-      "packageSha256": "b61757b1d2e1bdbbd8dfaa0cad64c8b9a4875fe77d6a7d87ac1d706cd01a5a07",
+      "packageSha256": "64950435a12fa4e172747b46fc00b65a4f1c0eeac5f5c94d12be9e99edbe68b9",
       "navigation": {
         "category": "core",
         "tier": "primary",
@@ -1249,7 +1249,7 @@
         "execution.json",
         "resources/current-project.md"
       ],
-      "packageSha256": "e648ae73c5a64e74aeaeaa12ad75795f5ffd6ff70eaa466fa5f2be43bd3e049a",
+      "packageSha256": "be5ff403f4f4da6a55fa2c7ca6aaf68d314bae06543e1bb9dfbc08cf6a525d66",
       "navigation": {
         "category": "core",
         "tier": "primary",
@@ -1301,7 +1301,7 @@
         "resources/representation-migration.md",
         "resources/tools.md"
       ],
-      "packageSha256": "8fc65ef1f3cd199f3134f13e754e7e8d16f83c788ba56067d4b67331d37caacd",
+      "packageSha256": "d7eddeb082e521afae6c9427f106577b925aea5b9fac50878b9f3c086bddab40",
       "navigation": {
         "category": "specialist",
         "tier": "primary",
@@ -1350,7 +1350,7 @@
         "execution.json",
         "resources/project-controls.md"
       ],
-      "packageSha256": "477b4dbde7fc30453d9da0d4a9a0f98471a3337cded24ca81a5baf834ff4ee4b",
+      "packageSha256": "ef1e2f0de97252fe3af792781cf0e0d39cfac3a6e417c497f441d5c09f568387",
       "navigation": {
         "category": "specialist",
         "tier": "primary",
@@ -1390,7 +1390,7 @@
         "resources/method.md",
         "resources/product-structure.md"
       ],
-      "packageSha256": "488a5afb1d0ea51ec249cfced20fa59091269ad07432806945c180cb3aa95eb5",
+      "packageSha256": "0f752e4b02912a4ae70f4edfd691dab60b049755951f3c4776cdd93da756e53d",
       "navigation": {
         "category": "core",
         "tier": "primary",

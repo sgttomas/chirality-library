@@ -126,8 +126,8 @@ trailing spaces/tabs and surplus terminal blank lines. It reports exact paths
 and lines and never rewrites files.
 
 ```bash
-python3 tools/validation/validate_candidate_whitespace.py
-python3 tools/validation/validate_candidate_whitespace.py --base-ref origin/main
+python3 -B tools/validation/validate_candidate_whitespace.py
+python3 -B tools/validation/validate_candidate_whitespace.py --base-ref origin/main
 ```
 
 This is an optional local diagnostic, not a commit or merge gate. Cosmetic
@@ -146,7 +146,7 @@ formatting alone does not warrant an evidence-repair or approval cycle.
 checkpoints. Its default family `XRG` cross-checks the companion registers;
 this section is the usage contract of the optional family `STR`.
 
-- **Invocation.** `python3 tools/validation/validate_decomposition_registers.py <EXECUTION_ROOT> --families XRG,STR [--main-document <path>] [--registers-dir <dir>] [--json <report>] [--strict] [--max-per-code <n>]`, run from the Library root as written. From another directory, give the script's own path (`python3 <library>/tools/validation/validate_decomposition_registers.py …`); it finds its imports from there, and path arguments are read relative to the current directory. `--list-checks --families XRG,STR` prints each check code with the rule it holds.
+- **Invocation.** `python3 -B tools/validation/validate_decomposition_registers.py <EXECUTION_ROOT> --families XRG,STR [--main-document <path>] [--registers-dir <dir>] [--json <report>] [--strict] [--max-per-code <n>]`, run from the Library root as written. From another directory, give the script's own path (`python3 -B <library>/tools/validation/validate_decomposition_registers.py …`); it finds its imports from there, and path arguments are read relative to the current directory. `--list-checks --families XRG,STR` prints each check code with the rule it holds.
 - **Inputs.** `Deliverables.csv` in `<EXECUTION_ROOT>/_Decomposition` or `--registers-dir`, and the main decomposition document. Without `--main-document`, it is the one Markdown file in the register folder that holds a Product Structure, Allocation or Examination and Integrated Path heading. A section is found by its heading text at any level, whatever number leads it, and runs to the next heading of the same or a higher level.
 - **Dependencies.** Python 3 only.
 - **Outputs.** A report on standard output: the findings, each with its code, severity, file, line where one applies and identifier, then a count by code. `STR-001` and `STR-002` (ERROR) report a Deliverable of `Deliverables.csv` with no entry of its own in the Allocation section or in the Examination and Integrated Path section. `STR-003` (ERROR) reports a Module whose Standing is `proposed` or `accepted` that no entry of the Allocation section marks `adds` or `changes`. `STR-004` (WARNING) names a check that was not made and why.
@@ -163,7 +163,7 @@ this section is the usage contract of the optional family `STR`.
 `validate_setup_crosschecks.py` compares setup's files with the accepted
 decomposition, once scopes and needs are authored.
 
-- **Invocation.** `python3 tools/validation/validate_setup_crosschecks.py <EXECUTION_ROOT> [--main-document <path>] [--registers-dir <dir>] [--json <report>] [--strict] [--max-per-code <n>]`, run from the Library root as written. From another directory, give the script's own path (`python3 <library>/tools/validation/validate_setup_crosschecks.py …`); it finds its imports from there, and path arguments are read relative to the current directory. `--list-checks` prints each check code with the rule it holds.
+- **Invocation.** `python3 -B tools/validation/validate_setup_crosschecks.py <EXECUTION_ROOT> [--main-document <path>] [--registers-dir <dir>] [--json <report>] [--strict] [--max-per-code <n>]`, run from the Library root as written. From another directory, give the script's own path (`python3 -B <library>/tools/validation/validate_setup_crosschecks.py …`); it finds its imports from there, and path arguments are read relative to the current directory. `--list-checks` prints each check code with the rule it holds.
 - **Inputs.** `Deliverables.csv` in `<EXECUTION_ROOT>/_Decomposition` or `--registers-dir`; each `ScopeOfWork.md` frontmatter and each `deliverable.yaml` under `<EXECUTION_ROOT>/PKG-*/DEL-*`; and the Allocation section of the main decomposition document, found as STR finds it.
 - **Dependencies.** Python 3 and PyYAML, since needs are parsed with the `tools.deliverables` reader. It needs no Git and no `HEAD`. Without PyYAML it exits 2 and compares nothing; the same files are then compared by reading, and that limit is stated.
 - **Outputs.** Standard output identifies the comparisons and skips, then lists findings and counts by code. `--max-per-code` limits the displayed findings only. The JSON report retains the summary and findings and adds `coverage`.
@@ -191,9 +191,9 @@ decomposition, once scopes and needs are authored.
 From the Library root with Python 3.12+ and PyYAML, run
 
 ```sh
-python3 tools/validation/validate_agent_instructions.py --json
-python3 tools/validation/validate_skill_metadata.py --json
-python3 tools/validation/build_skill_index.py --check
+python3 -B tools/validation/validate_agent_instructions.py --json
+python3 -B tools/validation/validate_skill_metadata.py --json
+python3 -B tools/validation/build_skill_index.py --check
 ```
 
 The role check reads `agents/registry.json` and the five role texts.
@@ -227,7 +227,7 @@ historical editions in their established forms.
 Actions workflows names the rule or criterion it holds (`# Warrant: <reason>`)
 or explicitly marks pure runner/dependency plumbing (`# Setup: <reason>`).
 
-- **Invocation.** `python3 tools/validation/validate_ci_warrants.py [workflow ...] [--repo <dir>] [--json]`. With no positional arguments it checks `.github/workflows/governance-harness.yml`, `.github/workflows/nightly-full-suite.yml` and `.github/workflows/report-main-ci-failure.yml` under `--repo` (default: repository root).
+- **Invocation.** `python3 -B tools/validation/validate_ci_warrants.py [workflow ...] [--repo <dir>] [--json]`. With no positional arguments it checks `.github/workflows/governance-harness.yml`, `.github/workflows/nightly-full-suite.yml` and `.github/workflows/report-main-ci-failure.yml` under `--repo` (default: repository root).
 - **Dependencies.** Python 3 and PyYAML. Needs no Git and no `HEAD`.
 - **Outputs and write effects.** Prints a text summary (or JSON with `--json`) on standard output and writes nothing.
 - **Failure behaviour.** Exit `0` on pass, `1` when any `run:` step lacks a contiguous preceding standalone YAML `# Warrant:` or `# Setup:` comment (evaluated at each step's own position, including YAML aliases, and never borrowing lines inside a preceding block scalar), has an empty or ambiguous annotation, has an empty `run:` body, or uses `# Setup:` on any command outside its explicit runner/dependency-installation allowlist (`pip` install/download/wheel/cache, `apt-get`/`dpkg`/`brew` install/update/download, basic shell plumbing, `/etc/os-release` sourcing, `command -v`/`-V`, and `--version`/`-V` probes, with optional `sudo`); exit `2` on missing, unreadable, malformed, duplicate-key (at any nesting depth), unresolved-alias, or zero-`run`-step workflow YAML.
@@ -242,7 +242,7 @@ deferral/workaround markers (`TODO`, `FIXME`, `HACK`, `XXX`, `WORKAROUND`,
 (`PR #<n>`, `pull request #<n>`, `pull request <n>`, `review round`,
 `round <n>`, case-insensitive).
 
-- **Invocation.** `python3 tools/validation/validate_python_comments.py --base <ref> [--head <ref>] [--repo <dir>] [--json]` to scan regular `.py`/`.pyi` files added, modified or retyped between `<base>` and `<head>` from Git blobs (use empty tree `4b825dc642cb6eb9a060e54bf8d69288fbee4904` for a full-tree scan), or `python3 tools/validation/validate_python_comments.py --paths <file>... [--json]` to scan explicit files from disk.
+- **Invocation.** `python3 -B tools/validation/validate_python_comments.py --base <ref> [--head <ref>] [--repo <dir>] [--json]` to scan regular `.py`/`.pyi` files added, modified or retyped between `<base>` and `<head>` from Git blobs (use empty tree `4b825dc642cb6eb9a060e54bf8d69288fbee4904` for a full-tree scan), or `python3 -B tools/validation/validate_python_comments.py --paths <file>... [--json]` to scan explicit files from disk.
 - **Dependencies.** Python 3 only in `--paths` mode; Python 3 and Git in `--base` mode (disables Git replacement objects).
 - **Outputs and write effects.** Prints per-finding lines and a summary (or JSON with `--json`) on standard output and writes nothing.
 - **Failure behaviour.** Exit `0` on pass, `1` on hygiene findings or unparseable Python syntax/encoding (fails closed), and `2` on invalid arguments or unreadable repository directories, Git refs or files.

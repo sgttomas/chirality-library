@@ -128,7 +128,8 @@ must check actual effects, including matches of target patterns and links.
 objects. Role, skill, host and brief capability lists intersect. Host and
 brief layers may specify `capabilities` and `commands` independently.
 `AllowedTools` in a structured brief supplies command expressions.
-A command uses `<interpreter> tools/path:<scope_glob>`. Bind placeholders
+A command uses `<interpreter> tools/path:<scope_glob>`. Python options
+such as `-B` are not part of the expression. Bind placeholders
 such as `{scope_path}` to concrete strings in `bindings` or through the
 assignment. The result includes bound expressions and absolute tool paths.
 

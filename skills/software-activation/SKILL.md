@@ -43,8 +43,8 @@ adopts `software-workflow.json`, the selected Library supplies these Python 3
 commands, run from its root with the project's actual profile and paths.
 
 ```sh
-python3 tools/software_workflow/select_affected_checks.py <profile> <changed-path>
-python3 tools/software_workflow/run_registered_checks.py <profile> --check <id> --output <report>
+python3 -B tools/software_workflow/select_affected_checks.py <profile> <changed-path>
+python3 -B tools/software_workflow/run_registered_checks.py <profile> --check <id> --output <report>
 ```
 
 Pass all changed paths as separate arguments to the first command. It
