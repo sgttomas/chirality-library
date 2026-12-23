@@ -277,6 +277,15 @@ what a review that is open or due, a named consumer or a recovery need still
 uses, and report it. The delegating agent checks this for its children and
 reviewers and removes what they could not.
 
+Delete by full path, in a command of its own. If the path must use a shell
+variable, write `"${VAR:?}/folder"`. That stops when the variable is empty,
+but does not check that its value is right. Remove worktrees and branches
+with Git and without forcing, so that Git can refuse over unsaved work.
+
+If the host or Git refuses a deletion, do not force it or move it into a
+script or another tool. Rewrite it in the safer form the host asks for, or
+leave the item and report it.
+
 [Discuss changes](https://github.com/sgttomas/chirality-library/issues) · [Work with us](https://chirality.ai/contact)
 
 ## License
