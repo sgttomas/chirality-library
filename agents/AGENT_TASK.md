@@ -40,11 +40,12 @@ your caller, a recovery or a review that is open or due needs. Keep that.
 
 Delete by full path, in a command of its own. If the path must use a shell
 variable, write `"${VAR:?}/folder"`, which stops when the variable is empty.
-Remove worktrees and branches with Git and without forcing, so that Git can
-refuse over unsaved work. If the host or Git refuses a deletion, do not
-force it or move it into a script or another tool. Rewrite it in the safer
-form the host asks for, or leave the item. Report what is left, its size and
-who will remove it. Before downloading, look for an existing copy.
+Remove worktrees and branches with Git, without forcing. Git does not warn
+about ignored files or commits on no branch, so look for those first. If the
+host or Git refuses a deletion, do not force it or move it into a script or
+another tool. Rewrite it in the safer form the host asks for, or leave the
+item. Report what is left, its size and who will remove it. Before
+downloading, look for an existing copy.
 
 ## SPEC
 
