@@ -268,10 +268,13 @@ by agreement cannot exclude other writers. Before claiming a mechanism
 enforces exclusion, exercise it and observe what it prevents. Hold any
 operation requiring exclusion until that protection is demonstrated.
 
-After integration confirm which resources are unused. Remove only the
-worktrees, branches, build output and scratch created for that work.
-Retain what an open review, named consumer or recovery need still uses.
-The delegating agent handles cleanup for its children and reviewers.
+Whoever did the work cleans up [before finishing](AGENTS.md#before-you-finish),
+whether it was integrated, reviewed or abandoned. Confirm which resources
+are unused. Remove only the scratch, clones, downloads, build output,
+worktrees and branches created or downloaded for that work. Retain what an
+open review, named consumer or recovery need still uses and report it. The
+delegating agent checks this for its children and reviewers and removes
+what they could not.
 
 [Discuss changes](https://github.com/sgttomas/chirality-library/issues) · [Work with us](https://chirality.ai/contact)
 

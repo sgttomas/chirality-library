@@ -128,7 +128,7 @@ must be reachable from the entry even if the host suggests no skills.
 
 ### The common passages
 
-Use this edition's wording for the two sections below when adopting the
+Use this edition's wording for the three sections below when adopting the
 convention. They can be separated by the local entry and selection rules.
 Replace the query slot with a link to the applicable guide. It must give
 the exact project invocation, working directory, dependencies, failure
@@ -178,6 +178,21 @@ Before merge the author applies `bounded-reconciliation` in the same PR
 and the integrator checks agreement. Use `create-skill` before writing
 or revising skills. Regenerate affected indexes from source. Refer questions of
 purpose or practice to Agent 0 and the human for `reflect-on-work`.
+
+## Before you finish
+
+Whoever does the work closes it, before reporting it done and before its
+thread is settled.
+
+1. **Reconcile.** Apply `bounded-reconciliation` before merge. State in the PR
+   what you compared and corrected, or that nothing needed correcting. The
+   integrator does not merge without this.
+2. **Clean up.** Remove what you created or downloaded: scratch, clones,
+   downloads, build output, worktrees and branches. This includes reviews and
+   abandoned work. First check for unpushed work and anything still in use.
+   Report what remains, its size and who will remove it.
+
+Before downloading, look for an existing copy.
 ```
 
 A Type 1 starts in a separate top-level thread. The role registry
@@ -401,10 +416,11 @@ and elapsed time grant no right to discard work.
   express. Back it with a regression check where practical. Use
   `bounded-reconciliation` for durable meaning and the PR for change-specific
   discussion.
-- **Cleanup.** After integration remove the work's scratch, worktrees,
-  branches and build output once unused. Retain what an open review,
-  named consumer or recovery needs. The delegating agent handles cleanup
-  for children and reviewers.
+- **Cleanup.** Whoever did the work cleans up [before finishing](#the-common-passages),
+  whether it was integrated, reviewed or abandoned. Remove only what was
+  created or downloaded for that work. Retain what an open review, named
+  consumer or recovery needs and report it. The delegating agent checks this
+  for children and reviewers and removes what they could not.
 
 #### Integration
 
@@ -505,7 +521,7 @@ accepted basis. Preserve that basis until the project authorizes a change:
 - a root `init-prompt.md` covers the bootstrap steps above; there is no `init/`
   folder or `loop/LOOP_INIT.md`;
 - `CLAUDE.md` contains only `@AGENTS.md`;
-- `AGENTS.md` carries the two common passages in the words given here, with
+- `AGENTS.md` carries the three common passages in the words given here, with
   the local guide linked and any condition on when they apply. Check that
   the user retains model and effort choices and that the host can supply
   each required role, method, local instruction and resource. Test an

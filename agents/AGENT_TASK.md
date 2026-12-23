@@ -28,6 +28,15 @@ Do not assume that a linked resource accompanied the brief. When a
 finding calls the purpose or practice into question, return it for the
 caller to take to Agent 0 and the human.
 
+Close your own work before you return it. If you changed the work, apply
+`bounded-reconciliation` within your boundary and return what you compared
+and corrected, or that nothing needed correcting. Remove what you created
+or downloaded: scratch, clones, downloads, build output, worktrees and
+branches. This includes reviews and abandoned work. First check for unpushed
+work and anything still in use, including evidence your caller or an open
+review needs. Report what remains, its size and who will remove it. Before
+downloading, look for an existing copy.
+
 ## SPEC
 
 Make the result usable by the next participant. Support findings with the

@@ -77,11 +77,12 @@ def test_shared_agent_entry_and_role_reach_the_same_framework():
     entry = (ROOT / 'AGENTS.md').read_text()
     template = (ROOT / 'skills/project-setup/resources/project-entry.md').read_text()
 
-    def organisation(text):
-        return text.split('## How agents are organised\n', 1)[1].split('\n## ', 1)[0].strip()
+    def section(text, heading):
+        return re.split(r'\n(?:## |```\n)', text.split(f'## {heading}\n', 1)[1], maxsplit=1)[0].strip()
 
-    passage = organisation(template)
-    assert organisation(entry) == passage
+    passage = section(template, 'How agents are organised')
+    assert section(entry, 'How agents are organised') == passage
+    assert section(entry, 'Before you finish') == section(template, 'Before you finish')
     framework = 'docs/thesis/CHIRALITY_FRAMEWORK.md'
     assert f'`{framework}`' in passage
     role = ROOT / 'agents/AGENT_HELP_HUMAN.md'

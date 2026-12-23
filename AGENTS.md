@@ -90,11 +90,27 @@ Route contributions through Library Agent 0 for required content approval before
 
 ## Working cycle
 
-Follow [the work entry](#how-the-work-is-organised) from scope through reconciliation.
+Follow [the work entry](#how-the-work-is-organised) from scope through reconciliation
+and [close it](#before-you-finish).
 Protect frozen snapshots and accepted evidence. Keep credentials and private data out of public work.
 Edit decisions where they govern. Keep only what a consumer, acceptance or recovery needs.
 No parallel records, handoff logs or manual progress state. Follow [Develop and contribute](README.md#develop-and-contribute)
 for local rules on records, contributions, exceptional custody and cleanup when they apply.
+
+## Before you finish
+
+Whoever does the work closes it, before reporting it done and before its
+thread is settled.
+
+1. **Reconcile.** Apply `bounded-reconciliation` before merge. State in the PR
+   what you compared and corrected, or that nothing needed correcting. The
+   integrator does not merge without this.
+2. **Clean up.** Remove what you created or downloaded: scratch, clones,
+   downloads, build output, worktrees and branches. This includes reviews and
+   abandoned work. First check for unpushed work and anything still in use.
+   Report what remains, its size and who will remove it.
+
+Before downloading, look for an existing copy.
 
 ## Verification and authority
 
