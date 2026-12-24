@@ -29,6 +29,22 @@ Judge consequence by effect.
   `deliverable.yaml`, query JSON, resolver output, `catalog.yaml` and
   `index.json`), and publication or release tooling.
 
+### Testing policy
+
+Apply the flipped testing pyramid to Library tests:
+
+- Do not write traditional mocked unit tests for internal helpers or tests
+  coupled to implementation details, and never add tests merely to raise line
+  coverage. Apply this rule immediately to all new pull requests.
+- Concentrate automated tests on two layers only: (1) **end-to-end (E2E)
+  tests** along real CLI, Git, resolver, validation and archive paths, and
+  (2) **integration tests for core domain contracts** (schema and interface
+  `MustHold` invariants, known-answer checks, and irreversible safety or
+  disclosure boundaries).
+- Prune existing brittle or internal unit tests deliberately, not blindly —
+  remove them only after verifying that every domain contract or safety
+  boundary they covered is held by an E2E or contract integration test.
+
 ### Evidence by use
 
 Exercise the affected work locally at the PR head. Record the revision,
@@ -76,13 +92,16 @@ success. Removing redundant text alone needs no trial.
 
 The [hosted check](../../.github/workflows/governance-harness.yml)
 runs on PRs and pushes to main. It uses [diff routing](../software_workflow/select_pr_route.py).
-The PR records the change. No full suite is required at merge. Use the
+The PR records the change. No full suite is required at merge, and PRs merge on
+a green short check plus review without merge-queue rebasing. Use the
 [affected test runner](../run_affected_tests.py) for local focused
 selection. Agent 0 dispatches the [full suite](../../.github/workflows/nightly-full-suite.yml)
 after a batch of merges. For the nightly schedule and skip conditions use
 that same definition. For failures, cancellations and timeouts on main see the
-[reporter](../../.github/workflows/report-main-ci-failure.yml) and
-the [Git grant](../../AGENTS.md#standing-git-grant).
+[reporter](../../.github/workflows/report-main-ci-failure.yml), real-time
+`main`-CI failure alerts to Library Agent 0 and
+the [Git grant](../../AGENTS.md#standing-git-grant); neither the absence of an
+issue nor the absence of an alert proves `main` passed.
 
 Evidence required by the affected scope is due on that change. When
 material read by a named consumer changes, examine the exact candidate

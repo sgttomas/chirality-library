@@ -96,17 +96,34 @@ constraints rather than prose reminders:
   step. Fail a missing warrant mechanically. Where no warrant exists, seek
   removal under the project's authority. A purpose alone does not justify the
   continuing cost.
+- **Flipped testing pyramid (two test layers only).**
+  - *No traditional mocked unit tests:* Do not write tests for internal helpers
+    or mock-heavy tests coupled to implementation details, and never add tests
+    merely to raise line coverage. Apply this rule immediately to all new pull
+    requests.
+  - *Two automated test layers only:* Concentrate testing on (1) **end-to-end
+    (E2E) tests** along real user, caller or system paths (real binaries, real
+    Git/DB/UI flows) and (2) **integration tests for core domain contracts** —
+    Interface `MustHold` invariants, known-answer engineering or numerical
+    checks (where a wrong answer would not crash), and irreversible safety or
+    segregation boundaries.
+  - *Prune existing unit tests deliberately, not blindly:* In existing suites,
+    remove brittle or internal unit tests only after checking that every domain
+    contract or safety boundary they covered is held by an E2E or contract
+    integration test.
 - **Evidence of behaviour.** Exercise the thin end-to-end path from the
   decomposition as a real caller and tie its outputs to the exact head.
   Challenge checks with a plausible wrong result as above. Include the
   decisive comparison for any consequential claim before relying on it.
   Review changes to fixtures, suppressions, exclusions and expected values
   against independent grounds.
-- **Coverage for review.** Where available, use compiler or runtime tools to
-  report uncovered changed product lines and branches to the reviewer.
-  Identify unmapped changes, unavailable measurements and limits. Ask which
-  behaviour could escape examination. Coverage is advisory. Missing required
-  evidence blocks even with complete coverage.
+- **Coverage for review.** Where available, compiler or runtime tools may
+  report uncovered changed product lines and branches to the reviewer as a
+  diagnostic signal of which behaviour could escape examination. Identify
+  unmapped changes, unavailable measurements and limits. Coverage is strictly
+  advisory — never a gate, never a target and never a reason to add mocked or
+  internal unit tests. Missing required E2E or contract evidence blocks even
+  with complete line coverage.
 - **Targeted mutation.** Authors and reviewers can use an existing tool to
   challenge a consequential or disputed test. Do not build a mutation engine
   during setup or require routine mutation on pull requests or main. An
@@ -131,13 +148,19 @@ dumps):
    cross-boundary bindings that make illegal states unrepresentable.
 2. **Deterministic and adversarial checks:** fast guardrails (types, strict
    lints, comment controls, boundary check, codegen zero-drift, safety scans);
-   challenges using plausible wrong results;
+   **integration tests for core domain contracts** (Interface `MustHold`
+   invariants, known-answer engineering/numerical checks, and irreversible
+   safety or segregation boundaries); **end-to-end (E2E) tests** along real
+   user, caller or system paths; challenges using plausible wrong results;
    and, where invariants warrant them, **property-based testing, fuzzing,
    deterministic simulation, explicit statechart models** for stateful flows,
    differential checks against references, and **formal verification** (such as
-   `Kani` or `TLA+`).
-3. **Runner-produced empirical evidence:** thin-path or real-caller execution
-   artifacts tied to the head commit.
+   `Kani` or `TLA+`). Omit mock-heavy or internal-helper unit tests coupled to
+   implementation details.
+3. **Runner-produced empirical evidence:** thin-path or real-caller E2E
+   execution artifacts tied to the head commit, paired with safe rollout
+   controls (feature flags or staged rollout for shipped UI/application
+   features where applicable) and real-time `main`-branch failure alerts.
 4. **Targeted judgment:** reserved for what code, coverage, mutation, and
    formal checks cannot prove — whether checks and statecharts capture what the
    criterion and owner actually intend, Deliverable-level honesty against
@@ -150,6 +173,12 @@ graph. Include safety scans, boundary and warrant checks and report the route
 on every change. Map shared inputs explicitly, including documentation,
 manifests and generated bindings read outside a package. Select conservatively
 when uncertain. Use the relevant tests and caller paths for affected code.
+Merge pull requests when the required short check and review pass without
+merge-queue rebasing; run the full E2E and contract suite on `main` and
+nightly, backed by real-time `main`-CI failure alerts to the project's
+Agent 0 (such as webhook-triggered alerts). For shipped UI or application
+features where incremental exposure reduces risk, pair fast merges with
+feature flags or staged rollout.
 Follow [project entry](../../project-setup/resources/project-entry.md#local-verification-and-review) for review, evidence,
 [main protection](../../project-setup/resources/project-entry.md#protecting-main) and [adoption](../../project-setup/resources/project-entry.md#adopting-revised-verification-rules).
 Apply the project's adopted independent review rule. Routing selects checks
@@ -206,10 +235,15 @@ words. Exercise actual product behaviour before returning, and preserve the
 owning project's verification and review requirements.
 
 Early landings in a Module set the pattern later agents copy. Return each
-defect repair with the deterministic check that would have caught it.
+defect repair with the deterministic check — a type or boundary constraint, a
+core domain-contract integration test, or a real-caller E2E check, rather than
+a mocked internal unit test — that would have caught it.
 For a recurring mistake, first consider a design change that prevents it.
 Compare a type, lint rule, boundary check or regression test against the
-existing protections and budget before adding a control.
+existing protections and budget before adding a control. When revisiting an
+existing suite, prune brittle or internal unit tests deliberately rather than
+blindly: remove them only after verifying that every domain contract or safety
+boundary they covered is held by an E2E or contract integration test.
 
 - Carry each upgrade under its owning Deliverable (the gate/tooling Deliverable
   for checks and linters; the owning Deliverable of the Module's code for

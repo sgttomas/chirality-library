@@ -643,7 +643,7 @@ Use these values (or project-specific equivalents) to keep deliverable types leg
 - `BACKEND_FEATURE_SLICE` — backend behavior slice (single bounded feature)
 - `DATA_MODEL_CHANGE` — schema/model change (with migration/rollback notes)
 - `MIGRATION_SCRIPT` — migration job/one-off data movement tool
-- `TEST_SUITE` — unit/integration/e2e test additions for a bounded behavior set
+- `TEST_SUITE` — end-to-end and domain-contract integration test additions for a bounded behavior set
 - `CI_CD_CHANGE` — pipeline/build/release config change
 - `OBSERVABILITY` — logging/metrics/tracing additions for a bounded surface
 - `SECURITY_CONTROL` — authn/authz, secrets, hardening, policy enforcement

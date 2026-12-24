@@ -358,6 +358,19 @@ rules](#adopting-revised-verification-rules) before changing local controls.
   the author or reviewer also arranges a blind trial. A fresh agent tries
   representative work without the author’s conclusions. Removing redundant
   text alone requires no trial.
+- **Testing policy (flipped pyramid).** Do not write traditional mocked unit
+  tests for internal helpers or tests coupled to implementation details, and
+  never add tests merely to raise line coverage. Concentrate automated tests on
+  two layers only: (1) **end-to-end (E2E) tests** along real user, caller or
+  system paths (real binaries, real Git/DB/UI flows), and (2) **integration
+  tests for core domain contracts** (Interface `MustHold` invariants,
+  known-answer engineering or numerical checks where a wrong answer would not
+  crash, and irreversible safety or segregation boundaries). Apply this rule
+  immediately to all new pull requests. Prune existing brittle or internal unit
+  tests deliberately, not blindly — remove them only after checking that any
+  domain contract or safety boundary they covered is held by an E2E or contract
+  test. For shipped UI or application features where incremental exposure
+  reduces risk, pair fast merges with feature flags or staged rollout.
 - **Verification and authority.** Inspect or exercise routine reversible
   changes. Give ordinary implementation a focused check. Judge consequence
   by effect. For high-consequence changes run targeted regressions and have
@@ -374,15 +387,19 @@ rules](#adopting-revised-verification-rules) before changing local controls.
     structural, metadata and instruction validators. Add lint and syntax or
     compile checks for code or CI workflow changes. For software, apply the
     [selected checks and time budget](software-activation.md#the-pull-request-gate-and-diff-routing).
-    Keep the full suite off the pull request.
+    Keep the full suite off the pull request, and merge on a green short check
+    plus review without merge-queue rebasing.
   - Evidence by use. The author exercises the affected behaviour at the head
     commit and records that revision, commands, results and limits in the pull
     request. Reuse applicable runner evidence. Keep private evidence out of
     public material and available to the reviewer until merge.
 
-  Repeat the required check on every push to `main`. Run the full suite
-  nightly and on Agent 0's dispatch after a batch of merges. Skip a scheduled
-  run only if the last completed full run passed on the current head.
+  Repeat the required check on every push to `main`. Run the full E2E and
+  contract suite nightly and on Agent 0's dispatch after a batch of merges,
+  backed by real-time `main`-CI failure alerts (such as webhook-triggered
+  alerts to Agent 0) so regressions surface immediately without holding up
+  pull-request merges. Skip a scheduled run only if the last completed full run
+  passed on the current head.
   Apply the main protection below to both. Run heavy and live-external
   qualification once for the release candidate or supplier pin update.
   Evidence a deliverable scope requires for a change remains due on the
@@ -443,10 +460,14 @@ before merge or arming.
 ### Protecting main
 
 At setup identify which decisions require each check and which checks are
-optional. Before merging or arming auto-merge, Agent 0 checks open `nightly` issues
-and the latest runs on `main`. Open or update a `nightly` issue for any
-failed, cancelled or timed-out run there. Preserve the original outcome.
-Disarm pull requests covered by a hold, automatically where supported.
+optional, and wire real-time `main`-CI failure alerts (such as a repository
+webhook alerting Agent 0 on non-passing `main` runs) alongside issue reporting
+so regressions on `main` surface immediately. Before merging or arming
+auto-merge, Agent 0 checks open `nightly` issues and the latest runs on `main`;
+neither the absence of an issue nor the absence of an alert proves `main`
+passed. Open or update a `nightly` issue for any failed, cancelled or timed-out
+run there. Preserve the original outcome. Disarm pull requests covered by a
+hold, automatically where supported.
 
 - A confirmed regression from any source stops all merges and arming except
   to repair or revert it. Apply the same hold while investigating a reported
@@ -472,7 +493,12 @@ Disarm pull requests covered by a hold, automatically where supported.
 Compare standing instructions, jobs, protections and actual merge practice
 with this guidance. Give the owner separate choices to retain, replace or
 retire any review exception, coverage veto and required mutation testing.
-Reconcile main protection too. Show what each control protects, measured
+Reconcile main protection and real-time `main`-CI alerting too. When adopting
+the two-layer testing policy in an existing repository, apply the ban on
+mocked or internal unit tests immediately to new pull requests and prune
+legacy unit tests deliberately — verifying before each removal that any domain
+contract or safety boundary it covered is held by an E2E or contract
+integration test. Show what each control protects, measured
 costs, alternatives and gaps in evidence. A proposed review exception needs
 its own owner-approved case for how missed routing and inadequate tests
 would be detected. Keep existing rules and grants until changed under project
