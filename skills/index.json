@@ -1025,7 +1025,7 @@
         "resources/project-entry.md",
         "resources/software-activation.md"
       ],
-      "packageSha256": "64950435a12fa4e172747b46fc00b65a4f1c0eeac5f5c94d12be9e99edbe68b9",
+      "packageSha256": "4e3f4519af9ce9cf2023fc5dcfaf28f81413a254b1f3f61f2f5c7d892cad320a",
       "navigation": {
         "category": "core",
         "tier": "primary",
@@ -1350,7 +1350,7 @@
         "execution.json",
         "resources/project-controls.md"
       ],
-      "packageSha256": "ef1e2f0de97252fe3af792781cf0e0d39cfac3a6e417c497f441d5c09f568387",
+      "packageSha256": "61f378391b8f4d5dd312668e89810ff272ff567036bdb02995e80f1a0afd77dc",
       "navigation": {
         "category": "specialist",
         "tier": "primary",
@@ -1390,7 +1390,7 @@
         "resources/method.md",
         "resources/product-structure.md"
       ],
-      "packageSha256": "51e61d44b3e6b8a1c93e08b3d58aebe81b665be5f5168b75f977d34cebd5045e",
+      "packageSha256": "4b9b014414f1c00186bb5139354de5892a40b8191240b9f54e1be85b807f03b2",
       "navigation": {
         "category": "core",
         "tier": "primary",
