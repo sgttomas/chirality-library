@@ -1390,7 +1390,7 @@
         "resources/method.md",
         "resources/product-structure.md"
       ],
-      "packageSha256": "0f752e4b02912a4ae70f4edfd691dab60b049755951f3c4776cdd93da756e53d",
+      "packageSha256": "51e61d44b3e6b8a1c93e08b3d58aebe81b665be5f5168b75f977d34cebd5045e",
       "navigation": {
         "category": "core",
         "tier": "primary",
@@ -1430,7 +1430,7 @@
         "resources/product-questions.md",
         "resources/records-and-review.md"
       ],
-      "packageSha256": "adabb86bfc282a79dbd7bb2814f8d8fcad8637a3615f8f8a12c87b8480c4cd5b",
+      "packageSha256": "82376aaeda25893050bd67e238f7dba9d77b1a90607ecf1f9de1b4af3cade156",
       "navigation": {
         "category": "core",
         "tier": "primary",

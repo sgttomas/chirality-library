@@ -38,6 +38,17 @@ A feature request recorded in a ticket can supply the initial intent of a
 genuine development project. Inspect the purpose rather than classifying by
 keywords.
 
+**Does this need to be software?** Ask what the person does today and
+where it fails them. Try the simplest thing that could help: a better
+formula, a page of method, a spreadsheet or a small script. If one serves,
+build that and stop here. If not, say in the PRD what was tried and where
+it fell short.
+
+**Does it give people an answer, or the means to build their own?** Say
+which parts do each. Where it gives an answer, show how a person can
+inspect it and change the method. Ask both questions again for each major
+part, such as a new screen.
+
 **Relation to `reverse-engineer-software`.** When the new product basis is to
 be formed by examining an existing software project, recovering its exemplars
 and lessons, and developing its successor, use
