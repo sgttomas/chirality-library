@@ -32,7 +32,9 @@ The Program owner prefers [T3 Code][t3] as the common external environment
 for agent work, extending the [direction recorded when Engine closed][engine-closeout].
 Practitioners can use T3 Code on its own. Each application team decides
 whether to integrate it directly, what to adapt and how to verify the
-result. This design requires no route through App and no shared server.
+result. EPC Project is planned as the first product built on Chirality
+App. A job must remain usable without either of them. The design needs
+no shared server.
 [Independent development of Engine and Scale has ended](#how-the-architecture-changed).
 
 [T3 Tools, Inc.][t3-policy] publishes the source code of its independent
@@ -45,14 +47,15 @@ choice creates no obligation for T3 Tools, Inc.
 
 The diagram follows **one possible collaboration**. Solid arrows carry
 the team's data and results. Dotted arrows show contributions to the
-instruments. App selects T3 Code for its custom frontend. The two
-arrows labelled “Option” are design choices for the other teams.
+instruments. App selects T3 Code for its custom frontend. The arrow
+labelled “Planned basis” shows EPC Project's plan to build on App.
+The arrow labelled “Option” is a design choice for the SWBPIPE team.
 
 ```mermaid
 flowchart TB
     T3(["T3 Code<br/>External project"]) -.->|Frontend basis| App["Chirality App"]
     T3 -.->|Option| Pipe["SWBPIPE"]
-    T3 -.->|Option| EPC["EPC Project"]
+    App -.->|Planned basis| EPC["EPC Project"]
     Root["Root<br/>Internal Program work only"] -.->|Finding for App team| App
     Library["Library"] -.->|Selected skills| App
     Pipe -->|Piping studies| Compare["Outage comparison"]
@@ -138,7 +141,7 @@ can work on there and which distinctions they can rely on it to preserve.
 | Component | What people and agents can work on in this design | A question it helps them ask |
 | --- | --- | --- |
 | [App][app-intent] | Instruments, applications and the working environment itself. A person can try a skill and edit a private copy. | Can we try a change to how the agent works, keep it locally and use it in a new session? |
-| [EPC Project][proposal] | A capital project and the means to engineer it, including its scope, estimate, resources and schedule. | Which assumption about engineering work makes this completion date possible? |
+| [EPC Project][proposal] | A project's basis, estimate, resource-loaded schedule and alternative cases, and the methods used to build them. | Can we deliver this scope, in this manner, with these resources, for this cost, by this date? |
 | [SWBPIPE][pipe-scope] | A piping design, its analytical model and the means to evaluate it. | Which support, load case and model state does this force belong to? |
 | [Library](PRD.md) | Roles, methods, checks, examples, teaching materials and the Program's account of itself. | Can another team use the method, recognize a limit and teach us something we missed? |
 | [Root][practice] | Chirality's capacity to choose undertakings, carry them out and learn from their consequences. | Who actually used the change and what could they do differently as a result? |

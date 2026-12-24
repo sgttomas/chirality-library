@@ -58,6 +58,9 @@ remainder `TBD`, each with its own `SourceRef`.
   shared constraints. If any basis cannot be established, identify the
   affected work and return the gap before relying on it.
 
+If the accepted basis does not say why a part needs to be software, raise
+it with the owner before dividing the work.
+
 Gather supporting requirements, tickets, notes, architecture, constraints,
 platforms, rollout expectations and earlier decompositions. Record what
 the intent says about runtimes, processes, trust boundaries, public
