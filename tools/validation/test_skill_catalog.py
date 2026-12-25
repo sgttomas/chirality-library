@@ -85,7 +85,10 @@ PRACTICE_SKILLS = {
     "develop-an-instrument", "discover-what-you-decided-for-me",
     "engineer-away-the-uncertainty", "question-the-comparison", "exercise-the-system",
 }
-ACTIVE = V5_0_SKILLS | PRACTICE_SKILLS | {"software-activation", "create-workflow", "conduct-independent-review"}
+ACTIVE = V5_0_SKILLS | PRACTICE_SKILLS | {
+    "software-activation", "create-workflow", "conduct-independent-review",
+    "visual-verification", "slop-audit", "local-model-delegation",
+}
 SUPERSEDED = {"develop-an-instrument-for-thinking", "develop-an-instrument-from-a-worked-example"}
 PRESERVED = {"semantic-matrix-build", "lens-register", "semantic-lensing"}
 RETIRED = set("""
@@ -123,7 +126,7 @@ def test_library_index_is_the_complete_skill_selection():
     assert index["library"] == LIBRARY
     assert index["centralSkillNames"] == list(CENTRAL)
     assert [e["name"] for e in index["methods"]] == sorted(ACTIVE)
-    assert len(V5_0_SKILLS) == 21 and len(ACTIVE) == 32 and len(RETIRED) == 46
+    assert len(V5_0_SKILLS) == 21 and len(ACTIVE) == 35 and len(RETIRED) == 46
     assert not (ACTIVE & (PRESERVED | RETIRED | RETIRED_SKILLS | SUPERSEDED))
     assert {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")} == ACTIVE
     assert {m["name"] for m in index["methods"] if m["central"]} == set(CENTRAL)

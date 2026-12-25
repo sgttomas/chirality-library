@@ -3,7 +3,7 @@
 A skill gives a person or agent a method for doing a piece of work.
 The brief identifies the work at hand. The person and project decide what
 may be done. A T3 Code Workflow is a separately authorized program.
-This collection contains 32 skills and no executable T3 Code definitions.
+This collection contains 35 skills and no executable T3 Code definitions.
 
 ## Three ways to begin
 
@@ -47,6 +47,9 @@ does not load its contents.
 | How can I independently examine someone else's work? | [Conduct an independent review](conduct-independent-review/SKILL.md) |
 | What will the system actually do under changed conditions? | [Exercise the system](exercise-the-system/SKILL.md) |
 | Can contributors safely develop and check this software? | [Software activation](software-activation/SKILL.md) |
+| Does the rendered interface match its design contract across themes and sizes? | [Visual verification](visual-verification/SKILL.md) |
+| What code entropy, redundant tests or recurring mistakes have accumulated? | [Slop audit](slop-audit/SKILL.md) |
+| When should a subtask be offloaded to a local model server vs. kept on a frontier model? | [Local-model delegation](local-model-delegation/SKILL.md) |
 
 A situation can also suggest where to look. If the test passes but a
 colleague still gets the old answer, try [bounded reconciliation](bounded-reconciliation/SKILL.md)
