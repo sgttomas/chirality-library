@@ -910,6 +910,49 @@
       "source": "bundled",
       "sourceRootId": "chirality-library",
       "kind": "skill",
+      "name": "local-model-delegation",
+      "path": "skills/local-model-delegation/SKILL.md",
+      "description": "Evaluate when and how user-authorized subtasks can be offloaded to a local model server while keeping high-consequence engineering, architecture and independent review on frontier models. Use when a local server such as oMLX or MLX is available and token cost, privacy or offline execution matters.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS",
+        "TASK"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS",
+          "TASK"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json"
+      ],
+      "packageSha256": "abfcbac5ae10c95f9ab5724210dda627f7fc7cdb41c4c919b94df1997c8d7263",
+      "navigation": {
+        "category": "specialist",
+        "tier": "supporting",
+        "order": 5,
+        "group": {
+          "key": "build-maintain-software",
+          "label": "Build & maintain software",
+          "order": 3
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
       "name": "prepare-sources-and-dbm",
       "path": "skills/prepare-sources-and-dbm/SKILL.md",
       "description": "Prepare a first working Design Basis Memorandum from available project sources or reconcile an existing DBM with changed engineering evidence and decisions.",
@@ -1317,6 +1360,49 @@
       "source": "bundled",
       "sourceRootId": "chirality-library",
       "kind": "skill",
+      "name": "slop-audit",
+      "path": "skills/slop-audit/SKILL.md",
+      "description": "Periodically audit a repository and recent agent session history for accumulated code entropy, redundant mocked unit tests, dead abstractions, stale workarounds and recurring agent failure modes. Use after rapid multi-PR bursts or when turning repeated mistakes into deterministic checks and evals.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS",
+        "TASK"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS",
+          "TASK"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json"
+      ],
+      "packageSha256": "4b391736fb8be2affb569e1911a5c8ac95782b2b86ed28be3e29ced39ab942c2",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 9,
+        "group": {
+          "key": "review-check",
+          "label": "Review & check",
+          "order": 4
+        }
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
       "name": "software-activation",
       "path": "skills/software-activation/SKILL.md",
       "description": "Establish, inspect or repair a software development environment. Trace what a change reaches and challenge the protections before people or agents depend on them.",
@@ -1435,6 +1521,49 @@
         "category": "core",
         "tier": "primary",
         "order": 3
+      }
+    },
+    {
+      "source": "bundled",
+      "sourceRootId": "chirality-library",
+      "kind": "skill",
+      "name": "visual-verification",
+      "path": "skills/visual-verification/SKILL.md",
+      "description": "Verify a user interface by rendering real states, capturing screenshots and checking layout, contrast, theme precedence and interactive reachability against its design specification. Use before merging UI changes or when layout, clipping or visual regressions could slip past headless logic tests.",
+      "metadata": {
+        "kind": "instruction",
+        "surface": "skill"
+      },
+      "central": false,
+      "executionRoleIds": [
+        "HELP_HUMAN",
+        "HELPS_HUMANS",
+        "WORKING_ITEMS",
+        "TASK"
+      ],
+      "execution": {
+        "schema_version": 1,
+        "compatible_roles": [
+          "HELP_HUMAN",
+          "HELPS_HUMANS",
+          "WORKING_ITEMS",
+          "TASK"
+        ]
+      },
+      "resources": [
+        "SKILL.md",
+        "execution.json"
+      ],
+      "packageSha256": "c2556fe9259478f7eab1f10355dfb1fa0eaf045b556c5552eefcbe2c20f97caa",
+      "navigation": {
+        "category": "specialist",
+        "tier": "primary",
+        "order": 8,
+        "group": {
+          "key": "review-check",
+          "label": "Review & check",
+          "order": 4
+        }
       }
     }
   ],

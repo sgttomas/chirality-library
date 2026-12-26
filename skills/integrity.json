@@ -21,6 +21,7 @@
     "engineer-away-the-uncertainty": "4aed7aa5572f36630220980556ccf790ca0c5525ca232f8e033ba2ddc9114270",
     "engineer-the-environment": "5fe4788e3883aa726eb0565408a5829fa6d169c9cfb976752d700a6bb15dce11",
     "exercise-the-system": "bed782e78a01f08093e5a72bcd5c6ec6528d45d4753b8ac56fd452a274eb1a3c",
+    "local-model-delegation": "abfcbac5ae10c95f9ab5724210dda627f7fc7cdb41c4c919b94df1997c8d7263",
     "prepare-sources-and-dbm": "f3ced52acc3c04b5f0aa44fbf68f20b01bbb5808f01b8a087f018277f2f554b0",
     "project-decomp": "66bcd3f0c7e1cca5b727e4f39f88f9756d912e1b2a7ce1311a41f4ad0cd95e73",
     "project-setup": "4e3f4519af9ce9cf2023fc5dcfaf28f81413a254b1f3f61f2f5c7d892cad320a",
@@ -30,8 +31,10 @@
     "reverse-engineer-software": "74555b8dc4092a0280abe86ccca0c62275ae4e655d92e026a7eb442937ce6110",
     "scope-change": "be5ff403f4f4da6a55fa2c7ca6aaf68d314bae06543e1bb9dfbc08cf6a525d66",
     "scope-of-work": "ef63f31c7f39e5484e75be317d906e1272001d73bac46a39366e7cde509829f9",
+    "slop-audit": "4b391736fb8be2affb569e1911a5c8ac95782b2b86ed28be3e29ced39ab942c2",
     "software-activation": "61f378391b8f4d5dd312668e89810ff272ff567036bdb02995e80f1a0afd77dc",
     "software-decomp": "4b9b014414f1c00186bb5139354de5892a40b8191240b9f54e1be85b807f03b2",
-    "software-prd": "82376aaeda25893050bd67e238f7dba9d77b1a90607ecf1f9de1b4af3cade156"
+    "software-prd": "82376aaeda25893050bd67e238f7dba9d77b1a90607ecf1f9de1b4af3cade156",
+    "visual-verification": "c2556fe9259478f7eab1f10355dfb1fa0eaf045b556c5552eefcbe2c20f97caa"
   }
 }
