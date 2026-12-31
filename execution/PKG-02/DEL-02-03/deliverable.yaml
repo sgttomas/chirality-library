@@ -62,6 +62,7 @@ needs:
   when: Examining public text, examples or supporting resources
 code_paths:
 - docs/SYSTEM_ARCHITECTURE.md
+- docs/system-architecture.svg
 # Includes the Framework, chapter 4, the glossary and source qualifications.
 # DEL-02-02 protects the original applicability case. DEL-01-01 owns index navigation.
 - docs/thesis/*.md
