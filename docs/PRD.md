@@ -213,17 +213,18 @@ directly and with agents in each application.
 | Application and purpose | What the Library can contribute | What the application owner determines |
 | --- | --- | --- |
 | [App](https://github.com/sgttomas/chirality-app/blob/f0e2a5cc80d5d4d7e08bc7f322cec9c4f76fb021/docs/PRD.md#2-what-the-person-can-develop) · Develop instruments, applications and the working environment itself in a general-purpose workspace | Roles, skills, examples and optional workflow definitions | What the workspace offers and bundles, and how people can change the tools and methods their agents use |
-| [Chirality Project](SYSTEM_ARCHITECTURE.md#the-surfaces-of-the-program) · Help a team decide whether it can deliver the scope with the people, money and time available, then follow its commitments from proposal through award, change and completion | Methods to relate the design basis, scope, deliverables and required inputs to the work being estimated and scheduled, including the default breakdown for new jobs. Existing jobs keep their own. | How the application supports the organisation's practices, represents a particular job and traces changes into estimates, schedules and forecasts |
+| [Chirality Project](SYSTEM_ARCHITECTURE.md#the-surfaces-of-the-program) · Help a team decide whether it can deliver the scope with the people, money and time available, then follow its commitments from proposal through award, change and completion | Methods to relate the design basis, scope, deliverables and needs to the work being estimated and scheduled. A team can choose a default breakdown as a starting point for a new job. Existing jobs keep their own. | How the application supports the organisation's practice, accommodates the structure the team develops and traces changes into estimates, schedules and forecasts |
 | [SWBPIPE](https://github.com/sgttomas/SWBPIPE/blob/b826901757552b0d1c341e54dc76524ab0475822/docs/PRD.md#1-purpose) · Design piping systems and examine their behaviour | Methods and examples for tracing a result to the model, assumptions and checks behind it | How the application models piping, calculates stresses, displacements and support loads, and presents results for examination |
 
 **Composition.** The [Program architecture](SYSTEM_ARCHITECTURE.md)
-asks whether practitioners can combine independently useful contributions
-into larger systems they can understand, examine and change at the scale
-their question requires. For example, a planner could compare a piping
-study with a schedule. Can a colleague identify the restraint the study
-relies on, check its match to the planned work and tell whether a change
-calls for repeating the study? The team making the connection decides
-what it means and who will maintain it.
+asks how people and agents can discover what they need from the work
+at hand, within a project and across the Program. A question can bring
+independently useful contributions together for the first time. For
+example, a planner could compare a piping study with a schedule. Can a
+colleague identify the restraint the study relies on, check its match
+to the planned work and tell whether a change calls for repeating the
+study? The team making the connection decides what it means, who will
+maintain it and what another participant should find at the point of use.
 
 **Root** examines how the Program works and learns across projects.
 The Library can supply an identifiable method, the claim under examination
@@ -238,7 +239,7 @@ that can influence design. Describing these relationships grants no access
 to private holdings and adds no service requirement to Library methods.
 
 Independent development of [Engine and Scale](SYSTEM_ARCHITECTURE.md#how-the-architecture-changed)
-has ended. The [direction for agent work](SYSTEM_ARCHITECTURE.md#system-architecture-of-the-chirality-program)
+has ended. The [direction for agent work](SYSTEM_ARCHITECTURE.md#what-has-each-application-selected)
 leaves each application owner free to keep or replace its dependencies.
 No maintenance obligation transfers.
 
