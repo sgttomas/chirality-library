@@ -55,7 +55,7 @@ what they are trying to do.
 | [Reference Library](#who-takes-up-a-discovery) | Engineering information and the evidence for a reading of the original source |
 | [Models R&D](#who-takes-up-a-discovery) | What a model can learn to do and how to tell whether it does it well |
 | [Dispatch](#what-dispatch-inherits-from-engine) | Work one agent can entrust to another, and how to recover and continue that contribution |
-| [Root][practice] | The Program's own practice, including how it discovers worthwhile work and learns from experience |
+| [Root](PRD.md#lib-06--keep-the-contributions-distinct-and-usable-together) | The Program's own practice, including how it discovers worthwhile work and learns from experience |
 | [Fleet](#what-would-give-us-reason-to-redraw-a-boundary) | The computing environment in which the Program develops and the means of looking after it |
 
 Fleet is independently governed. Its place here reflects the influence
@@ -268,8 +268,9 @@ when both applications give correct answers.
 
 ### What a change of date sets in motion
 
-[Project Init][proposal] illustrates a fictional engineering, procurement
-and construction proposal. Bringing some piping work forward moves
+In the [earlier Project Init example][earlier-schedule], a team prepares
+a proposal for the fictional Northbank Water Transfer project.
+Bringing some piping work forward moves
 the forecast finish from Week 13.4 to Week 12. The price still fits.
 The schedule now calls for confirmed suction conditions at the end
 of Week 3 instead of Week 5. This earlier demonstration illustrates
@@ -291,7 +292,6 @@ review. Whether that is worth doing depends on the opportunity the
 team is pursuing. The useful discovery here is that the work can
 be divided differently.
 
-[Earlier development of the case][earlier-schedule] ·
 [Examining a composition](thesis/07_se_design_analysis.md#765-examining-a-composition)
 
 ## How the Program changes its own practice
@@ -480,7 +480,6 @@ and does not endorse or maintain it.
 
 [pipe-scope]: https://github.com/sgttomas/SWBPIPE/blob/40e6e03a9c4020eff41e9f675113deb42d827d4f/docs/PRD.md#swbpipe-and-other-applications
 [app-intent]: https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/docs/PRD.md#5-product-intentions
-[practice]: https://chirality.ai/tools#practice
 [t3]: https://github.com/pingdotgg/t3code
 [app-library]: https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/methods/library.json
 [selected-skills]: https://github.com/sgttomas/chirality-library/blob/f07ba047d05c061531b3fb4cf20a43d592a39fdc/skills/README.md#choose-a-method
@@ -488,7 +487,6 @@ and does not endorse or maintain it.
 [layout]: https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/docs/PRD.md#how-much-space-should-we-leave
 [app-corridor]: https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/docs/PRD.md#what-did-we-count-on-when-we-kept-one-corridor
 [earlier-match]: https://github.com/sgttomas/chirality-library/blob/91ecb08119ae2d12d7ed95b9599e0e5dec1b76b2/docs/SYSTEM_ARCHITECTURE.md#designing-the-connection
-[proposal]: https://chirality.ai/project-init
 [earlier-schedule]: https://github.com/sgttomas/chirality-library/blob/91ecb08119ae2d12d7ed95b9599e0e5dec1b76b2/docs/SYSTEM_ARCHITECTURE.md#one-possible-composition
 [app-current]: https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/README.md
 [app-upstream]: https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/frontend/upstream.json
