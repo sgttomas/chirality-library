@@ -204,15 +204,16 @@ claims about another component against what its owner has undertaken
 or what can be observed at an identified revision. Label possible
 compositions as possibilities.
 
-Under the [Program owner's direction](https://github.com/sgttomas/chirality-library/pull/96),
-**Chirality App, EPC Project and SWBPIPE** are in persistent development.
-Each has its own purpose. The table describes how the Library can serve
-practitioners working directly and with agents in each application.
+**Chirality App, Chirality Project and SWBPIPE** are in persistent
+development. The owner introduced Chirality Project in place of the
+EPC Project named in the [earlier direction](https://github.com/sgttomas/chirality-library/pull/96).
+The table describes how the Library can serve practitioners working
+directly and with agents in each application.
 
 | Application and purpose | What the Library can contribute | What the application owner determines |
 | --- | --- | --- |
 | [App](https://github.com/sgttomas/chirality-app/blob/f0e2a5cc80d5d4d7e08bc7f322cec9c4f76fb021/docs/PRD.md#2-what-the-person-can-develop) · Develop instruments, applications and the working environment itself in a general-purpose workspace | Roles, skills, examples and optional workflow definitions | What the workspace offers and bundles, and how people can change the tools and methods their agents use |
-| [EPC Project](SYSTEM_ARCHITECTURE.md#the-surfaces-of-the-program) · Help a project engineer answer: can we deliver this scope, in this manner, with these resources, for this cost, by this date? EPC gives the agent an understanding of the work to guide the conversation. The engineer supplies the facts of the project and its execution philosophy, and builds the estimate and schedule from them. | Methods to relate the design basis, scope, deliverables and required inputs to the work being estimated and scheduled, including the default breakdown for new jobs. Existing jobs keep their own. | How the application represents the project, estimates cost, schedules resources and compares alternatives |
+| [Chirality Project](SYSTEM_ARCHITECTURE.md#the-surfaces-of-the-program) · Help a team decide whether it can deliver the scope with the people, money and time available, then follow its commitments from proposal through award, change and completion | Methods to relate the design basis, scope, deliverables and required inputs to the work being estimated and scheduled, including the default breakdown for new jobs. Existing jobs keep their own. | How the application supports the organisation's practices, represents a particular job and traces changes into estimates, schedules and forecasts |
 | [SWBPIPE](https://github.com/sgttomas/SWBPIPE/blob/b826901757552b0d1c341e54dc76524ab0475822/docs/PRD.md#1-purpose) · Design piping systems and examine their behaviour | Methods and examples for tracing a result to the model, assumptions and checks behind it | How the application models piping, calculates stresses, displacements and support loads, and presents results for examination |
 
 **Composition.** The [Program architecture](SYSTEM_ARCHITECTURE.md)
@@ -228,6 +229,13 @@ what it means and who will maintain it.
 The Library can supply an identifiable method, the claim under examination
 and a way to try a counterexample. Root determines how to investigate
 the consequences with the evidence it may use.
+
+The [Program account](SYSTEM_ARCHITECTURE.md#the-surfaces-of-the-program)
+also distinguishes the private engineering evidence in Reference Library,
+the candidates and comparisons in Models R&D and the bounded assignments
+in Dispatch. It includes Fleet as independently governed infrastructure
+that can influence design. Describing these relationships grants no access
+to private holdings and adds no service requirement to Library methods.
 
 Independent development of [Engine and Scale](SYSTEM_ARCHITECTURE.md#how-the-architecture-changed)
 has ended. The [direction for agent work](SYSTEM_ARCHITECTURE.md#system-architecture-of-the-chirality-program)
