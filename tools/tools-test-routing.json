@@ -190,6 +190,7 @@
       "paths": [
         "tools/*/README.md",
         "docs/*.md",
+        "docs/system-architecture.svg",
         "docs/alignment-manual/Chirality_in_Practice_Edition_3.html",
         "docs/alignment-manual/Chirality_in_Practice_Edition_4_Excerpt.html",
         "docs/human-team-courses/extended-agency/course-01.html",

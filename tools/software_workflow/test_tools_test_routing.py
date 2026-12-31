@@ -166,7 +166,7 @@ def test_no_selected_suites_does_not_invoke_pytest(monkeypatch):
 @pytest.mark.parametrize('path', [
     'tools/new-tool/implementation.py', 'new-code/implementation.py',
     '.github/workflows/new-workflow.yml', 'new-prose/unknown.md',
-    'docs/new-contract.json',
+    'docs/new-contract.json', 'docs/new-illustration.svg',
     'preserved/workflows/new-tool.py',
     'tools/pdf2md/new-tool.py',
     'execution/new-input.bin',
@@ -218,6 +218,7 @@ def test_mixed_documentation_and_skill_edits_keep_their_consumers_without_code_s
 @pytest.mark.parametrize('path,checks,contracts', [
     ('tools/software_workflow/README.md', {'validation'}, set()),
     ('docs/document-metadata.schema.json', {'validation'}, set()),
+    ('docs/system-architecture.svg', {'validation'}, set()),
     ('docs/alignment-manual/Chirality_in_Practice_Edition_3.md', {'validation'}, set()),
     ('docs/alignment-manual/Chirality_in_Practice_Edition_3.html', {'validation'}, set()),
     ('docs/alignment-manual/Chirality_in_Practice_Edition_4_Excerpt.html', {'validation'}, set()),
