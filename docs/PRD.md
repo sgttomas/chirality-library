@@ -204,11 +204,11 @@ claims about another component against what its owner has undertaken
 or what can be observed at an identified revision. Label possible
 compositions as possibilities.
 
-**Chirality App, Chirality Project and SWBPIPE** are in persistent
-development. The owner introduced Chirality Project in place of the
-EPC Project named in the [earlier direction](https://github.com/sgttomas/chirality-library/pull/96).
-The table describes how the Library can serve practitioners working
-directly and with agents in each application.
+The [Program architecture](SYSTEM_ARCHITECTURE.md) carries the thesis
+and Framework into practice through people's ability to organise and
+direct a distributed team of agents. **Chirality App, Chirality Project
+and SWBPIPE** are in persistent development. Each extends what people
+can do directly and with that team.
 
 | Application and purpose | What the Library can contribute | What the application owner determines |
 | --- | --- | --- |
@@ -227,21 +227,23 @@ study? The team making the connection decides what it means, who will
 maintain it and what another participant should find at the point of use.
 
 **Root** examines how the Program works and learns across projects.
+Experience anywhere in the Program can inform a change in any part of it.
 The Library can supply an identifiable method, the claim under examination
 and a way to try a counterexample. Root determines how to investigate
 the consequences with the evidence it may use.
 
-The [Program account](SYSTEM_ARCHITECTURE.md#the-surfaces-of-the-program)
-also distinguishes the private engineering evidence in Reference Library,
-the candidates and comparisons in Models R&D and the bounded assignments
-in Dispatch. It includes Fleet as independently governed infrastructure
-that can influence design. Describing these relationships grants no access
-to private holdings and adds no service requirement to Library methods.
+**Across domains**, the Library contributes reusable methods, Reference
+Library develops source collections and research tools, and Models R&D
+develops and evaluates specialised models. [Dispatch](SYSTEM_ARCHITECTURE.md#where-dispatch-fits)
+is designed to bring a team's own local models into distributed work. T3 Code
+and Pi are chosen external dependencies for that arrangement. Fleet
+independently manages the computing environment supporting development.
+This account grants no access to private holdings and adds no service
+requirement to Library methods.
 
-Independent development of [Engine and Scale](SYSTEM_ARCHITECTURE.md#how-the-architecture-changed)
-has ended. The [direction for agent work](SYSTEM_ARCHITECTURE.md#what-has-each-application-selected)
-leaves each application owner free to keep or replace its dependencies.
-No maintenance obligation transfers.
+Each application owner chooses its dependencies. Independent development
+of [Engine and Scale](https://github.com/sgttomas/chirality-library/blob/7058d8c15baec2928264b7365772a31e3dd2c709/docs/SYSTEM_ARCHITECTURE.md#how-the-architecture-changed)
+has ended. No maintenance obligation transfers.
 
 The Library can also offer practitioners methods for examining an
 exchange and distinguishing a dependency, an offer, a commitment and

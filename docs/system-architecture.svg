@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000"
+     role="img" aria-labelledby="title description">
+  <title id="title">System architecture of the Chirality Program</title>
+  <desc id="description">The thesis informs the Framework. People put it to work by organising
+    and directing distributed teams of agents. In one arrangement a coordinating agent in
+    T3 Code uses Dispatch to entrust work to a local model through Pi. App, Project and
+    SWBPIPE extend the team's abilities in practice. Chirality Library, Reference Library
+    and Models R&amp;D support work across domains. Root learns from experience anywhere
+    in the Program and brings findings back wherever they matter. Fleet independently
+    supports the computing environment.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; text-anchor: middle; fill: #182e42 }
+    .name { font-size: 25px; font-weight: bold }
+    .body { font-size: 20px; fill: #314b61 }
+    .label { font-size: 18px; font-weight: bold; letter-spacing: 1.7px }
+    .teal { fill: #09695e }
+    .light { fill: #fff }
+    .pale { fill: #c9e6ef }
+    .frame { fill: none; stroke: #188476; stroke-width: 2.5 }
+    .link { fill: none; stroke: #48647b; stroke-width: 2.3 }
+    .app { fill: #ecf3fb; stroke: #8daecc; stroke-width: 1.5 }
+    .shared { fill: #fdf5e4; stroke: #cfa663; stroke-width: 1.5 }
+    .external { fill: #203f57; stroke: #aed3df; stroke-width: 1.7; stroke-dasharray: 7 5 }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#48647b"/>
+    </marker>
+    <marker id="return" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#188476"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="1000" fill="#fff"/>
+  <g>
+    <path class="frame" marker-end="url(#return)" d="M670 59H947Q975 59 975 87V868Q975 896 947 896H53Q25 896 25 868V87Q25 59 53 59H325"/>
+    <path class="frame" marker-end="url(#return)" d="M975 402V502"/>
+    <path class="frame" marker-end="url(#return)" d="M25 502V402"/>
+    <rect x="330" y="16" width="340" height="86" rx="43" fill="#e4f5ef" stroke="#188476" stroke-width="2"/>
+    <text class="name teal" x="500" y="52">Root</text>
+    <text class="body teal" x="500" y="80">Learning across the Program</text>
+    <text class="body teal" x="177" y="45">Experience from any part</text>
+    <text class="body teal" x="822" y="45">Findings for any part</text>
+  </g>
+
+  <g>
+    <text class="name" x="248" y="150">Chirality Thesis</text>
+    <text class="body" x="248" y="181">Purpose, participation and judgment</text>
+    <path class="link" marker-end="url(#arrow)" d="M433 153H563"/>
+    <text class="body" x="500" y="139">informs</text>
+    <text class="name" x="752" y="150">Chirality Framework</text>
+    <text class="body" x="752" y="181">Principles for working with agents</text>
+    <path class="link" marker-end="url(#arrow)" d="M752 196V224"/>
+  </g>
+
+  <g>
+    <rect x="56" y="230" width="888" height="284" rx="20" fill="#142f46"/>
+    <text class="label pale" x="500" y="266">THE FRAMEWORK IN ACTION</text>
+    <text class="light" x="500" y="306" font-size="29" font-weight="bold">People organise and direct a distributed team of agents</text>
+    <rect class="external" x="78" y="333" width="220" height="118" rx="12"/>
+    <text class="name light" x="188" y="369">T3 Code</text>
+    <text class="body pale" x="188" y="400">Coordinate agents</text>
+    <text class="body pale" x="188" y="426">at scale</text>
+    <rect x="354" y="333" width="292" height="118" rx="12" fill="#dff7ef"/>
+    <text class="name" x="500" y="369">Dispatch</text>
+    <text class="body" x="500" y="400">Entrust work to local models</text>
+    <text class="body" x="500" y="426">and recover contributions</text>
+    <rect class="external" x="702" y="333" width="220" height="118" rx="12"/>
+    <text class="name light" x="812" y="369">Pi</text>
+    <text class="body pale" x="812" y="400">Run the independent</text>
+    <text class="body pale" x="812" y="426">worker session</text>
+    <g fill="none" stroke="#dff7ef" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M307 383h37m-8 -7 8 7-8 7M344 402h-37m8 -7-8 7 8 7"/>
+      <path d="M656 383h37m-8 -7 8 7-8 7M693 402h-37m8 -7-8 7 8 7"/>
+    </g>
+    <text class="body pale" x="500" y="490">One way to organise the work. T3 Code and Pi are chosen external dependencies.</text>
+  </g>
+
+  <g>
+    <path class="link" marker-end="url(#arrow)" d="M500 514V540"/>
+    <text class="label" x="500" y="570">APPLICATIONS EXTEND WHAT THE TEAM CAN DO</text>
+    <rect class="app" x="56" y="591" width="888" height="114" rx="12"/>
+    <path d="M349 609V687M651 609V687" stroke="#8daecc" stroke-width="1.5"/>
+    <text class="name" x="199" y="627">Chirality App</text>
+    <text class="body" x="199" y="657">Develop instruments</text>
+    <text class="body" x="199" y="682">and ways of working</text>
+    <text class="name" x="500" y="627">Chirality Project</text>
+    <text class="body" x="500" y="657">Shape how an organisation</text>
+    <text class="body" x="500" y="682">delivers projects</text>
+    <text class="name" x="801" y="627">SWBPIPE</text>
+    <text class="body" x="801" y="657">Design and examine</text>
+    <text class="body" x="801" y="682">piping systems</text>
+    <path class="link" marker-start="url(#arrow)" marker-end="url(#arrow)" d="M180 715V753"/>
+    <path class="link" marker-start="url(#arrow)" marker-end="url(#arrow)" d="M820 715V753"/>
+    <text class="body" x="500" y="741">Teams draw on and improve these capabilities across domains</text>
+    <rect class="shared" x="56" y="763" width="888" height="112" rx="12"/>
+    <path d="M349 781V857M651 781V857" stroke="#cfa663" stroke-width="1.5"/>
+    <text class="name" x="199" y="798">Chirality Library</text>
+    <text class="body" x="199" y="828">Reusable methods,</text>
+    <text class="body" x="199" y="853">skills and tools</text>
+    <text class="name" x="500" y="798">Reference Library</text>
+    <text class="body" x="500" y="828">Source collections</text>
+    <text class="body" x="500" y="853">and research tools</text>
+    <text class="name" x="801" y="798">Models R&amp;D</text>
+    <text class="body" x="801" y="828">Develop and evaluate</text>
+    <text class="body" x="801" y="853">specialised models</text>
+  </g>
+
+  <rect x="25" y="921" width="950" height="58" rx="12" fill="#f1f4f6" stroke="#70869a" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text class="name" x="116" y="958">Fleet</text>
+  <text class="body" x="560" y="957">Independently manages the computing environment for development.</text>
+</svg>
