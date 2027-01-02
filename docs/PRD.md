@@ -232,14 +232,18 @@ The Library can supply an identifiable method, the claim under examination
 and a way to try a counterexample. Root determines how to investigate
 the consequences with the evidence it may use.
 
-**Across domains**, the Library contributes reusable methods, Reference
-Library develops source collections and research tools, and Models R&D
-develops and evaluates specialised models. [Dispatch](SYSTEM_ARCHITECTURE.md#where-dispatch-fits)
+**Across domains**, the Library contributes reusable methods,
+[Engineering Tools](SYSTEM_ARCHITECTURE.md#what-the-team-can-draw-on-across-domains)
+provides open-source offline software for reference libraries, evidence
+and recorded-decision checks, dataset preparation, model comparison and
+operator interaction rehearsals, Reference Library develops source
+collections and research tools, and Models R&D develops and evaluates
+specialised models. [Dispatch](SYSTEM_ARCHITECTURE.md#where-dispatch-fits)
 is designed to bring a team's own local models into distributed work. T3 Code
 and Pi are chosen external dependencies for that arrangement. Fleet
 independently manages the computing environment supporting development.
-This account grants no access to private holdings and adds no service
-requirement to Library methods.
+This account grants no access to private holdings and adds no software
+or service requirement to Library methods.
 
 Each application owner chooses its dependencies. Independent development
 of [Engine and Scale](https://github.com/sgttomas/chirality-library/blob/7058d8c15baec2928264b7365772a31e3dd2c709/docs/SYSTEM_ARCHITECTURE.md#how-the-architecture-changed)

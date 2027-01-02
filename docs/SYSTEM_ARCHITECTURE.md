@@ -16,7 +16,7 @@ capability into the work of preparing a bid, designing a plant or
 building a new instrument. In doing one job people can discover a
 better way to do the next, or a possibility they had yet to imagine.
 
-[![The thesis informs the Framework. People put it into practice by directing distributed agent work. Applications extend what the team can do, drawing on methods, evidence and models across domains. Root learns across the Program. Fleet supports development.](system-architecture.svg)](system-architecture.svg)
+[![The thesis informs the Framework. People put it into practice by directing distributed agent work. Applications extend what the team can do, drawing on methods, open-source tools, evidence and models across domains. Root learns across the Program. Fleet supports development.](system-architecture.svg)](system-architecture.svg)
 
 The diagram shows the Program's design. Read down from the ideas to
 their expression in practice, or come in through any project and
@@ -109,17 +109,24 @@ plant adequately.
 | Project | Contribution | What the practitioner can change |
 | --- | --- | --- |
 | [Chirality Library](PRD.md) | Reusable methods, skills, tools and the Program's account of itself | How to undertake a familiar task and how to recognise the limits of the method |
+| [Engineering Tools][eng-tools] | Open-source, offline software (`englib` CLI, Python API and optional local MCP) for building local reference libraries, checking evidence and recorded decisions, preparing datasets, comparing model runs and rehearsing and evaluating engineering application operator interactions | Which offline checks, comparisons and rehearsals run on local material, independently of private holdings or any mandatory Library method |
 | Reference Library | Source collections and tools for finding, comparing and checking information against originals | What evidence an inquiry can reach and how a reading can be challenged |
 | Models R&D | Development and evaluation of specialised models | What an agent can learn to notice or do with the means available to it |
 
+Engineering Tools separates generic, reusable software from both private
+holdings (Reference Library and Models R&D) and shared methods (Chirality
+Library). Each project decides which releases, if any, it adopts.
+Engineering Tools mandates no Library method, and Library methods remain
+usable by hand without it.
+
 Piping engineering is a principal use of the research today. The same
-research tools and ways of developing models can serve other domains.
-For example, a project team could use the research tools to compare
-contract amendments with the clauses they change. It could train a
-local model to spot a change in responsibility and, through Dispatch,
-give it that part of a larger review. The team would need relevant
-sources and an independent way to judge its readings. Success in one
-field leaves performance in another open.
+open-source tools, research practices and ways of developing models can
+serve other domains. For example, a project team could use the research
+tools to compare contract amendments with the clauses they change. It
+could train a local model to spot a change in responsibility and, through
+Dispatch, give it that part of a larger review. The team would need
+relevant sources and an independent way to judge its readings. Success
+in one field leaves performance in another open.
 
 ## How the whole is discoverable from its parts
 
@@ -196,7 +203,7 @@ team missed? How much did someone else have to reconstruct for them?
 ## Basis of this design
 
 This is the [Library's account](PRD.md#lib-06--keep-the-contributions-distinct-and-usable-together)
-of the Program owner's direction, 31 December 2026. The projects are
+of the Program owner's direction, 1 January 2027. The projects are
 in development. Each decides what it will implement and adopt. The
 owner cleared the descriptions of private work here. The underlying
 material remains with its custodians.
@@ -205,6 +212,11 @@ material remains with its custodians.
   and [Library 5.4.0][app-library]. Its [reader][app-catalog] checks that
   edition. These selections identify build inputs. A particular installation
   or exchange needs its own evidence.
+- [Engineering Tools v0.3.0][eng-tools] at [`fbd6f31`][eng-tools-readme]
+  (MIT) supplies 41 offline commands and four read-only local MCP
+  research tools, verified on invented fixtures. It requires no account,
+  cloud service or private holdings. Its checks and rehearsals do not
+  substitute for professional judgment or live application qualification.
 - The Dispatch proof covers recovery of a bounded synthetic check with
   a known answer. Inspecting a worker's complete conversation and
   continuing an open-ended assignment are design goals.
@@ -233,6 +245,8 @@ maintain Chirality App.
 [app-current]: https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/README.md
 [app-upstream]: https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/frontend/upstream.json
 [app-catalog]: https://github.com/sgttomas/chirality-app/blob/43d2b9b5e4f375e594c3914a5d7bf4f2aebc6cac/methods/catalog.mjs
+[eng-tools]: https://github.com/sgttomas/engineering-tools/releases/tag/v0.3.0
+[eng-tools-readme]: https://github.com/sgttomas/engineering-tools/blob/fbd6f31990f57e09f11315b6823a755f87b18238/README.md
 [pipe-supplier]: https://github.com/sgttomas/SWBPIPE/blob/40e6e03a9c4020eff41e9f675113deb42d827d4f/docs/PRD.md#L891-L897
 [pipe-assistant]: https://github.com/sgttomas/SWBPIPE/blob/40e6e03a9c4020eff41e9f675113deb42d827d4f/docs/PRD.md#L702-L742
 [engine-closeout]: https://github.com/sgttomas/chirality-engine/blob/c1ec19b7f59ef264c0c97d75c8042aa5941bf7e5/CLOSEOUT.md
