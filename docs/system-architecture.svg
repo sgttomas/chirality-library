@@ -4,14 +4,16 @@
   <desc id="description">The thesis informs the Framework. People put it to work by organising
     and directing distributed teams of agents. In one arrangement a coordinating agent in
     T3 Code uses Dispatch to entrust work to a local model through Pi. App, Project and
-    SWBPIPE extend the team's abilities in practice. Chirality Library, Reference Library
-    and Models R&amp;D support work across domains. Root learns from experience anywhere
-    in the Program and brings findings back wherever they matter. Fleet independently
-    supports the computing environment.</desc>
+    SWBPIPE extend the team's abilities in practice. Chirality Library, Engineering Tools,
+    Reference Library and Models R&amp;D support work across domains. Root learns from
+    experience anywhere in the Program and brings findings back wherever they matter.
+    Fleet independently supports the computing environment.</desc>
   <style>
     text { font-family: Arial, Helvetica, sans-serif; text-anchor: middle; fill: #182e42 }
     .name { font-size: 25px; font-weight: bold }
     .body { font-size: 20px; fill: #314b61 }
+    .shared-name { font-size: 22px; font-weight: bold }
+    .shared-body { font-size: 18px; fill: #314b61 }
     .label { font-size: 18px; font-weight: bold; letter-spacing: 1.7px }
     .teal { fill: #09695e }
     .light { fill: #fff }
@@ -94,16 +96,19 @@
     <path class="link" marker-start="url(#arrow)" marker-end="url(#arrow)" d="M820 715V753"/>
     <text class="body" x="500" y="741">Teams draw on and improve these capabilities across domains</text>
     <rect class="shared" x="56" y="763" width="888" height="112" rx="12"/>
-    <path d="M349 781V857M651 781V857" stroke="#cfa663" stroke-width="1.5"/>
-    <text class="name" x="199" y="798">Chirality Library</text>
-    <text class="body" x="199" y="828">Reusable methods,</text>
-    <text class="body" x="199" y="853">skills and tools</text>
-    <text class="name" x="500" y="798">Reference Library</text>
-    <text class="body" x="500" y="828">Source collections</text>
-    <text class="body" x="500" y="853">and research tools</text>
-    <text class="name" x="801" y="798">Models R&amp;D</text>
-    <text class="body" x="801" y="828">Develop and evaluate</text>
-    <text class="body" x="801" y="853">specialised models</text>
+    <path d="M278 781V857M500 781V857M722 781V857" stroke="#cfa663" stroke-width="1.5"/>
+    <text class="shared-name" x="167" y="799">Chirality Library</text>
+    <text class="shared-body" x="167" y="828">Reusable methods,</text>
+    <text class="shared-body" x="167" y="852">skills and tools</text>
+    <text class="shared-name" x="389" y="799">Engineering Tools</text>
+    <text class="shared-body" x="389" y="828">Open-source offline</text>
+    <text class="shared-body" x="389" y="852">engineering software</text>
+    <text class="shared-name" x="611" y="799">Reference Library</text>
+    <text class="shared-body" x="611" y="828">Source collections</text>
+    <text class="shared-body" x="611" y="852">and research tools</text>
+    <text class="shared-name" x="833" y="799">Models R&amp;D</text>
+    <text class="shared-body" x="833" y="828">Develop and evaluate</text>
+    <text class="shared-body" x="833" y="852">specialised models</text>
   </g>
 
   <rect x="25" y="921" width="950" height="58" rx="12" fill="#f1f4f6" stroke="#70869a" stroke-width="1.5" stroke-dasharray="7 5"/>
